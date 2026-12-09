@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arcana Noctis — Jeu de Cartes Dark Fantasy</title>
   <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -660,6 +661,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           Arène
         </button>
 
+        <button type="button" data-tab="guild" class="nav-tab-btn client-tab px-4 py-2 font-display text-xs font-bold uppercase">Guilde</button>
         <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-[#16110d] border border-[#5e4921] text-xs ml-1">
           <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882]">Éclats</span>
           <span id="hud-shards-count" class="font-display font-extrabold text-[#e5c882]">200</span>
@@ -1143,7 +1145,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         </div>
       </div>
     </section>
-  </main>
+  <section id="section-guild" class="app-section hidden max-w-5xl mx-auto space-y-4">
+<h1 class="font-display text-2xl text-amber-200">La Guilde</h1><p class="text-sm text-amber-200/70">Prototype local : échanges entre comptes enregistrés dans ce navigateur.</p>
+<div id="guild-content" class="space-y-4"></div></section></main>
 
   <!-- MODALES -->
   <div id="booster-pull-area" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
@@ -1903,8 +1907,48 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         } catch (e) {}
       }
 
+
+      const sb = window.supabase?.createClient('https://gfocvzcsfbvozgvhlyun.supabase.co','sb_publishable_VRUdYYCBw6kJ0C43C9TDVw_OT_Roc7z');
+      let onlineUser=null, onlineBusy=false, deckQueue=Promise.resolve();
+      async function result(q){const r=await q;if(r.error)throw Error(r.error.message);return r.data;}
+      async function refreshOnline(loadDeck=false){
+        const u=onlineUser.id;
+        const [c,w,b,d]=await Promise.all([result(sb.from('collections').select('card_id,quantity')),result(sb.from('wallets').select('shards').single()),result(sb.from('boosters').select('*').single()),result(sb.from('decks').select('cards').order('created_at').limit(1))]);
+        collectionCounts=Object.assign(buildStarterCollection(),Object.fromEntries(c.map(x=>[x.card_id,x.quantity])));
+        economyState={shards:w.shards,freeStock:b.free_stock,rechargeAt:b.recharge_at?Date.parse(b.recharge_at):Date.now()+RECHARGE_MS};
+        if(loadDeck)playerDeckIds=d[0]?.cards||[];
+        const used={};playerDeckIds=playerDeckIds.filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=collectionCounts[id]);
+        updateEconomyUI();updateDeckCounterBadge();renderCollectionSection();renderDeckBuilderSection();
+      }
+      async function enterOnline(user,pseudo){
+        await result(sb.rpc('initialize_player',{p_username:pseudo||user.user_metadata?.username||('Joueur-'+user.id.slice(0,8))}));
+        const profile=await result(sb.from('profiles').select('username').single());onlineUser=user;activeAccountCode=user.id;activeAccountPseudo=profile.username;
+        await refreshOnline(true);updateAccountBadgeUI();document.getElementById('online-gate')?.remove();
+      }
+      function authGate(message=''){
+        document.getElementById('online-gate')?.remove();const gate=document.createElement('div');gate.id='online-gate';gate.style.cssText='position:fixed;inset:0;z-index:99999;background:#100d0b;display:grid;place-items:center;overflow:auto';
+        gate.innerHTML=`<form class="w-full max-w-md p-8 border border-amber-800 rounded-xl bg-[#211910] space-y-4 text-amber-100"><h1 class="font-display text-2xl">Arcana Noctis · Online</h1><p>Connectez-vous pour retrouver votre collection.</p><input name="email" type="email" required placeholder="Adresse e-mail" class="w-full bg-black p-3"><input name="password" type="password" required minlength="8" placeholder="Mot de passe (8 caractères minimum)" class="w-full bg-black p-3"><input name="pseudo" maxlength="24" placeholder="Pseudo (pour inscription)" class="w-full bg-black p-3"><button class="btn-brass" type="submit">Connexion</button> <button class="btn-iron" type="button" data-signup>Créer un compte</button><p data-status role="status"></p></form>`;
+        document.body.append(gate);const f=gate.querySelector('form'),status=f.querySelector('[data-status]');status.textContent=message;
+        async function auth(signup){if(!f.reportValidity()||onlineBusy)return;onlineBusy=true;try{if(!sb)throw Error('Connexion Supabase indisponible');const email=f.email.value,password=f.password.value,pseudo=f.pseudo.value.trim();if(signup&&pseudo.length<3)throw Error('Pseudo : 3 caractères minimum');const data=await result(signup?sb.auth.signUp({email,password,options:{data:{username:pseudo},emailRedirectTo:'https://desliham2007-cyber.github.io/Arcana-Noctis/'}}):sb.auth.signInWithPassword({email,password}));if(data.session)await enterOnline(data.user);else status.textContent='Vérifiez votre e-mail puis connectez-vous.';}catch(e){status.textContent=e.message;}finally{onlineBusy=false;}}
+        f.onsubmit=e=>{e.preventDefault();auth(false)};f.querySelector('[data-signup]').onclick=()=>auth(true);
+      }
+      async function bootOnline(){authGate('Connexion au serveur…');try{if(!sb)throw Error('Supabase indisponible');const {session}=await result(sb.auth.getSession());if(session)await enterOnline(session.user);else authGate();}catch(e){authGate(e.message);}}
+      async function renderGuild(){
+        const root=document.getElementById('guild-content');if(!root||!onlineUser)return;root.replaceChildren();
+        const el=(tag,txt,parent,cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;parent.append(n);return n};
+        const panel=t=>{const n=el('div','',root,'rounded-lg border border-[#806638] bg-[#211910] p-4 space-y-3');el('h2',t,n,'font-display text-lg text-amber-200');return n};
+        const btn=(p,t,fn)=>{const b=el('button',t,p,'btn-iron mr-2');b.onclick=async()=>{b.disabled=true;try{await fn();await renderGuild()}catch(e){showToast(e.message,true)}finally{b.disabled=false}};return b};
+        try{await refreshOnline();const me=onlineUser.id;const [friends,trades,names]=await Promise.all([result(sb.from('friendships').select('*')),result(sb.from('trades').select('*').order('created_at',{ascending:false})),result(sb.rpc('social_names'))]);const name=id=>names.find(n=>n.id===id)?.username||id;const other=r=>r.sender_id===me?r.receiver_id:r.sender_id;
+        const a=panel('Mes amis · '+activeAccountPseudo);const input=el('input','',a,'bg-black p-2');input.placeholder='Pseudo exact';btn(a,'Ajouter',async()=>{const found=await result(sb.rpc('find_player',{p_username:input.value}));if(found.length!==1)throw Error('Pseudo introuvable ou ambigu');await result(sb.from('friendships').insert({sender_id:me,receiver_id:found[0].id}));});btn(a,'Actualiser',async()=>{});
+        for(const r of friends){const line=el('div',name(other(r))+' · '+(r.status==='accepted'?'Ami':'En attente'),a);if(r.status==='pending'&&r.receiver_id===me)btn(line,'Accepter',()=>result(sb.from('friendships').update({status:'accepted'}).eq('id',r.id)));btn(line,'Retirer / refuser',()=>result(sb.from('friendships').delete().eq('id',r.id)));}
+        const b=panel('Proposer un échange');const sel=el('select','',b,'bg-black p-2');for(const r of friends.filter(r=>r.status==='accepted')){const o=el('option',name(other(r)),sel);o.value=other(r)}
+        function side(title,own){const p=el('div','',b,'space-y-2');el('h3',title,p);const sh=el('input','',p,'bg-black p-2');sh.type='number';sh.min=0;sh.value=0;el('span',' Éclats',p);const list=el('div','',p,'max-h-48 overflow-auto');const inputs=[];for(const c of CARDS_CATALOG){if(own&&!collectionCounts[c.id])continue;const row=el('label',c.name+' ',list,'flex justify-between');const q=el('input','',row,'bg-black w-16');q.type='number';q.min=0;q.value=0;inputs.push([c.id,q]);}return ()=>({shards:Number(sh.value),cards:Object.fromEntries(inputs.map(([id,q])=>[id,Number(q.value)]).filter(x=>x[1]!==0))});}
+        const give=side('Vous offrez',true),take=side('Vous demandez',false);btn(b,'Envoyer',async()=>{if(!sel.value)throw Error('Ajoutez un ami');const g=give(),t=take();await result(sb.rpc('propose_trade',{p_receiver:sel.value,p_offered_cards:g.cards,p_requested_cards:t.cards,p_offered_shards:g.shards,p_requested_shards:t.shards}));});
+        const h=panel('Échanges et historique');const desc=(c,s)=>Object.entries(c).map(([id,n])=>n+' × '+(CARD_BY_ID[id]?.name||id)).concat(s+' éclats').join(' · ');for(const t of trades){const p=el('div','',h,'border-t border-amber-900 pt-2');el('p',name(t.sender_id)+' → '+name(t.receiver_id)+' · '+({pending:'En attente',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé'}[t.status]),p);el('p','Offre : '+desc(t.offered_cards,t.offered_shards),p);el('p','Demande : '+desc(t.requested_cards,t.requested_shards),p);if(t.status==='pending')for(const [label,action] of (t.receiver_id===me?[['Accepter','accepted'],['Refuser','declined']]:[['Annuler','cancelled']]))btn(p,label,()=>result(sb.rpc('resolve_trade',{p_trade:t.id,p_action:action})));}
+        }catch(e){el('p',e.message,root);btn(root,'Réessayer',async()=>{});}
+      }
       function setActiveTab(tabName) {
-        const allTabs = ['collection', 'grimoire', 'deck', 'arena'];
+        const allTabs = ['collection', 'grimoire', 'deck', 'arena', 'guild'];
         allTabs.forEach((name) => {
           const sec = document.getElementById(`section-${name}`);
           if (sec) sec.classList.toggle('hidden', name !== tabName);
@@ -1913,6 +1957,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           const isMatch = btn.getAttribute('data-tab') === tabName;
           btn.classList.toggle('client-tab-active', isMatch);
         });
+        if (tabName === 'guild') renderGuild();
         if (tabName === 'grimoire') renderCollectionSection();
         if (tabName === 'deck') renderDeckBuilderSection();
         if (tabName === 'arena' && duelState) renderArenaSection();
@@ -2015,23 +2060,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         return null;
       }
 
-      function syncCurrentStateIntoAccount() {
-        if (!activeAccountCode) return;
-        syncDailyQuotaIfNeeded();
-        accountsRegistry[activeAccountCode] = {
-          code: activeAccountCode,
-          pseudo: activeAccountPseudo || 'Invocateur',
-          collectionCounts: Object.assign({}, collectionCounts),
-          playerDeckIds: playerDeckIds.slice(),
-          economyState: Object.assign({}, economyState),
-          updatedAt: Date.now()
-        };
-        try {
-          localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
-          localStorage.setItem(LS_ACTIVE_ACCOUNT_KEY, activeAccountCode);
-        } catch (e) {}
-        updateAccountBadgeUI();
-      }
+      function syncCurrentStateIntoAccount() {  }
 
       function updateAccountBadgeUI() {
         const labelEl = document.getElementById('nav-account-label');
@@ -2079,6 +2108,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         updateAccountBadgeUI();
         renderCollectionSection();
         renderDeckBuilderSection();
+        if (!document.getElementById("section-guild")?.classList.contains("hidden")) renderGuild();
         if (showMsg) {
           showToast(`Compte actif : ${activeAccountPseudo} (${activeAccountCode})`);
         }
@@ -2119,155 +2149,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         return newCode;
       }
 
-      function openAccountModal() {
-        syncCurrentStateIntoAccount();
-        const savedList = Object.values(accountsRegistry).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        const exportKey = encodeAccountBundle(activeAccountCode);
+      function openAccountModal() { if(!onlineUser)return authGate();openDialogModal(`<h2>Compte en ligne</h2><p>${safeText(activeAccountPseudo)}</p><button id="online-logout" class="btn-iron">Déconnexion</button>`);document.getElementById('online-logout').onclick=async()=>{try{await result(sb.auth.signOut());location.reload()}catch(e){showToast(e.message,true)}}; }
 
-        openDialogModal(`
-          <div class="space-y-4">
-            <div class="border-b border-[#4a3a1e] pb-3">
-              <div class="font-display text-[10px] uppercase tracking-[0.2em] text-[#c8a45d]">Profil &amp; Progression</div>
-              <h3 class="font-display text-xl font-bold text-[#f4dfaa]">Gestion de Votre Compte</h3>
-              <p class="font-body text-sm text-[#bfb29e] mt-0.5">
-                Chaque compte garde sa collection, son deck de 20 cartes, ses Éclats et ses boosters gratuits.
-              </p>
-            </div>
-
-            <div class="bg-[#14100d] border border-[#6b5327] rounded-xl p-3.5 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-display text-xs uppercase tracking-wider text-[#e5c882] font-bold">Compte Actif</span>
-                <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-black/70 border border-[#c8a45d]/50 text-amber-300 font-bold">${activeAccountCode}</span>
-              </div>
-              <div class="flex gap-2">
-                <input id="acc-edit-pseudo-input" type="text" maxlength="16" value="${activeAccountPseudo.replace(/"/g, '&quot;')}" class="flex-1 bg-zinc-950 border border-[#5e4921] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#e5c882]" placeholder="Votre pseudo..." />
-                <button type="button" id="btn-acc-save-pseudo" class="btn-brass px-3.5 py-2 rounded-lg font-display font-bold text-[11px] uppercase">
-                  Renommer
-                </button>
-              </div>
-            </div>
-
-            <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2.5">
-              <div class="font-display text-xs uppercase tracking-wider text-[#e5c882] font-bold">Créer un Nouveau Compte</div>
-              <div class="flex gap-2">
-                <input id="acc-new-pseudo-input" type="text" maxlength="16" placeholder="Pseudo du nouveau compte..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
-                <button type="button" id="btn-acc-create-new" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-display font-extrabold text-[11px] uppercase cursor-pointer">
-                  Créer
-                </button>
-              </div>
-            </div>
-
-            ${savedList.length > 1 ? `
-              <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2">
-                <div class="font-display text-xs uppercase tracking-wider text-[#c8a45d] font-bold">Comptes sur cet Appareil (${savedList.length})</div>
-                <div class="space-y-1.5 max-h-36 overflow-y-auto">
-                  ${savedList.map(acc => {
-                    const accCol = acc.collectionCounts || {};
-                    const discoveredCount = CARDS_CATALOG.filter(c => (accCol[c.id] || 0) > 0).length;
-                    return `
-                    <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border ${acc.code === activeAccountCode ? 'border-amber-400' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs">
-                      <div class="min-w-0">
-                        <div class="font-display font-bold text-white truncate">${acc.pseudo}</div>
-                        <div class="font-mono text-[10px] text-zinc-400">${acc.code} • ${discoveredCount}/${CARDS_CATALOG.length} cartes • ${acc.economyState?.shards ?? 200} Éclats</div>
-                      </div>
-                      ${acc.code === activeAccountCode
-                        ? '<span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-display text-[10px] font-bold uppercase">Actif</span>'
-                        : `<button type="button" data-switch-acc="${acc.code}" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-200 font-display text-[10px] font-bold uppercase cursor-pointer">Charger</button>`
-                      }
-                    </div>
-                  `;
-                  }).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2">
-              <div class="font-display text-xs uppercase tracking-wider text-[#c8a45d] font-bold">Transférer / Importer un Compte</div>
-              <p class="text-[11px] text-zinc-400">Copiez votre clé de sauvegarde pour la coller sur un autre navigateur, ou collez ici une clé reçue pour charger ce compte.</p>
-              <div class="flex gap-2">
-                <input id="acc-bundle-input" type="text" value="${exportKey}" class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-2 text-[11px] font-mono text-amber-200 focus:outline-none focus:border-amber-400" />
-                <button type="button" id="btn-acc-copy-bundle" class="btn-iron px-3 py-2 rounded-lg font-display font-bold text-[10px] uppercase">Copier</button>
-                <button type="button" id="btn-acc-import-bundle" class="btn-brass px-3 py-2 rounded-lg font-display font-bold text-[10px] uppercase">Charger Clé</button>
-              </div>
-            </div>
-          </div>
-        `);
-
-        document.getElementById('btn-acc-save-pseudo').addEventListener('click', () => {
-          const val = document.getElementById('acc-edit-pseudo-input').value.trim();
-          if (!val) return showToast('Entrez un pseudo valide.', true);
-          activeAccountPseudo = val.slice(0, 16);
-          syncCurrentStateIntoAccount();
-          showToast(`Pseudo mis à jour : ${activeAccountPseudo}`);
-          openAccountModal();
-        });
-
-        document.getElementById('btn-acc-create-new').addEventListener('click', () => {
-          const val = document.getElementById('acc-new-pseudo-input').value.trim();
-          createNewPlayerAccount(val || 'Nouveau Joueur');
-          openAccountModal();
-        });
-
-        document.querySelectorAll('[data-switch-acc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const code = btn.getAttribute('data-switch-acc');
-            if (switchToAccount(code, true)) {
-              openAccountModal();
-            }
-          });
-        });
-
-        document.getElementById('btn-acc-copy-bundle').addEventListener('click', () => {
-          const input = document.getElementById('acc-bundle-input');
-          if (!input) return;
-          input.select();
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(input.value);
-            } else {
-              document.execCommand('copy');
-            }
-          } catch (e) {}
-          showToast('Clé de compte copiée dans le presse-papiers.');
-        });
-
-        document.getElementById('btn-acc-import-bundle').addEventListener('click', () => {
-          const raw = document.getElementById('acc-bundle-input').value;
-          const decoded = decodeAccountBundle(raw);
-          if (!decoded) {
-            return showToast('Clé de compte invalide.', true);
-          }
-          const targetCode = decoded.code || generateAccountCode(decoded.pseudo);
-          accountsRegistry[targetCode] = {
-            code: targetCode,
-            pseudo: String(decoded.pseudo).slice(0, 16),
-            collectionCounts: Object.assign({}, decoded.collectionCounts),
-            playerDeckIds: decoded.playerDeckIds.slice(0, 20),
-            economyState: Object.assign({
-              shards: 200,
-              dayKey: getCurrentCalendarDayKey(),
-              freeUsedToday: 0
-            }, decoded.economyState || {}),
-            updatedAt: Date.now()
-          };
-          try {
-            localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
-          } catch (e) {}
-          switchToAccount(targetCode, true);
-          openAccountModal();
-        });
-      }
-
-      /* ======================================================================
-         5. CHARGEMENT, SAUVEGARDE, NOTIFICATIONS & RENDU DES CARTES
-         ====================================================================== */
-      function persistEconomy() {
-        try {
-          localStorage.setItem(LS_ECONOMY_KEY, JSON.stringify(economyState));
-        } catch (e) {}
-        syncCurrentStateIntoAccount();
-        updateEconomyUI();
-      }
+      function persistEconomy() { updateEconomyUI(); }
 
       function getCurrentCalendarDayKey() {
         const now = new Date();
@@ -2389,20 +2273,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         return chosen.slice(0, 20);
       }
 
-      function persistCollection() {
-        try {
-          localStorage.setItem(LS_COLLECTION_KEY, JSON.stringify(collectionCounts));
-        } catch (e) {}
-        syncCurrentStateIntoAccount();
-      }
+      function persistCollection() {  }
 
-      function persistDeck() {
-        try {
-          localStorage.setItem(LS_DECK_KEY, JSON.stringify(playerDeckIds));
-        } catch (e) {}
-        syncCurrentStateIntoAccount();
-        updateDeckCounterBadge();
-      }
+      function persistDeck() { updateDeckCounterBadge();if(!onlineUser)return;const cards=playerDeckIds.slice();deckQueue=deckQueue.catch(()=>{}).then(()=>result(sb.rpc('save_player_deck',{p_cards:cards}))).catch(e=>showToast('Deck non sauvegardé : '+e.message,true)); }
 
       function updateDeckCounterBadge() {
         const badge = document.getElementById('nav-deck-count');
@@ -2671,43 +2544,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
       };
 
-      function handleOpenBooster(preferredFamily = 'Général') {
-        const price = boosterPrice(preferredFamily);
-        syncDailyQuotaIfNeeded();
-        const freeRemaining = economyState.freeStock;
-        if (freeRemaining > 0) {
-          if (economyState.freeStock === 5) economyState.rechargeAt = Date.now() + RECHARGE_MS;
-          economyState.freeStock -= 1;
-        } else if (economyState.shards >= price) {
-          economyState.shards -= price;
-        } else {
-          showToast(`Il vous faut ${price} Éclats d'Astrée pour ouvrir ce booster.`, true);
-          return;
-        }
-
-        const familyPool = CARDS_CATALOG.filter(c => preferredFamily === 'Général' || c.family === preferredFamily || c.family === 'Commune');
-        // Deux communes garanties, deux tirages ordinaires et un tirage premium.
-        const pickRarity = rarity => {
-          const pool = familyPool.filter(c => c.rarity === rarity);
-          if (!pool.length) throw new Error('Rareté absente du booster : ' + rarity);
-          return pool[Math.floor(Math.random() * pool.length)];
-        };
-        const ordinaryTier = () => Math.random() < 0.30 ? 'Rare' : 'Commune';
-        const premiumRoll = Math.random();
-        const general = preferredFamily === 'Général';
-        const tier = premiumRoll < 0.005 ? 'Mythique' : premiumRoll < (general ? 0.055 : 0.025) ? 'Légendaire' : premiumRoll < (general ? 0.225 : 0.175) ? 'Épique' : premiumRoll < (general ? 0.525 : 0.475) ? 'Rare' : 'Commune';
-        const pulled = [pickRarity('Commune'), pickRarity('Commune'), pickRarity(ordinaryTier()), pickRarity(ordinaryTier()), pickRarity(tier)];
-
-        const sortedPulled = sortCardsByRarity(pulled);
-        sortedPulled.forEach((c) => {
-          collectionCounts[c.id] = (collectionCounts[c.id] || 0) + 1;
-        });
-
-        persistCollection();
-        persistEconomy();
-        renderCollectionSection();
-        renderDeckBuilderSection();
-
+      async function handleOpenBooster(preferredFamily='Général') {
+        if(!onlineUser||onlineBusy)return;onlineBusy=true;
+        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>CARD_BY_ID[id]));await refreshOnline();
         legendShown = false;
         boosterSessionCards = sortedPulled;
         boosterRevealedCount = 1;
@@ -2718,6 +2557,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (overlay) overlay.classList.remove('hidden');
         renderBoosterRevealGrid();
         playChimeSound(sortedPulled[0]?.rarity === 'Légendaire');
+        }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
       }
 
       function revealBoosterCardsUpTo(targetCount) {
@@ -3369,7 +3209,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (duelState[me].kos >= 4) {
           duelState.phase = 'OVER';
           duelState.endedAt = Date.now();
-          if (duelMode === 'ai' && !duelState.rewardClaimed) {
+          if (false) {
             duelState.rewardClaimed = true;
             economyState.shards += DUEL_WIN_SHARDS;
             persistEconomy();
@@ -4910,7 +4750,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       window.addEventListener('DOMContentLoaded', () => {
         setInterval(()=>{if(!document.hidden)refreshRecharge();},1000);
         document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-background',document.hidden);if(!document.hidden)refreshRecharge();});
-        const hasExistingSetup = loadSavedData();
+        collectionCounts=buildStarterCollection();playerDeckIds=[];economyState={shards:0,freeStock:0,rechargeAt:Date.now()+RECHARGE_MS};
         updateEconomyUI();
         updateDeckCounterBadge();
         ambientMusicEngine.syncToggleButtonUI();
@@ -4923,9 +4763,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         renderDeckBuilderSection();
         if (hasPlayableDeck()) initDuelState('ai');
         setActiveTab('collection');
-        if (!hasExistingSetup) {
-          showFirstLaunchWelcomeModal();
-        }
+        bootOnline();
       });
     })();
   </script>
