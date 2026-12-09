@@ -3414,24 +3414,10 @@
           showCenterError(blocker);
           return false;
         }
+        // Toutes les vérifications sont déjà faites par getAttackBlockerReason :
+        // le mana n'est dépensé qu'UNE seule fois, une fois l'attaque validée.
         if (!spendCost(attSide, attUnit.card.attackCost)) {
           showCenterError('Mana insuffisant pour lancer cette attaque.');
-          return false;
-        }
-        if (attUnit.summonedTurn) {
-          showToast('Un personnage invoqué ce tour ne peut pas attaquer.', true);
-          return false;
-        }
-        if (attUnit.attackedTurn) {
-          showToast('Ce personnage a déjà attaqué ce tour.', true);
-          return false;
-        }
-        if (attUnit.card.attackRule !== 'ANY' && attUnit.card.attackRule !== targetSlot) {
-          showToast('Cible hors de portée d’attaque.', true);
-          return false;
-        }
-        if (!spendCost(attSide, attUnit.card.attackCost)) {
-          showToast('Mana insuffisant pour attaquer.', true);
           return false;
         }
 
@@ -3555,6 +3541,20 @@
           }
         }
 
+        if (
+          side === opp &&
+          duelState[opp].board[slotId] &&
+          duelState.selectedSlot &&
+          duelState[me].board[duelState.selectedSlot] &&
+          isLocalTurn()
+        ) {
+          const reason = getAttackBlockerReason(me, duelState.selectedSlot, slotId);
+          if (reason) {
+            showCenterError(reason);
+            return;
+          }
+        }
+
         if (side === me && duelState[me].board[slotId]) {
           duelState.selectedSlot = duelState.selectedSlot === slotId ? null : slotId;
           duelState.pending = null;
@@ -3583,6 +3583,7 @@
           const dy = ev.clientY - activePointerDrag.startY;
           if (!activePointerDrag.dragging && Math.hypot(dx, dy) > 8) {
             activePointerDrag.dragging = true;
+            window.__suppressNextClick = true;
             const ghost = document.getElementById('arena-drag-ghost');
             if (ghost) {
               ghost.innerHTML = activePointerDrag.ghostHTML;
@@ -3603,11 +3604,20 @@
           if (slotEl) slotEl.classList.add('drag-hover-active');
         }, { passive: true });
 
+        window.addEventListener('pointercancel', () => {
+          activePointerDrag = null;
+          clearDragVisuals();
+          window.__suppressNextClick = false;
+        });
+
         window.addEventListener('pointerup', (ev) => {
           if (!activePointerDrag) return;
           const drag = activePointerDrag;
           activePointerDrag = null;
           clearDragVisuals();
+          if (drag.dragging) {
+            setTimeout(() => { window.__suppressNextClick = false; }, 80);
+          }
           if (!drag.dragging || !duelState || !isLocalTurn() || duelState.phase !== 'ACTION') return;
 
           const targetUnder = document.elementFromPoint(ev.clientX, ev.clientY);
@@ -4014,7 +4024,6 @@
               if (ev.button !== 0 && ev.pointerType === 'mouse') return;
               if (bSide === me && duelState[me].board[bSlot] && isLocalTurn() && duelState.phase === 'ACTION') {
                 const u = duelState[me].board[bSlot];
-                window.__suppressNextClick = true;
                 activePointerDrag = {
                   kind: 'BOARD',
                   fromSlot: bSlot,
@@ -4162,7 +4171,6 @@
             if (ev.button !== 0 && ev.pointerType === 'mouse') return;
             if (ev.target && ev.target.closest('[data-zoom-hand-card]')) return;
             if (!cardObj || !isLocalTurn() || duelState.phase !== 'ACTION') return;
-            window.__suppressNextClick = true;
             activePointerDrag = {
               kind: 'HAND',
               handIdx: hIdx,
