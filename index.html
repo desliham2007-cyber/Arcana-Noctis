@@ -510,6 +510,119 @@
 </style>
 <style>
 .family-pack{min-height:250px;width:100%;border:1px solid var(--family-color);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--family-color) 25%,#15110e),#100d0b 75%);transition:transform .25s,box-shadow .25s;cursor:pointer}.family-pack:hover,.family-pack:focus-visible{transform:translateY(-5px);box-shadow:0 0 24px color-mix(in srgb,var(--family-color) 55%,transparent)}.family-pack-glyph{display:grid;place-items:center;width:84px;height:84px;border:1px solid var(--family-color);border-radius:50%;color:var(--family-color);background:#100d0b;box-shadow:0 0 20px color-mix(in srgb,var(--family-color) 30%,transparent)}.family-pack-price{border:1px solid var(--family-color);padding:8px;width:100%;font-size:12px;color:#f4dfaa;background:#100d0b}
+</style><style>
+/* V19 — Citadelle des Cinq Sceaux : présentation uniquement */
+body {background:radial-gradient(ellipse at 50% 0%,#30271e 0%,transparent 55%),linear-gradient(135deg,#100e12,#08090c 65%,#191410);background-attachment:fixed;}
+header {background:linear-gradient(180deg,#292018,#100e10)!important;box-shadow:0 6px 30px #000b,inset 0 -1px #b18b49;}
+.grimoire-panel {background:radial-gradient(ellipse at top,#39302755,transparent 65%),linear-gradient(145deg,#211c1a,#100e13);border-color:#806437;border-radius:12px;box-shadow:inset 0 0 0 3px #100e12,inset 0 0 0 4px #a88b4a33,0 16px 40px #0009;}
+.client-tab {border-radius:5px;letter-spacing:.13em;}
+.client-tab-active {background:linear-gradient(180deg,#594327,#251b13);box-shadow:inset 0 -2px #d4af5a,0 0 20px #c69a4033;}
+.btn-brass {border-radius:5px;}
+.tcg-booster-pouch {box-shadow:0 18px 34px #000b,inset 0 0 0 3px #0005,inset 0 0 22px #d4af3722;}
+
+.vertical-tabletop > div:not(.arena-scenery) {position:relative;z-index:1;}
+.vertical-tabletop > div:first-of-type,.vertical-tabletop > div:nth-of-type(3) {padding:10px;border-radius:12px;}
+#opp-front-grid,#player-front-grid {gap:clamp(6px,1.5vw,20px);}
+.vertical-tabletop .stone-pedestal {position:relative;background:radial-gradient(ellipse at center,#a68a4930,transparent 70%),linear-gradient(145deg,#272729d9,#141418e8);border:2px solid #85704a80;border-radius:9px;box-shadow:inset 0 0 0 4px #1119,inset 0 0 0 5px #a38b4c33,0 5px 0 #111,0 8px 12px #0008;}
+.vertical-tabletop .stone-pedestal[data-board-slot]::before {content:'◇';font-size:38px;line-height:1;color:#b49a65;opacity:.65;margin-bottom:12px;text-shadow:0 0 16px #d5b66b88;}
+.vertical-tabletop .stone-pedestal[data-board-slot="melee"]::before {content:'⚔';}
+.vertical-tabletop .stone-pedestal[data-board-slot="ranged"]::before {content:'➶';}
+.vertical-tabletop .stone-pedestal[data-board-slot="high"]::before {content:'♜';}
+#opp-front-grid .stone-pedestal,#opp-rear-grid .stone-pedestal {border-color:#a45c5680;}
+#player-front-grid .stone-pedestal,#player-rear-grid .stone-pedestal {border-color:#629a8580;}
+.vertical-tabletop .stone-pedestal.slot-highlight-valid {border-color:#7ef0b0;box-shadow:0 0 22px #4ade8088,inset 0 0 18px #4ade8033;}
+.vertical-tabletop .slot-highlight-target {outline:2px solid #ff6868;outline-offset:2px;}
+#arena-turn-banner {background:linear-gradient(#544124,#21190f);border:1px solid #d5b66b;box-shadow:0 0 20px #d4af3733;}
+#arena-dice-face {border:2px solid #f1d9a1;box-shadow:inset 0 0 9px #fff6,0 4px 0 #684b24,0 0 18px #e6bd6855;}
+#player-mana-bags button,#opp-mana-bags>div,#mana-wizard-bags button {border-radius:16px 16px 8px 8px;box-shadow:inset 0 0 12px currentColor,0 3px 8px #0009;}
+.arena-scenery {position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:20px;}
+.arena-torch {position:absolute;width:18px;height:26px;background:radial-gradient(ellipse at 50% 70%,#fff5b4 0%,#ffb84d 28%,#e65b1c 55%,transparent 73%);filter:drop-shadow(0 0 16px #ff8529);animation:citadel-flame 1.7s ease-in-out infinite alternate;}
+.arena-torch::after {content:'';position:absolute;top:24px;left:2px;width:14px;height:8px;background:#54422c;border:1px solid #b08a48;border-radius:0 0 50% 50%;}
+.arena-ember {position:absolute;width:3px;height:3px;border-radius:50%;background:#ffbf69;box-shadow:0 0 7px #ff942e;animation:citadel-ember 7s linear infinite;}
+@keyframes citadel-flame {to {transform:scale(.8,1.18);opacity:.72;}}
+@keyframes citadel-ember {0%{transform:translateY(25px);opacity:0}25%{opacity:.7}100%{transform:translate(24px,-140px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.arena-torch,.arena-ember{animation:none;}}
+</style><style>
+/* V20 : diorama forestier, décor indépendant des interactions */
+
+.vertical-tabletop > div:first-of-type,.vertical-tabletop > div:nth-of-type(3){background:transparent!important;padding:0!important;}
+.vertical-tabletop .stone-pedestal{background:radial-gradient(ellipse at 50% 75%,#c9ac7130,transparent 65%),linear-gradient(160deg,#493c2770,#211b1355)!important;border:1px dashed #e2c18c99!important;border-radius:22px!important;box-shadow:inset 0 0 20px #211b1355,0 6px 12px #23190f66!important;}
+.vertical-tabletop .stone-pedestal[data-board-slot="high"]{background:linear-gradient(155deg,#9a937b,#4b4d40 75%)!important;border:2px solid #b2a68a!important;box-shadow:0 8px 0 #484438,0 13px 0 #302e26,0 18px 15px #0008!important;}
+.vertical-tabletop .stone-pedestal[data-board-slot="ranged"]{background:repeating-linear-gradient(90deg,#54452f55 0 18px,#30291e55 19px 21px),#6c573c88!important;}
+.vertical-tabletop .stone-pedestal.slot-highlight-valid{outline:3px solid #91f6b6;box-shadow:0 0 24px #4ade80!important;}
+.vertical-tabletop .stone-pedestal div{color:#f4e4c4!important;text-shadow:0 2px 4px #000;}
+.vertical-tabletop .board-slot-el:not(.stone-pedestal){box-shadow:0 9px 16px #19140fc9;}
+.vertical-tabletop .arena-scenery::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 5% 42%,#cbd7b42b,transparent 38%),radial-gradient(ellipse at 95% 70%,#d1d9bf26,transparent 35%);animation:forestMist 12s ease-in-out infinite alternate;}
+@keyframes forestMist{from{transform:translateX(-3%);opacity:.4}to{transform:translateX(3%);opacity:.9}}
+.vertical-tabletop .arena-torch{width:12px;height:20px;}
+@media(prefers-reduced-motion:reduce){.vertical-tabletop .arena-scenery::before{animation:none}}
+@media(max-width:600px){.vertical-tabletop{padding:10px!important;border-width:4px!important;}}
+</style><style>
+/* V21 — fond neutre, positions tactiques. Remplacer background-image par url('images/arena.png') pour personnaliser. */
+.vertical-tabletop {background:#171411!important; background-image:none!important; background-size:cover!important; background-position:center!important;}
+#player-front-grid,#opp-front-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:start;max-width:760px;margin-inline:auto;}
+#player-front-grid>[data-board-slot="melee"]{grid-column:2;grid-row:1;margin:0;}
+#player-front-grid>[data-board-slot="high"]{grid-column:1;grid-row:1;margin-top:clamp(25px,4vw,48px);}
+#player-front-grid>[data-board-slot="ranged"]{grid-column:3;grid-row:1;margin-top:clamp(32px,5vw,58px);}
+#opp-front-grid>[data-board-slot="melee"]{grid-column:2;grid-row:1;align-self:end;margin:0;}
+#opp-front-grid>[data-board-slot="high"]{grid-column:3;grid-row:1;align-self:end;margin-bottom:clamp(25px,4vw,48px);}
+#opp-front-grid>[data-board-slot="ranged"]{grid-column:1;grid-row:1;align-self:end;margin-bottom:clamp(32px,5vw,58px);}
+.vertical-tabletop .stone-pedestal,.vertical-tabletop .stone-pedestal[data-board-slot="high"],.vertical-tabletop .stone-pedestal[data-board-slot="ranged"]{background:#191714aa!important;border:1px dashed #b49a65aa!important;box-shadow:none!important;border-radius:12px!important;}
+.vertical-tabletop .stone-pedestal.slot-highlight-valid{outline:3px solid #91f6b6;}
+</style><style>
+/* V24 : lisibilité, sans remplacer le thème V22 */
+nav[aria-label="Menu du jeu"] .nav-tab-btn{font-size:12px;min-height:42px;white-space:nowrap}
+nav[aria-label="Menu du jeu"] .client-tab-active{box-shadow:inset 0 -3px #e5c882,0 0 12px #c8a45d22}
+nav[aria-label="Menu du jeu"] button:not(.nav-tab-btn){letter-spacing:.025em}
+.ui-probabilities{font-size:13px;color:#e5c882;border-top:1px solid #5e4921;padding-top:8px}.ui-probabilities summary{cursor:pointer;padding:5px 0}.ui-odds{color:#dfd3be;padding:8px 0}.ui-odds table{width:100%;border-collapse:collapse;font-size:12px}.ui-odds th,.ui-odds td{text-align:left;padding:6px;border-bottom:1px solid #4a3a1e}.ui-odds p{font-size:12px;margin-top:8px}
+.ui-action-hint{border-left:3px solid #c8a45d;background:#211b13;padding:10px 12px;color:#f0dec0;font-size:13px;line-height:1.45}
+#arena-turn-banner{font-size:13px;line-height:1.4}#btn-end-turn{min-height:42px;font-size:13px}#btn-end-turn:disabled{opacity:.4}#selected-unit-toolbar button{min-height:34px}#section-grimoire select,#section-deck select{min-height:40px;font-size:13px}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #e5c882;outline-offset:3px}
+</style>
+<style>
+.rarity-shell-mythique{border:3px solid transparent!important;background:linear-gradient(#151022,#151022) padding-box,conic-gradient(from 45deg,#e9e0ff,#55d9e8,#a376ff,#fff4c2,#e9e0ff) border-box!important;box-shadow:0 0 18px #8b7bff99,inset 0 0 12px #fff5!important}.mythic-badge{background:linear-gradient(110deg,#b8f5ff,#e6bfff,#fff1bc);color:#171023;border-color:white}.mythic-subtitle{font:600 10px Cinzel,serif;color:#b9f5ff;text-shadow:0 0 8px #8b7bff}.mythic-art{filter:hue-rotate(55deg) saturate(1.5);background:radial-gradient(ellipse,#7454a9,#101023)}.mythic-orbit,.mythic-stars{position:absolute;inset:0;pointer-events:none;z-index:2}.mythic-orbit{background:conic-gradient(from 0deg,transparent 65%,#a8eaff55,transparent 90%);mix-blend-mode:screen;animation:mythspin 7s linear infinite}.mythic-stars{background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#c6aaff 0 1px,transparent 2px);background-size:39px 53px,61px 71px;animation:mythstars 5s linear infinite;opacity:.65}.mythic-reveal{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse,#30204c,#080711 70%);display:grid;place-items:center;overflow:auto;text-align:center}.mythic-halo{position:absolute;width:85vmin;height:85vmin;border-radius:50%;background:repeating-conic-gradient(#b8aaff33 0deg,transparent 8deg 25deg);animation:mythspin 22s linear infinite;pointer-events:none}.mythic-reveal-content{position:relative;padding:20px;color:#e8dcff}.mythic-kicker{letter-spacing:.25em;color:#a8eaff;font-size:12px}.mythic-reveal h2{font:700 28px Cinzel,serif;margin:12px}.mythic-reveal-card{width:min(245px,65vw);margin:18px auto;animation:mythappear 1.4s ease both}.mythic-reveal p{margin:12px}.mythic-reveal button{min-width:160px}@keyframes mythspin{to{transform:rotate(360deg)}}@keyframes mythstars{to{background-position:39px -53px,-61px -71px}}@keyframes mythappear{from{transform:scale(.3) rotateY(160deg);opacity:0;filter:brightness(4)}to{transform:none;opacity:1;filter:none}}@media(prefers-reduced-motion:reduce){.mythic-orbit,.mythic-stars,.mythic-halo,.mythic-reveal-card{animation:none}}
+</style>
+<style id="performance-v26">
+.tcg-card .foil-glint,.tcg-card .fullart-foil,.tcg-card .mythic-orbit,.tcg-card .mythic-stars {animation-play-state:paused;}
+.tcg-card:hover .foil-glint,.tcg-card:hover .fullart-foil,.tcg-card:hover .mythic-orbit,.tcg-card:hover .mythic-stars,.mythic-reveal .tcg-card *, .creator-legend .tcg-card *, .legendary-spotlight-card .tcg-card *, #booster-pull-area .tcg-card * {animation-play-state:running;}
+html.page-background *,html.page-background *::before,html.page-background *::after {animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){.foil-glint,.fullart-foil,.mythic-orbit,.mythic-stars{animation:none!important;}}
+</style>
+<style id="arena-v28">
+.mentor-dialog:not(.hidden){display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #c6a45e;border-radius:10px;background:linear-gradient(110deg,#352719,#17120f);box-shadow:0 3px 14px #0008;color:#f5e6ca;line-height:1.4;font-size:14px}.mentor-portrait{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid #c6a45e;border-radius:50%;background:#18120c;color:#e5c882;font-size:26px}.mentor-name{font-family:Cinzel,serif;font-weight:700;color:#e5c882;font-size:13px;margin-bottom:3px}.mentor-name span{font:11px Inter,sans-serif;color:#c1ac89}.mentor-copy{min-width:0}#tutorial-combat-guide:not(.hidden)+#ui-action-hint{display:none}
+@media(min-width:1000px){
+body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-width:1600px;padding:4px 12px!important}
+#section-arena:has(#arena-battle-stage:not(.hidden)){max-width:none;padding-bottom:0}
+#arena-battle-stage:not(.hidden):not(:has(#online-lobby-box:not(.hidden))){display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,25%);gap:5px;align-items:start}
+#arena-battle-stage>div{margin:0!important}#arena-battle-stage>div:first-child,#online-lobby-box{grid-column:1/-1}
+#arena-battle-stage>div:has(#opp-mana-bags){grid-column:1/-1;padding:4px 10px!important}
+#arena-tabletop{grid-column:1;grid-row:auto;padding:5px!important;display:flex;flex-direction:column;gap:3px}
+#arena-tabletop>div{margin:0!important}#arena-tabletop>div:first-child,#arena-tabletop>div:last-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+#arena-tabletop>div:first-child>div:not([id]),#arena-tabletop>div:last-child>div:not([id]){display:none}
+#opp-front-grid,#player-front-grid{grid-column:2/5;grid-row:1;width:100%;gap:5px;max-width:none;margin:0!important}
+#opp-rear-grid,#player-rear-grid{display:contents}#opp-rear-grid>div:first-child,#player-rear-grid>div:first-child{grid-column:1;grid-row:1}#opp-rear-grid>div:last-child,#player-rear-grid>div:last-child{grid-column:5;grid-row:1}
+#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{min-height:0!important;height:clamp(85px,16vh,160px);padding:4px!important;border-radius:8px!important}
+#arena-tabletop .stone-pedestal:before{font-size:22px;margin-bottom:3px}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2){margin:2px 0!important;min-height:0}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2)>div:first-child{height:clamp(22px,5vh,52px)!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(3){display:none}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:last-child{margin:0;padding:2px 0}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:first-child span{font-size:8px}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2) .font-display{font-size:10px}
+#player-front-grid>[data-board-slot="high"]{margin-top:12px}#player-front-grid>[data-board-slot="ranged"]{margin-top:17px}#opp-front-grid>[data-board-slot="high"]{margin-bottom:12px}#opp-front-grid>[data-board-slot="ranged"]{margin-bottom:17px}
+#arena-tabletop>div:nth-child(2){padding:3px 8px!important}#arena-battle-stage>div:has(#arena-mana-wizard){grid-column:2;grid-row:3 / span 2;padding:8px!important}#arena-battle-stage>div:has(#arena-mana-wizard)>div{margin-top:5px!important}#arena-mana-wizard:not(.hidden){flex-direction:column;align-items:stretch}#arena-battle-stage>div:has(#player-hand-row){grid-column:1;padding:4px!important}#player-hand-row{min-height:0!important;padding:4px!important;justify-content:flex-start!important;align-items:flex-start!important;gap:5px}#player-hand-row .hand-fan-card{transform:none!important;margin:0!important;padding:3px!important;gap:2px}#player-hand-row .hand-fan-card>div:first-child{width:192px;zoom:.52}#player-hand-row .hand-fan-card button{padding:2px!important;font-size:10px}#arena-battle-stage>div:has(#arena-mana-wizard)>.flex{flex-direction:column;align-items:stretch}#selected-unit-toolbar{padding-top:4px} .mentor-dialog:not(.hidden){padding:9px;gap:8px;align-items:flex-start}.mentor-portrait{width:30px;height:30px;font-size:18px}
+}
+@media(min-width:1000px) and (max-height:800px){#player-hand-row .hand-fan-card>div:first-child{zoom:.42}}
+</style><style id="hand-v29">
+@media (min-width:1000px){
+#player-hand-row{--hand-zoom:.52;--hand-width:100px;position:relative;display:flex;justify-content:center!important;align-items:flex-start!important;gap:0!important;overflow:visible!important;padding:5px 12px 0!important;isolation:auto;min-width:0}
+#arena-battle-stage>div:has(#player-hand-row){position:relative;z-index:5;min-width:0;overflow:visible}
+#player-hand-row .hand-fan-card{position:relative;flex:0 0 auto;width:var(--hand-width);transform:translateY(var(--arch)) rotate(var(--angle))!important;transform-origin:50% 95%;margin:0!important;padding:0!important;gap:0!important;transition:transform .18s ease,margin .18s ease;box-shadow:none;border-radius:8px}
+#player-hand-row .hand-fan-card:not(:first-child){margin-left:calc(-1 * var(--overlap))!important}
+#player-hand-row .hand-fan-card>div:first-child{width:192px;zoom:var(--hand-zoom)}
+#player-hand-row .hand-fan-card button{position:absolute;bottom:3px;left:5%;width:90%;opacity:0;pointer-events:none;transition:opacity .15s}
+#player-hand-row .hand-fan-card:hover,#player-hand-row .hand-fan-card:focus-within{transform:translateY(-65px) rotate(0deg) scale(1.48)!important;z-index:100!important;opacity:1}
+#player-hand-row .hand-fan-card:hover button,#player-hand-row .hand-fan-card:focus-within button{opacity:1;pointer-events:auto}
+#player-hand-row .hand-fan-card:has(+.hand-fan-card:hover){transform:translate(-9px,var(--arch)) rotate(var(--angle))!important}
+#player-hand-row .hand-fan-card:hover+.hand-fan-card{transform:translate(9px,var(--arch)) rotate(var(--angle))!important}
+#player-hand-row .hand-fan-card .tcg-card{transform:none!important}
+#player-hand-row .hand-fan-card.is-dragging{opacity:.35;transform:translateY(var(--arch)) rotate(var(--angle))!important;pointer-events:none}
+}
+@media(min-width:1000px) and (max-height:800px){#player-hand-row{--hand-zoom:.42;--hand-width:81px}}
+@media(prefers-reduced-motion:reduce){#player-hand-row .hand-fan-card{transition:none!important}}
 </style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
@@ -565,7 +678,7 @@
         </button>
 
         <button type="button" id="btn-quick-test-duel" class="btn-brass flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 font-display font-extrabold text-[10.5px] sm:text-[11px] uppercase tracking-wider text-center">
-          Duel Immédiat
+          Duel rapide
         </button>
         <button type="button" id="btn-open-account" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -575,7 +688,7 @@
           Tutoriel
         </button>
         <button type="button" id="btn-open-rules" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider">
-          Codex
+          Règles du jeu
         </button>
       </nav>
     </div>
@@ -588,25 +701,26 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-xl">
             <div class="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#755b29] bg-[#16110d] text-[#c8a45d] font-display text-[10px] uppercase tracking-[0.18em]">
-              <span>Autel d'Invocation</span>
+              <span>Sanctuaire</span>
             </div>
             <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f0dec0] tracking-wide">
-              Rompre le Sceau d'un Paquet (5 Cartes)
+              Ouvrir des boosters
             </h2>
             <p class="font-body text-sm sm:text-base text-[#bfb29e] leading-snug">
-              Vous disposez de <strong class="text-emerald-300">1 booster gratuit toutes les 15 minutes (maximum 5)</strong>. Ensuite, le booster général coûte <strong class="text-[#e5c882]">100 Éclats d'Astrée</strong> et les boosters thématiques <strong class="text-[#e5c882]">150 Éclats</strong>. Chaque paquet contient <strong class="text-[#e5c882]">5 cartes</strong> (au moins une Commune : 100 % ; Rare : 65,7 %). <strong class="text-[#e5c882]">Général : Épique 17 % · Légendaire Full Art 5 %.</strong> Thématiques : Épique 15 % · Légendaire Full Art 2 %. Deux Communes garanties ; aucune Épique garantie.
+              Ouvrez un paquet pour obtenir <strong class="text-[#e5c882]">5 cartes</strong>. Un booster gratuit se recharge toutes les 15 minutes (maximum 5).
             </p>
+            <details class="ui-probabilities"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Par booster</th><th>Général</th><th>Spécialisé</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td><td>150 éclats</td></tr><tr><td>Commune</td><td>100 %</td><td>100 %</td></tr><tr><td>Rare</td><td>65,7 %</td><td>65,7 %</td></tr><tr><td>Épique</td><td>17 %</td><td>15 %</td></tr><tr><td>Légendaire</td><td>5 %</td><td>2 %</td></tr><tr><td>Mythique (skin)</td><td>0,5 %</td><td>0,5 %</td></tr></tbody></table><p>Deux communes garanties. Les probabilités indiquent la chance d’obtenir au moins une carte de la rareté.</p></div></details><p class="hidden"></p>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
               <div class="bg-[#14100d] border border-emerald-700/70 px-3 py-1.5 text-xs">
                 <span class="font-display uppercase text-[9.5px] tracking-wider text-emerald-300/80 block">Réserve gratuite</span>
                 <span id="booster-free-display" class="font-display text-base font-black text-emerald-300">5 / 5 gratuits</span><div id="recharge-clock" class="text-xs text-amber-300"></div>
               </div>
               <div class="bg-[#14100d] border border-[#6b5327] px-3 py-1.5 text-xs">
-                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Votre Bourse</span>
+                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Éclats disponibles</span>
                 <span id="booster-shards-display" class="font-display text-base font-black text-[#e5c882]">200 Éclats</span>
               </div>
               <div class="bg-[#14100d] border border-[#4a3a1e] px-3 py-1.5 text-xs">
-                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Coût Après Gratuits</span>
+                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Prix sans booster gratuit</span>
                 <span class="font-display text-base font-black text-[#f0dec0]">100 / 150 Éclats</span>
               </div>
             </div>
@@ -643,10 +757,10 @@
         <div class="border-t border-[#4a3a1e]/80 pt-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-display text-[10.5px] uppercase tracking-[0.16em] text-[#c8a45d] font-bold">
-              Choisissez votre booster
+              Choisissez un booster
             </span>
             <span class="font-serif italic text-xs text-[#9c8d78] hidden sm:inline">
-              Cliquez sur le sceau de votre choix
+              Cliquez sur un paquet pour l’ouvrir
             </span>
           </div>
           <div id="five-family-boosters-grid" class="featured-booster-grid"></div>
@@ -660,7 +774,7 @@
         <div>
           <h2 class="font-display text-2xl font-bold text-[#f0dec0] tracking-wide">Collection des Cartes</h2>
           <p class="font-body text-base text-[#a89882] mt-0.5">
-            Recensement : <span id="collection-discovered-count" class="text-[#e5c882] font-bold">0/0</span> cartes • Sélectionnez une carte pour examiner son parchemin.
+            Cartes découvertes : <span id="collection-discovered-count" class="text-[#e5c882] font-bold">0/0</span> cartes • Cliquez sur une carte pour voir ses détails.
           </p>
         </div>
 
@@ -687,7 +801,7 @@
             <option value="Commune">Commune</option>
             <option value="Rare">Rare</option>
             <option value="Épique">Épique</option>
-            <option value="Légendaire">Légendaire (Full Art)</option>
+            <option value="Mythique">Mythique (skin)</option><option value="Légendaire">Légendaire (Full Art)</option>
           </select>
 
           <select id="col-filter-alignment" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
@@ -708,7 +822,7 @@
         <div class="lg:col-span-2 space-y-4">
           <div class="grimoire-panel p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f0dec0]">Forge de Deck</h2>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f0dec0]">Créer votre deck</h2>
               <p class="font-body text-sm text-[#a89882]">20 cartes exactes requises • Maximum 3 exemplaires identiques.</p>
             </div>
             <select id="deck-filter-family" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] cursor-pointer focus:outline-none focus:border-[#c8a45d]">
@@ -728,7 +842,7 @@
         <div class="grimoire-panel p-5 space-y-4 h-fit lg:sticky lg:top-20">
           <div class="flex items-center justify-between border-b border-[#4a3a1e] pb-3">
             <div>
-              <h3 class="font-display text-lg font-bold text-[#f0dec0]">Registre du Deck</h3>
+              <h3 class="font-display text-lg font-bold text-[#f0dec0]">Votre deck</h3>
               <p id="deck-validity-msg" class="text-xs text-emerald-400 font-medium">Deck prêt (20/20 cartes)</p>
             </div>
             <span id="deck-total-badge" class="px-3 py-1 font-display font-bold text-sm bg-[#143322] text-emerald-300 border border-emerald-700">
@@ -771,7 +885,11 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#14100d]/95 border border-amber-500/60 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div><span class="text-amber-300 text-xs uppercase">Débutant · Deck prêté</span><h3 class="font-display text-lg text-[#f4dfaa] mt-2">Combat tutoriel</h3><p class="font-body text-sm text-[#cbbba2] mt-2">Apprenez en jouant contre un bot. 20 cartes fournies, aucune collection nécessaire. Sans récompense.</p></div>
+            <button type="button" id="btn-menu-tutorial" class="btn-brass w-full py-3 rounded-xl font-display text-xs font-bold">Commencer le tutoriel</button>
+          </div>
           <div class="bg-[#14100d]/95 border border-[#6b5327] hover:border-[#e5c882] rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 font-display text-[10px] uppercase tracking-widest">
@@ -902,7 +1020,7 @@
           </div>
         </div>
 
-        <div class="vertical-tabletop border-2 border-amber-500/35 rounded-3xl p-3 sm:p-4 space-y-3 relative overflow-hidden">
+        <div id="arena-tabletop" class="vertical-tabletop border-2 border-amber-500/35 rounded-3xl p-3 sm:p-4 space-y-3 relative overflow-hidden">
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
               <span class="text-[10px] font-display uppercase tracking-widest text-rose-300/75">Réserve Arrière Adverse</span>
@@ -956,7 +1074,8 @@
             </div>
             <div id="player-rear-grid" class="grid grid-cols-2 gap-2.5 max-w-md mx-auto"></div>
           </div>
-        </div>
+        
+</div>
 
         <div class="bg-gradient-to-r from-[#101715] via-[#13141d] to-[#101715] border border-emerald-500/35 rounded-2xl p-3 space-y-2.5 shadow-lg">
           <div id="arena-mana-wizard" class="hidden bg-amber-500/15 border border-amber-400/70 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -992,6 +1111,7 @@
             </div>
           </div>
 
+          <aside id="tutorial-combat-guide" class="hidden mentor-dialog" role="status" aria-live="polite"><div class="mentor-portrait" aria-hidden="true">✦</div><div class="mentor-copy"><div class="mentor-name">Maître du Sanctuaire <span>• Initiation</span></div><div id="mentor-message"></div></div></aside><div id="ui-action-hint" role="status" class="ui-action-hint"></div>
           <div id="selected-unit-toolbar" class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-300"></div>
         </div>
 
@@ -1000,7 +1120,7 @@
             <span class="text-[11px] font-display uppercase tracking-widest text-amber-200/90 font-bold">
               Votre Main (<span id="player-hand-count">5</span> cartes)
             </span>
-            <span class="text-[10px] text-amber-300/90">Glissez une carte sur le plateau ou touchez « Agrandir »</span>
+            <span class="text-[10px] text-amber-300/90">Contour vert : carte jouable. Glissez-la ou cliquez dessus.</span>
           </div>
           <div id="player-hand-row" class="flex items-stretch sm:items-end justify-start sm:justify-center gap-2 overflow-x-auto pt-2 sm:pt-6 pb-2 px-1 sm:px-4 min-h-[195px]"></div>
         </div>
@@ -1010,7 +1130,7 @@
 
       <div id="chronicle-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] bg-[#100f17]/98 border-l border-amber-500/40 p-4 shadow-2xl flex flex-col justify-between">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
-          <h3 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">Chronique de Duel</h3>
+          <h3 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">Historique du combat</h3>
           <button type="button" id="btn-close-chronicle" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold cursor-pointer">
             X
           </button>
@@ -1035,7 +1155,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pr-10 border-b border-[#4a3a1e] pb-3">
         <div class="flex flex-wrap items-center gap-2.5">
           <h3 class="font-display text-base sm:text-lg font-bold text-[#e5c882] uppercase tracking-wider">
-            Découverte Progressive du Paquet
+            Vos nouvelles cartes
           </h3>
           <span id="booster-reveal-progress" class="font-display text-[11px] px-2.5 py-0.5 bg-[#14100d] border border-[#6b5327] text-[#dfd3be]">
             Carte 1 / 5
@@ -1049,7 +1169,7 @@
             Tout Révéler
           </button>
           <button type="button" id="btn-clear-booster" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
-            Ranger &amp; Fermer
+            Ajouter à la collection et fermer
           </button>
         </div>
       </div>
@@ -1059,7 +1179,7 @@
           <span class="text-[#fef08a] shrink-0">★</span>
           <div>
             <div class="font-display text-[10px] uppercase tracking-[0.22em] text-[#fde68a] font-extrabold">
-              Révélation Légendaire • Full Art
+              Révélation exceptionnelle • Full Art
             </div>
             <div id="legendary-pull-names" class="font-display text-sm sm:text-base font-bold text-white"></div>
           </div>
@@ -1238,6 +1358,7 @@
           shineColor: 'rgba(216, 180, 254, 0.30)',
           badgeClass: 'bg-purple-950/90 text-purple-200 border-purple-400/80'
         },
+        'Mythique': {frame:'border-cyan-200',shellClass:'rarity-shell-mythique',gem:'✧',gemClass:'text-cyan-200',shineColor:'rgba(170,220,255,.55)',badgeClass:'mythic-badge'},
         'Légendaire': {
           frame: 'border-amber-200',
           shellClass: 'rarity-shell-legendaire',
@@ -1447,6 +1568,9 @@
         {"id": "pacte_4", "name": "Émissaire Worgen", "category": "Personnage", "family": "Worgen", "rarity": "Rare", "alignment": "Aucun", "cost": {"Worgen": 1, "Voleur": 1}, "attackCost": {"Worgen": 1}, "att": 3, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "art": "worgen", "synergy": {"allyFamily": "Voleur", "att": 2, "terrainId": "ter_fosse", "terrainAtt": 2}, "abilityText": "+2 ATT avec un autre allié Voleur. +2 ATT si Fosse du Chaos est actif.", "def": 5}
       ];
 
+      const mythicNames = ['Éclipse éternelle','Couronne astrale','Nuit des étoiles','Floraison cosmique','Lune de sang'];
+      CARDS_CATALOG.push(...CARDS_CATALOG.filter(c=>c.rarity==='Légendaire').map((c,i)=>({...c,id:c.id+'_mythique',baseId:c.id,rarity:'Mythique',skinName:mythicNames[i]})));
+      const baseId = id => String(id).replace(/_mythique$/, '');
       const CARD_BY_ID = Object.fromEntries(CARDS_CATALOG.map(c => [c.id, c]));
 
       /* ======================================================================
@@ -1578,7 +1702,7 @@
         if (!card) return '';
         const rMeta = RARITY_META[card.rarity] || RARITY_META.Commune;
         const fMeta = FAMILIES[card.family] || FAMILIES.Commune;
-        const isFullArt = card.rarity === 'Légendaire';
+        const isFullArt = ['Légendaire','Mythique'].includes(card.rarity);
         const ownedBadge = typeof options.owned === 'number'
           ? `<span class="px-1.5 py-0.5 rounded bg-black/85 border border-[#c8a45d]/50 text-[#e5c882] font-mono text-[10px] font-bold">×${options.owned}</span>`
           : '';
@@ -1593,12 +1717,12 @@
                 <div class="protected-art w-full h-full">${customArtwork(card, true)}</div>
                 <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/88"></div>
               </div>
-              <div class="fullart-foil"></div>
+              <div class="fullart-foil"></div>${card.rarity==='Mythique' ? '<div class="mythic-orbit"></div><div class="mythic-stars"></div>' : ''}
               <div class="card-shine-layer"></div>
 
               <div class="flex items-center justify-between gap-1 z-10">
                 <span class="px-1.5 py-0.5 rounded border text-[9px] font-display uppercase tracking-wider shadow ${rMeta.badgeClass}">
-                  ${rMeta.gem} Full Art
+                  ${rMeta.gem} ${card.rarity === 'Mythique' ? 'MYTHIQUE' : 'Full Art'}
                 </span>
                 <div class="flex items-center gap-1">
                   ${ownedBadge}
@@ -1608,7 +1732,7 @@
 
               <div class="mt-auto space-y-1.5 z-10">
                 <div class="space-y-0.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-                  <div class="font-display font-black text-xs text-[#fef08a] leading-tight truncate">${card.name}</div>
+                  <div class="font-display font-black text-xs text-[#fef08a] leading-tight truncate">${card.name}</div>${card.skinName ? `<div class="mythic-subtitle">${card.skinName}</div>` : ''}
                   <div class="flex items-center justify-between text-[10px] text-[#f3e8d2] font-semibold">
                     <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
                     <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
@@ -1659,7 +1783,7 @@
             </div>
 
             <div class="space-y-1 z-10">
-              <div class="font-display font-bold text-xs text-[#f4dfaa] leading-tight truncate">${card.name}</div>
+              <div class="font-display font-bold text-xs text-[#f4dfaa] leading-tight truncate">${card.name}</div>${card.skinName ? `<div class="mythic-subtitle">${card.skinName}</div>` : ''}
               <div class="flex items-center justify-between text-[10px] text-[#cbbba2]">
                 <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
                 <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
@@ -1724,14 +1848,9 @@
       function attachCardTiltAndInspectListeners(container) {
         if (!container) return;
         container.querySelectorAll('.tcg-card[data-card-id]').forEach((cardEl) => {
+          if (cardEl.dataset.inspectBound) return;
+          cardEl.dataset.inspectBound = '1';
           const cid = cardEl.getAttribute('data-card-id');
-          cardEl.addEventListener('pointermove', (ev) => {
-            const rect = cardEl.getBoundingClientRect();
-            const px = ((ev.clientX - rect.left) / rect.width) * 100;
-            const py = ((ev.clientY - rect.top) / rect.height) * 100;
-            cardEl.style.setProperty('--shine-x', `${px}%`);
-            cardEl.style.setProperty('--shine-y', `${py}%`);
-          });
           cardEl.addEventListener('click', () => {
             if (cid) openCardModal(cid);
           });
@@ -1739,7 +1858,7 @@
       }
 
       function sortCardsByRarity(cardsList) {
-        const rankOrder = { Commune: 1, Rare: 2, Épique: 3, Légendaire: 4 };
+        const rankOrder = { Commune: 1, Rare: 2, Épique: 3, Légendaire: 4, Mythique: 5 };
         return cardsList.slice().sort((a, b) => (rankOrder[a.rarity] || 0) - (rankOrder[b.rarity] || 0));
       }
 
@@ -1760,6 +1879,7 @@
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
+          osc.onended = () => { ctx.close().catch(() => {}); };
           osc.stop(ctx.currentTime + 0.48);
         } catch (e) {}
       }
@@ -1783,6 +1903,7 @@
       function showCombatMenu() {
         const menu = document.getElementById('arena-combat-menu');
         const stage = document.getElementById('arena-battle-stage');
+        if (duelState?.mode === 'tutorial') duelState = null;
         if (menu) menu.classList.remove('hidden');
         if (stage) stage.classList.add('hidden');
         ambientMusicEngine.refreshMode();
@@ -1792,7 +1913,7 @@
         const counts = {};
         return playerDeckIds.length === 20 && playerDeckIds.every(id => {
           counts[id] = (counts[id] || 0) + 1;
-          return counts[id] <= 3 && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
+          return playerDeckIds.filter(x=>baseId(x)===baseId(id)).length <= 3 && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
         });
       }
       function requirePlayableDeck() {
@@ -1802,7 +1923,8 @@
         return false;
       }
       function enterCombatStage(mode = 'ai', openLobby = false) {
-        if (!requirePlayableDeck()) return false;
+        if (mode !== 'tutorial' && !requirePlayableDeck()) return false;
+        if (mode !== 'online' && duelMode === 'online') closePeerConnection();
         const menu = document.getElementById('arena-combat-menu');
         const stage = document.getElementById('arena-battle-stage');
         const lobby = document.getElementById('online-lobby-box');
@@ -1824,11 +1946,11 @@
           }
         } else {
           if (lobby) lobby.classList.add('hidden');
-          if (statusEl) statusEl.textContent = 'Duel Solo contre le Bot';
+          if (statusEl) statusEl.textContent = mode === 'tutorial' ? 'Combat tutoriel · Deck prêté' : 'Duel Solo contre le Bot';
           if (btnAi) btnAi.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer';
           if (btnOnline) btnOnline.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
-          if (!duelState || duelState.mode !== 'ai') {
-            initDuelState('ai', activeAccountPseudo || 'Vous', 'Automate');
+          if (mode === 'tutorial' || !duelState || duelState.mode !== 'ai') {
+            initDuelState(mode, activeAccountPseudo || 'Vous', mode === 'tutorial' ? 'Maître du Sanctuaire' : 'Automate');
           }
         }
         renderArenaSection();
@@ -2153,10 +2275,11 @@
       function refreshRecharge() {
         const before = economyState.freeStock;
         syncDailyQuotaIfNeeded();
-        if (before !== economyState.freeStock) persistEconomy();
+        if (before !== economyState.freeStock) { persistEconomy(); updateEconomyUI(); }
         const el = document.getElementById('recharge-clock');
         const sec = Math.max(0, Math.ceil((economyState.rechargeAt-Date.now())/1000));
-        if(el) el.textContent = economyState.freeStock === 5 ? 'Réserve pleine' : `Prochain gratuit : ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+        const label = economyState.freeStock === 5 ? 'Réserve pleine' : `Prochain gratuit : ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+        if(el && el.textContent !== label) el.textContent = label;
       }
 
       function buildStarterCollection() {
@@ -2238,7 +2361,7 @@
           if (chosen.length >= 20) break;
           const owned = collectionCounts[card.id] || 0;
           const cur = perCard[card.id] || 0;
-          if (owned > cur && cur < 3) {
+          if (owned > cur && chosen.filter(x=>baseId(x)===baseId(card.id)).length < 3) {
             chosen.push(card.id);
             perCard[card.id] = cur + 1;
           }
@@ -2367,7 +2490,7 @@
           }
         },
         {
-          title: '3. La Forge de Deck (20 Cartes)',
+          title: '3. La Créer votre deck (20 Cartes)',
           desc: 'Composez un deck de 20 cartes exactes (3 exemplaires max par carte) ou utilisez le bouton Compléter (20).',
           runAction: () => {
             setActiveTab('deck');
@@ -2553,7 +2676,7 @@
         const ordinaryTier = () => Math.random() < 0.30 ? 'Rare' : 'Commune';
         const premiumRoll = Math.random();
         const general = preferredFamily === 'Général';
-        const tier = premiumRoll < (general ? 0.05 : 0.02) ? 'Légendaire' : premiumRoll < (general ? 0.22 : 0.17) ? 'Épique' : premiumRoll < (general ? 0.52 : 0.47) ? 'Rare' : 'Commune';
+        const tier = premiumRoll < 0.005 ? 'Mythique' : premiumRoll < (general ? 0.055 : 0.025) ? 'Légendaire' : premiumRoll < (general ? 0.225 : 0.175) ? 'Épique' : premiumRoll < (general ? 0.525 : 0.475) ? 'Rare' : 'Commune';
         const pulled = [pickRarity('Commune'), pickRarity('Commune'), pickRarity(ordinaryTier()), pickRarity(ordinaryTier()), pickRarity(tier)];
 
         const sortedPulled = sortCardsByRarity(pulled);
@@ -2620,7 +2743,7 @@
         }
 
         const revealedSlice = boosterSessionCards.slice(0, boosterRevealedCount);
-        const legendaries = revealedSlice.filter(c => c.rarity === 'Légendaire');
+        const legendaries = revealedSlice.filter(c => c.rarity === 'Mythique' || c.rarity === 'Légendaire');
         if(legendaries.length && !legendShown){legendShown=true; legendaryShow(legendaries[0]);}
         if (bannerEl && namesEl) {
           if (legendaries.length > 0) {
@@ -2641,7 +2764,7 @@
           const depth = idx - activeTopIdx;
           const isTop = idx === activeTopIdx;
           const isPeeling = idx === boosterPeelingIndex;
-          const isLeg = card.rarity === 'Légendaire';
+          const isLeg = ['Légendaire','Mythique'].includes(card.rarity);
           const offsetX = depth * 6;
           const offsetY = depth * 5;
           const rot = depth % 2 === 0 ? depth * 1.4 : -depth * 1.4;
@@ -2828,7 +2951,7 @@
             const owned = collectionCounts[id] || 0;
             const inDeck = playerDeckIds.filter(x => x === id).length;
             if (playerDeckIds.length >= 20) return showToast('Votre deck est déjà complet (20/20).', true);
-            if (inDeck >= 3) return showToast('Maximum 3 exemplaires identiques.', true);
+            if (playerDeckIds.filter(x=>baseId(x)===baseId(id)).length >= 3) return showToast('Maximum 3 exemplaires identiques.', true);
             if (inDeck >= owned) return showToast('Vous ne possédez pas d’exemplaire supplémentaire.', true);
             playerDeckIds.push(id);
             persistDeck();
@@ -2993,8 +3116,9 @@
 
       function initDuelState(mode = 'ai', p1Name = activeAccountPseudo || 'Vous', p2Name = 'Automate') {
         duelMode = mode;
-        const p1Deck = shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
-        const p2Deck = shuffleArray(CARDS_CATALOG.map(card => card.id)).slice(0, 20);
+        const trainingDeck = ['com_mercenaire','com_ecuyer','obj_elixir','obj_flanc','ter_cathedrale','ord_page','ord_sentinelle','com_mercenaire','com_ecuyer','obj_lame','ord_juste','ord_page','ord_sentinelle','com_mercenaire','com_ecuyer','obj_elixir','obj_flanc','ter_cathedrale','ord_juste','ord_sentinelle'];
+        const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
+        const p2Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id)).slice(0, 20);
 
         const createSide = (name, deckList) => ({
           name,
@@ -3041,7 +3165,7 @@
 
       function isLocalTurn() {
         if (!duelState || duelState.phase === 'OVER') return false;
-        if (duelMode === 'ai') return duelState.activeSide === 'p1';
+        if (duelMode !== 'online') return duelState.activeSide === 'p1';
         return duelState.activeSide === mySideId();
       }
 
@@ -3139,33 +3263,33 @@
         const synergy = card.synergy;
         if (synergy) {
           const allies = Object.entries(st.board).filter(([k,v]) => k !== slotId && v);
-          if (allies.some(([,v]) => (synergy.allyId && v.card.id === synergy.allyId) || (synergy.allyFamily && v.card.family === synergy.allyFamily))) att += synergy.att || 0;
+          if (allies.some(([,v]) => (synergy.allyId && baseId(v.card.id) === synergy.allyId) || (synergy.allyFamily && v.card.family === synergy.allyFamily))) att += synergy.att || 0;
           if (synergy.terrainId && duelState.terrain?.id === synergy.terrainId) att += synergy.terrainAtt || 0;
         }
 
 
-        if (card.id === 'vol_lame' && slotId === 'melee') att += 2;
-        if (card.id === 'vol_vespera' && card.alignment === 'Chaos') {
+        if (baseId(card.id) === 'vol_lame' && slotId === 'melee') att += 2;
+        if (baseId(card.id) === 'vol_vespera' && card.alignment === 'Chaos') {
           const hasOtherChaos = Object.entries(st.board).some(([k, v]) => k !== slotId && v && v.card.alignment === 'Chaos');
           if (hasOtherChaos) att += 2;
         }
-        if (card.id === 'ord_inquisiteur') {
+        if (baseId(card.id) === 'ord_inquisiteur') {
           const hasChaosEnemy = Object.values(oppSt.board).some(v => v && v.card.alignment === 'Chaos');
           if (hasChaosEnemy) att += 2;
         }
-        if (card.id === 'mag_acolyte' && duelState.terrain) att += 2;
-        if (card.id === 'mag_malakor' && (slotId === 'ranged' || slotId === 'high')) att += 2;
-        if (card.id === 'syl_treant' && slotId === 'melee') maxDef += 2;
-        if (card.id === 'wor_ecorcher' && u.damageTaken > 0) att += 2;
-        if (card.id === 'wor_fenrir') {
+        if (baseId(card.id) === 'mag_acolyte' && duelState.terrain) att += 2;
+        if (baseId(card.id) === 'mag_malakor' && (slotId === 'ranged' || slotId === 'high')) att += 2;
+        if (baseId(card.id) === 'syl_treant' && slotId === 'melee') maxDef += 2;
+        if (baseId(card.id) === 'wor_ecorcher' && u.damageTaken > 0) att += 2;
+        if (baseId(card.id) === 'wor_fenrir') {
           const deadAllies = st.discard.filter(c => c.category === 'Personnage').length;
           if (deadAllies >= 2) att += 3;
         }
 
         Object.entries(st.board).forEach(([k, v]) => {
           if (k === slotId || !v) return;
-          if (v.card.id === 'ord_sentinelle' && card.family === 'Ordre') maxDef += 1;
-          if (v.card.id === 'syl_sylvana' && card.family === 'Sylvestre') {
+          if (baseId(v.card.id) === 'ord_sentinelle' && card.family === 'Ordre') maxDef += 1;
+          if (baseId(v.card.id) === 'syl_sylvana' && card.family === 'Sylvestre') {
             att += 1;
             maxDef += 1;
           }
@@ -3198,7 +3322,7 @@
         const u = duelState[side].board[slotId];
         if (!u || rawAmount <= 0) return false;
         let dmg = rawAmount;
-        if (u.card.id === 'com_golem') {
+        if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
         }
         battleImpact(side, slotId, dmg, (u.damageTaken || 0)+dmg >= u.card.def+(u.bonusMaxDef||0));
@@ -3275,17 +3399,17 @@
 
       function triggerOnSummonEffects(side, slotId, card) {
         const opp = side === 'p1' ? 'p2' : 'p1';
-        if (card.id === 'vol_arba' || card.id === 'ord_seraphin' || card.id === 'mag_chrono') {
+        if (baseId(card.id) === 'vol_arba' || baseId(card.id) === 'ord_seraphin' || baseId(card.id) === 'mag_chrono') {
           unlockNextBackSlot(side);
         }
-        if (card.id === 'vol_vespera') {
+        if (baseId(card.id) === 'vol_vespera') {
           const enemies = Object.entries(duelState[opp].board).filter(([, u]) => u !== null);
           if (enemies.length > 0) {
             enemies.sort((a, b) => computeUnitStats(opp, a[0]).def - computeUnitStats(opp, b[0]).def);
             damageUnit(opp, enemies[0][0], 2, card.name);
           }
         }
-        if (card.id === 'ord_seraphin') {
+        if (baseId(card.id) === 'ord_seraphin') {
           Object.keys(duelState[side].board).forEach(k => {
             const u = duelState[side].board[k];
             if (u && u.card.alignment === 'Divin') {
@@ -3293,14 +3417,14 @@
             }
           });
         }
-        if (card.id === 'mag_malakor') {
+        if (baseId(card.id) === 'mag_malakor') {
           Object.keys(duelState[opp].board).forEach(k => {
             if (duelState[opp].board[k]) {
               damageUnit(opp, k, 2, card.name);
             }
           });
         }
-        if (card.id === 'syl_druide') {
+        if (baseId(card.id) === 'syl_druide') {
           const allies = Object.entries(duelState[side].board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
           if (allies.length > 0) {
             allies.sort((a, b) => (b[1].damageTaken || 0) - (a[1].damageTaken || 0));
@@ -3308,7 +3432,7 @@
             if (h > 0) pushDuelLog(`${card.name} soigne ${h} DEF à ${allies[0][1].card.name}.`, 'info');
           }
         }
-        if (card.id === 'syl_sylvana') {
+        if (baseId(card.id) === 'syl_sylvana') {
           const deadIdx = duelState[side].discard.findIndex(c => c.category === 'Personnage');
           if (deadIdx !== -1) {
             const freeSlot = BOARD_SLOTS.find(s => isSlotOpen(side, s.id) && !duelState[side].board[s.id]);
@@ -3327,7 +3451,7 @@
             }
           }
         }
-        if (card.id === 'wor_fenrir') {
+        if (baseId(card.id) === 'wor_fenrir') {
           const enemies = Object.entries(duelState[opp].board).filter(([, u]) => u !== null);
           if (enemies.length > 0) {
             enemies.sort((a, b) => computeUnitStats(opp, a[0]).def - computeUnitStats(opp, b[0]).def);
@@ -3340,6 +3464,7 @@
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card || card.category !== 'Personnage') return false;
+        if (duelState.mode === 'tutorial' && st.board[targetSlot]) { showToast('Choisissez un emplacement libre.', true); return false; }
         if (!isSlotOpen(side, targetSlot)) {
           showToast('Cet emplacement est verrouillé.', true);
           return false;
@@ -3710,6 +3835,7 @@
       let activePointerDrag = null;
 
       function clearDragVisuals() {
+        document.querySelectorAll('#player-hand-row .is-dragging').forEach(el => el.classList.remove('is-dragging'));
         const ghost = document.getElementById('arena-drag-ghost');
         if (ghost) {
           ghost.classList.add('hidden');
@@ -3728,6 +3854,7 @@
           const dy = ev.clientY - activePointerDrag.startY;
           if (!activePointerDrag.dragging && Math.hypot(dx, dy) > 8) {
             activePointerDrag.dragging = true;
+            if (activePointerDrag.kind === 'HAND') document.querySelector(`[data-play-hand="${activePointerDrag.handIdx}"]`)?.classList.add('is-dragging');
             window.__suppressNextClick = true;
             const ghost = document.getElementById('arena-drag-ghost');
             if (ghost) {
@@ -3888,7 +4015,8 @@
         } else {
           duelState.activeSide = 'p2';
           renderArenaSection();
-          setTimeout(executeAITurn, 450);
+          const currentDuel = duelState;
+          setTimeout(() => { if (duelState === currentDuel && duelState.activeSide === 'p2') executeAITurn(); }, 450);
         }
       }
 
@@ -4011,7 +4139,7 @@
             <div class="stone-pedestal rounded-2xl border border-dashed border-zinc-800/90 p-2 ${minH} flex flex-col items-center justify-center text-center opacity-55">
               <span class="text-zinc-500">${GLYPHS.Lock}</span>
               <span class="text-[10px] font-display font-semibold text-zinc-400 mt-1">${slot.label}</span>
-              <span class="text-[9px] text-zinc-600">Verrouillé</span>
+              <span class="text-[9px] text-zinc-600">À débloquer par une carte</span>
             </div>
           `;
         }
@@ -4038,7 +4166,7 @@
               data-board-slot="${slot.id}"
               class="board-slot-el stone-pedestal ${hlClass} rounded-2xl border border-amber-500/20 hover:border-amber-400/50 p-2 ${minH} flex flex-col items-center justify-center text-center cursor-pointer transition">
               <div class="text-[11px] font-display font-bold text-zinc-300">${slot.label}</div>
-              <div class="text-[9px] uppercase tracking-wider text-zinc-600 mt-0.5">Socle libre</div>
+              <div class="text-[9px] uppercase tracking-wider text-zinc-600 mt-0.5">Emplacement libre</div>
             </div>
           `;
         }
@@ -4047,7 +4175,7 @@
         const fMeta = FAMILIES[unit.card.family];
         const isSel = side === me && duelState.selectedSlot === slot.id;
         const readyToAct = !unit.summonedTurn && !unit.attackedTurn;
-        const isFullArt = unit.card.rarity === 'Légendaire';
+        const isFullArt = ['Légendaire','Mythique'].includes(unit.card.rarity);
 
         return `
           <div
@@ -4058,7 +4186,7 @@
               <span class="px-1.5 py-0.5 rounded bg-black/80 text-amber-200 font-display font-semibold">${slot.short}</span>
               <div class="flex items-center gap-1">
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${unit.summonedTurn ? 'bg-zinc-800 text-amber-300' : (readyToAct ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-zinc-800 text-zinc-400')}">
-                  ${unit.summonedTurn ? 'Repos' : (readyToAct ? 'Prêt' : 'Épuisé')}
+                  ${unit.summonedTurn ? 'Invoqué ce tour' : (readyToAct ? 'Attaque disponible' : 'A déjà attaqué')}
                 </span>
                 <button type="button" data-inspect-card="${unit.card.id}" title="Afficher la carte en grand" class="w-6 h-6 rounded bg-zinc-800/95 hover:bg-amber-500 hover:text-black text-amber-200 border border-amber-500/40 text-xs font-bold flex items-center justify-center transition cursor-pointer">
                   ⤢
@@ -4117,6 +4245,34 @@
         document.getElementById('opp-graveyard-count').textContent = String(oppSt.discard.length);
         document.getElementById('chronicle-count-badge').textContent = String(duelState.logs.length);
 
+        const guide = document.getElementById('tutorial-combat-guide');
+        guide.classList.toggle('hidden', duelState.mode !== 'tutorial');
+        if (duelState.mode === 'tutorial') {
+          const units = Object.values(mySt.board).filter(Boolean);
+          let lesson = 'Objectif : éliminez 4 personnages adverses. Les capacités se déclenchent automatiquement selon leur texte.';
+          if (duelState.phase === 'OVER') lesson = 'Tutoriel terminé ! Vous pouvez le rejouer depuis le menu Arène.';
+          else if (!isLocalTurn()) lesson = 'Observez le bot. Les dégâts restent sur les personnages entre les tours.';
+          else if (duelState.phase === 'MANA_CAP') lesson = 'Augmentez un sac de mana. Ordre est conseillé pour jouer la Cathédrale plus tard.';
+          else if (duelState.phase === 'MANA_DIST') lesson = 'Remplissez les sacs disponibles. Le Mercenaire accepte tout type de mana.';
+          else if (!units.length) lesson = 'Invoquez le Mercenaire d’Acier : glissez-le au corps à corps. Coût : 1 mana quelconque.';
+          else if (duelState.turn === 1) lesson = 'Un personnage invoqué ne peut pas attaquer ce tour. Essayez un déplacement vers un emplacement libre (1 mana), ou jouez Tactique de Flanc pour ouvrir une place arrière. Puis terminez le tour.';
+          else if (units.some(u=>!u.summonedTurn&&!u.attackedTurn) && Object.values(oppSt.board).some(Boolean)) lesson = 'Glissez un personnage prêt sur un ennemi. D6 : 1 = échec, 2–5 = touché, 6 = critique. Une attaque par personnage et par tour.';
+          else lesson = 'Essayez un objet (Élixir pour soigner), un déplacement ou la Cathédrale (2 mana Ordre). Les capacités passives sont automatiques. Terminez votre tour quand vous êtes prêt.';
+          const message = document.getElementById('mentor-message');
+          if (message.textContent !== lesson) message.textContent = lesson;
+        }
+        const hint = document.getElementById('ui-action-hint');
+        if (hint) {
+          let message = 'Glissez une carte de votre main sur un emplacement libre. Sélectionnez un combattant pour attaquer ou le déplacer.';
+          if (duelState.phase === 'OVER') message = 'Combat terminé. Consultez le résumé de la partie.';
+          else if (!isLocalTurn()) message = 'Tour adverse : attendez votre prochain tour.';
+          else if (duelState.phase === 'MANA_CAP') message = '1/2 — Choisissez un sac pour augmenter sa capacité maximale.';
+          else if (duelState.phase === 'MANA_DIST') message = `2/2 — Répartissez les ${duelState.manaLeftToDistribute} mana(s) restants dans vos sacs.`;
+          else if (duelState.pending?.type === 'SUMMON') message = 'Invocation : choisissez un emplacement allié libre en surbrillance.';
+          else if (duelState.pending?.type === 'MOVE') message = 'Déplacement : choisissez un emplacement allié libre en surbrillance.';
+          else if (duelState.pending?.type === 'ATTACK') message = 'Attaque : choisissez une cible adverse en surbrillance.';
+          hint.textContent = message;
+        }
         const banner = document.getElementById('arena-turn-banner');
         const wiz = document.getElementById('arena-mana-wizard');
 
@@ -4277,6 +4433,10 @@
 
         const handRow = document.getElementById('player-hand-row');
         const totalCards = mySt.hand.length;
+        const handWidth = window.innerHeight <= 800 ? 81 : 100;
+        const available = handRow.clientWidth || 600;
+        const overlap = totalCards > 1 ? Math.min(handWidth - 12, Math.max(handWidth * .30, (totalCards * handWidth - available + 30) / (totalCards - 1))) : 0;
+        handRow.style.setProperty('--overlap', `${overlap}px`);
         const isMobileViewport = window.innerWidth < 640;
         handRow.innerHTML = mySt.hand.map((cid, hIdx) => {
           const card = CARD_BY_ID[cid];
@@ -4290,7 +4450,7 @@
           return `
             <div
               data-play-hand="${hIdx}"
-              style="transform: rotate(${rotDeg}deg) translateY(${archY}px); z-index: ${10 + hIdx};"
+              style="--angle:${Math.max(-18,Math.min(18,offset*4))}deg;--arch:${Math.min(18,Math.abs(offset)*2.5)}px;transform: rotate(${rotDeg}deg) translateY(${archY}px); z-index: ${10 + hIdx};"
               class="hand-fan-card ${overlapCls} shrink-0 cursor-pointer flex flex-col justify-between gap-1.5 ${playable ? 'ring-2 ring-emerald-400/90 rounded-2xl p-1.5 bg-emerald-950/20 shadow-[0_0_20px_rgba(52,211,153,0.3)]' : 'p-1.5 opacity-95'}">
               <div class="w-40 sm:w-48">
                 ${renderCardElementHTML(card)}
@@ -4454,6 +4614,7 @@
           showToast('Combat engagé contre un Bot.');
         });
 
+        document.getElementById('btn-menu-tutorial').addEventListener('click', () => enterCombatStage('tutorial', false));
         document.getElementById('btn-menu-launch-bot').addEventListener('click', () => {
           if (!enterCombatStage('ai', false)) return;
           showToast('Combat lancé contre le Bot.');
@@ -4680,35 +4841,46 @@
       const safeText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       // Illustration personnalisée : ajouter image: 'images/nom.png' dans CARDS_CATALOG.
       function customArtwork(c,full){
-        return c.image ? `<img class="w-full h-full object-cover" src="${safeText(c.image)}" alt="${safeText(c.name)}">` : buildArtworkMarkup(c.art,c.family,full);
+        return c.rarity==='Mythique' ? `<div class="mythic-art w-full h-full">${c.skinImage ? `<img class="w-full h-full object-cover" src="${safeText(c.skinImage)}">` : buildArtworkMarkup(c.art,c.family,true)}</div>` : c.image ? `<img class="w-full h-full object-cover" src="${safeText(c.image)}" alt="${safeText(c.name)}">` : buildArtworkMarkup(c.art,c.family,full);
       }
       function slotElement(side,slot){return document.querySelector(`[data-board-side="${side}"][data-board-slot="${slot}"]`);}
       function ghost(el){if(!el)return;const r=el.getBoundingClientRect(),g=el.cloneNode(true);Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:100,pointerEvents:'none'});document.body.append(g);return {g,r};}
       function animateAttack(a,f,b,t,outcome){const x=ghost(slotElement(a,f)),y=slotElement(b,t)?.getBoundingClientRect();if(!x||!y){x?.g.remove();return;}const dx=y.left+y.width/2-x.r.left-x.r.width/2,dy=y.top+y.height/2-x.r.top-x.r.height/2;x.g.animate([{transform:'scale(1)'},{transform:'scale(1.08) translateY(12px)',offset:.18},{transform:`translate(${dx*.85}px,${dy*.85}px) scale(.85)`,filter:'brightness(1.6)',offset:.58},{transform:'scale(1)',opacity:0}],{duration:600}).onfinish=()=>x.g.remove();if(outcome==='FAIL')floatText(y,'RATÉ','#ddd',350);}
       function floatText(r,txt,color,delay=0){setTimeout(()=>{const e=document.createElement('div');e.textContent=txt;Object.assign(e.style,{position:'fixed',left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',color,font:'900 32px Cinzel,serif',textShadow:'0 2px 6px black',zIndex:110,pointerEvents:'none'});document.body.append(e);e.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-20px) scale(1.2)',opacity:1,offset:.25},{transform:'translate(-50%,-85px)',opacity:0}],{duration:1000}).onfinish=()=>e.remove();},delay);}
       function battleImpact(side,slot,dmg,dead){const x=ghost(slotElement(side,slot));if(!x)return;x.g.style.visibility='hidden';setTimeout(()=>{x.g.style.visibility='visible';x.g.animate([{transform:'translateX(0)',filter:'brightness(2)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:dead?'scale(.65)':'translateX(0)',opacity:0,filter:dead?'blur(9px)':'brightness(1)'}],{duration:450}).onfinish=()=>x.g.remove();},350);floatText(x.r,'−'+dmg,'#fca5a5',350);}
-      function legendaryShow(c){const e=document.createElement('div');e.className='creator-legend';e.innerHTML=`<div class="creator-rays"></div><div class="creator-legend-content"><div class="font-display text-2xl text-amber-200">LÉGENDAIRE</div><div class="w-56 mx-auto my-4">${renderCardElementHTML(c)}</div><button class="btn-brass p-3">Continuer</button></div>`;for(let i=0;i<32;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--d:${Math.random()*2}s;--y:${Math.random()*100}%`;e.append(p);}document.body.append(e);e.querySelector('button').onclick=()=>e.remove();}
+      function mythicShow(c){
+        const e=document.createElement('div'); e.className='mythic-reveal';
+        e.innerHTML=`<div class="mythic-halo"></div><div class="mythic-reveal-content"><div class="mythic-kicker">✧ 0,5 % · SKIN MYTHIQUE ✧</div><h2>${c.skinName}</h2><div class="mythic-reveal-card">${renderCardElementHTML(c)}</div><p>${c.name} · Apparence alternative</p><button class="btn-brass p-3">Continuer</button></div>`;
+        document.body.append(e); e.querySelector('button').onclick=()=>e.remove();
+        try{const A=window.AudioContext||window.webkitAudioContext,ctx=new A();ctx.resume();[220,329.63,440,659.25,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.6);});setTimeout(()=>ctx.close(),2600);}catch(e){}
+      }
+      function legendaryShow(c){if(c.rarity==='Mythique')return mythicShow(c);const e=document.createElement('div');e.className='creator-legend';e.innerHTML=`<div class="creator-rays"></div><div class="creator-legend-content"><div class="font-display text-2xl text-amber-200">LÉGENDAIRE</div><div class="w-56 mx-auto my-4">${renderCardElementHTML(c)}</div><button class="btn-brass p-3">Continuer</button></div>`;for(let i=0;i<32;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--d:${Math.random()*2}s;--y:${Math.random()*100}%`;e.append(p);}document.body.append(e);e.querySelector('button').onclick=()=>e.remove();}
       (() => {
         const selector='.tcg-card,.tcg-booster-pouch,.board-slot-el:not(.stone-pedestal)';
         const enabled=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-        let active=null, bounds=null;
-        function reset(){if(active){active.classList.remove('pointer-tilt');active.style.setProperty('--rx','0deg');active.style.setProperty('--ry','0deg');}active=null;bounds=null;}
-        document.addEventListener('pointermove',e=>{
+        let active=null, bounds=null, frame=0, latest=null;
+        function reset(){if(frame) cancelAnimationFrame(frame);frame=0;latest=null;if(active){active.classList.remove('pointer-tilt');active.style.setProperty('--rx','0deg');active.style.setProperty('--ry','0deg');}active=null;bounds=null;}
+        function updateTilt(e){
           if(!enabled.matches||e.pointerType!=='mouse'||e.buttons){reset();return;}
           const c=e.target.closest(selector);if(!c){reset();return;}
           if(c!==active){reset();active=c;bounds=c.getBoundingClientRect();if(!c.querySelector(':scope > .pointer-glint')){const g=document.createElement('span');g.className='pointer-glint';g.setAttribute('aria-hidden','true');c.append(g);} }
           if(!bounds.width||!bounds.height)return;
           const x=Math.max(0,Math.min(1,(e.clientX-bounds.left)/bounds.width)),y=Math.max(0,Math.min(1,(e.clientY-bounds.top)/bounds.height));
           c.style.setProperty('--shine-x',x*100+'%');c.style.setProperty('--shine-y',y*100+'%');c.style.setProperty('--rx',(0.5-y)*24+'deg');c.style.setProperty('--ry',(x-.5)*24+'deg');c.classList.add('pointer-tilt');
-        });
+        }
+        document.addEventListener('pointermove',e=>{latest=e;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const ev=latest;latest=null;if(ev)updateTilt(ev);});},{passive:true});
         document.addEventListener('pointerout',e=>{if(active&&(!e.relatedTarget||!active.contains(e.relatedTarget)))reset();});
         for(const event of ['pointerdown','dragstart','pointercancel','scroll'])document.addEventListener(event,reset,true);
         window.addEventListener('blur',reset);window.addEventListener('resize',reset);
       })();
 
       window.addEventListener('DOMContentLoaded', () => {
-        setInterval(refreshRecharge,1000);
+        setInterval(()=>{if(!document.hidden)refreshRecharge();},1000);
+        document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-background',document.hidden);if(!document.hidden)refreshRecharge();});
         const hasExistingSetup = loadSavedData();
+        const demoId='vol_vespera_mythique';
+        const demoKey='arcana_mythic_preview_v25_'+activeAccountCode;
+        let demo=false; try {demo=!localStorage.getItem(demoKey); if(demo){collectionCounts[demoId]=Math.max(1,collectionCounts[demoId]||0);persistCollection();localStorage.setItem(demoKey,'1');}} catch(e){}
         updateEconomyUI();
         updateDeckCounterBadge();
         ambientMusicEngine.syncToggleButtonUI();
@@ -4724,6 +4896,7 @@
         if (!hasExistingSetup) {
           showFirstLaunchWelcomeModal();
         }
+        if(demo) mythicShow(CARD_BY_ID[demoId]);
       });
     })();
   </script>
