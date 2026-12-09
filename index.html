@@ -491,7 +491,10 @@
     @media (hover:hover){#collection-cards-grid .tcg-card:hover,.board-slot-el:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035);z-index:25;box-shadow:0 0 25px #c8a45d66;}}
     .creator-legend{position:fixed;inset:0;z-index:200;background:#070509f5;display:grid;place-items:center;overflow:hidden;text-align:center}.creator-legend-content{position:relative;z-index:2;animation:cardRevealPop 1.2s both}.creator-rays{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,transparent 0deg 12deg,#e9b94c33 15deg,transparent 22deg);animation:creatorSpin 25s linear infinite;mask-image:radial-gradient(black,transparent 60%)}.creator-legend i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;background:#ffe69a;border-radius:50%;box-shadow:0 0 14px gold;animation:sparkRise 2s var(--d) infinite}@keyframes creatorSpin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.creator-rays,.creator-legend i{animation:none}.creator-legend-content{animation:none}}
-  </style>
+  
+.duel-report{position:fixed;inset:0;z-index:150;background:rgba(5,4,8,.95);display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px;--accent:#e5c882;animation:reportFade .6s both}.duel-report.lost{--accent:#e49a9a}.report-panel{position:relative;z-index:2;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;text-align:center;padding:24px;background:linear-gradient(145deg,#241c17,#100d12);border:1px solid var(--accent);box-shadow:0 0 60px #000,0 0 30px color-mix(in srgb,var(--accent) 25%,transparent);border-radius:16px;animation:reportRise .85s both}.report-emblem{font-size:52px;color:var(--accent);text-shadow:0 0 30px var(--accent);animation:reportRise 1.1s both}.report-kicker{font-size:10px;letter-spacing:.24em;color:var(--accent)}.report-panel h2{font:900 clamp(32px,8vw,64px) Cinzel,serif;letter-spacing:.08em;color:var(--accent);text-shadow:0 0 25px color-mix(in srgb,var(--accent) 50%,transparent)}.report-score{font:800 40px Cinzel,serif;color:var(--accent)}.report-score span{color:#82766c}.report-reward{margin:12px 0;color:#a7f3d0;font-weight:bold}.report-panel table{width:100%;margin:16px 0;font-size:13px;border-collapse:collapse}.report-panel th,.report-panel td{padding:7px;border-bottom:1px solid #554331;overflow-wrap:anywhere}.report-panel tbody th{text-align:left;font-weight:400}.report-panel details{text-align:left;font-size:12px;color:#cbbba2;margin:12px 0}.report-panel details p{padding:4px 0}.report-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.report-actions button{padding:10px 16px;border-radius:8px}.report-rays{position:fixed;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,transparent 0deg 17deg,#d4af3714 18deg 24deg,transparent 25deg 36deg);animation:reportSpin 45s linear infinite;pointer-events:none}.lost .report-rays{display:none}.duel-report i{position:fixed;left:var(--x);bottom:-12px;width:5px;height:5px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 12px #fbbf24;animation:reportSpark 4s var(--delay) infinite;pointer-events:none}@keyframes reportFade{from{opacity:0}to{opacity:1}}@keyframes reportRise{from{opacity:0;transform:translateY(25px) scale(.93)}to{opacity:1;transform:none}}@keyframes reportSpin{to{transform:rotate(360deg)}}@keyframes reportSpark{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-105vh)}}@media(prefers-reduced-motion:reduce){.duel-report,.report-panel,.report-emblem,.report-rays,.duel-report i{animation:none!important}.duel-report i{display:none}}
+
+</style>
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
@@ -805,7 +808,8 @@
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button type="button" id="btn-toggle-chronicle" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/30 text-[11px] font-display font-semibold cursor-pointer">
+            <button type="button" id="report-reopen" class="btn-brass hidden px-3 py-1.5 rounded-xl text-xs">Résumé</button>
+             <button type="button" id="btn-toggle-chronicle" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/30 text-[11px] font-display font-semibold cursor-pointer">
               Chronique (<span id="chronicle-count-badge">2</span>)
             </button>
             <button type="button" id="btn-restart-duel" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-950/70 text-rose-200 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
@@ -2881,6 +2885,7 @@
         const createSide = (name, deckList) => ({
           name,
           kos: 0,
+          report: { attacks: 0, hits: 0, crits: 0, damage: 0, healing: 0, played: 0 },
           unlockedBack: 0,
           bags: createFreshBags(),
           deck: deckList.slice(5),
@@ -2891,6 +2896,8 @@
 
         duelState = {
           mode,
+          reportId: Date.now().toString(36)+Math.random().toString(36).slice(2),
+          startedAt: Date.now(),
           turn: 1,
           activeSide: 'p1',
           phase: 'MANA_CAP',
@@ -3061,6 +3068,7 @@
         if (!u || amount <= 0) return 0;
         const prevDmg = u.damageTaken || 0;
         u.damageTaken = Math.max(0, prevDmg - amount);
+        reportAdd(side, "healing", prevDmg - u.damageTaken);
         return prevDmg - u.damageTaken;
       }
 
@@ -3072,6 +3080,7 @@
           dmg = Math.max(1, dmg - 1);
         }
         battleImpact(side, slotId, dmg, (u.damageTaken || 0)+dmg >= u.card.def+(u.bonusMaxDef||0));
+        reportAdd(side === "p1" ? "p2" : "p1", "damage", Math.min(dmg, Math.max(0, u.card.def + (u.bonusMaxDef || 0) - (u.damageTaken || 0))));
         u.damageTaken = (u.damageTaken || 0) + dmg;
         const totalHp = u.card.def + (u.bonusMaxDef || 0);
         pushDuelLog(`${sourceName} inflige ${dmg} dégât(s) à ${u.card.name} (${Math.max(0, totalHp - u.damageTaken)}/${totalHp} DEF).`, 'info');
@@ -3094,6 +3103,7 @@
         const opp = oppSideId();
         if (duelState[me].kos >= 4) {
           duelState.phase = 'OVER';
+          duelState.endedAt = Date.now();
           if (duelMode === 'ai' && !duelState.rewardClaimed) {
             duelState.rewardClaimed = true;
             economyState.shards += DUEL_WIN_SHARDS;
@@ -3104,12 +3114,15 @@
             pushDuelLog(`${duelState[me].name} remporte le duel (4 K.O.) !`, 'gold');
           }
           broadcastDuelSync();
+          queueDuelReport();
           return true;
         }
         if (duelState[opp].kos >= 4) {
           duelState.phase = 'OVER';
+          duelState.endedAt = Date.now();
           pushDuelLog(`${duelState[opp].name} remporte le duel (4 K.O.).`, 'ai');
           broadcastDuelSync();
+          queueDuelReport();
           return true;
         }
         return false;
@@ -3219,6 +3232,7 @@
         }
 
         st.hand.splice(handIdx, 1);
+        reportAdd(side, "played");
         const existing = st.board[targetSlot];
         if (existing) {
           st.discard.push(existing.card);
@@ -3250,6 +3264,7 @@
         }
 
         st.hand.splice(handIdx, 1);
+        reportAdd(side, "played");
         if (card.category === 'Terrain') {
           if (duelState.terrain) {
             duelState[side].discard.push(duelState.terrain);
@@ -3428,6 +3443,9 @@
         attUnit.attackedTurn = true;
         const stats = computeUnitStats(attSide, fromSlot);
         const roll = rollDiceForCard(attUnit.card.dice);
+        reportAdd(attSide, "attacks");
+        if (roll.outcome !== "FAIL") reportAdd(attSide, "hits");
+        if (roll.outcome === "CRIT") reportAdd(attSide, "crits");
         duelState.dice = {
           face: String(roll.face),
           title: `Dé (${attUnit.card.dice})`,
@@ -3740,6 +3758,7 @@
           });
           drawCardForSide(opp);
           applyTerrainStartTurn(opp);
+          if (duelState.phase === 'OVER') return;
           duelState.phase = 'MANA_CAP';
           pushDuelLog(`=== Tour ${duelState.turn} de ${duelState[opp].name} ===`, 'gold');
           renderArenaSection();
@@ -3811,6 +3830,7 @@
         });
         const drawn = drawCardForSide('p1');
         applyTerrainStartTurn('p1');
+        if (duelState.phase === 'OVER') return;
         duelState.phase = 'MANA_CAP';
         pushDuelLog(`=== Votre Tour ${duelState.turn} ${drawn ? `(Pioche : ${drawn.name})` : ''} ===`, 'gold');
         renderArenaSection();
@@ -3955,6 +3975,8 @@
 
       function renderArenaSection() {
         if (!duelState) return;
+        queueDuelReport();
+        document.getElementById("report-reopen")?.classList.toggle("hidden",duelState.phase!=="OVER");
         const me = mySideId();
         const opp = oppSideId();
         const mySt = duelState[me];
@@ -4504,6 +4526,30 @@
       /* ======================================================================
          11. INITIALISATION AU CHARGEMENT
          ====================================================================== */
+
+
+      let reportShown = null, reportTimer = null;
+      function reportAdd(side,key,n=1){ const r=duelState?.[side]?.report; if(r) r[key]=(r[key]||0)+n; }
+      function queueDuelReport(){
+        if(!duelState || duelState.phase!=='OVER') return;
+        const id=duelState.reportId || duelState.startedAt || duelState;
+        if(reportShown===id) return;
+        reportShown=id; document.getElementById("report-reopen")?.classList.remove("hidden"); clearTimeout(reportTimer);
+        reportTimer=setTimeout(()=>{if(duelState?.phase==='OVER' && (duelState.reportId||duelState.startedAt||duelState)===id) showDuelReport();},850);
+      }
+      function showDuelReport(){
+        if(!duelState || duelState.phase!=='OVER') return;
+        document.getElementById('duel-report')?.remove();
+        const a=duelState[mySideId()], b=duelState[oppSideId()], win=a.kos>=4;
+        const el=document.createElement('div'); el.id='duel-report'; el.className='duel-report '+(win?'won':'lost'); el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Résultat du duel');
+        const rows=[['K.O.',a.kos,b.kos],...([['Cartes jouées','played'],['Attaques','attacks'],['Attaques réussies','hits'],['Coups critiques','crits'],['DEF retirée','damage'],['DEF soignée','healing']].map(([label,key])=>[label,a.report?.[key]??'—',b.report?.[key]??'—']))];
+        const seconds=Math.max(0,Math.floor(((duelState.endedAt||Date.now())-(duelState.startedAt||Date.now()))/1000));
+        el.innerHTML=`<div class="report-rays"></div><div class="report-panel"><div class="report-emblem">${win?'♛':'⚔'}</div><div class="report-kicker">ARCANA NOCTIS • FIN DU DUEL</div><h2>${win?'VICTOIRE':'DÉFAITE'}</h2><p>${safeText(win?a.name:b.name)} remporte le duel</p><div class="report-score">${a.kos} <span>—</span> ${b.kos}</div><p>Tour ${duelState.turn}${duelState.startedAt?' · '+Math.floor(seconds/60)+' min '+seconds%60+' s':''}</p>${win&&duelMode==='ai'&&duelState.rewardClaimed?`<div class="report-reward">+${DUEL_WIN_SHARDS} Éclats d’Astrée</div>`:''}<table><thead><tr><th>Résumé</th><th>${safeText(a.name)}</th><th>${safeText(b.name)}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><details><summary>Derniers événements du combat</summary>${duelState.logs.slice(0,8).map(l=>`<p>${safeText(l.msg)}</p>`).join('')}</details><div class="report-actions"><button class="btn-brass" data-report-close>Voir le plateau</button><button class="btn-iron" data-report-menu>Menu combat</button></div></div>`;
+        if(win) for(let i=0;i<36;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--delay:${Math.random()*3}s;--drift:${Math.random()*120-60}px`;el.append(p);}
+        document.body.append(el); el.querySelector('[data-report-close]').onclick=()=>el.remove(); el.querySelector('[data-report-menu]').onclick=()=>{el.remove();showCombatMenu();}; el.querySelector('button').focus();
+        el.addEventListener('keydown',e=>{if(e.key==='Escape')el.remove();});
+      }
+      document.addEventListener('click',e=>{if(e.target.closest('#report-reopen'))showDuelReport();});
 
       let legendShown=false;
       const originalCards=JSON.parse(JSON.stringify(CARDS_CATALOG));
