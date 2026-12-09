@@ -1810,7 +1810,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         `;
       }
 
-      function openCardModal(cardId) {
+      function openCardModal(cardId, combat = null) {
         const card = CARD_BY_ID[cardId];
         const modal = document.getElementById('card-inspect-modal');
         const preview = document.getElementById('card-modal-preview');
@@ -1837,6 +1837,25 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             </div>
           ` : ''}
         `;
+        if (combat) {
+          if (combat.side && combat.slot) {
+            const stats = computeUnitStats(combat.side, combat.slot);
+            const unit = duelState[combat.side].board[combat.slot];
+            if (unit) {
+              const live = document.createElement('p');
+              live.className = 'text-amber-200 text-sm';
+              live.textContent = `En combat : ATT ${stats.att} · DEF ${unit.currentDef ?? unit.def ?? stats.def}`;
+              info.append(live);
+            }
+          }
+          if (combat.action) {
+            const btn = document.createElement('button');
+            btn.className = 'btn-brass px-4 py-2 w-full';
+            btn.textContent = combat.label;
+            btn.onclick = () => { closeCardModal(); combat.action(); };
+            info.append(btn);
+          }
+        }
         modal.classList.remove('hidden');
       }
 
@@ -4346,12 +4365,22 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
                 window.__suppressNextClick = false;
                 return;
               }
-              handleBoardSlotClick(bSide, bSlot);
+              const unit = duelState[bSide].board[bSlot];
+              if (!unit || (duelState.pending && isLocalTurn())) {
+                handleBoardSlotClick(bSide, bSlot);
+                return;
+              }
+              openCardModal(unit.card.id, {side:bSide, slot:bSlot,
+                ...(bSide === me && isLocalTurn() && duelState.phase === 'ACTION' ? {
+                  label:'Sélectionner ce personnage', action:()=>{duelState.selectedSlot=bSlot;duelState.pending=null;renderArenaSection();}
+                } : {})});
             });
           });
         });
 
         const terBox = document.getElementById('arena-terrain-box');
+        terBox.onclick = () => { if (duelState.terrain) openCardModal(duelState.terrain.id); };
+        terBox.style.cursor = duelState.terrain ? 'pointer' : '';
         if (duelState.terrain) {
           terBox.innerHTML = `
             <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 shrink-0">${GLYPHS.Terrain}</div>
@@ -4497,7 +4526,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               window.__suppressNextClick = false;
               return;
             }
-            handleHandCardClick(hIdx);
+            if (cardObj) openCardModal(cardObj.id, isLocalTurn() && duelState.phase === 'ACTION' ? {
+              label:cardObj.category === 'Personnage' ? 'Invoquer cette carte' : 'Jouer cette carte',
+              action:()=>handleHandCardClick(hIdx)
+            } : null);
           });
         });
 
@@ -4601,6 +4633,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         document.getElementById('btn-close-card-modal').addEventListener('click', closeCardModal);
         document.getElementById('btn-close-info-modal').addEventListener('click', closeDialogModal);
 
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCardModal(); });
         document.getElementById('card-inspect-modal').addEventListener('click', (e) => {
           if (e.target.id === 'card-inspect-modal') closeCardModal();
         });
@@ -4878,9 +4911,6 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         setInterval(()=>{if(!document.hidden)refreshRecharge();},1000);
         document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-background',document.hidden);if(!document.hidden)refreshRecharge();});
         const hasExistingSetup = loadSavedData();
-        const demoId='vol_vespera_mythique';
-        const demoKey='arcana_mythic_preview_v25_'+activeAccountCode;
-        let demo=false; try {demo=!localStorage.getItem(demoKey); if(demo){collectionCounts[demoId]=Math.max(1,collectionCounts[demoId]||0);persistCollection();localStorage.setItem(demoKey,'1');}} catch(e){}
         updateEconomyUI();
         updateDeckCounterBadge();
         ambientMusicEngine.syncToggleButtonUI();
@@ -4896,7 +4926,6 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (!hasExistingSetup) {
           showFirstLaunchWelcomeModal();
         }
-        if(demo) mythicShow(CARD_BY_ID[demoId]);
       });
     })();
   </script>
