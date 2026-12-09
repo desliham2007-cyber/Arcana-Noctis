@@ -545,6 +545,13 @@
         <button type="button" id="btn-quick-test-duel" class="btn-brass flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 font-display font-extrabold text-[10.5px] sm:text-[11px] uppercase tracking-wider text-center">
           Duel Immédiat
         </button>
+        <button type="button" id="btn-open-account" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="nav-account-label">Compte</span>
+        </button>
+        <button type="button" id="btn-open-tutorial" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider">
+          Tutoriel
+        </button>
         <button type="button" id="btn-open-rules" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider">
           Codex
         </button>
@@ -1062,6 +1069,89 @@
     </div>
   </div>
 
+  <!-- ÉCRAN DE CONNEXION AU PREMIER LANCEMENT -->
+  <div id="first-launch-welcome-modal" class="hidden fixed inset-0 z-[65] bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="grimoire-panel max-w-xl w-full p-6 sm:p-7 space-y-5 relative max-h-[92vh] overflow-y-auto">
+      <div class="text-center space-y-1.5 border-b border-[#4a3a1e] pb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-[#e5c882] font-display text-[10px] uppercase tracking-[0.2em]">
+          <span>Bienvenue dans Arcana Noctis</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-[#f4dfaa] tracking-wide">
+          Connexion &amp; Création de Profil
+        </h2>
+        <p class="font-body text-sm sm:text-base text-[#cbbba2]">
+          Créez votre compte pour sauvegarder votre collection, vos decks et vos Éclats d'Astrée, puis suivez le tutoriel rapide.
+        </p>
+      </div>
+
+      <div class="bg-[#14100d] border border-[#6b5327] rounded-xl p-4 space-y-3">
+        <div class="font-display text-xs uppercase tracking-wider text-[#e5c882] font-bold">
+          1. Créer un Nouveau Compte
+        </div>
+        <div class="space-y-2">
+          <label for="welcome-pseudo-input" class="block text-xs text-[#bfb29e]">Choisissez votre pseudo d'Invocateur :</label>
+          <input id="welcome-pseudo-input" type="text" maxlength="16" placeholder="Ex. Noctis, Lyra, Kael..." class="w-full bg-zinc-950 border border-[#5e4921] rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e5c882]" />
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button type="button" id="btn-welcome-start-tutorial" class="btn-brass flex-1 py-3 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider">
+            Créer &amp; Lancer le Tutoriel →
+          </button>
+          <button type="button" id="btn-welcome-skip-tutorial" class="btn-iron py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider">
+            Créer sans Tutoriel
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-4 space-y-2.5">
+        <div class="font-display text-xs uppercase tracking-wider text-[#c8a45d] font-bold">
+          2. Déjà un Compte ? (Clé de Récupération)
+        </div>
+        <div class="flex gap-2">
+          <input id="welcome-import-input" type="text" placeholder="Collez votre clé de compte ici..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-400" />
+          <button type="button" id="btn-welcome-import-btn" class="btn-iron px-3.5 py-2 rounded-lg font-display font-bold text-xs uppercase">
+            Connexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE TUTORIEL INTERACTIF -->
+  <div id="interactive-tutorial-card" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:max-w-md w-auto rounded-2xl border-2 border-[#e5c882] bg-[#16110d]/96 backdrop-blur-md p-4 sm:p-5 shadow-[0_18px_50px_rgba(0,0,0,0.95)] space-y-3">
+    <div class="flex items-center justify-between gap-2 border-b border-[#4a3a1e] pb-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-[#e5c882] font-display text-[10px] font-bold uppercase tracking-widest">
+          Tutoriel
+        </span>
+        <span id="tutorial-step-badge" class="font-mono text-xs text-[#cbbba2] font-bold">Étape 1 / 5</span>
+      </div>
+      <button type="button" id="btn-tutorial-close" class="text-xs text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 cursor-pointer">
+        Quitter
+      </button>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 id="tutorial-step-title" class="font-display text-base sm:text-lg font-extrabold text-[#f4dfaa]">
+        Bienvenue dans le Sanctuaire
+      </h3>
+      <p id="tutorial-step-desc" class="font-body text-sm text-[#dfd3be] leading-snug">
+        Ouvrez vos boosters gratuits pour enrichir la collection propre à votre compte.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-1">
+      <button type="button" id="btn-tutorial-prev" class="btn-iron px-3 py-2 rounded-xl font-display font-bold text-[11px] uppercase">
+        ← Précédent
+      </button>
+      <button type="button" id="btn-tutorial-action" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-display font-bold text-[11px] uppercase cursor-pointer">
+        Essayer ici
+      </button>
+      <button type="button" id="btn-tutorial-next" class="btn-brass px-3.5 py-2 rounded-xl font-display font-extrabold text-[11px] uppercase">
+        Suivant →
+      </button>
+    </div>
+  </div>
+
   <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <script>
@@ -1312,11 +1402,14 @@
       const CARD_BY_ID = Object.fromEntries(CARDS_CATALOG.map(c => [c.id, c]));
 
       /* ======================================================================
-         4. SAUVEGARDE LOCALE & ÉCONOMIE
+         4. SAUVEGARDE LOCALE, COMPTES JOUEURS & ÉCONOMIE
          ====================================================================== */
       const LS_COLLECTION_KEY = 'arcana_noctis_col_v2';
       const LS_DECK_KEY = 'arcana_noctis_deck_v2';
       const LS_ECONOMY_KEY = 'arcana_noctis_economy_v2';
+      const LS_ACCOUNTS_REGISTRY_KEY = 'arcana_noctis_accounts_v1';
+      const LS_ACTIVE_ACCOUNT_KEY = 'arcana_noctis_active_account_v1';
+      const LS_ONBOARDING_DONE_KEY = 'arcana_noctis_onboarding_done_v1';
 
       const BOOSTER_COST_SHARDS = 100;
       const DAILY_FREE_BOOSTERS = 2;
@@ -1329,137 +1422,740 @@
         dayKey: '',
         freeUsedToday: 0
       };
+      let accountsRegistry = {};
+      let activeAccountCode = '';
+      let activeAccountPseudo = 'Invocateur';
+      let boosterSessionCards = [];
+      let boosterRevealedCount = 0;
+      let boosterAnimatedIndices = new Set();
+      let boosterPeelingIndex = -1;
 
-      function getCurrentCalendarDayKey() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+      /* ======================================================================
+         4B. NOTIFICATIONS, MODALES, NAVIGATION & RENDU DES CARTES
+         ====================================================================== */
+      function showToast(message, isError = false) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const item = document.createElement('div');
+        item.className = `pointer-events-auto rounded-xl px-3.5 py-2.5 text-xs font-semibold border shadow-xl transition-all duration-200 ${
+          isError
+            ? 'bg-rose-950/95 border-rose-500/70 text-rose-100'
+            : 'bg-[#1b1510]/95 border-[#c8a45d]/70 text-[#f4dfaa]'
+        }`;
+        item.textContent = message;
+        stack.appendChild(item);
+        setTimeout(() => {
+          item.style.opacity = '0';
+          setTimeout(() => item.remove(), 220);
+        }, 3200);
       }
 
-      function syncDailyQuotaIfNeeded() {
-        const today = getCurrentCalendarDayKey();
-        if (economyState.dayKey !== today) {
-          economyState.dayKey = today;
-          economyState.freeUsedToday = 0;
-          persistEconomy();
+      function showCenterError(message) {
+        showToast(message, true);
+        let overlay = document.getElementById('arena-center-error-banner');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'arena-center-error-banner';
+          overlay.className = 'fixed inset-x-4 top-1/2 -translate-y-1/2 z-[75] max-w-md mx-auto pointer-events-none flex justify-center';
+          document.body.appendChild(overlay);
         }
+        overlay.innerHTML = `
+          <div class="rounded-2xl bg-rose-950/95 border-2 border-rose-400 px-5 py-3.5 text-center shadow-[0_18px_45px_rgba(0,0,0,0.92)]">
+            <div class="font-display text-[10px] uppercase tracking-[0.2em] text-rose-300 font-bold">Action Impossible</div>
+            <div class="font-body text-sm sm:text-base font-bold text-white mt-0.5">${message}</div>
+          </div>
+        `;
+        clearTimeout(window.__centerErrorTimer);
+        window.__centerErrorTimer = setTimeout(() => {
+          if (overlay) overlay.innerHTML = '';
+        }, 2400);
       }
 
-      function persistEconomy() {
-        try {
-          localStorage.setItem(LS_ECONOMY_KEY, JSON.stringify(economyState));
-        } catch (e) {}
-        updateEconomyUI();
+      function openDialogModal(htmlContent) {
+        const modal = document.getElementById('info-dialog-modal');
+        const body = document.getElementById('info-dialog-body');
+        if (!modal || !body) return;
+        body.innerHTML = htmlContent;
+        modal.classList.remove('hidden');
       }
 
-      function updateEconomyUI() {
-        syncDailyQuotaIfNeeded();
-        const freeRemaining = Math.max(0, DAILY_FREE_BOOSTERS - economyState.freeUsedToday);
-        const canOpenFree = freeRemaining > 0;
-        const canOpenPaid = economyState.shards >= BOOSTER_COST_SHARDS;
-        const canOpenAny = canOpenFree || canOpenPaid;
-
-        const hudShards = document.getElementById('hud-shards-count');
-        const hudFree = document.getElementById('hud-free-packs');
-        const bShards = document.getElementById('booster-shards-display');
-        const bFree = document.getElementById('booster-free-display');
-        const packBtn = document.getElementById('booster-pack-btn');
-        const packCta = document.getElementById('booster-pack-cta');
-
-        if (hudShards) hudShards.textContent = String(economyState.shards);
-        if (hudFree) {
-          hudFree.textContent = `${freeRemaining}/${DAILY_FREE_BOOSTERS}`;
-          hudFree.className = freeRemaining > 0
-            ? 'font-display font-extrabold text-emerald-300'
-            : 'font-display font-extrabold text-amber-300';
-        }
-        if (bShards) bShards.textContent = `${economyState.shards} Éclats`;
-        if (bFree) {
-          bFree.textContent = `${freeRemaining} / ${DAILY_FREE_BOOSTERS} gratuits`;
-          bFree.className = freeRemaining > 0
-            ? 'font-display text-lg font-black text-emerald-300'
-            : 'font-display text-lg font-black text-amber-300';
-        }
-        if (packBtn) {
-          packBtn.style.opacity = canOpenAny ? '1' : '0.55';
-        }
-        if (packCta) {
-          if (canOpenFree) {
-            packCta.textContent = `Booster Gratuit (${freeRemaining} restant${freeRemaining > 1 ? 's' : ''})`;
-          } else if (canOpenPaid) {
-            packCta.textContent = `Briser le Sceau (${BOOSTER_COST_SHARDS} Éclats)`;
-          } else {
-            packCta.textContent = `${BOOSTER_COST_SHARDS} Éclats Requis`;
-          }
-        }
-        renderFiveFamilyBoostersGrid();
+      function closeDialogModal() {
+        const modal = document.getElementById('info-dialog-modal');
+        if (modal) modal.classList.add('hidden');
       }
 
-      const BOOSTER_POUCH_THEMES = {
-        Voleur:    { grad: 'from-purple-950 via-[#191124] to-black',   rib: 'from-purple-400/25 via-transparent to-purple-500/20' },
-        Ordre:     { grad: 'from-amber-950 via-[#221a0d] to-black',    rib: 'from-amber-300/25 via-transparent to-amber-500/20' },
-        Mage:      { grad: 'from-blue-950 via-[#10182b] to-black',     rib: 'from-sky-400/25 via-transparent to-blue-500/20' },
-        Sylvestre: { grad: 'from-emerald-950 via-[#102117] to-black', rib: 'from-emerald-400/25 via-transparent to-emerald-500/20' },
-        Worgen:    { grad: 'from-rose-950 via-[#241114] to-black',     rib: 'from-rose-400/25 via-transparent to-red-600/20' }
-      };
+      function showRulesDialog() {
+        openDialogModal(`
+          <div class="space-y-4">
+            <div class="border-b border-[#4a3a1e] pb-3">
+              <div class="font-display text-[10px] uppercase tracking-[0.2em] text-[#c8a45d]">Codex d'Arcana Noctis</div>
+              <h3 class="font-display text-xl font-bold text-[#f4dfaa]">Règles des Cinq Sceaux</h3>
+            </div>
+            <div class="space-y-2.5 text-xs sm:text-sm text-[#dfd3be] font-body leading-relaxed">
+              <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
+                <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">1. Victoire (4 K.O.)</strong>
+                Éliminez <strong>4 personnages adverses</strong> pour remporter le duel et gagner <strong>+50 Éclats d'Astrée</strong>.
+              </div>
+              <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
+                <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">2. Rituel de Début de Tour</strong>
+                Choisissez d'abord une bourse pour augmenter sa capacité maximale (<strong>+1 Max</strong>), puis répartissez <strong>3 manas</strong> dans vos bourses.
+              </div>
+              <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
+                <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">3. Invocation, Déplacement &amp; Jets de Dé</strong>
+                Un combattant invoqué ne peut pas attaquer durant son premier tour. Déplacer une unité coûte <strong>1 mana libre</strong>. Lors d'une attaque : <strong>1 = Échec (0)</strong>, <strong>2-5 = ATT normale</strong>, <strong>6 = Critique (ATT × 2)</strong>.
+              </div>
+            </div>
+          </div>
+        `);
+      }
 
-      function renderFiveFamilyBoostersGrid() {
-        const grid = document.getElementById('five-family-boosters-grid');
-        if (!grid) return;
-        syncDailyQuotaIfNeeded();
-        const freeRemaining = Math.max(0, DAILY_FREE_BOOSTERS - economyState.freeUsedToday);
-        const canOpenAny = freeRemaining > 0 || economyState.shards >= BOOSTER_COST_SHARDS;
-        const badgeTxt = freeRemaining > 0 ? 'Gratuit' : `${BOOSTER_COST_SHARDS} Éclats`;
-
-        grid.innerHTML = FIVE_MANA_TYPES.map(fam => {
+      function renderCostGemsHTML(costObj) {
+        if (!costObj) return '';
+        const entries = Object.entries(costObj).filter(([, v]) => v > 0);
+        if (!entries.length) return '<span class="px-1.5 py-0.5 rounded bg-black/75 border border-zinc-600 text-[10px] font-bold">0</span>';
+        return entries.map(([fam, val]) => {
           const meta = FAMILIES[fam] || FAMILIES.Commune;
-          const theme = BOOSTER_POUCH_THEMES[fam] || BOOSTER_POUCH_THEMES.Voleur;
           return `
-            <button
-              type="button"
-              data-open-family-booster="${fam}"
-              ${canOpenAny ? '' : 'disabled'}
-              class="tcg-booster-pouch bg-gradient-to-b ${theme.grad} flex flex-col justify-between items-center text-center min-h-[158px] ${canOpenAny ? '' : 'opacity-50 cursor-not-allowed'}">
-              <div class="absolute inset-0 bg-gradient-to-r ${theme.rib} pointer-events-none"></div>
-              <div class="booster-crimp-top w-full pt-2.5 pb-1 px-2.5 flex items-center justify-between text-[8.5px] font-display uppercase tracking-wider text-[#e5c882] z-10">
-                <span>BOOSTER</span>
-                <span>5 CARTES</span>
-              </div>
-              <div class="my-1 px-2 flex flex-col items-center gap-1 z-10">
-                <span class="w-9 h-9 rounded-full border ${meta.gemBg} flex items-center justify-center shadow">
-                  ${getFamilyGlyphSVG(fam, 'w-4 h-4')}
-                </span>
-                <div class="font-display text-xs font-extrabold text-[#f4dfaa] tracking-wide">${fam}</div>
-                <div class="font-serif italic text-[10px] text-[#cbbba2]">${fam} + Communes</div>
-              </div>
-              <div class="booster-crimp-bottom w-full pt-1 pb-2.5 px-2 z-10">
-                <span class="block w-full py-1 px-2 btn-brass font-display font-bold text-[9.5px] uppercase tracking-wider">
-                  ${badgeTxt}
-                </span>
-              </div>
-            </button>
+            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border ${meta.gemBg} text-[10px] font-display font-extrabold">
+              ${getFamilyGlyphSVG(fam, 'w-3 h-3')}
+              <span>${val}</span>
+            </span>
           `;
         }).join('');
+      }
 
-        grid.querySelectorAll('[data-open-family-booster]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const fam = btn.getAttribute('data-open-family-booster');
-            handleOpenBooster(fam);
+      function renderCardElementHTML(card, options = {}) {
+        if (!card) return '';
+        const rMeta = RARITY_META[card.rarity] || RARITY_META.Commune;
+        const fMeta = FAMILIES[card.family] || FAMILIES.Commune;
+        const isFullArt = card.rarity === 'Légendaire';
+        const ownedBadge = typeof options.owned === 'number'
+          ? `<span class="px-1.5 py-0.5 rounded bg-black/85 border border-[#c8a45d]/50 text-[#e5c882] font-mono text-[10px] font-bold">×${options.owned}</span>`
+          : '';
+
+        if (isFullArt) {
+          return `
+            <div
+              data-card-id="${card.id}"
+              style="--shine-color: ${rMeta.shineColor};"
+              class="tcg-card border-2 ${rMeta.frame} ${rMeta.shellClass} p-2.5 flex flex-col justify-between overflow-hidden relative">
+              <div class="absolute inset-0 z-0 pointer-events-none">
+                <div class="protected-art w-full h-full">${buildArtworkMarkup(card.art, card.family, true)}</div>
+                <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/88"></div>
+              </div>
+              <div class="fullart-foil"></div>
+              <div class="card-shine-layer"></div>
+
+              <div class="flex items-center justify-between gap-1 z-10">
+                <span class="px-1.5 py-0.5 rounded border text-[9px] font-display uppercase tracking-wider shadow ${rMeta.badgeClass}">
+                  ${rMeta.gem} Full Art
+                </span>
+                <div class="flex items-center gap-1">
+                  ${ownedBadge}
+                  ${renderCostGemsHTML(card.cost)}
+                </div>
+              </div>
+
+              <div class="mt-auto space-y-1.5 z-10">
+                <div class="space-y-0.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+                  <div class="font-display font-black text-xs text-[#fef08a] leading-tight truncate">${card.name}</div>
+                  <div class="flex items-center justify-between text-[10px] text-[#f3e8d2] font-semibold">
+                    <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
+                    <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
+                  </div>
+                </div>
+
+                <div class="rounded bg-black/75 backdrop-blur-[2px] border border-amber-300/45 text-[#f8f3e8] p-1.5 text-[10px] font-body leading-snug line-clamp-3 shadow-inner">
+                  ${card.restrictionText ? `<div class="font-bold text-amber-300 text-[9px]">${card.restrictionText}</div>` : ''}
+                  <div>${card.abilityText}</div>
+                </div>
+
+                ${card.category === 'Personnage' ? `
+                  <div class="flex items-center justify-between pt-1.5 border-t border-amber-300/40 text-xs font-display font-extrabold drop-shadow">
+                    <span class="text-rose-300 inline-flex items-center gap-1">${GLYPHS.Sword} ${card.att}</span>
+                    <span class="text-[10px] text-[#fef08a]">${card.dice || 'D6'}</span>
+                    <span class="text-emerald-300 inline-flex items-center gap-1">${GLYPHS.Shield} ${card.def}</span>
+                  </div>
+                ` : `
+                  <div class="pt-1.5 border-t border-amber-300/40 text-center text-[10px] font-display uppercase tracking-wider text-[#fef08a]">
+                    Carte ${card.category}
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div
+            data-card-id="${card.id}"
+            style="--shine-color: ${rMeta.shineColor};"
+            class="tcg-card border-2 ${rMeta.frame} ${rMeta.shellClass} p-2.5 flex flex-col justify-between overflow-hidden relative">
+            ${card.rarity === 'Épique' ? '<div class="foil-glint"></div>' : ''}
+            <div class="card-shine-layer"></div>
+
+            <div class="flex items-center justify-between gap-1 z-10">
+              <span class="px-1.5 py-0.5 rounded border text-[9px] font-display uppercase tracking-wider ${rMeta.badgeClass}">
+                ${rMeta.gem} ${card.rarity}
+              </span>
+              <div class="flex items-center gap-1">
+                ${ownedBadge}
+                ${renderCostGemsHTML(card.cost)}
+              </div>
+            </div>
+
+            <div class="my-1.5 rounded overflow-hidden border border-[#6b5327]/80 bg-black h-24 relative z-10">
+              <div class="protected-art w-full h-full">${buildArtworkMarkup(card.art, card.family, false)}</div>
+            </div>
+
+            <div class="space-y-1 z-10">
+              <div class="font-display font-bold text-xs text-[#f4dfaa] leading-tight truncate">${card.name}</div>
+              <div class="flex items-center justify-between text-[10px] text-[#cbbba2]">
+                <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
+                <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
+              </div>
+            </div>
+
+            <div class="card-textbox-vellum rounded p-1.5 mt-1 text-[10px] font-body leading-snug line-clamp-3 z-10">
+              ${card.restrictionText ? `<div class="font-bold text-[#7c2d12] text-[9px]">${card.restrictionText}</div>` : ''}
+              <div>${card.abilityText}</div>
+            </div>
+
+            ${card.category === 'Personnage' ? `
+              <div class="flex items-center justify-between pt-1.5 mt-1 border-t border-[#6b5327]/50 text-xs font-display font-extrabold z-10">
+                <span class="text-rose-300 inline-flex items-center gap-1">${GLYPHS.Sword} ${card.att}</span>
+                <span class="text-[10px] text-[#e5c882]">${card.dice || 'D6'}</span>
+                <span class="text-emerald-300 inline-flex items-center gap-1">${GLYPHS.Shield} ${card.def}</span>
+              </div>
+            ` : `
+              <div class="pt-1.5 mt-1 border-t border-[#6b5327]/50 text-center text-[10px] font-display uppercase tracking-wider text-[#e5c882] z-10">
+                Carte ${card.category}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function openCardModal(cardId) {
+        const card = CARD_BY_ID[cardId];
+        const modal = document.getElementById('card-inspect-modal');
+        const preview = document.getElementById('card-modal-preview');
+        const info = document.getElementById('card-modal-info');
+        if (!card || !modal || !preview || !info) return;
+
+        const owned = collectionCounts[card.id] || 0;
+        preview.innerHTML = `<div class="w-56 sm:w-64">${renderCardElementHTML(card, { owned })}</div>`;
+        info.innerHTML = `
+          <div class="space-y-1">
+            <span class="font-display text-[10px] uppercase tracking-[0.2em] text-[#c8a45d]">${card.family} • ${card.rarity}</span>
+            <h3 class="font-display text-2xl font-bold text-[#f4dfaa]">${card.name}</h3>
+            <p class="text-xs text-[#a89882]">Catégorie : ${card.category} • Alignement : ${card.alignment || 'Aucun'} • Possédés : ×${owned}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#14100d] border border-[#5e4921] font-body text-sm text-[#dfd3be] leading-relaxed">
+            ${card.restrictionText ? `<div class="text-amber-300 font-bold text-xs mb-1">${card.restrictionText}</div>` : ''}
+            <div>${card.abilityText}</div>
+          </div>
+          ${card.category === 'Personnage' ? `
+            <div class="grid grid-cols-3 gap-2 text-center font-display text-xs">
+              <div class="p-2 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-200 font-bold">ATT : ${card.att}</div>
+              <div class="p-2 rounded-lg bg-amber-950/50 border border-amber-500/40 text-amber-200 font-bold">Dé : ${card.dice || 'D6'}</div>
+              <div class="p-2 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-emerald-200 font-bold">DEF : ${card.def}</div>
+            </div>
+          ` : ''}
+        `;
+        modal.classList.remove('hidden');
+      }
+
+      function closeCardModal() {
+        const modal = document.getElementById('card-inspect-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function attachCardTiltAndInspectListeners(container) {
+        if (!container) return;
+        container.querySelectorAll('.tcg-card[data-card-id]').forEach((cardEl) => {
+          const cid = cardEl.getAttribute('data-card-id');
+          cardEl.addEventListener('pointermove', (ev) => {
+            const rect = cardEl.getBoundingClientRect();
+            const px = ((ev.clientX - rect.left) / rect.width) * 100;
+            const py = ((ev.clientY - rect.top) / rect.height) * 100;
+            cardEl.style.setProperty('--shine-x', `${px}%`);
+            cardEl.style.setProperty('--shine-y', `${py}%`);
           });
+          cardEl.addEventListener('click', () => {
+            if (cid) openCardModal(cid);
+          });
+        });
+      }
+
+      function sortCardsByRarity(cardsList) {
+        const rankOrder = { Commune: 1, Rare: 2, Épique: 3, Légendaire: 4 };
+        return cardsList.slice().sort((a, b) => (rankOrder[a.rarity] || 0) - (rankOrder[b.rarity] || 0));
+      }
+
+      function playChimeSound(isLegendary = false) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isLegendary ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(isLegendary ? 587.33 : 440, ctx.currentTime);
+          if (isLegendary) {
+            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.35);
+          }
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.48);
+        } catch (e) {}
+      }
+
+      function setActiveTab(tabName) {
+        const allTabs = ['collection', 'grimoire', 'deck', 'arena'];
+        allTabs.forEach((name) => {
+          const sec = document.getElementById(`section-${name}`);
+          if (sec) sec.classList.toggle('hidden', name !== tabName);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('client-tab-active', isMatch);
+        });
+        if (tabName === 'grimoire') renderCollectionSection();
+        if (tabName === 'deck') renderDeckBuilderSection();
+        if (tabName === 'arena' && duelState) renderArenaSection();
+      }
+
+      function showCombatMenu() {
+        const menu = document.getElementById('arena-combat-menu');
+        const stage = document.getElementById('arena-battle-stage');
+        if (menu) menu.classList.remove('hidden');
+        if (stage) stage.classList.add('hidden');
+      }
+
+      function enterCombatStage(mode = 'ai', openLobby = false) {
+        const menu = document.getElementById('arena-combat-menu');
+        const stage = document.getElementById('arena-battle-stage');
+        const lobby = document.getElementById('online-lobby-box');
+        const statusEl = document.getElementById('arena-mode-status');
+        const btnAi = document.getElementById('btn-mode-ai');
+        const btnOnline = document.getElementById('btn-mode-online');
+
+        if (menu) menu.classList.add('hidden');
+        if (stage) stage.classList.remove('hidden');
+
+        if (mode === 'online') {
+          if (lobby) lobby.classList.toggle('hidden', !openLobby && Boolean(activeRoomCode));
+          if (statusEl) statusEl.textContent = activeRoomCode ? `Salon En Ligne : ${activeRoomCode}` : 'Mode Multijoueur En Ligne';
+          if (btnOnline) btnOnline.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-emerald-500 text-black transition cursor-pointer';
+          if (btnAi) btnAi.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
+          if (!duelState || duelState.mode !== 'online') {
+            const pseudo = document.getElementById('online-pseudo-input')?.value.trim() || activeAccountPseudo || 'Duelliste';
+            initDuelState('online', pseudo, 'Adversaire');
+          }
+        } else {
+          if (lobby) lobby.classList.add('hidden');
+          if (statusEl) statusEl.textContent = 'Duel Solo contre le Bot';
+          if (btnAi) btnAi.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer';
+          if (btnOnline) btnOnline.className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
+          if (!duelState || duelState.mode !== 'ai') {
+            initDuelState('ai', activeAccountPseudo || 'Vous', 'Automate');
+          }
+        }
+        renderArenaSection();
+      }
+
+      function generateAccountCode(pseudo = 'JOUEUR') {
+        const cleanPrefix = String(pseudo || 'NOCTIS')
+          .toUpperCase()
+          .replace(/[^A-Z0-9]/g, '')
+          .slice(0, 6) || 'NOCTIS';
+        const num = Math.floor(1000 + Math.random() * 9000);
+        return `${cleanPrefix}-${num}`;
+      }
+
+      function encodeAccountBundle(code) {
+        const acc = accountsRegistry[code];
+        if (!acc) return '';
+        const payload = {
+          code: acc.code,
+          pseudo: acc.pseudo,
+          collectionCounts: acc.collectionCounts,
+          playerDeckIds: acc.playerDeckIds,
+          economyState: acc.economyState
+        };
+        try {
+          return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeAccountBundle(rawString) {
+        if (!rawString || typeof rawString !== 'string') return null;
+        const trimmed = rawString.trim();
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(trimmed)));
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && parsed.pseudo && parsed.collectionCounts && Array.isArray(parsed.playerDeckIds)) {
+            return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function syncCurrentStateIntoAccount() {
+        if (!activeAccountCode) return;
+        syncDailyQuotaIfNeeded();
+        accountsRegistry[activeAccountCode] = {
+          code: activeAccountCode,
+          pseudo: activeAccountPseudo || 'Invocateur',
+          collectionCounts: Object.assign({}, collectionCounts),
+          playerDeckIds: playerDeckIds.slice(),
+          economyState: Object.assign({}, economyState),
+          updatedAt: Date.now()
+        };
+        try {
+          localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
+          localStorage.setItem(LS_ACTIVE_ACCOUNT_KEY, activeAccountCode);
+        } catch (e) {}
+        updateAccountBadgeUI();
+      }
+
+      function updateAccountBadgeUI() {
+        const labelEl = document.getElementById('nav-account-label');
+        if (labelEl) {
+          labelEl.textContent = `${activeAccountPseudo || 'Compte'}`;
+        }
+        const pseudoInput = document.getElementById('online-pseudo-input');
+        if (pseudoInput && document.activeElement !== pseudoInput && activeAccountPseudo) {
+          pseudoInput.value = activeAccountPseudo;
+        }
+      }
+
+      function switchToAccount(code, showMsg = true) {
+        const acc = accountsRegistry[code];
+        if (!acc) return false;
+
+        // S'assure que chaque compte possède sa propre collection indépendante
+        const accountCollection = (acc.collectionCounts && typeof acc.collectionCounts === 'object')
+          ? Object.assign({}, acc.collectionCounts)
+          : buildStarterCollection();
+        acc.collectionCounts = Object.assign({}, accountCollection);
+
+        activeAccountCode = acc.code;
+        activeAccountPseudo = acc.pseudo || 'Invocateur';
+        collectionCounts = Object.assign({}, accountCollection);
+        playerDeckIds = Array.isArray(acc.playerDeckIds) && acc.playerDeckIds.length === 20
+          ? acc.playerDeckIds.slice()
+          : buildValid20Deck();
+        economyState = Object.assign({
+          shards: 200,
+          dayKey: getCurrentCalendarDayKey(),
+          freeUsedToday: 0
+        }, acc.economyState || {});
+
+        syncDailyQuotaIfNeeded();
+        persistCollection();
+        persistDeck();
+        persistEconomy();
+
+        try {
+          localStorage.setItem(LS_ACTIVE_ACCOUNT_KEY, activeAccountCode);
+        } catch (e) {}
+
+        updateAccountBadgeUI();
+        renderCollectionSection();
+        renderDeckBuilderSection();
+        if (showMsg) {
+          showToast(`Compte actif : ${activeAccountPseudo} (${activeAccountCode})`);
+        }
+        return true;
+      }
+
+      function createNewPlayerAccount(customPseudo) {
+        const cleanPseudo = String(customPseudo || '').trim().slice(0, 16) || 'Duelliste';
+        let newCode = generateAccountCode(cleanPseudo);
+        while (accountsRegistry[newCode]) {
+          newCode = generateAccountCode(cleanPseudo);
+        }
+
+        const freshEconomy = {
+          shards: 200,
+          dayKey: getCurrentCalendarDayKey(),
+          freeUsedToday: 0
+        };
+        const freshCol = buildStarterCollection();
+        collectionCounts = Object.assign({}, freshCol);
+        const freshDeck = buildValid20Deck();
+
+        accountsRegistry[newCode] = {
+          code: newCode,
+          pseudo: cleanPseudo,
+          collectionCounts: Object.assign({}, freshCol),
+          playerDeckIds: freshDeck.slice(),
+          economyState: Object.assign({}, freshEconomy),
+          updatedAt: Date.now()
+        };
+
+        try {
+          localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
+        } catch (e) {}
+
+        switchToAccount(newCode, false);
+        showToast(`Nouveau compte créé : ${cleanPseudo} (Code : ${newCode})`);
+        return newCode;
+      }
+
+      function openAccountModal() {
+        syncCurrentStateIntoAccount();
+        const savedList = Object.values(accountsRegistry).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        const exportKey = encodeAccountBundle(activeAccountCode);
+
+        openDialogModal(`
+          <div class="space-y-4">
+            <div class="border-b border-[#4a3a1e] pb-3">
+              <div class="font-display text-[10px] uppercase tracking-[0.2em] text-[#c8a45d]">Profil &amp; Progression</div>
+              <h3 class="font-display text-xl font-bold text-[#f4dfaa]">Gestion de Votre Compte</h3>
+              <p class="font-body text-sm text-[#bfb29e] mt-0.5">
+                Chaque compte garde sa collection, son deck de 20 cartes, ses Éclats et ses boosters gratuits.
+              </p>
+            </div>
+
+            <div class="bg-[#14100d] border border-[#6b5327] rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs uppercase tracking-wider text-[#e5c882] font-bold">Compte Actif</span>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-black/70 border border-[#c8a45d]/50 text-amber-300 font-bold">${activeAccountCode}</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="acc-edit-pseudo-input" type="text" maxlength="16" value="${activeAccountPseudo.replace(/"/g, '&quot;')}" class="flex-1 bg-zinc-950 border border-[#5e4921] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#e5c882]" placeholder="Votre pseudo..." />
+                <button type="button" id="btn-acc-save-pseudo" class="btn-brass px-3.5 py-2 rounded-lg font-display font-bold text-[11px] uppercase">
+                  Renommer
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2.5">
+              <div class="font-display text-xs uppercase tracking-wider text-[#e5c882] font-bold">Créer un Nouveau Compte</div>
+              <div class="flex gap-2">
+                <input id="acc-new-pseudo-input" type="text" maxlength="16" placeholder="Pseudo du nouveau compte..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
+                <button type="button" id="btn-acc-create-new" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-display font-extrabold text-[11px] uppercase cursor-pointer">
+                  Créer
+                </button>
+              </div>
+            </div>
+
+            ${savedList.length > 1 ? `
+              <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2">
+                <div class="font-display text-xs uppercase tracking-wider text-[#c8a45d] font-bold">Comptes sur cet Appareil (${savedList.length})</div>
+                <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                  ${savedList.map(acc => {
+                    const accCol = acc.collectionCounts || {};
+                    const discoveredCount = CARDS_CATALOG.filter(c => (accCol[c.id] || 0) > 0).length;
+                    return `
+                    <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border ${acc.code === activeAccountCode ? 'border-amber-400' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs">
+                      <div class="min-w-0">
+                        <div class="font-display font-bold text-white truncate">${acc.pseudo}</div>
+                        <div class="font-mono text-[10px] text-zinc-400">${acc.code} • ${discoveredCount}/${CARDS_CATALOG.length} cartes • ${acc.economyState?.shards ?? 200} Éclats</div>
+                      </div>
+                      ${acc.code === activeAccountCode
+                        ? '<span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-display text-[10px] font-bold uppercase">Actif</span>'
+                        : `<button type="button" data-switch-acc="${acc.code}" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-200 font-display text-[10px] font-bold uppercase cursor-pointer">Charger</button>`
+                      }
+                    </div>
+                  `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="bg-[#14100d] border border-[#4a3a1e] rounded-xl p-3.5 space-y-2">
+              <div class="font-display text-xs uppercase tracking-wider text-[#c8a45d] font-bold">Transférer / Importer un Compte</div>
+              <p class="text-[11px] text-zinc-400">Copiez votre clé de sauvegarde pour la coller sur un autre navigateur, ou collez ici une clé reçue pour charger ce compte.</p>
+              <div class="flex gap-2">
+                <input id="acc-bundle-input" type="text" value="${exportKey}" class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-2 text-[11px] font-mono text-amber-200 focus:outline-none focus:border-amber-400" />
+                <button type="button" id="btn-acc-copy-bundle" class="btn-iron px-3 py-2 rounded-lg font-display font-bold text-[10px] uppercase">Copier</button>
+                <button type="button" id="btn-acc-import-bundle" class="btn-brass px-3 py-2 rounded-lg font-display font-bold text-[10px] uppercase">Charger Clé</button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        document.getElementById('btn-acc-save-pseudo').addEventListener('click', () => {
+          const val = document.getElementById('acc-edit-pseudo-input').value.trim();
+          if (!val) return showToast('Entrez un pseudo valide.', true);
+          activeAccountPseudo = val.slice(0, 16);
+          syncCurrentStateIntoAccount();
+          showToast(`Pseudo mis à jour : ${activeAccountPseudo}`);
+          openAccountModal();
+        });
+
+        document.getElementById('btn-acc-create-new').addEventListener('click', () => {
+          const val = document.getElementById('acc-new-pseudo-input').value.trim();
+          createNewPlayerAccount(val || 'Nouveau Joueur');
+          openAccountModal();
+        });
+
+        document.querySelectorAll('[data-switch-acc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-switch-acc');
+            if (switchToAccount(code, true)) {
+              openAccountModal();
+            }
+          });
+        });
+
+        document.getElementById('btn-acc-copy-bundle').addEventListener('click', () => {
+          const input = document.getElementById('acc-bundle-input');
+          if (!input) return;
+          input.select();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(input.value);
+            } else {
+              document.execCommand('copy');
+            }
+          } catch (e) {}
+          showToast('Clé de compte copiée dans le presse-papiers.');
+        });
+
+        document.getElementById('btn-acc-import-bundle').addEventListener('click', () => {
+          const raw = document.getElementById('acc-bundle-input').value;
+          const decoded = decodeAccountBundle(raw);
+          if (!decoded) {
+            return showToast('Clé de compte invalide.', true);
+          }
+          const targetCode = decoded.code || generateAccountCode(decoded.pseudo);
+          accountsRegistry[targetCode] = {
+            code: targetCode,
+            pseudo: String(decoded.pseudo).slice(0, 16),
+            collectionCounts: Object.assign({}, decoded.collectionCounts),
+            playerDeckIds: decoded.playerDeckIds.slice(0, 20),
+            economyState: Object.assign({
+              shards: 200,
+              dayKey: getCurrentCalendarDayKey(),
+              freeUsedToday: 0
+            }, decoded.economyState || {}),
+            updatedAt: Date.now()
+          };
+          try {
+            localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
+          } catch (e) {}
+          switchToAccount(targetCode, true);
+          openAccountModal();
         });
       }
 
       /* ======================================================================
          5. CHARGEMENT, SAUVEGARDE, NOTIFICATIONS & RENDU DES CARTES
          ====================================================================== */
+      function persistEconomy() {
+        try {
+          localStorage.setItem(LS_ECONOMY_KEY, JSON.stringify(economyState));
+        } catch (e) {}
+        syncCurrentStateIntoAccount();
+        updateEconomyUI();
+      }
+
+      function getCurrentCalendarDayKey() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function syncDailyQuotaIfNeeded() {
+        const todayKey = getCurrentCalendarDayKey();
+        if (!economyState || typeof economyState !== 'object') {
+          economyState = {
+            shards: 200,
+            dayKey: todayKey,
+            freeUsedToday: 0
+          };
+          return;
+        }
+        if (economyState.dayKey !== todayKey) {
+          economyState.dayKey = todayKey;
+          economyState.freeUsedToday = 0;
+        }
+        if (typeof economyState.shards !== 'number' || Number.isNaN(economyState.shards)) {
+          economyState.shards = 200;
+        }
+        if (typeof economyState.freeUsedToday !== 'number' || Number.isNaN(economyState.freeUsedToday)) {
+          economyState.freeUsedToday = 0;
+        }
+      }
+
       function buildStarterCollection() {
-        const counts = {};
-        CARDS_CATALOG.forEach(card => {
-          counts[card.id] = card.rarity === 'Légendaire' ? 1 : (card.rarity === 'Épique' ? 2 : 3);
+        const starter = {};
+        CARDS_CATALOG.forEach((card) => {
+          if (card.rarity === 'Commune') {
+            starter[card.id] = 2;
+          } else if (card.rarity === 'Rare') {
+            starter[card.id] = 1;
+          } else {
+            starter[card.id] = 0;
+          }
         });
-        return counts;
+        starter.vol_vespera = 1;
+        starter.ord_seraphin = 1;
+        return starter;
+      }
+
+      function updateEconomyUI() {
+        syncDailyQuotaIfNeeded();
+        const freeRemaining = Math.max(0, DAILY_FREE_BOOSTERS - economyState.freeUsedToday);
+        const hudShards = document.getElementById('hud-shards-count');
+        const hudFree = document.getElementById('hud-free-packs');
+        const boosterFree = document.getElementById('booster-free-display');
+        const boosterShards = document.getElementById('booster-shards-display');
+        const packCta = document.getElementById('booster-pack-cta');
+
+        if (hudShards) hudShards.textContent = String(economyState.shards);
+        if (hudFree) hudFree.textContent = `${freeRemaining}/${DAILY_FREE_BOOSTERS}`;
+        if (boosterFree) boosterFree.textContent = `${freeRemaining} / ${DAILY_FREE_BOOSTERS} gratuits`;
+        if (boosterShards) boosterShards.textContent = `${economyState.shards} Éclats`;
+        if (packCta) {
+          packCta.textContent = freeRemaining > 0
+            ? 'Booster Gratuit'
+            : `${BOOSTER_COST_SHARDS} Éclats`;
+        }
+
+        const fiveGrid = document.getElementById('five-family-boosters-grid');
+        if (fiveGrid) {
+          fiveGrid.innerHTML = FIVE_MANA_TYPES.map((fam) => {
+            const meta = FAMILIES[fam] || FAMILIES.Commune;
+            const costLabel = freeRemaining > 0 ? 'Gratuit' : `${BOOSTER_COST_SHARDS} Éclats`;
+            return `
+              <button
+                type="button"
+                data-family-booster="${fam}"
+                class="bg-[#15110e] hover:bg-[#211a14] border border-[#6b5327] hover:border-[#e5c882] rounded-xl p-2.5 text-left transition flex items-center justify-between gap-2 cursor-pointer">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="p-1.5 rounded-lg border ${meta.badge} shrink-0">${getFamilyGlyphSVG(fam, 'w-4 h-4')}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-xs text-[#f4dfaa] truncate">Sceau ${fam}</div>
+                    <div class="text-[10px] text-[#a89882] truncate">${fam} + Communes</div>
+                  </div>
+                </div>
+                <span class="font-display font-bold text-[10px] px-2 py-0.5 rounded bg-black/60 border border-[#c8a45d]/40 text-[#e5c882] shrink-0">
+                  ${costLabel}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          fiveGrid.querySelectorAll('[data-family-booster]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const fam = btn.getAttribute('data-family-booster');
+              handleOpenBooster(fam);
+            });
+          });
+        }
       }
 
       function buildValid20Deck() {
@@ -1510,12 +2206,14 @@
         try {
           localStorage.setItem(LS_COLLECTION_KEY, JSON.stringify(collectionCounts));
         } catch (e) {}
+        syncCurrentStateIntoAccount();
       }
 
       function persistDeck() {
         try {
           localStorage.setItem(LS_DECK_KEY, JSON.stringify(playerDeckIds));
         } catch (e) {}
+        syncCurrentStateIntoAccount();
         updateDeckCounterBadge();
       }
 
@@ -1528,904 +2226,499 @@
       }
 
       function loadSavedData() {
+        let hasExistingAccount = false;
         try {
-          const rawCol = localStorage.getItem(LS_COLLECTION_KEY);
-          if (rawCol) {
-            const parsedCol = JSON.parse(rawCol);
-            if (parsedCol && typeof parsedCol === 'object') {
-              collectionCounts = parsedCol;
+          const rawRegistry = localStorage.getItem(LS_ACCOUNTS_REGISTRY_KEY);
+          if (rawRegistry) {
+            const parsedReg = JSON.parse(rawRegistry);
+            if (parsedReg && typeof parsedReg === 'object') {
+              accountsRegistry = parsedReg;
             }
+          }
+          const savedActiveCode = localStorage.getItem(LS_ACTIVE_ACCOUNT_KEY);
+          if (savedActiveCode && accountsRegistry[savedActiveCode]) {
+            switchToAccount(savedActiveCode, false);
+            hasExistingAccount = true;
           }
         } catch (e) {}
 
-        if (!collectionCounts || Object.keys(collectionCounts).length === 0) {
-          collectionCounts = buildStarterCollection();
-          persistCollection();
-        }
-
-        try {
-          const rawDeck = localStorage.getItem(LS_DECK_KEY);
-          if (rawDeck) {
-            const parsedDeck = JSON.parse(rawDeck);
-            if (Array.isArray(parsedDeck) && parsedDeck.length === 20 && parsedDeck.every(id => CARD_BY_ID[id])) {
-              playerDeckIds = parsedDeck;
+        if (!hasExistingAccount) {
+          try {
+            const rawCol = localStorage.getItem(LS_COLLECTION_KEY);
+            const rawDeck = localStorage.getItem(LS_DECK_KEY);
+            const rawEco = localStorage.getItem(LS_ECONOMY_KEY);
+            if (rawCol) {
+              collectionCounts = Object.assign(buildStarterCollection(), JSON.parse(rawCol));
+            } else {
+              collectionCounts = buildStarterCollection();
             }
-          }
-        } catch (e) {}
-
-        if (!Array.isArray(playerDeckIds) || playerDeckIds.length !== 20) {
-          playerDeckIds = buildValid20Deck();
-          persistDeck();
-        }
-
-        try {
-          const rawEco = localStorage.getItem(LS_ECONOMY_KEY);
-          if (rawEco) {
-            const parsedEco = JSON.parse(rawEco);
-            if (parsedEco && typeof parsedEco === 'object') {
+            if (rawDeck) {
+              const parsedDeck = JSON.parse(rawDeck);
+              playerDeckIds = Array.isArray(parsedDeck) && parsedDeck.length === 20
+                ? parsedDeck
+                : buildValid20Deck();
+            } else {
+              playerDeckIds = buildValid20Deck();
+            }
+            if (rawEco) {
               economyState = Object.assign({
                 shards: 200,
-                dayKey: '',
+                dayKey: getCurrentCalendarDayKey(),
                 freeUsedToday: 0
-              }, parsedEco);
-            }
-          }
-        } catch (e) {}
-
-        syncDailyQuotaIfNeeded();
-      }
-
-      function showToast(message, isError = false) {
-        const stack = document.getElementById('toast-stack');
-        if (!stack) return;
-        const item = document.createElement('div');
-        item.className = isError
-          ? 'px-3.5 py-2.5 bg-[#2d1010] border border-rose-500/80 text-rose-100 text-xs font-medium shadow-xl pointer-events-auto'
-          : 'px-3.5 py-2.5 bg-[#1b1510] border border-[#c8a45d]/80 text-[#f4dfaa] text-xs font-medium shadow-xl pointer-events-auto';
-        item.textContent = message;
-        stack.appendChild(item);
-
-        setTimeout(() => {
-          item.style.opacity = '0';
-          item.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => {
-            if (item.parentNode) item.parentNode.removeChild(item);
-          }, 260);
-        }, 2800);
-      }
-
-      function renderCostGems(costObj) {
-        if (!costObj) return '<span class="text-[10px] text-[#8c7a65]">Gratuit</span>';
-        const items = [];
-        for (const [fam, amt] of Object.entries(costObj)) {
-          if (!amt || amt <= 0) continue;
-          const meta = FAMILIES[fam] || FAMILIES.Commune;
-          for (let i = 0; i < amt; i++) {
-            items.push(`
-              <span title="${fam}" class="w-5 h-5 rounded-full border ${meta.gemBg} inline-flex items-center justify-center shadow">
-                ${getFamilyGlyphSVG(fam, 'w-3 h-3')}
-              </span>
-            `);
-          }
-        }
-        return items.length ? items.join('') : '<span class="text-[10px] text-[#8c7a65]">0</span>';
-      }
-
-      function renderCardElementHTML(card, opts = {}) {
-        const owned = typeof opts.owned === 'number' ? opts.owned : null;
-        const compact = Boolean(opts.compact);
-        const rMeta = RARITY_META[card.rarity] || RARITY_META.Commune;
-        const isLegendaryFullArt = card.rarity === 'Légendaire';
-        const shineStyle = `--shine-color: ${rMeta.shineColor};`;
-
-        if (isLegendaryFullArt) {
-          return `
-            <div data-inspect-card="${card.id}" style="${shineStyle}" class="tcg-card ${compact ? 'w-36' : 'w-full'} ${rMeta.shellClass} border-2 ${rMeta.frame} overflow-hidden flex flex-col justify-between">
-              <div class="protected-art absolute inset-0">${buildArtworkMarkup(card.art, card.family, true)}</div>
-              <div class="fullart-foil"></div>
-              <div class="card-shine-layer"></div>
-              <div class="relative z-10 p-2 bg-gradient-to-b from-black/85 via-black/45 to-transparent flex items-start justify-between gap-1">
-                <div class="min-w-0">
-                  <div class="font-display text-[8px] uppercase tracking-[0.16em] text-[#fef08a] font-extrabold">
-                    ★ Légendaire Full Art • ${card.family}
-                  </div>
-                  <div class="font-display text-[11px] font-black text-white truncate leading-tight">
-                    ${card.name}
-                  </div>
-                </div>
-                <div class="flex items-center gap-0.5 shrink-0">${renderCostGems(card.cost)}</div>
-              </div>
-              <div class="relative z-10 p-2 bg-gradient-to-t from-black/92 via-black/75 to-transparent space-y-1">
-                <div class="text-[9px] text-[#f3ead8] leading-snug line-clamp-2 font-body">
-                  ${card.abilityText}
-                </div>
-                ${card.category === 'Personnage' ? `
-                  <div class="flex items-center justify-between pt-1 border-t border-[#e5c882]/35 text-[10px] font-display font-black">
-                    <span class="text-rose-300 inline-flex items-center gap-0.5">${GLYPHS.Sword} ${card.att}</span>
-                    <span class="text-[#fef08a]">${card.dice}</span>
-                    <span class="text-emerald-300 inline-flex items-center gap-0.5">${GLYPHS.Shield} ${card.def}</span>
-                  </div>
-                ` : `
-                  <div class="text-[9px] font-display uppercase tracking-wider text-[#fef08a]">${card.category}</div>
-                `}
-                ${owned !== null ? `<div class="text-[8.5px] text-[#fef08a] font-display">Exemplaires : ×${owned}</div>` : ''}
-              </div>
-            </div>
-          `;
-        }
-
-        const innerSurfaceStyle = card.rarity === 'Commune'
-          ? 'background: linear-gradient(180deg, #1b1713 0%, #100d0b 100%);'
-          : (card.rarity === 'Rare'
-            ? 'background: linear-gradient(180deg, #152232 0%, #0d131c 100%);'
-            : 'background: linear-gradient(180deg, #251733 0%, #130d1a 100%);');
-
-        const showFoilGlint = card.rarity === 'Épique';
-        const showPointerShine = card.rarity !== 'Rare';
-
-        return `
-          <div data-inspect-card="${card.id}" style="${shineStyle}" class="tcg-card ${compact ? 'w-36' : 'w-full'} ${rMeta.shellClass} p-[5px] border ${rMeta.frame} flex flex-col justify-between overflow-hidden">
-            <div style="${innerSurfaceStyle}" class="w-full h-full flex flex-col justify-between p-2 rounded-[3px] relative overflow-hidden">
-              ${showFoilGlint ? '<div class="foil-glint"></div>' : ''}
-              ${showPointerShine ? '<div class="card-shine-layer"></div>' : ''}
-              <div class="flex items-center justify-between gap-1 pb-1 border-b border-white/10 z-10">
-                <span class="font-display text-[10.5px] font-bold text-[#f4ead7] truncate">${card.name}</span>
-                <div class="flex items-center gap-0.5 shrink-0">${renderCostGems(card.cost)}</div>
-              </div>
-
-              <div class="my-1.5 h-24 w-full border ${rMeta.frame} bg-black overflow-hidden shrink-0 z-10">
-                <div class="protected-art w-full h-full">${buildArtworkMarkup(card.art, card.family, false)}</div>
-              </div>
-
-              <div class="flex items-center justify-between text-[9px] font-display uppercase tracking-wider pb-1 z-10">
-                <span class="inline-flex items-center gap-1 text-[#dfd3be]">${getFamilyGlyphSVG(card.family, 'w-3 h-3')} ${card.family}</span>
-                <span class="px-1.5 py-0.2 border text-[8px] font-bold ${rMeta.badgeClass}">${rMeta.gem} ${card.rarity}</span>
-              </div>
-
-              <div class="card-textbox-vellum p-1.5 text-[9.5px] leading-snug line-clamp-3 flex-1 z-10">
-                ${card.abilityText}
-              </div>
-
-              <div class="pt-1.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-display font-bold z-10">
-                ${card.category === 'Personnage' ? `
-                  <span class="text-rose-300 inline-flex items-center gap-1">${GLYPHS.Sword} ${card.att}</span>
-                  <span class="text-[#e5c882]">${card.dice}</span>
-                  <span class="text-emerald-300 inline-flex items-center gap-1">${GLYPHS.Shield} ${card.def}</span>
-                ` : `
-                  <span class="text-[#cbbba2] uppercase text-[9px]">${card.alignment}</span>
-                  <span class="${rMeta.gemClass}">${card.category}</span>
-                `}
-              </div>
-              ${owned !== null ? `<div class="text-[8.5px] text-[#9c8d78] font-display mt-0.5 z-10">Possédées : ×${owned}</div>` : ''}
-            </div>
-          </div>
-        `;
-      }
-
-      function attachCardTiltAndInspectListeners(rootEl) {
-        if (!rootEl) return;
-        rootEl.querySelectorAll('.tcg-card').forEach(cardEl => {
-          cardEl.addEventListener('mousemove', (e) => {
-            const rect = cardEl.getBoundingClientRect();
-            const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-            const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-            const px = relX - 0.5;
-            const py = relY - 0.5;
-            cardEl.style.setProperty('--shine-x', `${(relX * 100).toFixed(1)}%`);
-            cardEl.style.setProperty('--shine-y', `${(relY * 100).toFixed(1)}%`);
-            cardEl.style.transform = `perspective(650px) rotateX(${(-py * 12).toFixed(2)}deg) rotateY(${(px * 14).toFixed(2)}deg) scale(1.03)`;
-          });
-
-          cardEl.addEventListener('mouseleave', () => {
-            cardEl.style.transform = '';
-            cardEl.style.setProperty('--shine-x', '50%');
-            cardEl.style.setProperty('--shine-y', '35%');
-          });
-
-          cardEl.addEventListener('click', (e) => {
-            if (window.__suppressNextClick) return;
-            if (e.target && e.target.closest('[data-stop-inspect="1"]')) return;
-            const cid = cardEl.getAttribute('data-inspect-card');
-            if (cid) openCardModal(cid);
-          });
-        });
-      }
-
-      /* ======================================================================
-         6. NAVIGATION, MUSIQUE CALME & MODALES
-         ====================================================================== */
-      function setActiveTab(tabKey) {
-        document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
-        const targetSec = document.getElementById(`section-${tabKey}`);
-        if (targetSec) targetSec.classList.remove('hidden');
-
-        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-          const active = btn.getAttribute('data-tab') === tabKey;
-          btn.className = active
-            ? 'nav-tab-btn client-tab client-tab-active flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center'
-            : 'nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center';
-        });
-
-        if (tabKey === 'collection') {
-          renderCollectionSection();
-        } else if (tabKey === 'deck') {
-          renderDeckBuilderSection();
-        } else if (tabKey === 'arena') {
-          showCombatMenu();
-        }
-      }
-
-      function showCombatMenu() {
-        const menuEl = document.getElementById('arena-combat-menu');
-        const stageEl = document.getElementById('arena-battle-stage');
-        if (menuEl) menuEl.classList.remove('hidden');
-        if (stageEl) stageEl.classList.add('hidden');
-        updateDeckCounterBadge();
-      }
-
-      function enterCombatStage(mode, openOnlineLobby = false) {
-        const menuEl = document.getElementById('arena-combat-menu');
-        const stageEl = document.getElementById('arena-battle-stage');
-        if (menuEl) menuEl.classList.add('hidden');
-        if (stageEl) stageEl.classList.remove('hidden');
-
-        duelMode = mode;
-        if (mode === 'online') {
-          ensureBroadcastChannel();
-          document.getElementById('btn-mode-online').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-emerald-500 text-black transition cursor-pointer';
-          document.getElementById('btn-mode-ai').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
-          document.getElementById('online-lobby-box').classList.remove('hidden');
-          document.getElementById('arena-mode-status').textContent = 'Mode actif : Table En Ligne (2 Joueurs)';
-          if (!duelState || duelState.mode !== 'online') {
-            initDuelState('online');
-          } else {
-            renderArenaSection();
-          }
-          if (openOnlineLobby) {
-            showToast('Choisissez Matchmaking Rapide, Créer un Salon ou Rejoindre avec un code.');
-          }
-        } else {
-          activeRoomCode = null;
-          closePeerConnection();
-          document.getElementById('btn-mode-ai').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer';
-          document.getElementById('btn-mode-online').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
-          document.getElementById('online-lobby-box').classList.add('hidden');
-          document.getElementById('arena-mode-status').textContent = 'Duel Solo contre le Bot';
-          initDuelState('ai');
-        }
-      }
-
-      function openCardModal(cardId) {
-        const card = CARD_BY_ID[cardId];
-        if (!card) return;
-        const prevBox = document.getElementById('card-modal-preview');
-        const infoBox = document.getElementById('card-modal-info');
-        prevBox.innerHTML = `<div class="w-56">${renderCardElementHTML(card, { owned: collectionCounts[card.id] || 0 })}</div>`;
-        attachCardTiltAndInspectListeners(prevBox);
-
-        infoBox.innerHTML = `
-          <div>
-            <div class="font-display text-[11px] uppercase tracking-[0.18em] text-[#c8a45d] font-bold">${card.family} • ${card.category}</div>
-            <h3 class="font-display text-2xl font-bold text-[#f0dec0] mt-0.5">${card.name}</h3>
-            <div class="font-body text-sm text-[#a89882] mt-1">
-              Rang : <strong class="text-[#e5c882]">${card.rarity}${card.rarity === 'Légendaire' ? ' (Full Art)' : ''}</strong> •
-              Alignement : <strong class="text-[#dfd3be]">${card.alignment}</strong>
-            </div>
-          </div>
-          <div class="bg-[#14100d] border border-[#5e4921] p-3.5 space-y-2 text-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-[#a89882] font-display uppercase text-[10px]">Coût d'invocation :</span>
-              <div class="flex gap-1">${renderCostGems(card.cost)}</div>
-            </div>
-            ${card.category === 'Personnage' ? `
-              <div class="flex items-center justify-between">
-                <span class="text-[#a89882] font-display uppercase text-[10px]">Coût d'attaque :</span>
-                <div class="flex gap-1">${renderCostGems(card.attackCost)}</div>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-[#a89882] font-display uppercase text-[10px]">Caractéristiques :</span>
-                <strong class="font-display text-[#f0dec0]">${card.att} ATT • ${card.def} DEF • ${card.dice}</strong>
-              </div>
-            ` : ''}
-          </div>
-          <div class="card-textbox-vellum p-3.5 font-body text-base leading-relaxed">
-            <div class="font-display text-[11px] uppercase tracking-wider text-[#5e4921] font-bold mb-1">Parchemin de Capacités :</div>
-            <div>${card.abilityText}</div>
-            ${card.restrictionText ? `<div class="text-[#7f1d1d] font-semibold mt-1.5 italic">${card.restrictionText}</div>` : ''}
-          </div>
-          <div class="font-serif italic text-xs text-[#8c7a65]">Enluminure scellée • Exemplaires dans la Collection : ×${collectionCounts[card.id] || 0}</div>
-        `;
-        document.getElementById('card-inspect-modal').classList.remove('hidden');
-      }
-
-      function closeCardModal() {
-        document.getElementById('card-inspect-modal').classList.add('hidden');
-      }
-
-      function openDialogModal(htmlContent) {
-        document.getElementById('info-dialog-body').innerHTML = htmlContent;
-        document.getElementById('info-dialog-modal').classList.remove('hidden');
-      }
-
-      function closeDialogModal() {
-        document.getElementById('info-dialog-modal').classList.add('hidden');
-      }
-
-      function showRulesDialog() {
-        openDialogModal(`
-          <h3 class="font-display text-2xl font-bold text-[#e5c882] border-b border-[#4a3a1e] pb-2">Codex des Règles — Arcana Noctis</h3>
-          <div class="space-y-2.5 font-body text-base text-[#dfd3be] leading-relaxed">
-            <p><strong class="text-[#e5c882]">Deck &amp; Pioche :</strong> 20 cartes exactes (max 3 identiques). Main initiale de 5 cartes, +1 carte piochée par tour.</p>
-            <p><strong class="text-[#e5c882]">Cinq Bourses de Mana :</strong> Voleur, Ordre, Mage, Sylvestre, Worgen (débutent à 0/1). À l'ouverture du tour : +1 capacité max sur 1 bourse (plafond 10), puis répartissez 3 manas libres.</p>
-            <p><strong class="text-[#e5c882]">Plateau Tactique :</strong> Corps à corps, À distance, En hauteur + 2 emplacements arrière scellés déblocables. 1 personnage max par case.</p>
-            <p><strong class="text-[#e5c882]">Actions :</strong> Invoquer (pas d'attaque au tour d'invocation), Déplacer (1 fois/tour, 1 mana libre), Attaquer (1 fois/tour, coût d'attaque + lancer de dé), Objets et Terrains.</p>
-            <p><strong class="text-[#e5c882]">Dés &amp; Victoire :</strong> D6 par défaut (1 = Échec, 2-5 = ATT dégâts, 6 = Critique ATT × 2). <strong>4 K.O.</strong> remportent le duel.</p>
-          </div>
-        `);
-      }
-
-      /* ======================================================================
-         7. BOOSTERS DE 5 CARTES & AMBIANCE MUSICALE
-         ====================================================================== */
-      let boosterSessionCards = [];
-      let boosterRevealedCount = 0;
-      let boosterAnimatedIndices = new Set();
-      let boosterPeelingIndex = -1;
-
-      const RARITY_SORT_ORDER = {
-        'Commune': 0,
-        'Rare': 1,
-        'Épique': 2,
-        'Légendaire': 3
-      };
-
-      function sortCardsByRarity(cardsList) {
-        if (!Array.isArray(cardsList)) return [];
-        return cardsList.slice().sort((a, b) => {
-          const rankA = RARITY_SORT_ORDER[a && a.rarity] !== undefined ? RARITY_SORT_ORDER[a.rarity] : 99;
-          const rankB = RARITY_SORT_ORDER[b && b.rarity] !== undefined ? RARITY_SORT_ORDER[b.rarity] : 99;
-          if (rankA !== rankB) return rankA - rankB;
-          return String(a && a.name || '').localeCompare(String(b && b.name || ''), 'fr');
-        });
-      }
-
-      function playChimeSound(isLegendary) {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const notes = isLegendary ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37];
-          notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = isLegendary ? 'triangle' : 'sine';
-            osc.frequency.value = freq;
-            const start = ctx.currentTime + idx * 0.08;
-            gain.gain.setValueAtTime(0.001, start);
-            gain.gain.exponentialRampToValueAtTime(isLegendary ? 0.07 : 0.035, start + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, start + (isLegendary ? 0.42 : 0.18));
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + (isLegendary ? 0.45 : 0.2));
-          });
-        } catch (e) {}
-      }
-
-      const ambientMusicEngine = (() => {
-        let ctx = null;
-        let masterGain = null;
-        let padOscA = null;
-        let padOscB = null;
-        let padGain = null;
-        let timerId = null;
-        let isPlaying = false;
-        let stepIndex = 0;
-
-        const chords = [
-          { bass: 73.42, notes: [293.66, 349.23, 440.00, 523.25, 659.25] },
-          { bass: 65.41, notes: [261.63, 329.63, 392.00, 493.88, 587.33] },
-          { bass: 58.27, notes: [233.08, 293.66, 349.23, 440.00, 523.25] },
-          { bass: 55.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }
-        ];
-
-        function ensureContext() {
-          if (ctx) return ctx;
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          ctx = new AudioCtx();
-
-          masterGain = ctx.createGain();
-          masterGain.gain.value = 0.0001;
-
-          const lowpass = ctx.createBiquadFilter();
-          lowpass.type = 'lowpass';
-          lowpass.frequency.value = 1450;
-          lowpass.Q.value = 0.7;
-
-          masterGain.connect(lowpass);
-          lowpass.connect(ctx.destination);
-
-          padGain = ctx.createGain();
-          padGain.gain.value = 0.045;
-
-          const padFilter = ctx.createBiquadFilter();
-          padFilter.type = 'lowpass';
-          padFilter.frequency.value = 420;
-
-          padOscA = ctx.createOscillator();
-          padOscB = ctx.createOscillator();
-          padOscA.type = 'sine';
-          padOscB.type = 'triangle';
-          padOscA.frequency.value = 146.83;
-          padOscB.frequency.value = 220.00;
-
-          padOscA.connect(padFilter);
-          padOscB.connect(padFilter);
-          padFilter.connect(padGain);
-          padGain.connect(masterGain);
-
-          padOscA.start();
-          padOscB.start();
-          return ctx;
-        }
-
-        function triggerPluck(freq, durationSec, peakGain) {
-          if (!ctx || !masterGain || !isPlaying) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          const filter = ctx.createBiquadFilter();
-
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(Math.min(2200, freq * 3.2), now);
-          filter.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.1), now + durationSec);
-
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peakGain, now + 0.035);
-          env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-          osc.connect(filter);
-          filter.connect(env);
-          env.connect(masterGain);
-
-          osc.start(now);
-          osc.stop(now + durationSec + 0.04);
-        }
-
-        function tickSequence() {
-          if (!isPlaying || !ctx) return;
-          const chordIdx = Math.floor(stepIndex / 8) % chords.length;
-          const beatInBar = stepIndex % 8;
-          const chord = chords[chordIdx];
-
-          if (padOscA && padOscB && beatInBar === 0) {
-            const t = ctx.currentTime;
-            padOscA.frequency.setTargetAtTime(chord.bass * 2, t, 0.4);
-            padOscB.frequency.setTargetAtTime(chord.notes[2] * 0.5, t, 0.4);
-          }
-
-          if (beatInBar === 0) {
-            triggerPluck(chord.bass * 2, 2.2, 0.075);
-          }
-
-          const patternMap = [0, 2, 1, 3, 2, 4, 3, 1];
-          const noteFreq = chord.notes[patternMap[beatInBar]];
-          if (noteFreq && (beatInBar % 2 === 0 || Math.random() < 0.72)) {
-            triggerPluck(noteFreq, 1.55, beatInBar === 0 ? 0.065 : 0.045);
-          }
-
-          stepIndex += 1;
-          timerId = setTimeout(tickSequence, 680);
-        }
-
-        function syncToggleButtonUI() {
-          const btn = document.getElementById('btn-toggle-music');
-          const label = document.getElementById('music-toggle-label');
-          if (btn) {
-            btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-            btn.className = isPlaying
-              ? 'btn-brass px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1'
-              : 'btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1';
-          }
-          if (label) {
-            label.textContent = isPlaying ? 'Musique : On' : 'Musique : Off';
-          }
-        }
-
-        async function toggle() {
-          try {
-            const audioCtx = ensureContext();
-            if (!audioCtx) return showToast('Audio indisponible sur ce navigateur.', true);
-            if (audioCtx.state === 'suspended') {
-              await audioCtx.resume();
-            }
-
-            if (!isPlaying) {
-              isPlaying = true;
-              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-              masterGain.gain.setTargetAtTime(0.55, audioCtx.currentTime, 0.35);
-              syncToggleButtonUI();
-              if (!timerId) tickSequence();
-              showToast('Ambiance musicale calme activée.');
-            } else {
-              isPlaying = false;
-              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-              masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
-              if (timerId) {
-                clearTimeout(timerId);
-                timerId = null;
-              }
-              syncToggleButtonUI();
-              showToast('Ambiance musicale mise en pause.');
+              }, JSON.parse(rawEco));
             }
           } catch (e) {
-            showToast('Impossible de démarrer la musique.', true);
+            collectionCounts = buildStarterCollection();
+            playerDeckIds = buildValid20Deck();
           }
+          syncDailyQuotaIfNeeded();
+          const defaultCode = generateAccountCode(activeAccountPseudo);
+          activeAccountCode = defaultCode;
+          accountsRegistry[defaultCode] = {
+            code: defaultCode,
+            pseudo: activeAccountPseudo,
+            collectionCounts: Object.assign({}, collectionCounts),
+            playerDeckIds: playerDeckIds.slice(),
+            economyState: Object.assign({}, economyState),
+            updatedAt: Date.now()
+          };
+          syncCurrentStateIntoAccount();
         }
 
-        return { toggle, syncToggleButtonUI };
-      })();
+        let onboardingDone = false;
+        try {
+          onboardingDone = localStorage.getItem(LS_ONBOARDING_DONE_KEY) === '1';
+        } catch (e) {}
+        return hasExistingAccount || onboardingDone;
+      }
 
-      function renderBoosterPullGrid() {
-        const pullGrid = document.getElementById('booster-pull-grid');
-        const progressEl = document.getElementById('booster-reveal-progress');
-        const nextBtn = document.getElementById('btn-reveal-next-card');
-        const allBtn = document.getElementById('btn-reveal-all-cards');
-        const legBanner = document.getElementById('legendary-pull-banner');
-        const legNames = document.getElementById('legendary-pull-names');
-        if (!pullGrid) return;
+      function showFirstLaunchWelcomeModal() {
+        const modal = document.getElementById('first-launch-welcome-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
 
-        const total = boosterSessionCards.length;
-        if (total === 0) {
-          pullGrid.innerHTML = '';
-          if (progressEl) progressEl.textContent = '0 / 5';
-          if (nextBtn) nextBtn.disabled = true;
-          if (allBtn) allBtn.disabled = true;
-          if (legBanner) legBanner.classList.add('hidden');
+      function hideFirstLaunchWelcomeModal() {
+        const modal = document.getElementById('first-launch-welcome-modal');
+        if (modal) modal.classList.add('hidden');
+        try {
+          localStorage.setItem(LS_ONBOARDING_DONE_KEY, '1');
+        } catch (e) {}
+      }
+
+      const TUTORIAL_STEPS = [
+        {
+          title: '1. Le Sanctuaire & vos Boosters',
+          desc: 'Ouvrez vos 2 boosters gratuits quotidiens ou utilisez vos Éclats d’Astrée pour enrichir la collection propre à votre compte.',
+          runAction: () => {
+            setActiveTab('collection');
+            handleOpenBooster('Voleur');
+          }
+        },
+        {
+          title: '2. Votre Collection Personnelle',
+          desc: 'Toutes vos cartes découvertes sont enregistrées sur votre compte. Cliquez sur une carte pour ouvrir son parchemin détaillé.',
+          runAction: () => {
+            setActiveTab('grimoire');
+          }
+        },
+        {
+          title: '3. La Forge de Deck (20 Cartes)',
+          desc: 'Composez un deck de 20 cartes exactes (3 exemplaires max par carte) ou utilisez le bouton Compléter (20).',
+          runAction: () => {
+            setActiveTab('deck');
+          }
+        },
+        {
+          title: '4. Rituel des Bourses de Mana',
+          desc: 'En début de tour dans l’Arène, choisissez +1 Capacité Max sur une bourse puis répartissez vos 3 manas.',
+          runAction: () => {
+            setActiveTab('arena');
+            enterCombatStage('ai', false);
+          }
+        },
+        {
+          title: '5. Combat & Récompenses',
+          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 4 K.O. et gagner +50 Éclats !',
+          runAction: () => {
+            setActiveTab('arena');
+            enterCombatStage('ai', false);
+          }
+        }
+      ];
+      let currentTutorialStep = 0;
+
+      function renderTutorialStep() {
+        const card = document.getElementById('interactive-tutorial-card');
+        if (!card) return;
+        const step = TUTORIAL_STEPS[currentTutorialStep] || TUTORIAL_STEPS[0];
+        document.getElementById('tutorial-step-badge').textContent = `Étape ${currentTutorialStep + 1} / ${TUTORIAL_STEPS.length}`;
+        document.getElementById('tutorial-step-title').textContent = step.title;
+        document.getElementById('tutorial-step-desc').textContent = step.desc;
+        document.getElementById('btn-tutorial-prev').disabled = currentTutorialStep === 0;
+        document.getElementById('btn-tutorial-next').textContent =
+          currentTutorialStep === TUTORIAL_STEPS.length - 1 ? 'Terminer ✓' : 'Suivant →';
+        card.classList.remove('hidden');
+      }
+
+      function startTutorialGuide(stepIdx = 0) {
+        currentTutorialStep = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, stepIdx));
+        renderTutorialStep();
+      }
+
+      function closeTutorialGuide() {
+        const card = document.getElementById('interactive-tutorial-card');
+        if (card) card.classList.add('hidden');
+      }
+
+      const ambientMusicEngine = {
+        playing: false,
+        ctx: null,
+        timer: null,
+        syncToggleButtonUI() {
+          const btn = document.getElementById('btn-toggle-music');
+          const lbl = document.getElementById('music-toggle-label');
+          if (btn) btn.setAttribute('aria-pressed', String(this.playing));
+          if (lbl) lbl.textContent = this.playing ? 'Musique : On' : 'Musique : Off';
+        },
+        toggle() {
+          this.playing = !this.playing;
+          if (this.playing) {
+            try {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx && !this.ctx) this.ctx = new AudioCtx();
+              if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+              const notes = [220, 261.63, 293.66, 329.63, 392.0];
+              let idx = 0;
+              this.timer = setInterval(() => {
+                if (!this.playing || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[idx % notes.length], this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.025, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 1.4);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 1.45);
+                idx += 1;
+              }, 1600);
+            } catch (e) {}
+          } else if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+          }
+          this.syncToggleButtonUI();
+        }
+      };
+
+      function handleOpenBooster(preferredFamily = 'Voleur') {
+        syncDailyQuotaIfNeeded();
+        const freeRemaining = Math.max(0, DAILY_FREE_BOOSTERS - economyState.freeUsedToday);
+        if (freeRemaining > 0) {
+          economyState.freeUsedToday += 1;
+        } else if (economyState.shards >= BOOSTER_COST_SHARDS) {
+          economyState.shards -= BOOSTER_COST_SHARDS;
+        } else {
+          showToast(`Il vous faut ${BOOSTER_COST_SHARDS} Éclats d'Astrée pour ouvrir ce booster.`, true);
           return;
         }
 
-        const revealedCards = boosterSessionCards.slice(0, boosterRevealedCount);
-        const remainingCount = Math.max(0, total - boosterRevealedCount);
+        const familyPool = CARDS_CATALOG.filter(c => c.family === preferredFamily || c.family === 'Commune');
+        const commonPool = familyPool.filter(c => c.rarity === 'Commune');
+        const rareOrBetterPool = familyPool.filter(c => c.rarity === 'Rare' || c.rarity === 'Épique');
+        const epicOrLegPool = CARDS_CATALOG.filter(c =>
+          (c.family === preferredFamily || c.family === 'Commune') &&
+          (c.rarity === 'Épique' || c.rarity === 'Légendaire')
+        );
+
+        const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)] || CARDS_CATALOG[0];
+        const pulled = [
+          pickRandom(commonPool.length ? commonPool : CARDS_CATALOG),
+          pickRandom(commonPool.length ? commonPool : CARDS_CATALOG),
+          pickRandom(familyPool.length ? familyPool : CARDS_CATALOG),
+          pickRandom(rareOrBetterPool.length ? rareOrBetterPool : CARDS_CATALOG),
+          pickRandom(epicOrLegPool.length ? epicOrLegPool : CARDS_CATALOG)
+        ];
+
+        const sortedPulled = sortCardsByRarity(pulled);
+        sortedPulled.forEach((c) => {
+          collectionCounts[c.id] = (collectionCounts[c.id] || 0) + 1;
+        });
+
+        persistCollection();
+        persistEconomy();
+        renderCollectionSection();
+        renderDeckBuilderSection();
+
+        boosterSessionCards = sortedPulled;
+        boosterRevealedCount = 1;
+        boosterAnimatedIndices = new Set([0]);
+        boosterPeelingIndex = -1;
+
+        const overlay = document.getElementById('booster-pull-area');
+        if (overlay) overlay.classList.remove('hidden');
+        renderBoosterRevealGrid();
+        playChimeSound(sortedPulled[0]?.rarity === 'Légendaire');
+      }
+
+      function revealBoosterCardsUpTo(targetCount) {
+        const maxLen = boosterSessionCards.length;
+        const clamped = Math.max(1, Math.min(maxLen, targetCount));
+        if (clamped > boosterRevealedCount) {
+          const prevTopIdx = boosterRevealedCount - 1;
+          for (let i = boosterRevealedCount; i < clamped; i++) {
+            boosterAnimatedIndices.add(i);
+          }
+          if (clamped - boosterRevealedCount === 1 && prevTopIdx >= 0) {
+            boosterPeelingIndex = prevTopIdx;
+            renderBoosterRevealGrid();
+            setTimeout(() => {
+              boosterPeelingIndex = -1;
+              boosterRevealedCount = clamped;
+              const lastCard = boosterSessionCards[boosterRevealedCount - 1];
+              playChimeSound(lastCard?.rarity === 'Légendaire');
+              renderBoosterRevealGrid();
+            }, 340);
+            return;
+          }
+          boosterRevealedCount = clamped;
+          const lastCard = boosterSessionCards[boosterRevealedCount - 1];
+          playChimeSound(lastCard?.rarity === 'Légendaire');
+        }
+        renderBoosterRevealGrid();
+      }
+
+      function renderBoosterRevealGrid() {
+        const grid = document.getElementById('booster-pull-grid');
+        const progressEl = document.getElementById('booster-reveal-progress');
+        const bannerEl = document.getElementById('legendary-pull-banner');
+        const namesEl = document.getElementById('legendary-pull-names');
+        if (!grid) return;
+
+        const total = boosterSessionCards.length;
+        if (!total) return;
 
         if (progressEl) {
-          progressEl.textContent = boosterRevealedCount >= total
-            ? `Paquet ouvert (${total} / ${total})`
-            : `Découvertes : ${boosterRevealedCount} / ${total} • Restantes : ${remainingCount}`;
-        }
-        if (nextBtn) {
-          nextBtn.disabled = boosterRevealedCount >= total;
-          nextBtn.textContent = boosterRevealedCount >= total
-            ? 'Toutes Révélées'
-            : `Carte Suivante (${boosterRevealedCount + 1}/${total})`;
-        }
-        if (allBtn) {
-          allBtn.disabled = boosterRevealedCount >= total;
+          progressEl.textContent = `Carte ${boosterRevealedCount} / ${total}`;
         }
 
-        const revealedLegendaries = revealedCards.filter(c => c.rarity === 'Légendaire');
-        if (legBanner && legNames) {
-          if (revealedLegendaries.length > 0) {
-            legBanner.classList.remove('hidden');
-            legNames.textContent = revealedLegendaries.map(c => c.name).join(' • ');
+        const revealedSlice = boosterSessionCards.slice(0, boosterRevealedCount);
+        const legendaries = revealedSlice.filter(c => c.rarity === 'Légendaire');
+        if (bannerEl && namesEl) {
+          if (legendaries.length > 0) {
+            bannerEl.classList.remove('hidden');
+            namesEl.textContent = legendaries.map(c => c.name).join(' • ');
           } else {
-            legBanner.classList.add('hidden');
-            legNames.textContent = '';
+            bannerEl.classList.add('hidden');
           }
         }
 
-        const triggerPeelReveal = () => {
-          if (boosterRevealedCount >= total || boosterPeelingIndex !== -1) return;
-          const idxToPeel = boosterRevealedCount;
-          boosterPeelingIndex = idxToPeel;
-          renderBoosterPullGrid();
-          setTimeout(() => {
-            boosterPeelingIndex = -1;
-            revealBoosterCardsUpTo(idxToPeel + 1);
-          }, 260);
-        };
+        const activeTopIdx = boosterRevealedCount - 1;
+        const hasMoreInStack = boosterRevealedCount < total;
 
-        let stackHTML = '';
-        if (remainingCount > 0) {
-          const stackLayers = [];
-          const visibleStackDepth = Math.min(remainingCount, 4);
-          for (let d = visibleStackDepth - 1; d >= 0; d--) {
-            const cardIdx = boosterRevealedCount + d;
-            const isTop = d === 0;
-            const isPeeling = isTop && boosterPeelingIndex === cardIdx;
-            const offsetX = d * 4;
-            const offsetY = d * 3;
-            const rot = (d - 1) * 1.4;
-            const zIdx = 20 - d;
-            stackLayers.push(`
+        // Pile interactive centrale (Pocket Stack) : la carte active est au-dessus, les suivantes empilées derrière
+        const stackCardsHTML = [];
+        for (let idx = total - 1; idx >= activeTopIdx; idx--) {
+          const card = boosterSessionCards[idx];
+          const depth = idx - activeTopIdx;
+          const isTop = idx === activeTopIdx;
+          const isPeeling = idx === boosterPeelingIndex;
+          const isLeg = card.rarity === 'Légendaire';
+          const offsetX = depth * 6;
+          const offsetY = depth * 5;
+          const rot = depth % 2 === 0 ? depth * 1.4 : -depth * 1.4;
+          const scale = Math.max(0.88, 1 - depth * 0.03);
+          const zIdx = 30 - depth;
+
+          if (isTop) {
+            const spotlightCls = isLeg ? 'legendary-spotlight-card' : (boosterAnimatedIndices.has(idx) ? 'card-reveal-anim' : '');
+            stackCardsHTML.push(`
               <div
-                ${isTop ? 'id="pocket-top-stack-card" role="button" tabindex="0" aria-label="Effeuiller la prochaine carte"' : ''}
-                style="transform: translate3d(${offsetX}px, ${offsetY}px, 0) rotate(${rot}deg); z-index: ${zIdx};"
-                class="pocket-stack-card ${isPeeling ? 'pocket-peel-anim' : ''} absolute inset-0 rounded-lg border-2 border-[#c8a45d] bg-gradient-to-br from-[#291e15] via-[#15100d] to-[#261614] shadow-[0_18px_35px_rgba(0,0,0,0.92)] flex flex-col items-center justify-between p-3 text-center ${isTop ? 'cursor-pointer hover:border-[#f4dfaa]' : 'pointer-events-none opacity-95'}">
-                <div class="w-full flex items-center justify-between font-display text-[8.5px] uppercase tracking-widest text-[#c8a45d]">
-                  <span>SCEAU #${cardIdx + 1}</span>
-                  <span>TCG POCKET</span>
-                </div>
-                <div class="w-14 h-14 rounded-full border border-[#e5c882]/70 bg-black/60 flex items-center justify-center text-[#e5c882]">
-                  ${GLYPHS.Mage}
-                </div>
-                <div class="space-y-0.5">
-                  <div class="font-display text-[10px] font-bold text-[#f4dfaa] uppercase tracking-wider">
-                    ${isTop ? 'Glisser ou Cliquer' : 'En attente'}
+                id="active-pocket-top-card"
+                style="z-index: ${zIdx};"
+                class="pocket-stack-card absolute inset-0 ${isPeeling ? 'pocket-peel-anim' : spotlightCls}">
+                ${isLeg ? '<div class="legendary-beam"></div><span class="legendary-spark" style="left:22%;top:72%"></span><span class="legendary-spark" style="left:74%;top:64%;animation-delay:0.4s"></span>' : ''}
+                ${renderCardElementHTML(card, { owned: collectionCounts[card.id] || 1 })}
+              </div>
+            `);
+          } else {
+            stackCardsHTML.push(`
+              <div
+                style="z-index: ${zIdx}; transform: translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg) scale(${scale});"
+                class="pocket-stack-card absolute inset-0 pointer-events-none opacity-90">
+                <div class="w-full h-full rounded-[6px] border-2 border-[#8f723b] bg-gradient-to-b from-[#261836] via-[#130f1a] to-[#211412] shadow-xl flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-12 h-12 rounded-full border border-[#c8a45d]/60 bg-black/50 flex items-center justify-center text-[#e5c882] font-display text-sm font-black">
+                    #${idx + 1}
                   </div>
-                  <div class="font-serif italic text-[10px] text-[#a89882]">
-                    ${isTop ? 'pour révéler la carte' : `Carte ${cardIdx + 1}/${total}`}
-                  </div>
+                  <div class="font-display text-[10px] uppercase tracking-[0.2em] text-[#cbbba2] mt-2">Arcana Noctis</div>
                 </div>
               </div>
             `);
           }
+        }
 
-          stackHTML = `
-            <div class="flex flex-col items-center justify-center py-2 space-y-2.5">
-              <div class="relative w-40 sm:w-44 aspect-[5/7.2]">
-                ${stackLayers.join('')}
+        const previouslyPeeled = boosterSessionCards.slice(0, Math.max(0, activeTopIdx));
+
+        grid.innerHTML = `
+          <div class="flex flex-col items-center justify-center gap-3 py-2">
+            <div class="relative w-60 sm:w-64 aspect-[5/7.2] mx-auto select-none">
+              ${stackCardsHTML.join('')}
+            </div>
+
+            ${hasMoreInStack ? `
+              <button
+                type="button"
+                id="btn-peel-pocket-stack"
+                class="btn-brass px-5 py-2.5 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider shadow-lg">
+                Glisser la carte (${boosterRevealedCount}/${total}) →
+              </button>
+            ` : `
+              <div class="px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-display text-xs font-bold uppercase tracking-wider">
+                Toutes les ${total} cartes du paquet sont révélées
               </div>
-              <div class="font-serif italic text-xs text-[#cbbba2]">
-                ${remainingCount} carte${remainingCount > 1 ? 's' : ''} encore scellée${remainingCount > 1 ? 's' : ''} dans le paquet
+            `}
+          </div>
+
+          ${previouslyPeeled.length > 0 ? `
+            <div class="border-t border-[#4a3a1e] pt-4 space-y-2.5">
+              <div class="font-display text-[11px] uppercase tracking-widest text-[#c8a45d] font-bold">
+                Cartes déjà retirées de la pile (${previouslyPeeled.length})
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${previouslyPeeled.map((c) => `
+                  <div>${renderCardElementHTML(c, { owned: collectionCounts[c.id] || 1 })}</div>
+                `).join('')}
               </div>
             </div>
-          `;
-        }
+          ` : ''}
+        `;
 
-        const revealedHTML = revealedCards.length > 0
-          ? `
-            <div class="space-y-2 border-t border-[#4a3a1e]/70 pt-4">
-              <div class="font-display text-[10.5px] uppercase tracking-[0.16em] text-[#c8a45d] font-bold">
-                Cartes Découvertes (${revealedCards.length}/${total})
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-                ${revealedCards.map((c, idx) => {
-                  const isLeg = c.rarity === 'Légendaire';
-                  const shouldAnimate = !boosterAnimatedIndices.has(idx);
-                  if (shouldAnimate) boosterAnimatedIndices.add(idx);
-                  const animClass = shouldAnimate
-                    ? (isLeg ? 'legendary-spotlight-card' : 'card-reveal-anim')
-                    : '';
-
-                  return `
-                    <div class="relative ${animClass}">
-                      ${isLeg && shouldAnimate ? '<div class="legendary-beam"></div>' : ''}
-                      ${isLeg ? `
-                        <span class="legendary-spark" style="left: 16%; bottom: 18%; animation-delay: 0s;"></span>
-                        <span class="legendary-spark" style="left: 52%; bottom: 12%; animation-delay: 0.45s;"></span>
-                        <span class="legendary-spark" style="left: 82%; bottom: 24%; animation-delay: 0.85s;"></span>
-                      ` : ''}
-                      ${renderCardElementHTML(c)}
-                      ${isLeg ? `
-                        <div class="mt-1.5 text-center font-display text-[9.5px] uppercase tracking-[0.16em] text-[#fef08a] font-extrabold">
-                          ★ Full Art Légendaire
-                        </div>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `
-          : '';
-
-        pullGrid.innerHTML = stackHTML + revealedHTML;
-
-        const topStackEl = document.getElementById('pocket-top-stack-card');
-        if (topStackEl) {
-          let touchStartX = 0;
-          let touchMoved = false;
-          topStackEl.addEventListener('click', () => {
-            if (touchMoved) {
-              touchMoved = false;
-              return;
-            }
-            triggerPeelReveal();
-          });
-          topStackEl.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter' || ev.key === ' ') {
-              ev.preventDefault();
-              triggerPeelReveal();
+        const peelBtn = document.getElementById('btn-peel-pocket-stack');
+        if (peelBtn) {
+          peelBtn.addEventListener('click', () => {
+            if (boosterPeelingIndex === -1 && boosterRevealedCount < total) {
+              revealBoosterCardsUpTo(boosterRevealedCount + 1);
             }
           });
-          topStackEl.addEventListener('touchstart', (ev) => {
-            if (ev.touches && ev.touches.length > 0) {
-              touchStartX = ev.touches[0].clientX;
-              touchMoved = false;
+        }
+
+        const topCardEl = document.getElementById('active-pocket-top-card');
+        if (topCardEl && hasMoreInStack) {
+          let dragStartX = 0;
+          let dragStartY = 0;
+          let isSwiping = false;
+
+          topCardEl.addEventListener('pointerdown', (ev) => {
+            dragStartX = ev.clientX;
+            dragStartY = ev.clientY;
+            isSwiping = true;
+          });
+
+          topCardEl.addEventListener('pointermove', (ev) => {
+            if (!isSwiping || boosterPeelingIndex !== -1) return;
+            const dx = ev.clientX - dragStartX;
+            const dy = ev.clientY - dragStartY;
+            if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+              topCardEl.style.transform = `translate(${dx * 0.55}px, ${dy * 0.25}px) rotate(${dx * 0.06}deg)`;
             }
-          }, { passive: true });
-          topStackEl.addEventListener('touchmove', (ev) => {
-            if (ev.touches && ev.touches.length > 0) {
-              const dx = Math.abs(ev.touches[0].clientX - touchStartX);
-              if (dx > 18) {
-                touchMoved = true;
-                triggerPeelReveal();
-              }
+          });
+
+          topCardEl.addEventListener('pointerup', (ev) => {
+            if (!isSwiping) return;
+            isSwiping = false;
+            const dx = ev.clientX - dragStartX;
+            topCardEl.style.transform = '';
+            if (Math.abs(dx) > 36 && boosterPeelingIndex === -1) {
+              revealBoosterCardsUpTo(boosterRevealedCount + 1);
             }
-          }, { passive: true });
+          });
         }
 
-        attachCardTiltAndInspectListeners(pullGrid);
-      }
-
-      function revealBoosterCardsUpTo(targetCount) {
-        const total = boosterSessionCards.length;
-        if (total === 0) return;
-        const clamped = Math.max(0, Math.min(total, targetCount));
-        if (clamped <= boosterRevealedCount) return;
-
-        const prevRevealed = boosterRevealedCount;
-        boosterRevealedCount = clamped;
-        renderBoosterPullGrid();
-
-        const newlyRevealed = boosterSessionCards.slice(prevRevealed, clamped);
-        const pulledLeg = newlyRevealed.some(c => c.rarity === 'Légendaire');
-        playChimeSound(pulledLeg);
-      }
-
-      function drawBoosterCard(highRaritySlot, preferredFamily = null) {
-        const roll = Math.random();
-        let targetRarity = 'Commune';
-        if (highRaritySlot) {
-          targetRarity = roll < 0.25 ? 'Légendaire' : 'Épique';
-        } else if (roll < 0.08) {
-          targetRarity = 'Légendaire';
-        } else if (roll < 0.24) {
-          targetRarity = 'Épique';
-        } else if (roll < 0.56) {
-          targetRarity = 'Rare';
-        }
-
-        let pool = CARDS_CATALOG.filter(c => c.rarity === targetRarity);
-        if (preferredFamily && FIVE_MANA_TYPES.includes(preferredFamily)) {
-          const wantCommonPool = Math.random() < 0.28;
-          const famPool = pool.filter(c => c.family === preferredFamily);
-          const commonPool = pool.filter(c => c.family === 'Commune');
-          if (wantCommonPool && commonPool.length > 0) {
-            pool = commonPool;
-          } else if (famPool.length > 0) {
-            pool = famPool;
-          } else if (commonPool.length > 0) {
-            pool = commonPool;
-          }
-        }
-        return pool[Math.floor(Math.random() * pool.length)] || CARDS_CATALOG[0];
-      }
-
-      function handleOpenBooster(selectedFamily = null) {
-        const family = (typeof selectedFamily === 'string' && FIVE_MANA_TYPES.includes(selectedFamily))
-          ? selectedFamily
-          : null;
-        syncDailyQuotaIfNeeded();
-        const freeRemaining = Math.max(0, DAILY_FREE_BOOSTERS - economyState.freeUsedToday);
-        let paymentLabel = '';
-
-        if (freeRemaining > 0) {
-          economyState.freeUsedToday += 1;
-          paymentLabel = `Booster ${family || 'Arcane'} gratuit utilisé (${freeRemaining - 1}/${DAILY_FREE_BOOSTERS} restant(s) aujourd'hui)`;
-        } else if (economyState.shards >= BOOSTER_COST_SHARDS) {
-          economyState.shards -= BOOSTER_COST_SHARDS;
-          paymentLabel = `Booster ${family || 'Arcane'} ouvert pour ${BOOSTER_COST_SHARDS} Éclats d'Astrée`;
-        } else {
-          return showToast(`Vos 2 boosters gratuits du jour sont épuisés et il vous faut ${BOOSTER_COST_SHARDS} Éclats.`, true);
-        }
-
-        persistEconomy();
-
-        const packEl = document.getElementById('booster-pack-btn');
-        if (packEl) {
-          packEl.classList.remove('booster-anim');
-          void packEl.offsetWidth;
-          packEl.classList.add('booster-anim');
-        }
-
-        const pulled = [
-          drawBoosterCard(false, family),
-          drawBoosterCard(false, family),
-          drawBoosterCard(false, family),
-          drawBoosterCard(false, family),
-          drawBoosterCard(true, family)
-        ];
-
-        pulled.forEach(c => {
-          collectionCounts[c.id] = (collectionCounts[c.id] || 0) + 1;
-        });
-        persistCollection();
-
-        boosterSessionCards = sortCardsByRarity(pulled);
-        boosterRevealedCount = 0;
-        boosterAnimatedIndices = new Set();
-        boosterPeelingIndex = -1;
-
-        const pullArea = document.getElementById('booster-pull-area');
-        pullArea.classList.remove('hidden');
-        renderBoosterPullGrid();
-        renderCollectionSection();
-        showToast(`${paymentLabel} — Effeuillez le paquet carte par carte !`);
+        attachCardTiltAndInspectListeners(grid);
       }
 
       function renderCollectionSection() {
-        const famVal = document.getElementById('col-filter-family').value;
-        const typeVal = document.getElementById('col-filter-type').value;
-        const rarVal = document.getElementById('col-filter-rarity').value;
-        const alignVal = document.getElementById('col-filter-alignment').value;
+        const grid = document.getElementById('collection-cards-grid');
+        const countEl = document.getElementById('collection-discovered-count');
+        if (!grid) return;
+
+        const famFilter = document.getElementById('col-filter-family')?.value || 'ALL';
+        const typeFilter = document.getElementById('col-filter-type')?.value || 'ALL';
+        const rarFilter = document.getElementById('col-filter-rarity')?.value || 'ALL';
+        const alignFilter = document.getElementById('col-filter-alignment')?.value || 'ALL';
 
         const discovered = CARDS_CATALOG.filter(c => (collectionCounts[c.id] || 0) > 0).length;
-        document.getElementById('collection-discovered-count').textContent = `${discovered}/${CARDS_CATALOG.length}`;
+        if (countEl) countEl.textContent = `${discovered}/${CARDS_CATALOG.length}`;
 
-        const list = CARDS_CATALOG.filter(c => {
-          if (famVal !== 'ALL' && c.family !== famVal) return false;
-          if (typeVal !== 'ALL' && c.category !== typeVal) return false;
-          if (rarVal !== 'ALL' && c.rarity !== rarVal) return false;
-          if (alignVal !== 'ALL' && c.alignment !== alignVal) return false;
+        const filtered = CARDS_CATALOG.filter((card) => {
+          if (famFilter !== 'ALL' && card.family !== famFilter) return false;
+          if (typeFilter !== 'ALL' && card.category !== typeFilter) return false;
+          if (rarFilter !== 'ALL' && card.rarity !== rarFilter) return false;
+          if (alignFilter !== 'ALL' && card.alignment !== alignFilter) return false;
           return true;
         });
 
-        const grid = document.getElementById('collection-cards-grid');
-        grid.innerHTML = list.map(c => {
-          const cnt = collectionCounts[c.id] || 0;
+        grid.innerHTML = filtered.map((card) => {
+          const owned = collectionCounts[card.id] || 0;
           return `
-            <div class="${cnt === 0 ? 'opacity-45 grayscale' : ''}">
-              ${renderCardElementHTML(c, { owned: cnt })}
+            <div class="${owned === 0 ? 'opacity-45' : ''}">
+              ${renderCardElementHTML(card, { owned })}
             </div>
           `;
         }).join('');
         attachCardTiltAndInspectListeners(grid);
       }
 
-      /* ======================================================================
-         8. FORGE DE DECK
-         ====================================================================== */
       function renderDeckBuilderSection() {
-        const famVal = document.getElementById('deck-filter-family').value;
-        const countMap = {};
-        playerDeckIds.forEach(id => {
-          countMap[id] = (countMap[id] || 0) + 1;
+        const availGrid = document.getElementById('deck-available-grid');
+        const itemsList = document.getElementById('deck-items-list');
+        const breakdownEl = document.getElementById('deck-family-breakdown');
+        const totalBadge = document.getElementById('deck-total-badge');
+        const validityMsg = document.getElementById('deck-validity-msg');
+        if (!availGrid || !itemsList) return;
+
+        const famFilter = document.getElementById('deck-filter-family')?.value || 'ALL';
+        const deckCounts = {};
+        playerDeckIds.forEach((id) => {
+          deckCounts[id] = (deckCounts[id] || 0) + 1;
         });
 
-        const availList = CARDS_CATALOG.filter(c => (collectionCounts[c.id] || 0) > 0 && (famVal === 'ALL' || c.family === famVal));
-        const availGrid = document.getElementById('deck-available-grid');
-
-        availGrid.innerHTML = availList.map(c => {
-          const owned = collectionCounts[c.id] || 0;
-          const inDeck = countMap[c.id] || 0;
-          const canPlus = playerDeckIds.length < 20 && inDeck < 3 && inDeck < owned;
+        const filtered = CARDS_CATALOG.filter(c => famFilter === 'ALL' || c.family === famFilter);
+        availGrid.innerHTML = filtered.map((card) => {
+          const owned = collectionCounts[card.id] || 0;
+          const inDeck = deckCounts[card.id] || 0;
           return `
-            <div class="space-y-1.5">
-              ${renderCardElementHTML(c, { owned })}
-              <div data-stop-inspect="1" class="flex items-center justify-between bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 text-xs">
-                <span class="font-display text-[10px] uppercase text-[#a89882]">Deck : <strong class="text-[#e5c882]">${inDeck}/3</strong></span>
-                <div class="flex gap-1.5">
-                  <button type="button" data-deck-remove="${c.id}" ${inDeck <= 0 ? 'disabled' : ''} class="btn-iron w-7 h-7 font-display font-bold">-</button>
-                  <button type="button" data-deck-add="${c.id}" ${!canPlus ? 'disabled' : ''} class="btn-brass w-7 h-7 font-display font-bold">+</button>
+            <div class="space-y-2 ${owned === 0 ? 'opacity-45' : ''}">
+              ${renderCardElementHTML(card, { owned })}
+              <div class="flex items-center justify-between gap-2 bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 rounded">
+                <span class="text-xs text-[#cbbba2]">Deck : <strong class="text-[#e5c882]">${inDeck}/3</strong></span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-deck-rem="${card.id}" class="btn-iron w-7 h-7 font-bold text-xs">-</button>
+                  <button type="button" data-deck-add="${card.id}" class="btn-brass w-7 h-7 font-bold text-xs">+</button>
                 </div>
               </div>
             </div>
           `;
         }).join('');
-        attachCardTiltAndInspectListeners(availGrid);
 
-        availGrid.querySelectorAll('[data-deck-add]').forEach(btn => {
+        availGrid.querySelectorAll('[data-deck-add]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-deck-add');
             const owned = collectionCounts[id] || 0;
             const inDeck = playerDeckIds.filter(x => x === id).length;
-            if (playerDeckIds.length >= 20) return showToast('Votre deck atteint déjà 20 cartes.', true);
-            if (inDeck >= 3) return showToast('Limite de 3 exemplaires identiques atteinte.', true);
-            if (inDeck >= owned) return showToast('Aucun autre exemplaire dans le Grimoire.', true);
+            if (playerDeckIds.length >= 20) return showToast('Votre deck est déjà complet (20/20).', true);
+            if (inDeck >= 3) return showToast('Maximum 3 exemplaires identiques.', true);
+            if (inDeck >= owned) return showToast('Vous ne possédez pas d’exemplaire supplémentaire.', true);
             playerDeckIds.push(id);
             persistDeck();
             renderDeckBuilderSection();
           });
         });
 
-        availGrid.querySelectorAll('[data-deck-remove]').forEach(btn => {
+        availGrid.querySelectorAll('[data-deck-rem]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-deck-remove');
+            const id = btn.getAttribute('data-deck-rem');
             const idx = playerDeckIds.indexOf(id);
             if (idx !== -1) {
               playerDeckIds.splice(idx, 1);
@@ -2434,68 +2727,60 @@
             }
           });
         });
+        attachCardTiltAndInspectListeners(availGrid);
 
-        const totalBadge = document.getElementById('deck-total-badge');
-        const validMsg = document.getElementById('deck-validity-msg');
-        const isComplete = playerDeckIds.length === 20;
-        totalBadge.textContent = `${playerDeckIds.length} / 20`;
-        totalBadge.className = isComplete
-          ? 'px-3 py-1 font-display font-bold text-sm bg-[#143322] text-emerald-300 border border-emerald-700'
-          : 'px-3 py-1 font-display font-bold text-sm bg-[#381313] text-rose-300 border border-rose-800';
-        validMsg.textContent = isComplete ? 'Deck prêt pour la Lice (20/20)' : `Ajoutez encore ${20 - playerDeckIds.length} carte(s)`;
-        validMsg.className = isComplete ? 'text-xs text-emerald-400 font-medium' : 'text-xs text-rose-400 font-medium';
+        if (totalBadge) totalBadge.textContent = `${playerDeckIds.length} / 20`;
+        if (validityMsg) {
+          validityMsg.textContent = playerDeckIds.length === 20
+            ? 'Deck prêt (20/20 cartes)'
+            : `Ajoutez encore ${20 - playerDeckIds.length} carte(s)`;
+        }
 
-        const famCounts = { Voleur: 0, Ordre: 0, Mage: 0, Sylvestre: 0, Worgen: 0, Commune: 0 };
-        playerDeckIds.forEach(id => {
-          const c = CARD_BY_ID[id];
-          if (c && famCounts[c.family] !== undefined) famCounts[c.family]++;
-        });
-        document.getElementById('deck-family-breakdown').innerHTML = Object.entries(famCounts).map(([f, n]) => `
-          <div class="bg-[#14100d] border border-[#4a3a1e] py-1.5 px-1 flex flex-col items-center text-[#c8a45d]">
-            ${getFamilyGlyphSVG(f, 'w-3.5 h-3.5')}
-            <div class="font-display font-bold text-[#f0dec0] mt-0.5">${n}</div>
-          </div>
-        `).join('');
-
-        const uniqueIds = [...new Set(playerDeckIds)];
-        const listEl = document.getElementById('deck-items-list');
-        if (uniqueIds.length === 0) {
-          listEl.innerHTML = '<div class="font-serif italic text-sm text-[#8c7a65] text-center py-6">Le registre est vide.</div>';
-        } else {
-          listEl.innerHTML = uniqueIds.map(id => {
-            const c = CARD_BY_ID[id];
-            const qty = countMap[id] || 0;
+        if (breakdownEl) {
+          const allFams = ['Voleur', 'Ordre', 'Mage', 'Sylvestre', 'Worgen', 'Commune'];
+          breakdownEl.innerHTML = allFams.map((fam) => {
+            const cnt = playerDeckIds.filter(id => CARD_BY_ID[id]?.family === fam).length;
             return `
-              <div class="flex items-center justify-between bg-[#14100d] border border-[#4a3a1e] px-3 py-2 text-xs">
-                <span class="flex items-center gap-1.5 truncate text-[#dfd3be]">
-                  <span class="text-[#c8a45d]">${getFamilyGlyphSVG(c.family, 'w-3.5 h-3.5')}</span>
-                  <strong class="font-display text-[11px]">${c.name}</strong>
-                </span>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-[#e5c882] font-display font-bold">×${qty}</span>
-                  <button type="button" data-list-remove="${id}" class="text-rose-400 hover:text-rose-200 px-1.5 cursor-pointer">✕</button>
-                </div>
+              <div class="bg-[#14100d] border border-[#4a3a1e] py-1 px-1 rounded">
+                <div>${getFamilyGlyphSVG(fam, 'w-3 h-3')}</div>
+                <div class="font-bold text-[#e5c882]">${cnt}</div>
               </div>
             `;
           }).join('');
-          listEl.querySelectorAll('[data-list-remove]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-list-remove');
-              const idx = playerDeckIds.indexOf(id);
-              if (idx !== -1) {
-                playerDeckIds.splice(idx, 1);
-                persistDeck();
-                renderDeckBuilderSection();
-              }
-            });
-          });
         }
 
-        document.getElementById('btn-go-arena-from-deck').disabled = !isComplete;
+        const uniqueIds = Object.keys(deckCounts);
+        itemsList.innerHTML = uniqueIds.length
+          ? uniqueIds.map((id) => {
+              const card = CARD_BY_ID[id];
+              if (!card) return '';
+              return `
+                <div class="flex items-center justify-between gap-2 bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 rounded text-xs">
+                  <span class="truncate text-[#f0dec0] font-semibold">${card.name}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[#e5c882] font-bold">×${deckCounts[id]}</span>
+                    <button type="button" data-list-rem="${id}" class="text-rose-400 hover:text-rose-300 font-bold px-1 cursor-pointer">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : '<div class="text-xs italic text-[#9c8d78]">Aucune carte dans le deck.</div>';
+
+        itemsList.querySelectorAll('[data-list-rem]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-list-rem');
+            const idx = playerDeckIds.indexOf(id);
+            if (idx !== -1) {
+              playerDeckIds.splice(idx, 1);
+              persistDeck();
+              renderDeckBuilderSection();
+            }
+          });
+        });
       }
 
       /* ======================================================================
-         9. MOTEUR DE COMBAT COMPLET (RÈGLES + AUTOMATE + PEERJS EN LIGNE)
+         6. ÉTAT DU DUEL, INITIALISATION & CONNEXION PEERJS / SALON EN LIGNE
          ====================================================================== */
       let duelState = null;
       let duelMode = 'ai';
@@ -2505,183 +2790,119 @@
       let peerInstance = null;
       let peerConnection = null;
 
+      function normalizeRoomCode(raw) {
+        return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      }
+
       function closePeerConnection() {
-        if (peerConnection) {
-          try { peerConnection.close(); } catch (e) {}
-          peerConnection = null;
-        }
-        if (peerInstance) {
-          try { peerInstance.destroy(); } catch (e) {}
-          peerInstance = null;
-        }
-      }
-
-      function normalizeRoomCode(rawCode) {
-        return String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-      }
-
-      function attachPeerDataListeners(conn) {
-        peerConnection = conn;
-        conn.on('open', () => {
-          if (onlineRole === 'host' && duelState) {
-            const guestName = (conn.metadata && conn.metadata.guestName) || 'Adversaire';
-            duelState.p2.name = guestName;
-            pushDuelLog(`${guestName} a rejoint la table en ligne (${activeRoomCode}).`, 'gold');
-            document.getElementById('online-room-waiting').classList.add('hidden');
-            renderArenaSection();
-            broadcastDuelSync();
-            showToast(`${guestName} a rejoint la partie en ligne !`);
-          } else if (onlineRole === 'guest') {
-            const guestName = document.getElementById('online-pseudo-input').value.trim() || 'Invité';
-            conn.send({ type: 'ROOM_JOIN', code: activeRoomCode, guestName });
-          }
-        });
-
-        conn.on('data', (msg) => {
-          if (!msg || typeof msg !== 'object') return;
-          if (msg.type === 'ROOM_JOIN' && onlineRole === 'host' && duelState) {
-            duelState.p2.name = msg.guestName || 'Adversaire';
-            pushDuelLog(`${duelState.p2.name} est connecté à distance.`, 'gold');
-            document.getElementById('online-room-waiting').classList.add('hidden');
-            renderArenaSection();
-            broadcastDuelSync();
-            showToast(`${duelState.p2.name} est prêt !`);
-          } else if (msg.type === 'STATE_SYNC' && msg.state) {
-            const keepPending = duelState ? duelState.pending : null;
-            const keepSelected = duelState ? duelState.selectedSlot : null;
-            duelState = msg.state;
-            if (duelState) {
-              duelState.pending = keepPending;
-              duelState.selectedSlot = keepSelected;
-            }
-            document.getElementById('online-room-waiting').classList.add('hidden');
-            renderArenaSection();
-          }
-        });
-
-        conn.on('close', () => {
-          showToast('La connexion réseau avec l’adversaire s’est fermée.', true);
-        });
-
-        conn.on('error', () => {
-          showToast('Erreur de liaison réseau PeerJS.', true);
-        });
+        try {
+          if (peerConnection) peerConnection.close();
+          if (peerInstance) peerInstance.destroy();
+        } catch (e) {}
+        peerConnection = null;
+        peerInstance = null;
       }
 
       function hostPeerRoom(code, hostName) {
         closePeerConnection();
-        if (typeof window.Peer === 'undefined') {
-          showToast('Mode local actif (PeerJS non chargé).', true);
-          return;
-        }
-        const peerId = `arcana-noctis-room-${code}`;
-        peerInstance = new window.Peer(peerId);
-
-        peerInstance.on('open', () => {
-          showToast(`Salon en ligne ${code} prêt pour vos amis sur GitHub.`);
-        });
-
-        peerInstance.on('connection', (conn) => {
-          if (onlineRole !== 'host') return;
-          conn.metadata = Object.assign({}, conn.metadata, { hostName });
-          attachPeerDataListeners(conn);
-        });
-
-        peerInstance.on('error', (err) => {
-          if (err && err.type === 'unavailable-id') {
-            showToast(`Le code ${code} est déjà utilisé, réessayez.`, true);
-          } else {
-            showToast('Connexion en ligne indisponible : mode local actif.', true);
-          }
-        });
+        if (typeof Peer === 'undefined') return;
+        try {
+          peerInstance = new Peer(`arcana-noctis-${code.toLowerCase()}`);
+          peerInstance.on('connection', (conn) => {
+            peerConnection = conn;
+            conn.on('open', () => {
+              if (duelState) {
+                duelState.p1.name = hostName;
+                broadcastDuelSync();
+              }
+            });
+            conn.on('data', (msg) => {
+              if (msg && msg.type === 'ROOM_JOIN' && duelState) {
+                duelState.p2.name = msg.guestName || 'Adversaire';
+                document.getElementById('online-room-waiting')?.classList.add('hidden');
+                broadcastDuelSync();
+                renderArenaSection();
+                showToast(`${duelState.p2.name} a rejoint la table.`);
+              } else if (msg && msg.type === 'STATE_SYNC' && msg.state) {
+                duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
+                renderArenaSection();
+              }
+            });
+          });
+        } catch (e) {}
       }
 
       function joinPeerRoom(code, guestName) {
         closePeerConnection();
-        if (typeof window.Peer === 'undefined') {
-          showToast('PeerJS non chargé : vérifiez votre connexion internet.', true);
-          return;
-        }
-        peerInstance = new window.Peer();
-
-        peerInstance.on('open', () => {
-          const targetPeerId = `arcana-noctis-room-${code}`;
-          const conn = peerInstance.connect(targetPeerId, {
-            metadata: { guestName }
+        if (typeof Peer === 'undefined') return;
+        try {
+          peerInstance = new Peer();
+          peerInstance.on('open', () => {
+            const conn = peerInstance.connect(`arcana-noctis-${code.toLowerCase()}`);
+            peerConnection = conn;
+            conn.on('open', () => {
+              conn.send({ type: 'ROOM_JOIN', code, guestName });
+            });
+            conn.on('data', (msg) => {
+              if (msg && msg.type === 'STATE_SYNC' && msg.state) {
+                duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
+                document.getElementById('online-room-waiting')?.classList.add('hidden');
+                renderArenaSection();
+              }
+            });
           });
-          attachPeerDataListeners(conn);
-        });
-
-        peerInstance.on('error', () => {
-          showToast(`Impossible de joindre le salon ${code} (vérifiez le code ou l’hôte).`, true);
-        });
+        } catch (e) {}
       }
 
-      function shuffleDeck(ids) {
-        const arr = ids.slice();
-        for (let i = arr.length - 1; i > 0; i--) {
+      function createFreshBags() {
+        const bags = {};
+        FIVE_MANA_TYPES.forEach((fam) => {
+          bags[fam] = { cur: 1, max: 2 };
+        });
+        return bags;
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
-        return arr;
+        return copy;
       }
 
-      function createInitialBags() {
-        return {
-          Voleur:    { cur: 0, max: 1 },
-          Ordre:     { cur: 0, max: 1 },
-          Mage:      { cur: 0, max: 1 },
-          Sylvestre: { cur: 0, max: 1 },
-          Worgen:    { cur: 0, max: 1 }
-        };
-      }
-
-      function createSideState(name, deckIds) {
-        const shuffled = shuffleDeck(deckIds);
-        const hand = shuffled.splice(0, 5);
-        return {
-          name,
-          deck: shuffled,
-          hand,
-          discard: [],
-          kos: 0,
-          bags: createInitialBags(),
-          unlockedBack: 0,
-          board: {
-            melee: null,
-            ranged: null,
-            high: null,
-            back1: null,
-            back2: null
-          }
-        };
-      }
-
-      function initDuelState(mode, p1Label = 'Vous', p2Label = 'Seigneur IA') {
-        const deckA = playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck();
-        const deckB = buildValid20Deck();
+      function initDuelState(mode = 'ai', p1Name = activeAccountPseudo || 'Vous', p2Name = 'Automate') {
         duelMode = mode;
+        const p1Deck = shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
+        const p2Deck = shuffleArray(buildValid20Deck());
+
+        const createSide = (name, deckList) => ({
+          name,
+          kos: 0,
+          unlockedBack: 0,
+          bags: createFreshBags(),
+          deck: deckList.slice(5),
+          hand: deckList.slice(0, 5),
+          discard: [],
+          board: { melee: null, ranged: null, high: null, back1: null, back2: null }
+        });
+
         duelState = {
           mode,
           turn: 1,
           activeSide: 'p1',
           phase: 'MANA_CAP',
-          manaLeftToDistribute: 3,
+          manaLeftToDistribute: 0,
           terrain: null,
-          pending: null,
+          dice: { face: 'D6', title: 'Dé (D6)', status: 'Prêt', spinning: false },
           selectedSlot: null,
+          pending: null,
           rewardClaimed: false,
-          dice: {
-            face: 'D6',
-            title: 'Dé (D6)',
-            status: 'Prêt',
-            spinning: false
-          },
-          p1: createSideState(p1Label, deckA),
-          p2: createSideState(mode === 'ai' ? 'Automate' : p2Label, deckB),
+          p1: createSide(p1Name, p1Deck),
+          p2: createSide(p2Name, p2Deck),
           logs: [
-            { msg: 'Duel engagé — Premier à 4 K.O. remporte la victoire.', tone: 'gold' },
-            { msg: 'Tour 1 : Choisissez 1 bourse pour +1 capacité max, puis répartissez 3 manas.', tone: 'info' }
+            { msg: `Duel engagé : ${p1Name} vs ${p2Name}.`, tone: 'gold' },
+            { msg: 'Choisissez une bourse pour augmenter sa capacité max (+1).', tone: 'info' }
           ]
         };
         renderArenaSection();
@@ -2849,7 +3070,6 @@
           dmg = Math.max(1, dmg - 1);
         }
         u.damageTaken = (u.damageTaken || 0) + dmg;
-        const stats = computeUnitStats(side, slotId);
         const totalHp = u.card.def + (u.bonusMaxDef || 0);
         pushDuelLog(`${sourceName} inflige ${dmg} dégât(s) à ${u.card.name} (${Math.max(0, totalHp - u.damageTaken)}/${totalHp} DEF).`, 'info');
 
@@ -3122,10 +3342,82 @@
         return { face: r, outcome: r === 1 ? 'FAIL' : (r === 6 ? 'CRIT' : 'HIT') };
       }
 
+      function canUnitAttackNow(side, slotId) {
+        if (!duelState || duelState.phase === 'OVER') return false;
+        if (duelState.activeSide !== side || duelState.phase !== 'ACTION') return false;
+        const unit = duelState[side] && duelState[side].board ? duelState[side].board[slotId] : null;
+        if (!unit || !unit.card) return false;
+        if (unit.summonedTurn || unit.attackedTurn) return false;
+        if (!canAffordCost(side, unit.card.attackCost)) return false;
+
+        const opp = side === 'p1' ? 'p2' : 'p1';
+        const hasTarget = Object.entries(duelState[opp].board).some(([ts, tu]) =>
+          tu !== null && (unit.card.attackRule === 'ANY' || unit.card.attackRule === ts)
+        );
+        return hasTarget;
+      }
+
+      function getAttackBlockerReason(side, slotId, targetSlot = null) {
+        if (!duelState) return 'Aucun duel actif.';
+        if (duelState.phase === 'OVER') return 'Le duel est déjà terminé.';
+        if (duelState.activeSide !== side) {
+          return `Ce n'est pas votre tour (${duelState[duelState.activeSide]?.name || 'Adversaire'} joue).`;
+        }
+        if (duelState.phase === 'MANA_CAP') {
+          return 'Commencez par choisir une bourse pour augmenter sa capacité max (+1).';
+        }
+        if (duelState.phase === 'MANA_DIST') {
+          return `Répartissez vos ${duelState.manaLeftToDistribute} mana(s) restant(s) avant d'attaquer.`;
+        }
+        if (duelState.phase !== 'ACTION') {
+          return "L'attaque n'est disponible qu'en Phase d'Actions.";
+        }
+        const unit = duelState[side] && duelState[side].board ? duelState[side].board[slotId] : null;
+        if (!unit || !unit.card) {
+          return 'Aucune unité sélectionnée sur cet emplacement.';
+        }
+        if (unit.summonedTurn) {
+          return `${unit.card.name} vient d'être invoqué ce tour : il ne peut pas attaquer avant le prochain tour.`;
+        }
+        if (unit.attackedTurn) {
+          return `${unit.card.name} a déjà attaqué ce tour-ci.`;
+        }
+        if (!canAffordCost(side, unit.card.attackCost)) {
+          return `Mana insuffisant pour l'attaque de ${unit.card.name}.`;
+        }
+        const opp = side === 'p1' ? 'p2' : 'p1';
+        const validTargets = Object.entries(duelState[opp].board).filter(([ts, tu]) =>
+          tu !== null && (unit.card.attackRule === 'ANY' || unit.card.attackRule === ts)
+        );
+        if (validTargets.length === 0) {
+          return `Aucune cible adverse valide à portée pour ${unit.card.name}.`;
+        }
+        if (targetSlot && unit.card.attackRule !== 'ANY' && unit.card.attackRule !== targetSlot) {
+          return `${unit.card.name} ne peut pas cibler l'emplacement ${BOARD_SLOTS.find(s => s.id === targetSlot)?.label || targetSlot}.`;
+        }
+        return null;
+      }
+
       function resolveAttack(attSide, fromSlot, defSide, targetSlot) {
+        if (!duelState || duelState.phase === 'OVER') {
+          showCenterError('Le duel est terminé.');
+          return false;
+        }
         const attUnit = duelState[attSide].board[fromSlot];
         const defUnit = duelState[defSide].board[targetSlot];
-        if (!attUnit || !defUnit) return false;
+        if (!attUnit || !defUnit) {
+          showCenterError('Cible ou attaquant introuvable sur le plateau.');
+          return false;
+        }
+        const blocker = getAttackBlockerReason(attSide, fromSlot, targetSlot);
+        if (blocker) {
+          showCenterError(blocker);
+          return false;
+        }
+        if (!spendCost(attSide, attUnit.card.attackCost)) {
+          showCenterError('Mana insuffisant pour lancer cette attaque.');
+          return false;
+        }
         if (attUnit.summonedTurn) {
           showToast('Un personnage invoqué ce tour ne peut pas attaquer.', true);
           return false;
@@ -3244,6 +3536,25 @@
           }
         }
 
+        if (
+          side === opp &&
+          duelState[opp].board[slotId] &&
+          duelState.selectedSlot &&
+          isLocalTurn() &&
+          duelState.phase === 'ACTION' &&
+          canUnitAttackNow(me, duelState.selectedSlot)
+        ) {
+          const attUnit = duelState[me].board[duelState.selectedSlot];
+          if (attUnit && (attUnit.card.attackRule === 'ANY' || attUnit.card.attackRule === slotId)) {
+            if (resolveAttack(me, duelState.selectedSlot, opp, slotId)) {
+              duelState.pending = null;
+              renderArenaSection();
+              broadcastDuelSync();
+            }
+            return;
+          }
+        }
+
         if (side === me && duelState[me].board[slotId]) {
           duelState.selectedSlot = duelState.selectedSlot === slotId ? null : slotId;
           duelState.pending = null;
@@ -3353,44 +3664,20 @@
               renderArenaSection();
               showToast(`${duelState.p2.name} a rejoint la table.`);
             } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole) {
-            const keepPending = duelState ? duelState.pending : null;
-            const keepSelected = duelState ? duelState.selectedSlot : null;
-            duelState = msg.state;
-            if (duelState) {
-              duelState.pending = keepPending;
-              duelState.selectedSlot = keepSelected;
-            }
-            document.getElementById('online-room-waiting').classList.add('hidden');
-            renderArenaSection();
-          }
-        };
-      }
-    }
-
-    function broadcastDuelSync() {
-      if (duelMode !== 'online' || !activeRoomCode || !duelState) return;
-      ensureBroadcastChannel();
-      const payloadState = Object.assign({}, duelState, { pending: null, selectedSlot: null });
-      try {
-        localStorage.setItem(`arcana_room_state_${activeRoomCode}`, JSON.stringify(payloadState));
-      } catch (e) {}
-      if (broadcastChannel) {
-        broadcastChannel.postMessage({
-          type: 'STATE_SYNC',
-          code: activeRoomCode,
-          senderRole: onlineRole,
-          state: payloadState
-        });
-      }
-      if (peerConnection && peerConnection.open) {
-        peerConnection.send({
-          type: 'STATE_SYNC',
-          code: activeRoomCode,
-          senderRole: onlineRole,
-          state: payloadState
-        });
-      }
-    }
+              const keepPending = duelState ? duelState.pending : null;
+              const keepSelected = duelState ? duelState.selectedSlot : null;
+              const keepTurn = duelState ? duelState.turn : 1;
+              const keepActiveSide = duelState ? duelState.activeSide : null;
+              const keepPhase = duelState ? duelState.phase : null;
+              duelState = {
+                ...duelState,
+                ...msg.state,
+                turn: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepTurn : (msg.state.turn || keepTurn),
+                activeSide: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepActiveSide : (msg.state.activeSide || keepActiveSide),
+                phase: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepPhase : (msg.state.phase || keepPhase),
+                pending: keepPending,
+                selectedSlot: keepSelected
+              };
               document.getElementById('online-room-waiting').classList.add('hidden');
               renderArenaSection();
             }
@@ -3495,7 +3782,7 @@
             tu !== null && (u.card.attackRule === 'ANY' || u.card.attackRule === ts)
           );
           if (targets.length > 0) {
-            targets.sort((a, b) => a[1].def - b[1].def);
+            targets.sort((a, b) => computeUnitStats('p1', a[0]).def - computeUnitStats('p1', b[0]).def);
             resolveAttack('p2', attSlot, 'p1', targets[0][0]);
           }
         });
@@ -3560,7 +3847,7 @@
         const opp = oppSideId();
         const pend = duelState.pending;
         const isRear = slot.rear;
-        const minH = isRear ? 'min-h-[112px]' : 'min-h-[146px]';
+        const minH = isRear ? 'min-h-[165px] sm:min-h-[190px]' : 'min-h-[210px] sm:min-h-[245px]';
 
         if (!isSlotOpen(side, slot.id)) {
           return `
@@ -3603,39 +3890,40 @@
         const fMeta = FAMILIES[unit.card.family];
         const isSel = side === me && duelState.selectedSlot === slot.id;
         const readyToAct = !unit.summonedTurn && !unit.attackedTurn;
+        const isFullArt = unit.card.rarity === 'Légendaire';
 
         return `
           <div
             data-board-side="${side}"
             data-board-slot="${slot.id}"
-            class="board-slot-el ${hlClass} ${isSel ? 'ring-2 ring-amber-400 bg-zinc-900 scale-[1.02]' : 'bg-zinc-900/95'} rounded-2xl border-2 ${unit.card.rarity === 'Légendaire' ? 'border-amber-400/80' : 'border-zinc-700'} p-2.5 ${minH} flex flex-col justify-between cursor-pointer transition shadow-md relative">
-            <div class="flex items-center justify-between gap-1 text-[9.5px]">
-              <span class="px-1.5 py-0.5 rounded bg-black/75 text-amber-200 font-display font-semibold">${slot.short}</span>
+            class="board-slot-el ${hlClass} ${isSel ? 'ring-2 ring-amber-400 bg-zinc-900 scale-[1.02]' : 'bg-zinc-900/95'} rounded-2xl border-2 ${isFullArt ? 'border-amber-400/85' : 'border-amber-500/40'} p-2.5 sm:p-3 ${minH} flex flex-col justify-between cursor-pointer transition shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between gap-1 text-[10px] z-10">
+              <span class="px-1.5 py-0.5 rounded bg-black/80 text-amber-200 font-display font-semibold">${slot.short}</span>
               <div class="flex items-center gap-1">
-                <span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase ${unit.summonedTurn ? 'bg-zinc-800 text-zinc-400' : (readyToAct ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-zinc-800 text-zinc-500')}">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${unit.summonedTurn ? 'bg-zinc-800 text-amber-300' : (readyToAct ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-zinc-800 text-zinc-400')}">
                   ${unit.summonedTurn ? 'Repos' : (readyToAct ? 'Prêt' : 'Épuisé')}
                 </span>
-                <button type="button" data-inspect-card="${unit.card.id}" title="Afficher la carte en grand" class="w-5 h-5 rounded bg-zinc-800/95 hover:bg-amber-500 hover:text-black text-amber-200 border border-amber-500/40 text-[10px] font-bold flex items-center justify-center transition cursor-pointer">
+                <button type="button" data-inspect-card="${unit.card.id}" title="Afficher la carte en grand" class="w-6 h-6 rounded bg-zinc-800/95 hover:bg-amber-500 hover:text-black text-amber-200 border border-amber-500/40 text-xs font-bold flex items-center justify-center transition cursor-pointer">
                   ⤢
                 </button>
               </div>
             </div>
 
-            <div class="my-1.5 flex items-center gap-2.5">
-              <div class="w-12 h-12 rounded-xl overflow-hidden border border-amber-500/45 shrink-0 bg-black">
-                <div class="protected-art w-full h-full">${buildArtworkMarkup(unit.card.art, unit.card.family, unit.card.rarity === 'Légendaire')}</div>
+            <div class="my-1.5 space-y-1.5 z-10">
+              <div class="w-full h-24 sm:h-28 rounded-xl overflow-hidden border border-amber-500/45 bg-black">
+                <div class="protected-art w-full h-full">${buildArtworkMarkup(unit.card.art, unit.card.family, isFullArt)}</div>
               </div>
-              <div class="min-w-0">
-                <div class="font-display font-bold text-xs text-white truncate">${unit.card.name}</div>
-                <div class="text-[9.5px] text-zinc-300 flex items-center gap-1">${fMeta.icon} <span>${unit.card.family} • ${unit.card.dice}</span></div>
+              <div>
+                <div class="font-display font-bold text-xs sm:text-sm text-white leading-tight">${unit.card.name}</div>
+                <div class="text-[10px] text-zinc-300 flex items-center gap-1 mt-0.5">${fMeta.icon} <span>${unit.card.family} • ${unit.card.dice}</span></div>
               </div>
             </div>
 
-            <div class="text-[9.5px] text-zinc-200 line-clamp-2 leading-snug bg-black/60 px-2 py-1 rounded border border-zinc-800/90">
+            <div class="text-[10px] sm:text-[10.5px] text-zinc-100 leading-snug bg-black/70 px-2 py-1.5 rounded-lg border border-zinc-800/90 z-10">
               ${unit.card.abilityText}
             </div>
 
-            <div class="flex items-center justify-between pt-1.5 mt-1 border-t border-zinc-800 text-xs font-display font-extrabold">
+            <div class="flex items-center justify-between pt-1.5 mt-1.5 border-t border-zinc-800 text-xs sm:text-sm font-display font-extrabold z-10">
               <span class="text-rose-300 inline-flex items-center gap-1">${GLYPHS.Sword} ${stats.att}</span>
               <span class="text-emerald-300 inline-flex items-center gap-1">${GLYPHS.Shield} ${stats.def}/${stats.maxDef}</span>
             </div>
@@ -3774,6 +4062,7 @@
         const toolbar = document.getElementById('selected-unit-toolbar');
         if (duelState.selectedSlot && mySt.board[duelState.selectedSlot]) {
           const selUnit = mySt.board[duelState.selectedSlot];
+          const unitCanAttack = isLocalTurn() && duelState.phase === 'ACTION' && canUnitAttackNow(me, duelState.selectedSlot);
           toolbar.innerHTML = `
             <div class="flex items-center gap-2">
               <span class="font-display text-zinc-100 font-bold">${selUnit.card.name}</span>
@@ -3786,7 +4075,7 @@
               <button type="button" id="btn-unit-move" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-[11px] uppercase cursor-pointer">
                 Déplacer (1 Mana)
               </button>
-              <button type="button" id="btn-unit-attack" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-[11px] uppercase cursor-pointer">
+              <button type="button" id="btn-unit-attack" ${unitCanAttack ? '' : 'disabled'} class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold text-[11px] uppercase cursor-pointer">
                 Attaquer
               </button>
             </div>
@@ -3803,14 +4092,22 @@
             renderArenaSection();
           });
           document.getElementById('btn-unit-attack').addEventListener('click', () => {
-            if (!isLocalTurn() || duelState.phase !== 'ACTION') return;
-            if (selUnit.summonedTurn) return showToast('Invocation récente : attaque impossible ce tour.', true);
-            if (selUnit.attackedTurn) return showToast('Déjà attaqué ce tour.', true);
-            if (!canAffordCost(me, selUnit.card.attackCost)) return showToast('Mana d’attaque insuffisant.', true);
-            const hasTarget = Object.entries(oppSt.board).some(([ts, tu]) =>
+            const blocker = getAttackBlockerReason(me, duelState.selectedSlot, null);
+            if (blocker) {
+              showCenterError(blocker);
+              return;
+            }
+            const validTargets = Object.entries(oppSt.board).filter(([ts, tu]) =>
               tu !== null && (selUnit.card.attackRule === 'ANY' || selUnit.card.attackRule === ts)
             );
-            if (!hasTarget) return showToast('Aucune cible adverse à portée.', true);
+            if (validTargets.length === 1) {
+              if (resolveAttack(me, duelState.selectedSlot, opp, validTargets[0][0])) {
+                duelState.pending = null;
+                renderArenaSection();
+                broadcastDuelSync();
+              }
+              return;
+            }
             duelState.pending = { type: 'ATTACK', fromSlot: duelState.selectedSlot };
             showToast('Cliquez sur une cible adverse en surbrillance.');
             renderArenaSection();
@@ -3910,8 +4207,79 @@
         document.getElementById('btn-toggle-music').addEventListener('click', () => {
           ambientMusicEngine.toggle();
         });
-
+        document.getElementById('btn-open-account').addEventListener('click', openAccountModal);
+        document.getElementById('btn-open-tutorial').addEventListener('click', () => startTutorialGuide(0));
         document.getElementById('btn-open-rules').addEventListener('click', showRulesDialog);
+
+        document.getElementById('btn-welcome-start-tutorial').addEventListener('click', () => {
+          const pseudoVal = document.getElementById('welcome-pseudo-input').value.trim();
+          if (pseudoVal) {
+            activeAccountPseudo = pseudoVal.slice(0, 16);
+            syncCurrentStateIntoAccount();
+          }
+          hideFirstLaunchWelcomeModal();
+          startTutorialGuide(0);
+          showToast(`Bienvenue ${activeAccountPseudo} ! Suivez le guide étape par étape.`);
+        });
+
+        document.getElementById('btn-welcome-skip-tutorial').addEventListener('click', () => {
+          const pseudoVal = document.getElementById('welcome-pseudo-input').value.trim();
+          if (pseudoVal) {
+            activeAccountPseudo = pseudoVal.slice(0, 16);
+            syncCurrentStateIntoAccount();
+          }
+          hideFirstLaunchWelcomeModal();
+          showToast(`Compte prêt : ${activeAccountPseudo} (${activeAccountCode})`);
+        });
+
+        document.getElementById('btn-welcome-import-btn').addEventListener('click', () => {
+          const rawKey = document.getElementById('welcome-import-input').value;
+          const decoded = decodeAccountBundle(rawKey);
+          if (!decoded) {
+            return showToast('Clé de compte invalide.', true);
+          }
+          const targetCode = decoded.code || generateAccountCode(decoded.pseudo);
+          accountsRegistry[targetCode] = {
+            code: targetCode,
+            pseudo: String(decoded.pseudo).slice(0, 16),
+            collectionCounts: Object.assign({}, decoded.collectionCounts),
+            playerDeckIds: decoded.playerDeckIds.slice(0, 20),
+            economyState: Object.assign({
+              shards: 200,
+              dayKey: getCurrentCalendarDayKey(),
+              freeUsedToday: 0
+            }, decoded.economyState || {}),
+            updatedAt: Date.now()
+          };
+          try {
+            localStorage.setItem(LS_ACCOUNTS_REGISTRY_KEY, JSON.stringify(accountsRegistry));
+          } catch (e) {}
+          switchToAccount(targetCode, true);
+          hideFirstLaunchWelcomeModal();
+        });
+
+        document.getElementById('btn-tutorial-prev').addEventListener('click', () => {
+          if (currentTutorialStep > 0) {
+            currentTutorialStep -= 1;
+            renderTutorialStep();
+          }
+        });
+        document.getElementById('btn-tutorial-next').addEventListener('click', () => {
+          if (currentTutorialStep < TUTORIAL_STEPS.length - 1) {
+            currentTutorialStep += 1;
+            renderTutorialStep();
+          } else {
+            closeTutorialGuide();
+            showToast('Tutoriel terminé ! Bonne chance dans vos duels.');
+          }
+        });
+        document.getElementById('btn-tutorial-action').addEventListener('click', () => {
+          const step = TUTORIAL_STEPS[currentTutorialStep];
+          if (step && typeof step.runAction === 'function') {
+            step.runAction();
+          }
+        });
+        document.getElementById('btn-tutorial-close').addEventListener('click', closeTutorialGuide);
         document.getElementById('btn-close-card-modal').addEventListener('click', closeCardModal);
         document.getElementById('btn-close-info-modal').addEventListener('click', closeDialogModal);
 
@@ -4024,57 +4392,53 @@
         });
 
         document.getElementById('btn-online-quickmatch').addEventListener('click', () => {
-          startOnlineHostRoom('ARENA');
+          startOnlineHostRoom('ARENA1');
+          showToast('Matchmaking rapide : table ARENA1 ouverte (ou rejoignez ARENA1).');
         });
 
         document.getElementById('btn-online-join').addEventListener('click', () => {
           const code = normalizeRoomCode(document.getElementById('online-join-code-input').value);
-          if (!code) return showToast('Inscrivez un code de table.', true);
+          if (!code) return showToast('Entrez un code de salon.', true);
           ensureBroadcastChannel();
           activeRoomCode = code;
           onlineRole = 'guest';
-          const guestName = document.getElementById('online-pseudo-input').value.trim() || 'Invité';
-
-          let loadedFromStorage = null;
+          const pseudo = document.getElementById('online-pseudo-input').value.trim() || 'Invité';
+          initDuelState('online', 'Hôte', pseudo);
+          if (broadcastChannel) {
+            broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName: pseudo });
+          }
+          joinPeerRoom(code, pseudo);
           try {
             const raw = localStorage.getItem(`arcana_room_state_${code}`);
-            if (raw) loadedFromStorage = JSON.parse(raw);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && parsed.p1) {
+                duelState = parsed;
+                duelState.p2.name = pseudo;
+                renderArenaSection();
+                broadcastDuelSync();
+              }
+            }
           } catch (e) {}
-
-          if (loadedFromStorage) {
-            loadedFromStorage.p2.name = guestName;
-            duelState = loadedFromStorage;
-            renderArenaSection();
-          } else {
-            initDuelState('online', 'Hôte', guestName);
-          }
-
-          joinPeerRoom(code, guestName);
-
-          if (broadcastChannel) {
-            broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName });
-          }
-          broadcastDuelSync();
-          showToast(`Connexion au salon ${code} en cours...`);
+          showToast(`Connexion au salon ${code}...`);
         });
 
         document.getElementById('btn-copy-room-code').addEventListener('click', () => {
           if (!activeRoomCode) return;
-          const ta = document.createElement('textarea');
-          ta.value = activeRoomCode;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(activeRoomCode);
+            }
+          } catch (e) {}
           showToast(`Code ${activeRoomCode} copié.`);
         });
 
         document.getElementById('btn-leave-online-room').addEventListener('click', () => {
-          closePeerConnection();
           activeRoomCode = null;
           onlineRole = 'host';
+          closePeerConnection();
           document.getElementById('online-room-waiting').classList.add('hidden');
-          showToast('Table quittée.');
+          showToast('Vous avez quitté le salon.');
         });
 
         document.getElementById('btn-end-turn').addEventListener('click', finishCurrentTurn);
@@ -4083,47 +4447,63 @@
           duelState.pending = null;
           renderArenaSection();
         });
+
         document.getElementById('btn-restart-duel').addEventListener('click', () => {
-          initDuelState(duelMode);
-          showToast('Nouvelle partie initialisée.');
+          if (!duelState) return;
+          if (duelState.mode === 'online') {
+            initDuelState('online', duelState.p1.name, duelState.p2.name);
+            broadcastDuelSync();
+          } else {
+            initDuelState('ai');
+          }
+          showToast('Nouveau duel engagé.');
         });
 
-        document.getElementById('btn-toggle-chronicle').addEventListener('click', () => {
-          document.getElementById('chronicle-drawer').classList.toggle('hidden');
-        });
-        document.getElementById('btn-close-chronicle').addEventListener('click', () => {
-          document.getElementById('chronicle-drawer').classList.add('hidden');
-        });
+        const drawer = document.getElementById('chronicle-drawer');
+        document.getElementById('btn-toggle-chronicle').addEventListener('click', () => drawer.classList.toggle('hidden'));
+        document.getElementById('btn-close-chronicle').addEventListener('click', () => drawer.classList.add('hidden'));
 
         document.getElementById('btn-player-graveyard').addEventListener('click', () => {
           if (!duelState) return;
-          const list = duelState[mySideId()].discard;
+          const me = mySideId();
+          const list = duelState[me].discard;
           openDialogModal(`
-            <h3 class="font-display text-lg font-bold text-[#e5c882] border-b border-[#4a3a1e] pb-2">Votre Cimetière (${list.length})</h3>
-            <div class="space-y-1.5 mt-2 font-body text-sm">
-              ${list.length ? list.map(c => `<div class="p-2 bg-[#14100d] border border-[#4a3a1e] flex items-center gap-2"><span class="text-[#c8a45d]">${getFamilyGlyphSVG(c.family, 'w-3.5 h-3.5')}</span><strong>${c.name}</strong> (${c.category})</div>`).join('') : '<div class="italic text-[#8c7a65]">Aucune carte au cimetière.</div>'}
+            <h3 class="font-display text-xl font-bold text-[#e5c882] border-b border-[#4a3a1e] pb-2">Votre Défausse (${list.length})</h3>
+            <div class="space-y-1.5 max-h-64 overflow-y-auto text-xs">
+              ${list.length ? list.map(c => `<div class="p-2 bg-[#14100d] border border-[#4a3a1e] flex justify-between"><strong>${c.name}</strong><span class="text-[#a89882]">${c.family} • ${c.category}</span></div>`).join('') : '<div class="font-serif italic text-[#8c7a65]">Aucune carte défaussée.</div>'}
             </div>
           `);
         });
 
         document.getElementById('btn-opp-graveyard').addEventListener('click', () => {
           if (!duelState) return;
-          const list = duelState[oppSideId()].discard;
+          const opp = oppSideId();
+          const list = duelState[opp].discard;
           openDialogModal(`
-            <h3 class="font-display text-lg font-bold text-rose-300 border-b border-[#4a3a1e] pb-2">Cimetière Adverse (${list.length})</h3>
-            <div class="space-y-1.5 mt-2 font-body text-sm">
-              ${list.length ? list.map(c => `<div class="p-2 bg-[#14100d] border border-[#4a3a1e] flex items-center gap-2"><span class="text-[#c8a45d]">${getFamilyGlyphSVG(c.family, 'w-3.5 h-3.5')}</span><strong>${c.name}</strong> (${c.category})</div>`).join('') : '<div class="italic text-[#8c7a65]">Aucune carte au cimetière.</div>'}
+            <h3 class="font-display text-xl font-bold text-[#e5c882] border-b border-[#4a3a1e] pb-2">Défausse Adverse (${list.length})</h3>
+            <div class="space-y-1.5 max-h-64 overflow-y-auto text-xs">
+              ${list.length ? list.map(c => `<div class="p-2 bg-[#14100d] border border-[#4a3a1e] flex justify-between"><strong>${c.name}</strong><span class="text-[#a89882]">${c.family} • ${c.category}</span></div>`).join('') : '<div class="font-serif italic text-[#8c7a65]">Aucune carte défaussée.</div>'}
             </div>
           `);
         });
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
-        loadSavedData();
-        updateDeckCounterBadge();
+      /* ======================================================================
+         11. INITIALISATION AU CHARGEMENT
+         ====================================================================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        const hasExistingSetup = loadSavedData();
         updateEconomyUI();
+        updateDeckCounterBadge();
+        ambientMusicEngine.syncToggleButtonUI();
         bindAllUIEvents();
+        renderCollectionSection();
+        renderDeckBuilderSection();
+        initDuelState('ai');
         setActiveTab('collection');
+        if (!hasExistingSetup) {
+          showFirstLaunchWelcomeModal();
+        }
       });
     })();
   </script>
