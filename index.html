@@ -662,6 +662,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         </button>
 
         <button type="button" data-tab="guild" class="nav-tab-btn client-tab px-4 py-2 font-display text-xs font-bold uppercase">Amis & échanges</button>
+<button type="button" data-tab="community" class="nav-tab-btn client-tab px-4 py-2 font-display text-xs font-bold uppercase">Communauté</button>
         <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-[#16110d] border border-[#5e4921] text-xs ml-1">
           <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882]">Éclats</span>
           <span id="hud-shards-count" class="font-display font-extrabold text-[#e5c882]">200</span>
@@ -1146,8 +1147,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       </div>
     </section>
   <section id="section-guild" class="app-section hidden max-w-5xl mx-auto space-y-4">
-<h1 class="font-display text-2xl text-amber-200">La Guilde</h1><p class="text-sm text-amber-200/70">Prototype local : échanges entre comptes enregistrés dans ce navigateur.</p>
-<div id="guild-content" class="space-y-4"></div></section></main>
+<h1 class="font-display text-2xl text-amber-200">La Guilde</h1><p class="text-sm text-amber-200/70">Discute et échange avec tes amis en ligne.</p>
+<div id="guild-content" class="space-y-4"></div></section><section id="section-community" class="app-section hidden max-w-6xl mx-auto space-y-4"><h1 class="font-display text-2xl text-amber-200">Communauté</h1><p class="text-sm text-stone-400">Découvre les joueurs connectés ou recherche un pseudo, même hors ligne.</p><div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-4"><aside class="grimoire-panel p-4 space-y-3"><h2 class="font-display text-amber-200">Joueurs en ligne</h2><input id="community-search" maxlength="24" placeholder="Rechercher un pseudo" class="bg-black p-2 w-full rounded"><button id="community-refresh" class="btn-iron">Actualiser</button><p id="community-count" class="text-xs text-stone-400"></p><div id="community-list" class="space-y-2 max-h-[60vh] overflow-auto"></div><button id="community-prev" class="btn-iron">Précédent</button> <button id="community-next" class="btn-iron">Suivant</button></aside><div id="community-profile" class="grimoire-panel p-4 space-y-3">Sélectionne un joueur pour découvrir sa collection.</div></div></section></main>
 
   <!-- MODALES -->
   <div id="booster-pull-area" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
@@ -1923,7 +1924,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       async function enterOnline(user,pseudo){
         await result(sb.rpc('initialize_player',{p_username:pseudo||user.user_metadata?.username||('Joueur-'+user.id.slice(0,8))}));
         const profile=await result(sb.from('profiles').select('username').single());onlineUser=user;activeAccountCode=user.id;activeAccountPseudo=profile.username;
-        await refreshOnline(true);updateAccountBadgeUI();document.getElementById('online-gate')?.remove();
+        await refreshOnline(true);updateAccountBadgeUI();document.getElementById('online-gate')?.remove();presencePing();
       }
       function authGate(message=''){
         document.getElementById('online-gate')?.remove();const gate=document.createElement('div');gate.id='online-gate';gate.style.cssText='position:fixed;inset:0;z-index:99999;background:#100d0b;display:grid;place-items:center;overflow:auto';
@@ -1952,8 +1953,29 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const h=panel('Échanges et historique',main);const desc=(c,s)=>Object.entries(c).map(([id,n])=>n+' × '+(CARD_BY_ID[id]?.name||id)).concat(s+' éclats').join(' · ');for(const t of trades){const p=el('div','',h,'border-t border-amber-900 pt-2');el('p',name(t.sender_id)+' → '+name(t.receiver_id)+' · '+({pending:'En attente',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé'}[t.status]),p);el('p','Offre : '+desc(t.offered_cards,t.offered_shards),p);el('p','Demande : '+desc(t.requested_cards,t.requested_shards),p);if(t.status==='pending')for(const [label,action] of (t.receiver_id===me?[['Accepter','accepted'],['Refuser','declined']]:[['Annuler','cancelled']]))btn(p,label,()=>result(sb.rpc('resolve_trade',{p_trade:t.id,p_action:action})),true);}
         }catch(e){el('p',e.message,root);btn(root,'Réessayer',async()=>{},true);}
       }
+      let communityBusy=false, communityOffset=0, communitySelected=null, communitySeq=0, profileSeq=0;
+      async function presencePing(){if(!onlineUser||communityBusy)return;communityBusy=true;try{await result(sb.rpc('presence_ping'));}catch(e){console.warn('Presence',e.message)}finally{communityBusy=false;}}
+      setInterval(presencePing,30000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)presencePing()});
+      function communityEl(tag,text,parent,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;}
+      async function renderCommunity(){
+        if(!onlineUser)return;const seq=++communitySeq, root=document.getElementById('community-list'), search=document.getElementById('community-search').value.trim();
+        try{const rows=await result(sb.rpc('community_players',{p_search:search,p_offset:communityOffset}));if(seq!==communitySeq)return;root.replaceChildren();document.getElementById('community-next').disabled=rows.length<50;document.getElementById('community-prev').disabled=communityOffset===0;document.getElementById('community-count').textContent=rows.length+' joueurs affichés';
+        if(!rows.length)communityEl('p','Aucun joueur trouvé.',root,'text-stone-400 p-3');
+        for(const p of rows){const b=communityEl('button','',root,'w-full text-left rounded-lg border border-[#59462c] hover:bg-[#382a19] p-3 flex items-center gap-3');b.type='button';communityEl('span','●',b,p.is_online?'text-green-400':'text-stone-500');const label=communityEl('span',p.username,b,'flex-1 break-all');communityEl('span',p.is_online?'En ligne':'Hors ligne',b,'text-xs text-stone-400');b.onclick=()=>openCommunityProfile(p.id);}
+        }catch(e){if(seq===communitySeq)root.textContent=e.message;}
+      }
+      async function openCommunityProfile(id){
+        communitySelected=id;const seq=++profileSeq,root=document.getElementById('community-profile');root.textContent='Chargement…';
+        try{const [p,friends]=await Promise.all([result(sb.rpc('community_profile',{p_player:id})),result(sb.from('friendships').select('*'))]);if(seq!==profileSeq)return;if(!p)throw Error('Profil introuvable');root.replaceChildren();communityEl('h2',p.username,root,'font-display text-2xl text-amber-200 break-all');communityEl('p',p.is_online?'● En ligne':'● Hors ligne',root,p.is_online?'text-green-400':'text-stone-400');const rel=friends.find(r=>r.sender_id===id||r.receiver_id===id);if(id!==onlineUser.id){const b=communityEl('button',rel?(rel.status==='accepted'?'Ouvrir la conversation':'Demande en attente'):'Ajouter en ami',root,'btn-iron');b.disabled=rel?.status==='pending';b.onclick=async()=>{if(rel?.status==='accepted'){selectedFriend=id;setActiveTab('guild');return;}b.disabled=true;try{await result(sb.from('friendships').insert({sender_id:onlineUser.id,receiver_id:id}));await openCommunityProfile(id);}catch(e){showToast(e.message,true);b.disabled=false;}};}
+        const cards=p.cards.filter(x=>CARD_BY_ID[x.card_id]);communityEl('p',cards.length+' cartes différentes · '+cards.reduce((s,x)=>s+x.quantity,0)+' exemplaires',root,'text-amber-200');const search=communityEl('input','',root,'w-full bg-black p-2 rounded');search.placeholder='Rechercher dans la collection';const rarity=communityEl('select','',root,'bg-black p-2 rounded');for(const r of ['Toutes les raretés','Commune','Rare','Épique','Légendaire','Mythique'])communityEl('option',r,rarity);const grid=communityEl('div','',root,'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3');function draw(){grid.replaceChildren();for(const x of cards){const c=CARD_BY_ID[x.card_id];if(!c.name.toLowerCase().includes(search.value.toLowerCase())||(rarity.selectedIndex&&c.rarity!==rarity.value))continue;const wrap=communityEl('div','',grid,'min-w-0 cursor-pointer');wrap.innerHTML=renderCardElementHTML(c,{owned:x.quantity});wrap.onclick=()=>openCardModal(c.id);}if(!grid.children.length)communityEl('p','Aucune carte à afficher.',grid,'text-stone-400 col-span-full');}search.oninput=draw;rarity.onchange=draw;draw();
+        }catch(e){if(seq===profileSeq)root.textContent=e.message;}
+      }
+      function bindCommunity(){const s=document.getElementById('community-search');s.oninput=()=>{communityOffset=0;renderCommunity()};document.getElementById('community-prev').onclick=()=>{communityOffset=Math.max(0,communityOffset-50);renderCommunity()};document.getElementById('community-next').onclick=()=>{communityOffset+=50;renderCommunity()};document.getElementById('community-refresh').onclick=()=>{renderCommunity();if(communitySelected)openCommunityProfile(communitySelected)};}
+      setInterval(()=>{if(!document.hidden&&!document.getElementById('section-community').classList.contains('hidden'))renderCommunity()},15000);
+
       function setActiveTab(tabName) {
-        const allTabs = ['collection', 'grimoire', 'deck', 'arena', 'guild'];
+        const allTabs = ['collection', 'grimoire', 'deck', 'arena', 'guild', 'community'];
         allTabs.forEach((name) => {
           const sec = document.getElementById(`section-${name}`);
           if (sec) sec.classList.toggle('hidden', name !== tabName);
@@ -1963,6 +1985,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           btn.classList.toggle('client-tab-active', isMatch);
         });
         if (tabName === 'guild') renderGuild();
+        if (tabName === 'community') {bindCommunity();renderCommunity();}
         if (tabName === 'grimoire') renderCollectionSection();
         if (tabName === 'deck') renderDeckBuilderSection();
         if (tabName === 'arena' && duelState) renderArenaSection();
@@ -2154,7 +2177,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         return newCode;
       }
 
-      function openAccountModal() { if(!onlineUser)return authGate();openDialogModal(`<h2>Compte en ligne</h2><p>${safeText(activeAccountPseudo)}</p><button id="online-logout" class="btn-iron">Déconnexion</button>`);document.getElementById('online-logout').onclick=async()=>{try{await result(sb.auth.signOut());location.reload()}catch(e){showToast(e.message,true)}}; }
+      function openAccountModal() { if(!onlineUser)return authGate();openDialogModal(`<h2>Compte en ligne</h2><p>${safeText(activeAccountPseudo)}</p><button id="online-logout" class="btn-iron">Déconnexion</button>`);document.getElementById('online-logout').onclick=async()=>{try{try{await result(sb.rpc('presence_leave'))}catch(e){}await result(sb.auth.signOut());location.reload()}catch(e){showToast(e.message,true)}}; }
 
       function persistEconomy() { updateEconomyUI(); }
 
