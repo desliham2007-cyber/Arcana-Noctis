@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arcana Noctis — Jeu de Cartes Dark Fantasy</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,239 +57,13 @@
       background-image:
         radial-gradient(circle at 12% 14%, rgba(109, 40, 217, 0.14), transparent 36%),
         radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.12), transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(153, 27, 27, 0.13), transparent 44%);
-    }
-
-    /* Cartes TCG : 3D tilt, cadres métalliques et brillance */
-    .tcg-card {
-      position: relative;
-      aspect-ratio: 5 / 7.15;
-      transform-style: preserve-3d;
-      transition: transform 0.16s ease-out, box-shadow 0.22s ease;
-      cursor: pointer;
-      pointer-events: auto;
-      user-select: none;
-      -webkit-user-select: none;
-      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .tcg-card:hover {
-      z-index: 25;
-      box-shadow: 0 20px 36px -8px rgba(0, 0, 0, 0.95), 0 0 22px rgba(245, 208, 97, 0.25);
-    }
-
-    /* Éventail tactile de la main en bas d'écran */
-    .hand-fan-card {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), margin 0.2s ease, z-index 0s;
-      touch-action: none;
-    }
-
-    @media (max-width: 640px) {
-      .hand-fan-card {
-        transform: none !important;
-      }
-      .hand-fan-card:hover {
-        transform: translateY(-8px) scale(1.03) !important;
-        z-index: 40 !important;
-      }
-    }
-
-    .hand-fan-card:hover {
-      transform: translateY(-22px) scale(1.09) !important;
-      z-index: 40 !important;
-    }
-
-    .card-outer-frame {
-      background: linear-gradient(155deg, #2b2838 0%, #111018 52%, #221e2e 100%);
-      padding: 6px;
-    }
-
-    .card-inner-surface {
-      background: linear-gradient(180deg, rgba(24, 22, 34, 0.97) 0%, rgba(12, 11, 18, 0.99) 100%);
-    }
-
-    .protected-art {
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-user-drag: none;
-    }
-
-    @keyframes holoGlide {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .holo-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      background: linear-gradient(
-        120deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.12) 38%,
-        rgba(245, 208, 97, 0.26) 48%,
-        rgba(168, 85, 247, 0.22) 58%,
-        transparent 76%
-      );
-      background-size: 230% 230%;
-      animation: holoGlide 4.2s ease-in-out infinite;
-      mix-blend-mode: screen;
-    }
-
-    .full-art-holo {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.03) 0px,
-          rgba(255, 255, 255, 0.03) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        linear-gradient(
-          130deg,
-          rgba(245, 208, 97, 0.16) 0%,
-          rgba(236, 72, 153, 0.2) 30%,
-          rgba(56, 189, 248, 0.2) 58%,
-          rgba(245, 208, 97, 0.25) 85%,
-          transparent 100%
-        );
-      background-size: 210% 210%;
-      animation: holoGlide 3.8s ease-in-out infinite;
-      mix-blend-mode: color-dodge;
-    }
-
-    /* Plateau vertical en pierre gravée et laiton patiné */
-    .vertical-tabletop {
-      background:
-        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08) 0%, rgba(16, 14, 24, 0.96) 68%),
-        linear-gradient(180deg, #16121d 0%, #0d0c13 50%, #12151c 100%);
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 18px 40px rgba(0, 0, 0, 0.85);
-    }
-
-    .stone-pedestal {
-      background: linear-gradient(180deg, rgba(22, 20, 30, 0.88) 0%, rgba(12, 11, 17, 0.95) 100%);
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(212, 175, 55, 0.12);
-    }
-
-    /* Booster Pack */
-    .booster-pack {
-      background: linear-gradient(145deg, #1d152d 0%, #0e0c16 50%, #291a14 100%);
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.85),
-        inset 0 0 0 2px rgba(212, 175, 55, 0.55),
-        0 0 32px rgba(212, 175, 55, 0.18);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      cursor: pointer;
-      pointer-events: auto;
-    }
-
-    /* Grain de pierre sombre et lumière de brasero */
-    body {
-      background-image:
+        radial-gradient(circle at 50% 92%, rgba(153, 27, 27, 0.13), transparent 44%),
         radial-gradient(ellipse at 50% 0%, rgba(154, 123, 62, 0.14), transparent 55%),
         radial-gradient(circle at 12% 85%, rgba(138, 28, 28, 0.12), transparent 45%),
         radial-gradient(circle at 88% 85%, rgba(44, 34, 24, 0.35), transparent 50%),
         url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
     }
 
-    /* Panneaux en parchemin sombre et laiton martelé */
-    .grimoire-panel {
-      background:
-        linear-gradient(180deg, rgba(34, 28, 23, 0.96) 0%, rgba(20, 16, 13, 0.98) 100%);
-      border: 1px solid #6b5327;
-      box-shadow:
-        inset 0 1px 0 rgba(229, 200, 130, 0.18),
-        inset 0 0 24px rgba(0, 0, 0, 0.72),
-        0 14px 32px rgba(0, 0, 0, 0.85);
-      position: relative;
-    }
-
-    .grimoire-panel::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border: 1px solid rgba(200, 164, 93, 0.14);
-      pointer-events: none;
-    }
-
-    /* Boutons biseautés en pierre & laiton */
-    .btn-brass {
-      background: linear-gradient(180deg, #d7b66e 0%, #9a7b3e 55%, #755b29 100%);
-      border: 1px solid #f0d799;
-      color: #120d08;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 248, 225, 0.55),
-        0 4px 12px rgba(0, 0, 0, 0.75);
-      transition: filter 0.15s ease, transform 0.1s ease;
-      cursor: pointer;
-    }
-
-    .btn-brass:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-
-    .btn-brass:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .btn-brass:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-iron {
-      background: linear-gradient(180deg, #2b241e 0%, #191410 100%);
-      border: 1px solid #594624;
-      color: #dfd3be;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 3px 10px rgba(0, 0, 0, 0.7);
-      transition: border-color 0.15s ease, background 0.15s ease;
-      cursor: pointer;
-    }
-
-    .btn-iron:hover:not(:disabled) {
-      border-color: #c8a45d;
-      background: linear-gradient(180deg, #362d25 0%, #201a15 100%);
-    }
-
-    .btn-iron:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-
-    /* Onglets client de jeu */
-    .client-tab {
-      position: relative;
-      background: linear-gradient(180deg, #1e1915 0%, #120f0c 100%);
-      border: 1px solid #4a3a1e;
-      color: #a89982;
-      transition: all 0.18s ease;
-      cursor: pointer;
-    }
-
-    .client-tab:hover {
-      color: #e8dfd1;
-      border-color: #8f723b;
-    }
-
-    .client-tab-active {
-      background: linear-gradient(180deg, #3b2e1b 0%, #1f180e 100%);
-      border: 1px solid #d4af5a;
-      color: #f4dfaa;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 232, 175, 0.35),
-        0 0 18px rgba(200, 164, 93, 0.25);
-    }
-
-    /* Cartes TCG imprimées & gravées */
     .tcg-card {
       position: relative;
       aspect-ratio: 5 / 7.2;
@@ -311,15 +86,24 @@
         0 0 22px rgba(200, 164, 93, 0.32);
     }
 
-    .card-engraved-shell {
-      background: linear-gradient(160deg, #3a3024 0%, #17130f 48%, #2c2319 100%);
-      padding: 5px;
+    .hand-fan-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), margin 0.2s ease, z-index 0s;
+      touch-action: none;
     }
 
-    .card-parchment-body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 238, 200, 0.05), transparent 60%),
-        linear-gradient(180deg, #221c16 0%, #14100d 100%);
+    @media (max-width: 640px) {
+      .hand-fan-card {
+        transform: none !important;
+      }
+      .hand-fan-card:hover {
+        transform: translateY(-8px) scale(1.03) !important;
+        z-index: 40 !important;
+      }
+    }
+
+    .hand-fan-card:hover {
+      transform: translateY(-22px) scale(1.09) !important;
+      z-index: 40 !important;
     }
 
     .card-textbox-vellum {
@@ -342,7 +126,6 @@
       50% { background-position: 85% 50%; }
     }
 
-    /* Brillance interactive orientée au pointeur (optimisée pour éviter tout voile laiteux) */
     .card-shine-layer {
       position: absolute;
       inset: 0;
@@ -363,7 +146,6 @@
       opacity: 1;
     }
 
-    /* Contraste marqué par rareté : Commune (mat sobre), Rare (reflet acier/azur), Épique (prisme améthyste/or), Légendaire (feu doré Full Art) */
     .rarity-shell-commune {
       background: linear-gradient(160deg, #272421 0%, #110f0d 55%, #1e1b18 100%);
       border-color: #4f4840 !important;
@@ -438,30 +220,83 @@
       z-index: 18;
     }
 
-    /* Paquet Scellé à la Cire (Booster) */
-    .sealed-tome-pack {
-      background:
-        radial-gradient(circle at 50% 35%, rgba(154, 123, 62, 0.22), transparent 65%),
-        linear-gradient(155deg, #261d17 0%, #120e0b 52%, #241712 100%);
-      border: 2px solid #9a7b3e;
+    .grimoire-panel {
+      background: linear-gradient(180deg, rgba(34, 28, 23, 0.96) 0%, rgba(20, 16, 13, 0.98) 100%);
+      border: 1px solid #6b5327;
       box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.9),
-        inset 0 0 0 3px #140f0b,
-        inset 0 0 0 4px rgba(200, 164, 93, 0.45);
-      transition: transform 0.24s ease, box-shadow 0.24s ease;
+        inset 0 1px 0 rgba(229, 200, 130, 0.18),
+        inset 0 0 24px rgba(0, 0, 0, 0.72),
+        0 14px 32px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .grimoire-panel::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(200, 164, 93, 0.14);
+      pointer-events: none;
+    }
+
+    .btn-brass {
+      background: linear-gradient(180deg, #d7b66e 0%, #9a7b3e 55%, #755b29 100%);
+      border: 1px solid #f0d799;
+      color: #120d08;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.55), 0 4px 12px rgba(0, 0, 0, 0.75);
+      transition: filter 0.15s ease, transform 0.1s ease;
       cursor: pointer;
     }
 
-    .sealed-tome-pack:hover {
-      transform: translateY(-5px) scale(1.015);
-      box-shadow:
-        0 26px 52px rgba(0, 0, 0, 0.95),
-        inset 0 0 0 3px #140f0b,
-        inset 0 0 0 4px #e5c882,
-        0 0 30px rgba(200, 164, 93, 0.28);
+    .btn-brass:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-brass:active:not(:disabled) { transform: translateY(1px); }
+    .btn-brass:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-iron {
+      background: linear-gradient(180deg, #2b241e 0%, #191410 100%);
+      border: 1px solid #594624;
+      color: #dfd3be;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 10px rgba(0, 0, 0, 0.7);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
     }
 
-    /* Apparence authentique de paquet de boosters TCG (bords crantés & bande de déchirure) */
+    .btn-iron:hover:not(:disabled) {
+      border-color: #c8a45d;
+      background: linear-gradient(180deg, #362d25 0%, #201a15 100%);
+    }
+
+    .btn-iron:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .client-tab {
+      position: relative;
+      background: linear-gradient(180deg, #1e1915 0%, #120f0c 100%);
+      border: 1px solid #4a3a1e;
+      color: #a89982;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .client-tab:hover { color: #e8dfd1; border-color: #8f723b; }
+
+    .client-tab-active {
+      background: linear-gradient(180deg, #3b2e1b 0%, #1f180e 100%);
+      border: 1px solid #d4af5a;
+      color: #f4dfaa;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.35), 0 0 18px rgba(200, 164, 93, 0.25);
+    }
+
+    .vertical-tabletop {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08) 0%, rgba(16, 14, 24, 0.96) 68%),
+        linear-gradient(180deg, #16121d 0%, #0d0c13 50%, #12151c 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9), 0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .stone-pedestal {
+      background: linear-gradient(180deg, rgba(22, 20, 30, 0.88) 0%, rgba(12, 11, 17, 0.95) 100%);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(212, 175, 55, 0.12);
+    }
+
     .tcg-booster-pouch {
       position: relative;
       border-radius: 10px;
@@ -543,11 +378,8 @@
       85% { transform: rotate(3deg) scale(1.02); }
     }
 
-    .booster-anim {
-      animation: packBreakShake 0.45s ease-in-out;
-    }
+    .booster-anim { animation: packBreakShake 0.45s ease-in-out; }
 
-    /* Animation de révélation de carte et mise en scène Légendaire Full Art */
     @keyframes cardRevealPop {
       0% {
         opacity: 0;
@@ -587,13 +419,8 @@
       100% { transform: translateY(-44px) scale(1.15); opacity: 0; }
     }
 
-    .card-reveal-anim {
-      animation: cardRevealPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .legendary-spotlight-card {
-      animation: cardRevealPop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both, legendaryAuraPulse 2.2s ease-in-out infinite 0.55s;
-    }
+    .card-reveal-anim { animation: cardRevealPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .legendary-spotlight-card { animation: cardRevealPop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both, legendaryAuraPulse 2.2s ease-in-out infinite 0.55s; }
 
     .legendary-beam {
       position: absolute;
@@ -616,58 +443,17 @@
       z-index: 30;
     }
 
-    /* Pile tactile style TCG Pocket pour révéler les cartes une par une */
     @keyframes pocketPeelAway {
-      0% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-      }
-      55% {
-        opacity: 0.9;
-        transform: translate3d(68px, -24px, 0) rotate(11deg) scale(0.96);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(135px, -42px, 0) rotate(18deg) scale(0.84);
-      }
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      55% { opacity: 0.9; transform: translate3d(68px, -24px, 0) rotate(11deg) scale(0.96); }
+      100% { opacity: 0; transform: translate3d(135px, -42px, 0) rotate(18deg) scale(0.84); }
     }
 
-    .pocket-peel-anim {
-      animation: pocketPeelAway 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .pocket-peel-anim { animation: pocketPeelAway 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .pocket-stack-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
       touch-action: pan-y;
-    }
-
-    /* Plateau de combat en pierre gravée et feutrine sombre */
-    .playmat-arena {
-      background:
-        radial-gradient(ellipse at 50% 50%, rgba(44, 34, 25, 0.55) 0%, rgba(12, 10, 8, 0.96) 100%);
-      border: 2px solid #5e4921;
-      box-shadow:
-        inset 0 0 40px rgba(0, 0, 0, 0.9),
-        0 18px 40px rgba(0, 0, 0, 0.92);
-    }
-
-    .stone-socket {
-      background: linear-gradient(180deg, rgba(18, 15, 12, 0.9) 0%, rgba(28, 23, 18, 0.85) 100%);
-      border: 1px solid #49391d;
-      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85);
-    }
-
-    .chained-socket {
-      background:
-        repeating-linear-gradient(
-          45deg,
-          rgba(0, 0, 0, 0.55),
-          rgba(0, 0, 0, 0.55) 6px,
-          rgba(35, 29, 24, 0.55) 6px,
-          rgba(35, 29, 24, 0.55) 12px
-        );
-      border: 1px dashed #3d3122;
-      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.95);
     }
 
     .slot-highlight-valid {
@@ -697,17 +483,6 @@
       opacity: 0.96;
     }
 
-    /* Dé polyédrique gravé */
-    @keyframes diceTumble {
-      0% { transform: rotate(0deg) scale(0.85); }
-      45% { transform: rotate(195deg) scale(1.14); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-
-    .dice-spin {
-      animation: diceTumble 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #0e0b09; }
     ::-webkit-scrollbar-thumb { background: #4a3a1e; border-radius: 2px; }
@@ -716,12 +491,8 @@
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
-  <!-- ========================================================================
-       EN-TÊTE CLIENT DE JEU (STYLE TABLETOP GOTHIQUE / LAITON PATINÉ)
-       ======================================================================== -->
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-      <!-- Emblème & Titre du Jeu -->
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <div class="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-b from-[#332718] to-[#17120c] border border-[#c8a45d] flex items-center justify-center shadow-inner shrink-0">
           <svg viewBox="0 0 32 32" class="w-5 h-5 sm:w-6 sm:h-6 text-[#e5c882]" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -740,30 +511,17 @@
         </div>
       </div>
 
-      <!-- Onglets Gravés (adaptés au tactile mobile) -->
       <nav aria-label="Menu du jeu" class="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-end gap-1 sm:gap-1.5">
-        <button
-          type="button"
-          data-tab="collection"
-          class="nav-tab-btn client-tab client-tab-active flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 sm:py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
+        <button type="button" data-tab="collection" class="nav-tab-btn client-tab client-tab-active flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
           Sanctuaire
         </button>
-        <button
-          type="button"
-          data-tab="grimoire"
-          class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 sm:py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
+        <button type="button" data-tab="grimoire" class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
           Collection
         </button>
-        <button
-          type="button"
-          data-tab="deck"
-          class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 sm:py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
+        <button type="button" data-tab="deck" class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
           Deck (<span id="nav-deck-count">20</span>/20)
         </button>
-        <button
-          type="button"
-          data-tab="arena"
-          class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 sm:py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
+        <button type="button" data-tab="arena" class="nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center">
           Arène
         </button>
 
@@ -775,11 +533,7 @@
           <span id="hud-free-packs" class="font-display font-extrabold text-emerald-300">2/2</span>
         </div>
 
-        <button
-          type="button"
-          id="btn-toggle-music"
-          aria-pressed="false"
-          class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
+        <button type="button" id="btn-toggle-music" aria-pressed="false" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
           <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2">
             <path d="M9 18V5l12-2v13" />
             <circle cx="6" cy="18" r="3" />
@@ -788,32 +542,19 @@
           <span id="music-toggle-label">Musique : Off</span>
         </button>
 
-        <button
-          type="button"
-          id="btn-quick-test-duel"
-          class="btn-brass flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 font-display font-extrabold text-[10.5px] sm:text-[11px] uppercase tracking-wider text-center">
+        <button type="button" id="btn-quick-test-duel" class="btn-brass flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 font-display font-extrabold text-[10.5px] sm:text-[11px] uppercase tracking-wider text-center">
           Duel Immédiat
         </button>
-        <button
-          type="button"
-          id="btn-open-rules"
-          class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider">
+        <button type="button" id="btn-open-rules" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider">
           Codex
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- ========================================================================
-       CORPS DU CLIENT DE JEU
-       ======================================================================== -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-7">
-
-    <!-- ----------------------------------------------------------------------
-         ONGLET 1 : SANCTUAIRE DES PAQUETS SCELLÉS (VUE COMPACTE SUR PC)
-         ---------------------------------------------------------------------- -->
+    <!-- SANCTUAIRE -->
     <section id="section-collection" class="app-section space-y-4">
-      <!-- Autel d'Ouverture de Paquets Scellés -->
       <div class="grimoire-panel p-4 sm:p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-xl">
@@ -842,15 +583,8 @@
             </div>
           </div>
 
-          <!-- Paquet Physique Scellé à la Cire -->
           <div class="flex flex-col items-center gap-2 shrink-0">
-            <div
-              id="booster-pack-btn"
-              data-booster-family="Voleur"
-              role="button"
-              tabindex="0"
-              aria-label="Ouvrir un booster de 5 cartes"
-              class="tcg-booster-pouch bg-gradient-to-b from-[#2b1a3d] via-[#15101d] to-[#261614] w-48 sm:w-52 h-64 flex flex-col justify-between items-center text-center relative">
+            <div id="booster-pack-btn" data-booster-family="Voleur" role="button" tabindex="0" aria-label="Ouvrir un booster de 5 cartes" class="tcg-booster-pouch bg-gradient-to-b from-[#2b1a3d] via-[#15101d] to-[#261614] w-48 sm:w-52 h-64 flex flex-col justify-between items-center text-center relative">
               <div class="foil-glint"></div>
               <div class="booster-crimp-top w-full pt-3 pb-1.5 px-3 flex justify-between items-center font-display text-[9px] tracking-[0.18em] uppercase text-[#e5c882] z-10">
                 <span>BOOSTER TCG</span>
@@ -858,7 +592,6 @@
               </div>
 
               <div class="my-auto space-y-2 px-3 z-10 flex flex-col items-center">
-                <!-- Emblème central du paquet -->
                 <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#991b1b] via-[#6b1111] to-[#3b0707] border-2 border-[#e5c882] shadow-[0_6px_18px_rgba(0,0,0,0.85)] flex items-center justify-center">
                   <svg viewBox="0 0 36 36" class="w-8 h-8 text-[#f3d999]" fill="none" stroke="currentColor" stroke-width="1.6">
                     <polygon points="18,3 31,18 18,33 5,18" />
@@ -878,7 +611,6 @@
           </div>
         </div>
 
-        <!-- Les 5 Boosters Thématiques Disponibles (1 par famille + Communes) -->
         <div class="border-t border-[#4a3a1e]/80 pt-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-display text-[10.5px] uppercase tracking-[0.16em] text-[#c8a45d] font-bold">
@@ -893,9 +625,7 @@
       </div>
     </section>
 
-    <!-- ----------------------------------------------------------------------
-         ONGLET 1B : PAGE DÉDIÉE À LA COLLECTION DE CARTES
-         ---------------------------------------------------------------------- -->
+    <!-- COLLECTION -->
     <section id="section-grimoire" class="app-section hidden space-y-5">
       <div class="grimoire-panel p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
@@ -943,12 +673,9 @@
       <div id="collection-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"></div>
     </section>
 
-    <!-- ----------------------------------------------------------------------
-         ONGLET 2 : FORGER UN DECK (20 CARTES EXACTES, MAX 3 IDENTIQUES)
-         ---------------------------------------------------------------------- -->
+    <!-- FORGE DE DECK -->
     <section id="section-deck" class="app-section hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Cartes du Grimoire -->
         <div class="lg:col-span-2 space-y-4">
           <div class="grimoire-panel p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -969,7 +696,6 @@
           <div id="deck-available-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- Registre du Deck -->
         <div class="grimoire-panel p-5 space-y-4 h-fit lg:sticky lg:top-20">
           <div class="flex items-center justify-between border-b border-[#4a3a1e] pb-3">
             <div>
@@ -984,37 +710,25 @@
           <div id="deck-family-breakdown" class="grid grid-cols-6 gap-1 text-center text-[11px]"></div>
 
           <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              id="btn-autofill-deck"
-              class="btn-iron flex-1 py-2 px-3 font-display font-bold text-[11px] uppercase tracking-wider">
+            <button type="button" id="btn-autofill-deck" class="btn-iron flex-1 py-2 px-3 font-display font-bold text-[11px] uppercase tracking-wider">
               Compléter (20)
             </button>
-            <button
-              type="button"
-              id="btn-clear-deck"
-              class="btn-iron py-2 px-3 font-display font-bold text-[11px] uppercase tracking-wider text-rose-300">
+            <button type="button" id="btn-clear-deck" class="btn-iron py-2 px-3 font-display font-bold text-[11px] uppercase tracking-wider text-rose-300">
               Vider
             </button>
           </div>
 
           <div id="deck-items-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
 
-          <button
-            type="button"
-            id="btn-go-arena-from-deck"
-            class="btn-brass w-full py-3 font-display font-extrabold text-xs uppercase tracking-[0.14em]">
+          <button type="button" id="btn-go-arena-from-deck" class="btn-brass w-full py-3 font-display font-extrabold text-xs uppercase tracking-[0.14em]">
             Descendre dans la Lice →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ----------------------------------------------------------------------
-         ONGLET 3 : ARÈNE VERTICALE (PLATEAU PORTRAIT STYLE TCG POCKET / GWENT)
-         ---------------------------------------------------------------------- -->
+    <!-- ARÈNE -->
     <section id="section-arena" class="app-section hidden max-w-4xl mx-auto space-y-2.5 pb-6">
-      <!-- Menu Principal de Combat : Choisir Bot ou En Ligne -->
       <div id="arena-combat-menu" class="grimoire-panel rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#4a3a1e] pb-3">
           <div>
@@ -1029,7 +743,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Carte Menu 1 : Combat contre un Bot -->
           <div class="bg-[#14100d]/95 border border-[#6b5327] hover:border-[#e5c882] rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 font-display text-[10px] uppercase tracking-widest">
@@ -1040,15 +753,11 @@
                 Affrontez l'Automate immédiatement à votre rythme. Victoire = <strong class="text-emerald-300">+50 Éclats d'Astrée</strong>.
               </p>
             </div>
-            <button
-              type="button"
-              id="btn-menu-launch-bot"
-              class="btn-brass w-full py-3 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider">
+            <button type="button" id="btn-menu-launch-bot" class="btn-brass w-full py-3 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider">
               Lancer contre un Bot →
             </button>
           </div>
 
-          <!-- Carte Menu 2 : Combat En Ligne -->
           <div class="bg-[#14100d]/95 border border-emerald-600/50 hover:border-emerald-400 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-display text-[10px] uppercase tracking-widest">
@@ -1059,37 +768,23 @@
                 Créez un salon avec code à partager, rejoignez une table existante ou lancez un matchmaking rapide.
               </p>
             </div>
-            <button
-              type="button"
-              id="btn-menu-open-online"
-              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-display font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shadow">
+            <button type="button" id="btn-menu-open-online" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-display font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shadow">
               Ouvrir le Salon En Ligne →
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Zone de Duel Active (affichée une fois le combat lancé) -->
       <div id="arena-battle-stage" class="hidden space-y-2.5">
-        <!-- Barre compacte de sélection de mode (Solo IA / Multijoueur En Ligne) -->
         <div class="bg-zinc-900/90 border border-amber-500/25 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              id="btn-back-combat-menu"
-              class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/35 transition cursor-pointer">
+            <button type="button" id="btn-back-combat-menu" class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/35 transition cursor-pointer">
               ← Menu Combat
             </button>
-            <button
-              type="button"
-              id="btn-mode-ai"
-              class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer">
+            <button type="button" id="btn-mode-ai" class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer">
               Solo Bot
             </button>
-            <button
-              type="button"
-              id="btn-mode-online"
-              class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
+            <button type="button" id="btn-mode-online" class="px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer">
               En Ligne
             </button>
           </div>
@@ -1099,22 +794,15 @@
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              id="btn-toggle-chronicle"
-              class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/30 text-[11px] font-display font-semibold cursor-pointer">
+            <button type="button" id="btn-toggle-chronicle" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/30 text-[11px] font-display font-semibold cursor-pointer">
               Chronique (<span id="chronicle-count-badge">2</span>)
             </button>
-            <button
-              type="button"
-              id="btn-restart-duel"
-              class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-950/70 text-rose-200 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
+            <button type="button" id="btn-restart-duel" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-950/70 text-rose-200 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
               Abandonner / Relancer
             </button>
           </div>
         </div>
 
-        <!-- Panneau Multijoueur En Ligne (masqué en mode Solo IA) -->
         <div id="online-lobby-box" class="hidden bg-zinc-900/95 border border-emerald-500/35 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
             <div>
@@ -1123,12 +811,7 @@
             </div>
             <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 rounded-xl">
               <label for="online-pseudo-input" class="text-[11px] text-zinc-400">Pseudo :</label>
-              <input
-                type="text"
-                id="online-pseudo-input"
-                maxlength="16"
-                value="Duelliste"
-                class="bg-transparent text-amber-300 font-bold text-xs focus:outline-none w-24" />
+              <input type="text" id="online-pseudo-input" maxlength="16" value="Duelliste" class="bg-transparent text-amber-300 font-bold text-xs focus:outline-none w-24" />
             </div>
           </div>
 
@@ -1138,54 +821,31 @@
               <span id="online-room-code-text" class="font-mono text-xl font-black tracking-[0.25em] text-amber-300 bg-black/70 px-3.5 py-1 rounded-lg border border-amber-400/40">
                 -----
               </span>
-              <button
-                type="button"
-                id="btn-copy-room-code"
-                class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-bold text-[11px] uppercase cursor-pointer">
+              <button type="button" id="btn-copy-room-code" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-bold text-[11px] uppercase cursor-pointer">
                 Copier
               </button>
             </div>
-            <button
-              type="button"
-              id="btn-leave-online-room"
-              class="text-[11px] text-rose-400 hover:text-rose-300 underline cursor-pointer">
+            <button type="button" id="btn-leave-online-room" class="text-[11px] text-rose-400 hover:text-rose-300 underline cursor-pointer">
               Quitter le salon
             </button>
           </div>
 
           <div id="online-lobby-controls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button
-              type="button"
-              id="btn-online-quickmatch"
-              class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
+            <button type="button" id="btn-online-quickmatch" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
               Matchmaking Rapide
             </button>
-            <button
-              type="button"
-              id="btn-online-create"
-              class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
+            <button type="button" id="btn-online-create" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
               Créer un Salon
             </button>
             <div class="flex gap-1.5">
-              <input
-                type="text"
-                id="online-join-code-input"
-                maxlength="5"
-                placeholder="CODE"
-                class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-2.5 py-2 text-xs font-mono uppercase text-center tracking-widest text-white focus:outline-none focus:border-amber-400" />
-              <button
-                type="button"
-                id="btn-online-join"
-                class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-500/40 font-bold text-xs uppercase cursor-pointer">
+              <input type="text" id="online-join-code-input" maxlength="6" placeholder="CODE" class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-2.5 py-2 text-xs font-mono uppercase text-center tracking-widest text-white focus:outline-none focus:border-amber-400" />
+              <button type="button" id="btn-online-join" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-500/40 font-bold text-xs uppercase cursor-pointer">
                 Rejoindre
               </button>
             </div>
           </div>
         </div>
 
-        <!-- ====================================================================
-             1. BANDEAU SUPÉRIEUR COMPACT DE L'ADVERSAIRE (HUD HAUT)
-             ==================================================================== -->
         <div class="bg-gradient-to-r from-[#1a1016] via-[#14121b] to-[#1a1016] border border-rose-500/30 rounded-2xl px-3.5 py-2.5 shadow-lg space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
@@ -1202,26 +862,17 @@
                   <span>•</span>
                   <span>Deck : <strong id="arena-p2-deck" class="text-zinc-200">15</strong></span>
                   <span>•</span>
-                  <button
-                    type="button"
-                    id="btn-opp-graveyard"
-                    class="text-rose-300 hover:text-rose-200 underline cursor-pointer">
+                  <button type="button" id="btn-opp-graveyard" class="text-rose-300 hover:text-rose-200 underline cursor-pointer">
                     Défausse (<span id="opp-graveyard-count">0</span>)
                   </button>
                 </div>
               </div>
             </div>
-
-            <!-- Bourses de mana compactes de l'adversaire -->
             <div id="opp-mana-bags" class="flex flex-wrap items-center gap-1"></div>
           </div>
         </div>
 
-        <!-- ====================================================================
-             2. PLATEAU DE COMBAT VERTICAL CENTRAL (FACE À FACE)
-             ==================================================================== -->
         <div class="vertical-tabletop border-2 border-amber-500/35 rounded-3xl p-3 sm:p-4 space-y-3 relative overflow-hidden">
-          <!-- MOITIÉ HAUTE : CAMP ADVERSE (Réserve Arrière en haut -> Ligne de Front en bas) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
               <span class="text-[10px] font-display uppercase tracking-widest text-rose-300/75">Réserve Arrière Adverse</span>
@@ -1236,10 +887,8 @@
             <div id="opp-front-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
           </div>
 
-          <!-- LIGNE MÉDIANE : TERRAIN PARTAGÉ, DÉ DE COMBAT & CONSIGNE DE TOUR -->
           <div class="relative my-2 py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#110f19] via-[#1c1726] to-[#110f19] border-y-2 border-amber-400/50 shadow-inner">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
-              <!-- Terrain Actif -->
               <div id="arena-terrain-box" class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0" id="terrain-emblem-icon"></div>
                 <div class="min-w-0">
@@ -1248,12 +897,10 @@
                 </div>
               </div>
 
-              <!-- Indicateur central de phase / consigne -->
               <div id="arena-turn-banner" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-display font-bold text-xs text-center shadow">
                 Tour 1 — Phase de Mana
               </div>
 
-              <!-- Dé de Combat & Résultat -->
               <div class="flex items-center gap-2.5 bg-black/55 border border-amber-500/30 px-3 py-1.5 rounded-xl shrink-0">
                 <div class="text-right">
                   <div id="arena-dice-title" class="text-[9px] uppercase tracking-wider text-zinc-400 font-display">Dé (D6)</div>
@@ -1266,7 +913,6 @@
             </div>
           </div>
 
-          <!-- MOITIÉ BASSE : CAMP DU JOUEUR (Ligne de Front en haut face à l'ennemi -> Réserve Arrière en bas) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between px-1">
               <span class="text-[10px] font-display uppercase tracking-widest text-emerald-300 font-bold">Votre Ligne de Front</span>
@@ -1282,11 +928,7 @@
           </div>
         </div>
 
-        <!-- ====================================================================
-             3. BANDEAU DES BOURSES DE MANA DU JOUEUR & CONTRÔLES DE TOUR
-             ==================================================================== -->
         <div class="bg-gradient-to-r from-[#101715] via-[#13141d] to-[#101715] border border-emerald-500/35 rounded-2xl p-3 space-y-2.5 shadow-lg">
-          <!-- Rituel de début de tour intégré directement au-dessus des bourses -->
           <div id="arena-mana-wizard" class="hidden bg-amber-500/15 border border-amber-400/70 rounded-xl px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div class="text-[10px] uppercase tracking-widest text-amber-300 font-display font-bold">Rituel de début de tour</div>
@@ -1297,17 +939,13 @@
             <div id="mana-wizard-bags" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Bourses de mana interactives + HUD Joueur + Bouton Fin du Tour -->
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2">
               <div class="flex items-center gap-2 pr-2 border-r border-zinc-800">
                 <span id="arena-p1-name" class="font-display font-bold text-xs text-emerald-300">Vous</span>
                 <span id="arena-p1-ko" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-display font-bold text-[11px]">0 / 4 K.O.</span>
                 <span class="text-[11px] text-zinc-400">Deck:<strong id="arena-p1-deck" class="text-zinc-200 ml-0.5">15</strong></span>
-                <button
-                  type="button"
-                  id="btn-player-graveyard"
-                  class="text-[11px] text-emerald-300 hover:text-emerald-200 underline cursor-pointer">
+                <button type="button" id="btn-player-graveyard" class="text-[11px] text-emerald-300 hover:text-emerald-200 underline cursor-pointer">
                   Défausse (<span id="player-graveyard-count">0</span>)
                 </button>
               </div>
@@ -1315,28 +953,18 @@
             </div>
 
             <div class="flex items-center justify-end gap-2 shrink-0">
-              <button
-                type="button"
-                id="btn-cancel-target"
-                class="hidden px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold border border-zinc-600 cursor-pointer">
+              <button type="button" id="btn-cancel-target" class="hidden px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold border border-zinc-600 cursor-pointer">
                 Annuler
               </button>
-              <button
-                type="button"
-                id="btn-end-turn"
-                class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-black font-display font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shadow">
+              <button type="button" id="btn-end-turn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-black font-display font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shadow">
                 Fin du Tour
               </button>
             </div>
           </div>
 
-          <!-- Barre d'action contextuelle lorsqu'une unité alliée est sélectionnée -->
           <div id="selected-unit-toolbar" class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-300"></div>
         </div>
 
-        <!-- ====================================================================
-             4. ÉVENTAIL TACTILE DE LA MAIN DU JOUEUR (BAS D'ÉCRAN)
-             ==================================================================== -->
         <div class="bg-zinc-950/90 border border-amber-500/25 rounded-3xl p-2.5 sm:p-3 space-y-1.5 shadow-2xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
             <span class="text-[11px] font-display uppercase tracking-widest text-amber-200/90 font-bold">
@@ -1348,17 +976,12 @@
         </div>
       </div>
 
-      <!-- Fantôme flottant lors d'un glisser-déposer -->
       <div id="arena-drag-ghost" class="hidden floating-drag-ghost"></div>
 
-      <!-- Tiroir repliable de la Chronique de Combat (n'encombre pas la vue verticale) -->
       <div id="chronicle-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] bg-[#100f17]/98 border-l border-amber-500/40 p-4 shadow-2xl flex flex-col justify-between">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
           <h3 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider">Chronique de Duel</h3>
-          <button
-            type="button"
-            id="btn-close-chronicle"
-            class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold cursor-pointer">
+          <button type="button" id="btn-close-chronicle" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold cursor-pointer">
             X
           </button>
         </div>
@@ -1372,17 +995,10 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       MODALES D'INSPECTION & CODEX (FERMÉES PAR DÉFAUT)
-       ======================================================================== -->
-  <!-- Superposition d'Ouverture de Booster (au-dessus de la page) -->
+  <!-- MODALES -->
   <div id="booster-pull-area" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
     <div class="grimoire-panel max-w-6xl w-full p-5 sm:p-6 space-y-5 relative my-auto max-h-[92vh] overflow-y-auto">
-      <button
-        type="button"
-        id="btn-close-booster-overlay"
-        aria-label="Fermer l'ouverture du paquet"
-        class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs z-20">
+      <button type="button" id="btn-close-booster-overlay" aria-label="Fermer l'ouverture du paquet" class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs z-20">
         ✕
       </button>
 
@@ -1396,31 +1012,21 @@
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            id="btn-reveal-next-card"
-            class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
+          <button type="button" id="btn-reveal-next-card" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
             Carte Suivante
           </button>
-          <button
-            type="button"
-            id="btn-reveal-all-cards"
-            class="btn-iron px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
+          <button type="button" id="btn-reveal-all-cards" class="btn-iron px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
             Tout Révéler
           </button>
-          <button
-            type="button"
-            id="btn-clear-booster"
-            class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
+          <button type="button" id="btn-clear-booster" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
             Ranger &amp; Fermer
           </button>
         </div>
       </div>
 
-      <!-- Bannière d'apparition Légendaire Full Art -->
       <div id="legendary-pull-banner" class="hidden p-3 bg-gradient-to-r from-[#38250b] via-[#5c3d10] to-[#38250b] border-2 border-[#f3d999] shadow-[0_0_28px_rgba(245,158,11,0.35)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <span class="text-[#fef08a] shrink-0">${GLYPHS.Mage}</span>
+          <span class="text-[#fef08a] shrink-0">★</span>
           <div>
             <div class="font-display text-[10px] uppercase tracking-[0.22em] text-[#fde68a] font-extrabold">
               Révélation Légendaire • Full Art
@@ -1433,17 +1039,13 @@
         </span>
       </div>
 
-      <!-- Zone interactive style Pokémon TCG Pocket : pile à effeuiller au centre + galerie des cartes déjà découvertes -->
       <div id="booster-pull-grid" class="space-y-5"></div>
     </div>
   </div>
 
   <div id="card-inspect-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="grimoire-panel max-w-2xl w-full p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 relative">
-      <button
-        type="button"
-        id="btn-close-card-modal"
-        class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs">
+      <button type="button" id="btn-close-card-modal" class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs">
         ✕
       </button>
       <div id="card-modal-preview" class="flex items-center justify-center"></div>
@@ -1453,17 +1055,13 @@
 
   <div id="info-dialog-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="grimoire-panel max-w-xl w-full p-6 space-y-4 relative max-h-[85vh] overflow-y-auto">
-      <button
-        type="button"
-        id="btn-close-info-modal"
-        class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs">
+      <button type="button" id="btn-close-info-modal" class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs">
         ✕
       </button>
       <div id="info-dialog-body"></div>
     </div>
   </div>
 
-  <!-- Notifications discrètes -->
   <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <script>
@@ -1471,7 +1069,7 @@
       'use strict';
 
       /* ======================================================================
-         1. CONSTANTES, GLYPHES VECTORIELS (ZÉRO EMOJI) & FAMILLES DE MANA
+         1. CONSTANTES, GLYPHES VECTORIELS & FAMILLES DE MANA
          ====================================================================== */
       const GLYPHS = {
         Voleur:    '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 inline-block fill-none stroke-current" stroke-width="2"><path d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z"/><path d="M12 6L18 12"/></svg>',
@@ -1487,12 +1085,12 @@
       };
 
       const FAMILIES = {
-        Voleur:    { icon: GLYPHS.Voleur,    hex: '#a855f7', gemBg: 'bg-purple-950/90 border-purple-400/70 text-purple-200', badge: 'bg-purple-500/20 border-purple-500/50 text-purple-200', headerGrad: 'from-purple-950 via-zinc-900 to-purple-900/60' },
-        Ordre:     { icon: GLYPHS.Ordre,     hex: '#eab308', gemBg: 'bg-amber-950/90 border-amber-400/70 text-amber-200',   badge: 'bg-amber-500/20 border-amber-500/50 text-amber-200',   headerGrad: 'from-amber-950 via-zinc-900 to-amber-900/60' },
-        Mage:      { icon: GLYPHS.Mage,      hex: '#3b82f6', gemBg: 'bg-blue-950/90 border-blue-400/70 text-blue-200',       badge: 'bg-blue-500/20 border-blue-500/50 text-blue-200',       headerGrad: 'from-blue-950 via-zinc-900 to-blue-900/60' },
-        Sylvestre: { icon: GLYPHS.Sylvestre, hex: '#22c55e', gemBg: 'bg-emerald-950/90 border-emerald-400/70 text-emerald-200', badge: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200', headerGrad: 'from-emerald-950 via-zinc-900 to-emerald-900/60' },
-        Worgen:    { icon: GLYPHS.Worgen,    hex: '#ef4444', gemBg: 'bg-rose-950/90 border-rose-400/70 text-rose-200',       badge: 'bg-rose-500/20 border-rose-500/50 text-rose-200',       headerGrad: 'from-rose-950 via-zinc-900 to-rose-900/60' },
-        Commune:   { icon: GLYPHS.Commune,   hex: '#a1a1aa', gemBg: 'bg-zinc-900/90 border-zinc-400/70 text-zinc-200',       badge: 'bg-zinc-500/20 border-zinc-400/50 text-zinc-200',       headerGrad: 'from-zinc-800 via-zinc-900 to-zinc-800/70' }
+        Voleur:    { icon: GLYPHS.Voleur,    hex: '#a855f7', gemBg: 'bg-purple-950/90 border-purple-400/70 text-purple-200', badge: 'bg-purple-500/20 border-purple-500/50 text-purple-200' },
+        Ordre:     { icon: GLYPHS.Ordre,     hex: '#eab308', gemBg: 'bg-amber-950/90 border-amber-400/70 text-amber-200',   badge: 'bg-amber-500/20 border-amber-500/50 text-amber-200' },
+        Mage:      { icon: GLYPHS.Mage,      hex: '#3b82f6', gemBg: 'bg-blue-950/90 border-blue-400/70 text-blue-200',       badge: 'bg-blue-500/20 border-blue-500/50 text-blue-200' },
+        Sylvestre: { icon: GLYPHS.Sylvestre, hex: '#22c55e', gemBg: 'bg-emerald-950/90 border-emerald-400/70 text-emerald-200', badge: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200' },
+        Worgen:    { icon: GLYPHS.Worgen,    hex: '#ef4444', gemBg: 'bg-rose-950/90 border-rose-400/70 text-rose-200',       badge: 'bg-rose-500/20 border-rose-500/50 text-rose-200' },
+        Commune:   { icon: GLYPHS.Commune,   hex: '#a1a1aa', gemBg: 'bg-zinc-900/90 border-zinc-400/70 text-zinc-200',       badge: 'bg-zinc-500/20 border-zinc-400/50 text-zinc-200' }
       };
 
       function getFamilyGlyphSVG(family, sizeClass = 'w-3.5 h-3.5') {
@@ -1503,30 +1101,27 @@
       const FIVE_MANA_TYPES = ['Voleur', 'Ordre', 'Mage', 'Sylvestre', 'Worgen'];
 
       const RARITY_META = {
-        'Commune':    {
+        'Commune': {
           frame: 'border-[#575047]',
           shellClass: 'rarity-shell-commune',
           gem: '◆',
           gemClass: 'text-zinc-400',
-          glow: '',
           shineColor: 'rgba(220, 212, 198, 0.12)',
           badgeClass: 'bg-zinc-900/90 text-zinc-300 border-zinc-600/70'
         },
-        'Rare':       {
+        'Rare': {
           frame: 'border-sky-400',
           shellClass: 'rarity-shell-rare',
           gem: '◆',
           gemClass: 'text-sky-300',
-          glow: '',
           shineColor: 'rgba(125, 211, 252, 0.26)',
           badgeClass: 'bg-sky-950/90 text-sky-200 border-sky-400/75'
         },
-        'Épique':     {
+        'Épique': {
           frame: 'border-purple-300',
           shellClass: 'rarity-shell-epique',
           gem: '❖',
           gemClass: 'text-purple-300',
-          glow: '',
           shineColor: 'rgba(216, 180, 254, 0.30)',
           badgeClass: 'bg-purple-950/90 text-purple-200 border-purple-400/80'
         },
@@ -1535,7 +1130,6 @@
           shellClass: 'rarity-shell-legendaire',
           gem: '★',
           gemClass: 'text-amber-200',
-          glow: '',
           shineColor: 'rgba(254, 240, 138, 0.38)',
           badgeClass: 'bg-gradient-to-r from-amber-600/95 to-yellow-500/95 text-black border-amber-100 font-black'
         }
@@ -1550,7 +1144,7 @@
       ];
 
       /* ======================================================================
-         2. ILLUSTRATIONS DARK FANTASY VERROUILLÉES (INCLUANT FULL ART LÉGENDAIRES)
+         2. ILLUSTRATIONS DARK FANTASY
          ====================================================================== */
       function buildArtworkMarkup(artKey, family, isFullArt) {
         const accent = (FAMILIES[family] && FAMILIES[family].hex) || '#c8a45d';
@@ -1718,7 +1312,7 @@
       const CARD_BY_ID = Object.fromEntries(CARDS_CATALOG.map(c => [c.id, c]));
 
       /* ======================================================================
-         4. SAUVEGARDE LOCALE (COLLECTION, DECK, MONNAIE & QUOTA JOURNALIER)
+         4. SAUVEGARDE LOCALE & ÉCONOMIE
          ====================================================================== */
       const LS_COLLECTION_KEY = 'arcana_noctis_col_v2';
       const LS_DECK_KEY = 'arcana_noctis_deck_v2';
@@ -1773,7 +1367,6 @@
         const bFree = document.getElementById('booster-free-display');
         const packBtn = document.getElementById('booster-pack-btn');
         const packCta = document.getElementById('booster-pack-cta');
-        const altBtn = document.getElementById('btn-open-booster-alt');
 
         if (hudShards) hudShards.textContent = String(economyState.shards);
         if (hudFree) {
@@ -1799,16 +1392,6 @@
             packCta.textContent = `Briser le Sceau (${BOOSTER_COST_SHARDS} Éclats)`;
           } else {
             packCta.textContent = `${BOOSTER_COST_SHARDS} Éclats Requis`;
-          }
-        }
-        if (altBtn) {
-          altBtn.disabled = !canOpenAny;
-          if (canOpenFree) {
-            altBtn.textContent = `Tirer 5 Cartes (Gratuit • ${freeRemaining}/${DAILY_FREE_BOOSTERS})`;
-          } else if (canOpenPaid) {
-            altBtn.textContent = `Tirer 5 Cartes (${BOOSTER_COST_SHARDS} Éclats)`;
-          } else {
-            altBtn.textContent = `0 Gratuit • ${BOOSTER_COST_SHARDS} Éclats Requis`;
           }
         }
         renderFiveFamilyBoostersGrid();
@@ -2149,7 +1732,7 @@
       }
 
       /* ======================================================================
-         6. NAVIGATION & MODALES
+         6. NAVIGATION, MUSIQUE CALME & MODALES
          ====================================================================== */
       function setActiveTab(tabKey) {
         document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
@@ -2159,8 +1742,8 @@
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
           const active = btn.getAttribute('data-tab') === tabKey;
           btn.className = active
-            ? 'nav-tab-btn client-tab client-tab-active px-3.5 sm:px-4 py-2 font-display text-xs font-bold uppercase tracking-wider'
-            : 'nav-tab-btn client-tab px-3.5 sm:px-4 py-2 font-display text-xs font-bold uppercase tracking-wider';
+            ? 'nav-tab-btn client-tab client-tab-active flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center'
+            : 'nav-tab-btn client-tab flex-1 sm:flex-initial px-2.5 sm:px-4 py-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-center';
         });
 
         if (tabKey === 'collection') {
@@ -2203,6 +1786,7 @@
           }
         } else {
           activeRoomCode = null;
+          closePeerConnection();
           document.getElementById('btn-mode-ai').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-amber-500 text-black transition cursor-pointer';
           document.getElementById('btn-mode-online').className = 'px-3 py-1.5 rounded-xl text-[11px] font-display font-bold uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition cursor-pointer';
           document.getElementById('online-lobby-box').classList.add('hidden');
@@ -2273,15 +1857,15 @@
           <div class="space-y-2.5 font-body text-base text-[#dfd3be] leading-relaxed">
             <p><strong class="text-[#e5c882]">Deck &amp; Pioche :</strong> 20 cartes exactes (max 3 identiques). Main initiale de 5 cartes, +1 carte piochée par tour.</p>
             <p><strong class="text-[#e5c882]">Cinq Bourses de Mana :</strong> Voleur, Ordre, Mage, Sylvestre, Worgen (débutent à 0/1). À l'ouverture du tour : +1 capacité max sur 1 bourse (plafond 10), puis répartissez 3 manas libres.</p>
-            <p><strong class="text-[#e5c882]">Plateau Tactique :</strong> Corps à corps, À distance, En hauteur + 2 emplacements arrière scellés déblocables. 1 personnage max par case ; retrait volontaire impossible sauf remplacement ou effet/mort.</p>
-            <p><strong class="text-[#e5c882]">Actions :</strong> Invoquer (pas d'attaque au tour d'invocation, capacités actives), Déplacer (1 fois/tour, 1 mana libre), Attaquer (1 fois/tour, coût d'attaque + lancer de dé), Objets et Terrains.</p>
-            <p><strong class="text-[#e5c882]">Dés &amp; Victoire :</strong> D6 par défaut (1 = Échec, 2-5 = ATT dégâts, 6 = Critique ATT × 2). Dégâts persistants, soins plafonnés à la DEF max. <strong>4 K.O.</strong> remportent le duel.</p>
+            <p><strong class="text-[#e5c882]">Plateau Tactique :</strong> Corps à corps, À distance, En hauteur + 2 emplacements arrière scellés déblocables. 1 personnage max par case.</p>
+            <p><strong class="text-[#e5c882]">Actions :</strong> Invoquer (pas d'attaque au tour d'invocation), Déplacer (1 fois/tour, 1 mana libre), Attaquer (1 fois/tour, coût d'attaque + lancer de dé), Objets et Terrains.</p>
+            <p><strong class="text-[#e5c882]">Dés &amp; Victoire :</strong> D6 par défaut (1 = Échec, 2-5 = ATT dégâts, 6 = Critique ATT × 2). <strong>4 K.O.</strong> remportent le duel.</p>
           </div>
         `);
       }
 
       /* ======================================================================
-         7. BOOSTERS DE 5 CARTES & GRIMOIRE (DÉCOUVERTE PROGRESSIVE TCG POCKET)
+         7. BOOSTERS DE 5 CARTES & AMBIANCE MUSICALE
          ====================================================================== */
       let boosterSessionCards = [];
       let boosterRevealedCount = 0;
@@ -2328,9 +1912,6 @@
         } catch (e) {}
       }
 
-      /* ======================================================================
-         7B. AMBIANCE MUSICALE CALME DARK FANTASY (WEB AUDIO API)
-         ====================================================================== */
       const ambientMusicEngine = (() => {
         let ctx = null;
         let masterGain = null;
@@ -2341,12 +1922,11 @@
         let isPlaying = false;
         let stepIndex = 0;
 
-        // Progression modale calme en Ré Dorien / Phrygien sombre (esprit arène/bibliothèque fantasy)
         const chords = [
-          { bass: 73.42, notes: [293.66, 349.23, 440.00, 523.25, 659.25] }, // Dm9
-          { bass: 65.41, notes: [261.63, 329.63, 392.00, 493.88, 587.33] }, // Cmaj9
-          { bass: 58.27, notes: [233.08, 293.66, 349.23, 440.00, 523.25] }, // Bbmaj7
-          { bass: 55.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }  // Am7
+          { bass: 73.42, notes: [293.66, 349.23, 440.00, 523.25, 659.25] },
+          { bass: 65.41, notes: [261.63, 329.63, 392.00, 493.88, 587.33] },
+          { bass: 58.27, notes: [233.08, 293.66, 349.23, 440.00, 523.25] },
+          { bass: 55.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88] }
         ];
 
         function ensureContext() {
@@ -2366,7 +1946,6 @@
           masterGain.connect(lowpass);
           lowpass.connect(ctx.destination);
 
-          // Nappe harmonique douce en arrière-plan
           padGain = ctx.createGain();
           padGain.gain.value = 0.045;
 
@@ -2378,8 +1957,8 @@
           padOscB = ctx.createOscillator();
           padOscA.type = 'sine';
           padOscB.type = 'triangle';
-          padOscA.frequency.value = 146.83; // D3
-          padOscB.frequency.value = 220.00; // A3
+          padOscA.frequency.value = 146.83;
+          padOscB.frequency.value = 220.00;
 
           padOscA.connect(padFilter);
           padOscB.connect(padFilter);
@@ -2394,14 +1973,12 @@
         function triggerPluck(freq, durationSec, peakGain) {
           if (!ctx || !masterGain || !isPlaying) return;
           const now = ctx.currentTime;
-
           const osc = ctx.createOscillator();
           const env = ctx.createGain();
           const filter = ctx.createBiquadFilter();
 
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now);
-
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(Math.min(2200, freq * 3.2), now);
           filter.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.1), now + durationSec);
@@ -2450,8 +2027,8 @@
           if (btn) {
             btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
             btn.className = isPlaying
-              ? 'btn-brass px-3 py-2 font-display font-bold text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5'
-              : 'btn-iron px-3 py-2 font-display font-bold text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5';
+              ? 'btn-brass px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1'
+              : 'btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1';
           }
           if (label) {
             label.textContent = isPlaying ? 'Musique : On' : 'Musique : Off';
@@ -2705,7 +2282,6 @@
 
         let pool = CARDS_CATALOG.filter(c => c.rarity === targetRarity);
         if (preferredFamily && FIVE_MANA_TYPES.includes(preferredFamily)) {
-          // ~72% de chances de piocher dans la famille choisie, ~28% dans les cartes Communes (ou tout le pool si indisponible)
           const wantCommonPool = Math.random() < 0.28;
           const famPool = pool.filter(c => c.family === preferredFamily);
           const commonPool = pool.filter(c => c.family === 'Commune');
@@ -2802,7 +2378,7 @@
       }
 
       /* ======================================================================
-         8. FORGE DE DECK (20 CARTES EXACTES, MAX 3 IDENTIQUES)
+         8. FORGE DE DECK
          ====================================================================== */
       function renderDeckBuilderSection() {
         const famVal = document.getElementById('deck-filter-family').value;
@@ -2824,20 +2400,8 @@
               <div data-stop-inspect="1" class="flex items-center justify-between bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 text-xs">
                 <span class="font-display text-[10px] uppercase text-[#a89882]">Deck : <strong class="text-[#e5c882]">${inDeck}/3</strong></span>
                 <div class="flex gap-1.5">
-                  <button
-                    type="button"
-                    data-deck-remove="${c.id}"
-                    ${inDeck <= 0 ? 'disabled' : ''}
-                    class="btn-iron w-7 h-7 font-display font-bold">
-                    -
-                  </button>
-                  <button
-                    type="button"
-                    data-deck-add="${c.id}"
-                    ${!canPlus ? 'disabled' : ''}
-                    class="btn-brass w-7 h-7 font-display font-bold">
-                    +
-                  </button>
+                  <button type="button" data-deck-remove="${c.id}" ${inDeck <= 0 ? 'disabled' : ''} class="btn-iron w-7 h-7 font-display font-bold">-</button>
+                  <button type="button" data-deck-add="${c.id}" ${!canPlus ? 'disabled' : ''} class="btn-brass w-7 h-7 font-display font-bold">+</button>
                 </div>
               </div>
             </div>
@@ -2931,13 +2495,850 @@
       }
 
       /* ======================================================================
-         9. MOTEUR DE COMBAT (RÈGLES DU TCG + AUTOMATE + TABLE EN LIGNE)
+         9. MOTEUR DE COMBAT COMPLET (RÈGLES + AUTOMATE + PEERJS EN LIGNE)
          ====================================================================== */
       let duelState = null;
       let duelMode = 'ai';
       let onlineRole = 'host';
       let activeRoomCode = null;
       let broadcastChannel = null;
+      let peerInstance = null;
+      let peerConnection = null;
+
+      function closePeerConnection() {
+        if (peerConnection) {
+          try { peerConnection.close(); } catch (e) {}
+          peerConnection = null;
+        }
+        if (peerInstance) {
+          try { peerInstance.destroy(); } catch (e) {}
+          peerInstance = null;
+        }
+      }
+
+      function normalizeRoomCode(rawCode) {
+        return String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      }
+
+      function attachPeerDataListeners(conn) {
+        peerConnection = conn;
+        conn.on('open', () => {
+          if (onlineRole === 'host' && duelState) {
+            const guestName = (conn.metadata && conn.metadata.guestName) || 'Adversaire';
+            duelState.p2.name = guestName;
+            pushDuelLog(`${guestName} a rejoint la table en ligne (${activeRoomCode}).`, 'gold');
+            document.getElementById('online-room-waiting').classList.add('hidden');
+            renderArenaSection();
+            broadcastDuelSync();
+            showToast(`${guestName} a rejoint la partie en ligne !`);
+          } else if (onlineRole === 'guest') {
+            const guestName = document.getElementById('online-pseudo-input').value.trim() || 'Invité';
+            conn.send({ type: 'ROOM_JOIN', code: activeRoomCode, guestName });
+          }
+        });
+
+        conn.on('data', (msg) => {
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'ROOM_JOIN' && onlineRole === 'host' && duelState) {
+            duelState.p2.name = msg.guestName || 'Adversaire';
+            pushDuelLog(`${duelState.p2.name} est connecté à distance.`, 'gold');
+            document.getElementById('online-room-waiting').classList.add('hidden');
+            renderArenaSection();
+            broadcastDuelSync();
+            showToast(`${duelState.p2.name} est prêt !`);
+          } else if (msg.type === 'STATE_SYNC' && msg.state) {
+            const keepPending = duelState ? duelState.pending : null;
+            const keepSelected = duelState ? duelState.selectedSlot : null;
+            duelState = msg.state;
+            if (duelState) {
+              duelState.pending = keepPending;
+              duelState.selectedSlot = keepSelected;
+            }
+            document.getElementById('online-room-waiting').classList.add('hidden');
+            renderArenaSection();
+          }
+        });
+
+        conn.on('close', () => {
+          showToast('La connexion réseau avec l’adversaire s’est fermée.', true);
+        });
+
+        conn.on('error', () => {
+          showToast('Erreur de liaison réseau PeerJS.', true);
+        });
+      }
+
+      function hostPeerRoom(code, hostName) {
+        closePeerConnection();
+        if (typeof window.Peer === 'undefined') {
+          showToast('Mode local actif (PeerJS non chargé).', true);
+          return;
+        }
+        const peerId = `arcana-noctis-room-${code}`;
+        peerInstance = new window.Peer(peerId);
+
+        peerInstance.on('open', () => {
+          showToast(`Salon en ligne ${code} prêt pour vos amis sur GitHub.`);
+        });
+
+        peerInstance.on('connection', (conn) => {
+          if (onlineRole !== 'host') return;
+          conn.metadata = Object.assign({}, conn.metadata, { hostName });
+          attachPeerDataListeners(conn);
+        });
+
+        peerInstance.on('error', (err) => {
+          if (err && err.type === 'unavailable-id') {
+            showToast(`Le code ${code} est déjà utilisé, réessayez.`, true);
+          } else {
+            showToast('Connexion en ligne indisponible : mode local actif.', true);
+          }
+        });
+      }
+
+      function joinPeerRoom(code, guestName) {
+        closePeerConnection();
+        if (typeof window.Peer === 'undefined') {
+          showToast('PeerJS non chargé : vérifiez votre connexion internet.', true);
+          return;
+        }
+        peerInstance = new window.Peer();
+
+        peerInstance.on('open', () => {
+          const targetPeerId = `arcana-noctis-room-${code}`;
+          const conn = peerInstance.connect(targetPeerId, {
+            metadata: { guestName }
+          });
+          attachPeerDataListeners(conn);
+        });
+
+        peerInstance.on('error', () => {
+          showToast(`Impossible de joindre le salon ${code} (vérifiez le code ou l’hôte).`, true);
+        });
+      }
+
+      function shuffleDeck(ids) {
+        const arr = ids.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function createInitialBags() {
+        return {
+          Voleur:    { cur: 0, max: 1 },
+          Ordre:     { cur: 0, max: 1 },
+          Mage:      { cur: 0, max: 1 },
+          Sylvestre: { cur: 0, max: 1 },
+          Worgen:    { cur: 0, max: 1 }
+        };
+      }
+
+      function createSideState(name, deckIds) {
+        const shuffled = shuffleDeck(deckIds);
+        const hand = shuffled.splice(0, 5);
+        return {
+          name,
+          deck: shuffled,
+          hand,
+          discard: [],
+          kos: 0,
+          bags: createInitialBags(),
+          unlockedBack: 0,
+          board: {
+            melee: null,
+            ranged: null,
+            high: null,
+            back1: null,
+            back2: null
+          }
+        };
+      }
+
+      function initDuelState(mode, p1Label = 'Vous', p2Label = 'Seigneur IA') {
+        const deckA = playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck();
+        const deckB = buildValid20Deck();
+        duelMode = mode;
+        duelState = {
+          mode,
+          turn: 1,
+          activeSide: 'p1',
+          phase: 'MANA_CAP',
+          manaLeftToDistribute: 3,
+          terrain: null,
+          pending: null,
+          selectedSlot: null,
+          rewardClaimed: false,
+          dice: {
+            face: 'D6',
+            title: 'Dé (D6)',
+            status: 'Prêt',
+            spinning: false
+          },
+          p1: createSideState(p1Label, deckA),
+          p2: createSideState(mode === 'ai' ? 'Automate' : p2Label, deckB),
+          logs: [
+            { msg: 'Duel engagé — Premier à 4 K.O. remporte la victoire.', tone: 'gold' },
+            { msg: 'Tour 1 : Choisissez 1 bourse pour +1 capacité max, puis répartissez 3 manas.', tone: 'info' }
+          ]
+        };
+        renderArenaSection();
+      }
+
+      function mySideId() {
+        return (duelMode === 'online' && onlineRole === 'guest') ? 'p2' : 'p1';
+      }
+
+      function oppSideId() {
+        return mySideId() === 'p1' ? 'p2' : 'p1';
+      }
+
+      function isLocalTurn() {
+        if (!duelState || duelState.phase === 'OVER') return false;
+        if (duelMode === 'ai') return duelState.activeSide === 'p1';
+        return duelState.activeSide === mySideId();
+      }
+
+      function pushDuelLog(msg, tone = 'info') {
+        if (!duelState) return;
+        duelState.logs.unshift({ msg, tone });
+        if (duelState.logs.length > 80) duelState.logs.length = 80;
+        const logEl = document.getElementById('arena-battle-log');
+        if (logEl) {
+          logEl.innerHTML = duelState.logs.map(entry => {
+            const cls = entry.tone === 'gold'
+              ? 'text-amber-300 font-semibold border-amber-500/30 bg-amber-950/20'
+              : (entry.tone === 'ai'
+                ? 'text-rose-200 border-rose-500/20 bg-rose-950/15'
+                : 'text-zinc-200 border-zinc-800 bg-zinc-900/50');
+            return `<div class="p-2 rounded-lg border ${cls}">${entry.msg}</div>`;
+          }).join('');
+        }
+        const badge = document.getElementById('chronicle-count-badge');
+        if (badge) badge.textContent = String(duelState.logs.length);
+      }
+
+      function isSlotOpen(side, slotId) {
+        if (!duelState) return false;
+        if (slotId === 'back1') return duelState[side].unlockedBack >= 1;
+        if (slotId === 'back2') return duelState[side].unlockedBack >= 2;
+        return true;
+      }
+
+      function unlockNextBackSlot(side) {
+        const st = duelState[side];
+        if (st.unlockedBack < 2) {
+          st.unlockedBack += 1;
+          pushDuelLog(`${st.name} débloque un emplacement de Réserve Arrière (${st.unlockedBack}/2).`, 'gold');
+          return true;
+        }
+        return false;
+      }
+
+      function canAffordCost(side, costObj) {
+        if (!costObj) return true;
+        const bags = duelState[side].bags;
+        const temp = {};
+        FIVE_MANA_TYPES.forEach(f => { temp[f] = bags[f].cur; });
+
+        for (const [fam, req] of Object.entries(costObj)) {
+          if (!req || req <= 0) continue;
+          if (fam === 'Commune') {
+            let need = req;
+            for (const f of FIVE_MANA_TYPES) {
+              const take = Math.min(temp[f], need);
+              temp[f] -= take;
+              need -= take;
+            }
+            if (need > 0) return false;
+          } else {
+            if (!temp[fam] || temp[fam] < req) return false;
+            temp[fam] -= req;
+          }
+        }
+        return true;
+      }
+
+      function spendCost(side, costObj) {
+        if (!costObj) return false;
+        if (!canAffordCost(side, costObj)) return false;
+        const bags = duelState[side].bags;
+
+        for (const [fam, req] of Object.entries(costObj)) {
+          if (!req || req <= 0 || fam === 'Commune') continue;
+          bags[fam].cur -= req;
+        }
+
+        let wildReq = costObj.Commune || 0;
+        while (wildReq > 0) {
+          const richest = FIVE_MANA_TYPES.slice().sort((a, b) => bags[b].cur - bags[a].cur)[0];
+          if (!richest || bags[richest].cur <= 0) return false;
+          bags[richest].cur -= 1;
+          wildReq -= 1;
+        }
+        return true;
+      }
+
+      function computeUnitStats(side, slotId) {
+        const u = duelState[side].board[slotId];
+        if (!u) return { att: 0, maxDef: 0, def: 0 };
+        const st = duelState[side];
+        const opp = side === 'p1' ? 'p2' : 'p1';
+        const oppSt = duelState[opp];
+        const card = u.card;
+
+        let att = card.att + (u.bonusAtt || 0);
+        let maxDef = card.def + (u.bonusMaxDef || 0);
+
+        if (card.id === 'vol_lame' && slotId === 'melee') att += 2;
+        if (card.id === 'vol_vespera' && card.alignment === 'Chaos') {
+          const hasOtherChaos = Object.entries(st.board).some(([k, v]) => k !== slotId && v && v.card.alignment === 'Chaos');
+          if (hasOtherChaos) att += 2;
+        }
+        if (card.id === 'ord_inquisiteur') {
+          const hasChaosEnemy = Object.values(oppSt.board).some(v => v && v.card.alignment === 'Chaos');
+          if (hasChaosEnemy) att += 2;
+        }
+        if (card.id === 'mag_acolyte' && duelState.terrain) att += 2;
+        if (card.id === 'mag_malakor' && (slotId === 'ranged' || slotId === 'high')) att += 2;
+        if (card.id === 'syl_treant' && slotId === 'melee') maxDef += 2;
+        if (card.id === 'wor_ecorcher' && u.damageTaken > 0) att += 2;
+        if (card.id === 'wor_fenrir') {
+          const deadAllies = st.discard.filter(c => c.category === 'Personnage').length;
+          if (deadAllies >= 2) att += 3;
+        }
+
+        Object.entries(st.board).forEach(([k, v]) => {
+          if (k === slotId || !v) return;
+          if (v.card.id === 'ord_sentinelle' && card.family === 'Ordre') maxDef += 1;
+          if (v.card.id === 'syl_sylvana' && card.family === 'Sylvestre') {
+            att += 1;
+            maxDef += 1;
+          }
+        });
+
+        if (duelState.terrain) {
+          const tKind = duelState.terrain.terrainKind;
+          if (tKind === 'CATHEDRAL') {
+            if (card.alignment === 'Divin' || card.family === 'Ordre') maxDef += 2;
+            if (card.alignment === 'Chaos') att = Math.max(1, att - 1);
+          } else if (tKind === 'ABYSS') {
+            att += (card.alignment === 'Chaos') ? 3 : 2;
+          }
+        }
+
+        const curDef = Math.max(1, maxDef - (u.damageTaken || 0));
+        return { att: Math.max(1, att), maxDef, def: curDef };
+      }
+
+      function healUnit(side, slotId, amount) {
+        const u = duelState[side].board[slotId];
+        if (!u || amount <= 0) return 0;
+        const prevDmg = u.damageTaken || 0;
+        u.damageTaken = Math.max(0, prevDmg - amount);
+        return prevDmg - u.damageTaken;
+      }
+
+      function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
+        const u = duelState[side].board[slotId];
+        if (!u || rawAmount <= 0) return false;
+        let dmg = rawAmount;
+        if (u.card.id === 'com_golem') {
+          dmg = Math.max(1, dmg - 1);
+        }
+        u.damageTaken = (u.damageTaken || 0) + dmg;
+        const stats = computeUnitStats(side, slotId);
+        const totalHp = u.card.def + (u.bonusMaxDef || 0);
+        pushDuelLog(`${sourceName} inflige ${dmg} dégât(s) à ${u.card.name} (${Math.max(0, totalHp - u.damageTaken)}/${totalHp} DEF).`, 'info');
+
+        if (u.damageTaken >= totalHp) {
+          duelState[side].board[slotId] = null;
+          duelState[side].discard.push(u.card);
+          const opp = side === 'p1' ? 'p2' : 'p1';
+          duelState[opp].kos += 1;
+          pushDuelLog(`${u.card.name} est mis K.O. ! (${duelState[opp].name} : ${duelState[opp].kos}/4 K.O.)`, 'gold');
+          checkVictoryCondition();
+          return true;
+        }
+        return false;
+      }
+
+      function checkVictoryCondition() {
+        if (!duelState || duelState.phase === 'OVER') return false;
+        const me = mySideId();
+        const opp = oppSideId();
+        if (duelState[me].kos >= 4) {
+          duelState.phase = 'OVER';
+          if (duelMode === 'ai' && !duelState.rewardClaimed) {
+            duelState.rewardClaimed = true;
+            economyState.shards += DUEL_WIN_SHARDS;
+            persistEconomy();
+            pushDuelLog(`Victoire ! Vous remportez +${DUEL_WIN_SHARDS} Éclats d'Astrée.`, 'gold');
+            showToast(`Victoire ! +${DUEL_WIN_SHARDS} Éclats d'Astrée gagnés.`);
+          } else {
+            pushDuelLog(`${duelState[me].name} remporte le duel (4 K.O.) !`, 'gold');
+          }
+          broadcastDuelSync();
+          return true;
+        }
+        if (duelState[opp].kos >= 4) {
+          duelState.phase = 'OVER';
+          pushDuelLog(`${duelState[opp].name} remporte le duel (4 K.O.).`, 'ai');
+          broadcastDuelSync();
+          return true;
+        }
+        return false;
+      }
+
+      function drawCardForSide(side) {
+        const st = duelState[side];
+        if (st.deck.length === 0) return null;
+        const cid = st.deck.shift();
+        st.hand.push(cid);
+        return CARD_BY_ID[cid] || null;
+      }
+
+      function applyTerrainStartTurn(side) {
+        if (!duelState || !duelState.terrain) return;
+        if (duelState.terrain.terrainKind === 'FOREST') {
+          Object.entries(duelState[side].board).forEach(([slotId, u]) => {
+            if (!u) return;
+            if (u.card.family === 'Sylvestre' || u.card.family === 'Mage') {
+              const healed = healUnit(side, slotId, 1);
+              if (healed > 0) {
+                pushDuelLog(`Clairière des Anciens soigne ${healed} DEF à ${u.card.name}.`, 'info');
+              }
+            }
+          });
+        }
+      }
+
+      function triggerOnSummonEffects(side, slotId, card) {
+        const opp = side === 'p1' ? 'p2' : 'p1';
+        if (card.id === 'vol_arba' || card.id === 'ord_seraphin' || card.id === 'mag_chrono') {
+          unlockNextBackSlot(side);
+        }
+        if (card.id === 'vol_vespera') {
+          const enemies = Object.entries(duelState[opp].board).filter(([, u]) => u !== null);
+          if (enemies.length > 0) {
+            enemies.sort((a, b) => computeUnitStats(opp, a[0]).def - computeUnitStats(opp, b[0]).def);
+            damageUnit(opp, enemies[0][0], 2, card.name);
+          }
+        }
+        if (card.id === 'ord_seraphin') {
+          Object.keys(duelState[side].board).forEach(k => {
+            const u = duelState[side].board[k];
+            if (u && u.card.alignment === 'Divin') {
+              healUnit(side, k, 3);
+            }
+          });
+        }
+        if (card.id === 'mag_malakor') {
+          Object.keys(duelState[opp].board).forEach(k => {
+            if (duelState[opp].board[k]) {
+              damageUnit(opp, k, 2, card.name);
+            }
+          });
+        }
+        if (card.id === 'syl_druide') {
+          const allies = Object.entries(duelState[side].board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
+          if (allies.length > 0) {
+            allies.sort((a, b) => (b[1].damageTaken || 0) - (a[1].damageTaken || 0));
+            const h = healUnit(side, allies[0][0], 2);
+            if (h > 0) pushDuelLog(`${card.name} soigne ${h} DEF à ${allies[0][1].card.name}.`, 'info');
+          }
+        }
+        if (card.id === 'syl_sylvana') {
+          const deadIdx = duelState[side].discard.findIndex(c => c.category === 'Personnage');
+          if (deadIdx !== -1) {
+            const freeSlot = BOARD_SLOTS.find(s => isSlotOpen(side, s.id) && !duelState[side].board[s.id]);
+            if (freeSlot) {
+              const revCard = duelState[side].discard.splice(deadIdx, 1)[0];
+              duelState[side].board[freeSlot.id] = {
+                card: revCard,
+                damageTaken: Math.max(0, revCard.def - 4),
+                bonusAtt: 0,
+                bonusMaxDef: 0,
+                summonedTurn: true,
+                movedTurn: false,
+                attackedTurn: false
+              };
+              pushDuelLog(`${card.name} ramène ${revCard.name} (4 DEF) en ${freeSlot.label}.`, 'gold');
+            }
+          }
+        }
+        if (card.id === 'wor_fenrir') {
+          const enemies = Object.entries(duelState[opp].board).filter(([, u]) => u !== null);
+          if (enemies.length > 0) {
+            enemies.sort((a, b) => computeUnitStats(opp, a[0]).def - computeUnitStats(opp, b[0]).def);
+            damageUnit(opp, enemies[0][0], 2, card.name);
+          }
+        }
+      }
+
+      function executeSummon(side, handIdx, targetSlot) {
+        const st = duelState[side];
+        const card = CARD_BY_ID[st.hand[handIdx]];
+        if (!card || card.category !== 'Personnage') return false;
+        if (!isSlotOpen(side, targetSlot)) {
+          showToast('Cet emplacement est verrouillé.', true);
+          return false;
+        }
+        if (card.placeRule !== 'ANY' && card.placeRule !== targetSlot) {
+          showToast(`Placement interdit ici (${card.restrictionText || card.placeRule}).`, true);
+          return false;
+        }
+        if (!spendCost(side, card.cost)) {
+          showToast('Mana insuffisant pour invoquer cette carte.', true);
+          return false;
+        }
+
+        st.hand.splice(handIdx, 1);
+        const existing = st.board[targetSlot];
+        if (existing) {
+          st.discard.push(existing.card);
+          pushDuelLog(`${existing.card.name} est remplacé par ${card.name}.`, 'info');
+        }
+
+        st.board[targetSlot] = {
+          card,
+          damageTaken: 0,
+          bonusAtt: 0,
+          bonusMaxDef: 0,
+          summonedTurn: true,
+          movedTurn: false,
+          attackedTurn: false
+        };
+        pushDuelLog(`${st.name} invoque ${card.name} (${BOARD_SLOTS.find(s => s.id === targetSlot).label}).`, 'info');
+        triggerOnSummonEffects(side, targetSlot, card);
+        return true;
+      }
+
+      function playNonCharacterCard(side, handIdx) {
+        const st = duelState[side];
+        const card = CARD_BY_ID[st.hand[handIdx]];
+        if (!card) return false;
+        if (!spendCost(side, card.cost)) {
+          showToast('Mana insuffisant pour jouer cette carte.', true);
+          return false;
+        }
+
+        st.hand.splice(handIdx, 1);
+        if (card.category === 'Terrain') {
+          if (duelState.terrain) {
+            duelState[side].discard.push(duelState.terrain);
+          }
+          duelState.terrain = card;
+          pushDuelLog(`${st.name} déploie le Terrain : ${card.name}.`, 'gold');
+          return true;
+        }
+
+        if (card.category === 'Objet') {
+          st.discard.push(card);
+          if (card.itemKind === 'HEAL_4') {
+            const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
+            if (wounded.length > 0) {
+              wounded.sort((a, b) => (b[1].damageTaken || 0) - (a[1].damageTaken || 0));
+              const h = healUnit(side, wounded[0][0], 4);
+              pushDuelLog(`${card.name} soigne ${h} DEF à ${wounded[0][1].card.name}.`, 'info');
+            } else {
+              pushDuelLog(`${card.name} joué (aucun allié blessé).`, 'info');
+            }
+          } else if (card.itemKind === 'BUFF_ATT_2') {
+            const allies = Object.entries(st.board).filter(([, u]) => u !== null);
+            if (allies.length > 0) {
+              allies.sort((a, b) => computeUnitStats(side, b[0]).att - computeUnitStats(side, a[0]).att);
+              allies[0][1].bonusAtt = (allies[0][1].bonusAtt || 0) + 2;
+              pushDuelLog(`${card.name} donne +2 ATT permanent à ${allies[0][1].card.name}.`, 'info');
+            }
+          } else if (card.itemKind === 'RESURRECT_5') {
+            const deadIdx = st.discard.findIndex(c => c.category === 'Personnage');
+            const slot = BOARD_SLOTS.find(s => isSlotOpen(side, s.id) && !st.board[s.id]);
+            if (deadIdx !== -1 && slot) {
+              const rev = st.discard.splice(deadIdx, 1)[0];
+              st.board[slot.id] = {
+                card: rev,
+                damageTaken: Math.max(0, rev.def - 5),
+                bonusAtt: 0,
+                bonusMaxDef: 0,
+                summonedTurn: true,
+                movedTurn: false,
+                attackedTurn: false
+              };
+              pushDuelLog(`${card.name} ressuscite ${rev.name} (5 DEF) en ${slot.label}.`, 'gold');
+            }
+          } else if (card.itemKind === 'UNLOCK_DRAW') {
+            unlockNextBackSlot(side);
+            const d = drawCardForSide(side);
+            if (d) pushDuelLog(`${card.name} fait piocher ${d.name}.`, 'info');
+          }
+          return true;
+        }
+
+        return false;
+      }
+
+      function executeMove(side, fromSlot, toSlot) {
+        const st = duelState[side];
+        const unit = st.board[fromSlot];
+        if (!unit) return false;
+        if (unit.movedTurn) {
+          showToast('Cette unité s’est déjà déplacée ce tour.', true);
+          return false;
+        }
+        if (!isSlotOpen(side, toSlot) || st.board[toSlot]) {
+          showToast('Emplacement de destination indisponible.', true);
+          return false;
+        }
+        if (unit.card.placeRule !== 'ANY' && unit.card.placeRule !== toSlot) {
+          showToast('Déplacement interdit vers cet emplacement.', true);
+          return false;
+        }
+        if (!spendCost(side, { Commune: 1 })) {
+          showToast('1 mana requis pour déplacer une unité.', true);
+          return false;
+        }
+
+        st.board[toSlot] = unit;
+        st.board[fromSlot] = null;
+        unit.movedTurn = true;
+        duelState.selectedSlot = toSlot;
+        pushDuelLog(`${unit.card.name} se déplace vers ${BOARD_SLOTS.find(s => s.id === toSlot).label}.`, 'info');
+        return true;
+      }
+
+      function rollDiceForCard(diceType) {
+        if (diceType === 'D4') {
+          const r = Math.floor(Math.random() * 4) + 1;
+          return { face: r, outcome: r === 1 ? 'FAIL' : (r === 4 ? 'CRIT' : 'HIT') };
+        }
+        if (diceType === 'D20') {
+          const r = Math.floor(Math.random() * 20) + 1;
+          return { face: r, outcome: r <= 2 ? 'FAIL' : (r >= 18 ? 'CRIT' : 'HIT') };
+        }
+        const r = Math.floor(Math.random() * 6) + 1;
+        return { face: r, outcome: r === 1 ? 'FAIL' : (r === 6 ? 'CRIT' : 'HIT') };
+      }
+
+      function resolveAttack(attSide, fromSlot, defSide, targetSlot) {
+        const attUnit = duelState[attSide].board[fromSlot];
+        const defUnit = duelState[defSide].board[targetSlot];
+        if (!attUnit || !defUnit) return false;
+        if (attUnit.summonedTurn) {
+          showToast('Un personnage invoqué ce tour ne peut pas attaquer.', true);
+          return false;
+        }
+        if (attUnit.attackedTurn) {
+          showToast('Ce personnage a déjà attaqué ce tour.', true);
+          return false;
+        }
+        if (attUnit.card.attackRule !== 'ANY' && attUnit.card.attackRule !== targetSlot) {
+          showToast('Cible hors de portée d’attaque.', true);
+          return false;
+        }
+        if (!spendCost(attSide, attUnit.card.attackCost)) {
+          showToast('Mana insuffisant pour attaquer.', true);
+          return false;
+        }
+
+        attUnit.attackedTurn = true;
+        const stats = computeUnitStats(attSide, fromSlot);
+        const roll = rollDiceForCard(attUnit.card.dice);
+        duelState.dice = {
+          face: String(roll.face),
+          title: `Dé (${attUnit.card.dice})`,
+          status: roll.outcome === 'FAIL' ? 'Échec (0)' : (roll.outcome === 'CRIT' ? 'Critique ×2 !' : 'Touché'),
+          spinning: true
+        };
+
+        if (roll.outcome === 'FAIL') {
+          pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} : Échec de l’attaque !`, 'info');
+        } else {
+          const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
+          pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
+          damageUnit(defSide, targetSlot, dmg, attUnit.card.name);
+        }
+        return true;
+      }
+
+      function pickBagForTurnStart(fam) {
+        if (!isLocalTurn() || !FIVE_MANA_TYPES.includes(fam)) return;
+        const me = mySideId();
+        const bag = duelState[me].bags[fam];
+
+        if (duelState.phase === 'MANA_CAP') {
+          if (bag.max >= 10) return showToast('Capacité maximale (10) déjà atteinte.', true);
+          bag.max += 1;
+          duelState.manaLeftToDistribute = 3;
+          duelState.phase = 'MANA_DIST';
+          pushDuelLog(`Capacité de ${fam} portée à ${bag.max}. Répartissez 3 manas.`, 'info');
+          renderArenaSection();
+          broadcastDuelSync();
+        } else if (duelState.phase === 'MANA_DIST') {
+          if (duelState.manaLeftToDistribute <= 0) return;
+          if (bag.cur >= bag.max) return showToast(`La bourse ${fam} est déjà pleine (${bag.max}/${bag.max}).`, true);
+          bag.cur += 1;
+          duelState.manaLeftToDistribute -= 1;
+          if (duelState.manaLeftToDistribute <= 0) {
+            duelState.phase = 'ACTION';
+            pushDuelLog('Répartition des 3 manas terminée — Phase d’Actions ouverte.', 'gold');
+          }
+          renderArenaSection();
+          broadcastDuelSync();
+        }
+      }
+
+      function handleHandCardClick(handIdx) {
+        if (!isLocalTurn() || duelState.phase !== 'ACTION') return showToast('Attendez la phase d’action de votre tour.', true);
+        const me = mySideId();
+        const card = CARD_BY_ID[duelState[me].hand[handIdx]];
+        if (!card) return;
+        if (!canAffordCost(me, card.cost)) return showToast('Mana insuffisant pour cette carte.', true);
+
+        if (card.category === 'Personnage') {
+          duelState.pending = { type: 'SUMMON', handIdx };
+          duelState.selectedSlot = null;
+          showToast(`Sélectionnez un emplacement pour invoquer ${card.name}.`);
+          renderArenaSection();
+        } else {
+          if (playNonCharacterCard(me, handIdx)) {
+            duelState.pending = null;
+            renderArenaSection();
+            broadcastDuelSync();
+          }
+        }
+      }
+
+      function handleBoardSlotClick(side, slotId) {
+        if (!duelState || duelState.phase === 'OVER') return;
+        const me = mySideId();
+        const opp = oppSideId();
+        const pend = duelState.pending;
+
+        if (pend && isLocalTurn() && duelState.phase === 'ACTION') {
+          if (pend.type === 'SUMMON' && side === me) {
+            if (executeSummon(me, pend.handIdx, slotId)) {
+              duelState.pending = null;
+              renderArenaSection();
+              broadcastDuelSync();
+            }
+            return;
+          }
+          if (pend.type === 'MOVE' && side === me) {
+            if (executeMove(me, pend.fromSlot, slotId)) {
+              duelState.pending = null;
+              renderArenaSection();
+              broadcastDuelSync();
+            }
+            return;
+          }
+          if (pend.type === 'ATTACK' && side === opp && duelState[opp].board[slotId]) {
+            if (resolveAttack(me, pend.fromSlot, opp, slotId)) {
+              duelState.pending = null;
+              renderArenaSection();
+              broadcastDuelSync();
+            }
+            return;
+          }
+        }
+
+        if (side === me && duelState[me].board[slotId]) {
+          duelState.selectedSlot = duelState.selectedSlot === slotId ? null : slotId;
+          duelState.pending = null;
+          renderArenaSection();
+        }
+      }
+
+      let activePointerDrag = null;
+
+      function clearDragVisuals() {
+        const ghost = document.getElementById('arena-drag-ghost');
+        if (ghost) {
+          ghost.classList.add('hidden');
+          ghost.innerHTML = '';
+        }
+        document.querySelectorAll('.drag-hover-active').forEach(el => el.classList.remove('drag-hover-active'));
+      }
+
+      function bindArenaDragListeners() {
+        if (window.__arenaPointerBound) return;
+        window.__arenaPointerBound = true;
+
+        window.addEventListener('pointermove', (ev) => {
+          if (!activePointerDrag) return;
+          const dx = ev.clientX - activePointerDrag.startX;
+          const dy = ev.clientY - activePointerDrag.startY;
+          if (!activePointerDrag.dragging && Math.hypot(dx, dy) > 8) {
+            activePointerDrag.dragging = true;
+            const ghost = document.getElementById('arena-drag-ghost');
+            if (ghost) {
+              ghost.innerHTML = activePointerDrag.ghostHTML;
+              ghost.classList.remove('hidden');
+            }
+          }
+          if (!activePointerDrag.dragging) return;
+
+          const ghost = document.getElementById('arena-drag-ghost');
+          if (ghost) {
+            ghost.style.left = `${ev.clientX}px`;
+            ghost.style.top = `${ev.clientY}px`;
+          }
+
+          document.querySelectorAll('.drag-hover-active').forEach(el => el.classList.remove('drag-hover-active'));
+          const targetUnder = document.elementFromPoint(ev.clientX, ev.clientY);
+          const slotEl = targetUnder && targetUnder.closest('.board-slot-el');
+          if (slotEl) slotEl.classList.add('drag-hover-active');
+        }, { passive: true });
+
+        window.addEventListener('pointerup', (ev) => {
+          if (!activePointerDrag) return;
+          const drag = activePointerDrag;
+          activePointerDrag = null;
+          clearDragVisuals();
+          if (!drag.dragging || !duelState || !isLocalTurn() || duelState.phase !== 'ACTION') return;
+
+          const targetUnder = document.elementFromPoint(ev.clientX, ev.clientY);
+          const slotEl = targetUnder && targetUnder.closest('.board-slot-el');
+          if (!slotEl) return;
+
+          const bSide = slotEl.getAttribute('data-board-side');
+          const bSlot = slotEl.getAttribute('data-board-slot');
+          const me = mySideId();
+          const opp = oppSideId();
+
+          if (drag.kind === 'HAND') {
+            const card = CARD_BY_ID[duelState[me].hand[drag.handIdx]];
+            if (!card) return;
+            if (card.category === 'Personnage') {
+              if (bSide === me && executeSummon(me, drag.handIdx, bSlot)) {
+                duelState.pending = null;
+                renderArenaSection();
+                broadcastDuelSync();
+              }
+            } else if (playNonCharacterCard(me, drag.handIdx)) {
+              duelState.pending = null;
+              renderArenaSection();
+              broadcastDuelSync();
+            }
+          } else if (drag.kind === 'BOARD') {
+            if (bSide === me && bSlot !== drag.fromSlot) {
+              if (executeMove(me, drag.fromSlot, bSlot)) {
+                duelState.pending = null;
+                renderArenaSection();
+                broadcastDuelSync();
+              }
+            } else if (bSide === opp && duelState[opp].board[bSlot]) {
+              if (resolveAttack(me, drag.fromSlot, opp, bSlot)) {
+                duelState.pending = null;
+                renderArenaSection();
+                broadcastDuelSync();
+              }
+            }
+          }
+        });
+      }
 
       function ensureBroadcastChannel() {
         if (!broadcastChannel && typeof BroadcastChannel !== 'undefined') {
@@ -2981,850 +3382,12 @@
             state: payloadState
           });
         }
-      }
-
-      function createFreshBags() {
-        const bags = {};
-        FIVE_MANA_TYPES.forEach(t => {
-          bags[t] = { cur: 0, max: 1 };
-        });
-        return bags;
-      }
-
-      function createFreshBoard() {
-        return { melee: null, ranged: null, high: null, back1: null, back2: null };
-      }
-
-      function shuffleList(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
-        }
-        return copy;
-      }
-
-      function getEffectiveDeck20() {
-        if (Array.isArray(playerDeckIds) && playerDeckIds.length === 20 && playerDeckIds.every(id => CARD_BY_ID[id])) {
-          return playerDeckIds.slice();
-        }
-        playerDeckIds = buildValid20Deck();
-        persistDeck();
-        return playerDeckIds.slice();
-      }
-
-      function initDuelState(mode = 'ai', customP1Name = null, customP2Name = null) {
-        duelMode = mode;
-        const deck1 = shuffleList(getEffectiveDeck20());
-        const deck2 = shuffleList(buildValid20Deck());
-        const p1Label = customP1Name || (mode === 'online' ? (document.getElementById('online-pseudo-input').value.trim() || 'Duelliste I') : 'Vous');
-        const p2Label = customP2Name || (mode === 'online' ? 'Duelliste II' : 'Automate');
-
-        duelState = {
-          mode,
-          turn: 1,
-          activeSide: 'p1',
-          phase: 'MANA_CAP',
-          manaLeftToDistribute: 0,
-          terrain: null,
-          pending: null,
-          selectedSlot: null,
-          dice: { face: 'D6', title: 'Dé de Combat (D6)', status: 'Prêt au lancer' },
-          logs: [
-            { msg: 'Les combattants entrent en lice. Main initiale : 5 cartes.', tone: 'gold' },
-            { msg: 'Tour I : Accroissez la capacité d’une bourse (+1), puis répartissez 3 manas.', tone: 'info' }
-          ],
-          p1: {
-            name: p1Label,
-            deck: deck1.slice(5),
-            hand: deck1.slice(0, 5),
-            bags: createFreshBags(),
-            board: createFreshBoard(),
-            discard: [],
-            kos: 0,
-            extraBackSlots: 0
-          },
-          p2: {
-            name: p2Label,
-            deck: deck2.slice(5),
-            hand: deck2.slice(0, 5),
-            bags: createFreshBags(),
-            board: createFreshBoard(),
-            discard: [],
-            kos: 0,
-            extraBackSlots: 0
-          }
-        };
-
-        renderArenaSection();
-        broadcastDuelSync();
-      }
-
-      function mySideId() {
-        if (duelMode === 'online' && onlineRole === 'guest') return 'p2';
-        return 'p1';
-      }
-
-      function oppSideId() {
-        return mySideId() === 'p1' ? 'p2' : 'p1';
-      }
-
-      function isLocalTurn() {
-        if (!duelState || duelState.phase === 'OVER') return false;
-        return duelState.activeSide === mySideId();
-      }
-
-      function pushDuelLog(text, tone = 'normal') {
-        if (!duelState) return;
-        duelState.logs.push({ msg: text, tone });
-      }
-
-      function unlockedRearCount(side) {
-        const st = duelState[side];
-        let n = st.extraBackSlots || 0;
-        Object.values(st.board).forEach(unit => {
-          if (unit && (unit.card.id === 'vol_arba' || unit.card.id === 'ord_seraphin' || unit.card.id === 'mag_chrono')) {
-            n += 1;
-          }
-        });
-        return Math.min(2, n);
-      }
-
-      function isSlotOpen(side, slotId) {
-        if (slotId === 'back1') return unlockedRearCount(side) >= 1;
-        if (slotId === 'back2') return unlockedRearCount(side) >= 2;
-        return true;
-      }
-
-      function computeUnitStats(side, slotId) {
-        const st = duelState[side];
-        const unit = st.board[slotId];
-        if (!unit) return { att: 0, def: 0, maxDef: 0 };
-
-        const c = unit.card;
-        let att = c.att + (unit.bonusAtt || 0);
-        let maxDef = c.def + (unit.bonusMaxDef || 0);
-        const curDef = unit.def;
-
-        if (c.id === 'vol_lame' && slotId === 'melee') att += 2;
-        if (c.id === 'vol_vespera') {
-          const otherChaos = Object.entries(st.board).some(([k, u]) => k !== slotId && u && u.card.alignment === 'Chaos');
-          if (otherChaos) att += 2;
-        }
-        if (c.id === 'mag_acolyte' && duelState.terrain) att += 2;
-        if (c.id === 'mag_malakor' && (slotId === 'ranged' || slotId === 'high')) att += 2;
-        if (c.id === 'syl_treant' && slotId === 'melee') maxDef += 2;
-        if (c.id === 'wor_ecorcher' && curDef < maxDef) att += 2;
-        if (c.id === 'wor_fenrir' && st.discard.filter(x => x.category === 'Personnage').length >= 2) att += 3;
-
-        Object.entries(st.board).forEach(([k, ally]) => {
-          if (!ally || k === slotId) return;
-          if (ally.card.id === 'ord_sentinelle' && c.family === 'Ordre') maxDef += 1;
-          if (ally.card.id === 'ord_seraphin' && c.alignment === 'Divin') att += 1;
-          if (ally.card.id === 'syl_sylvana' && c.family === 'Sylvestre') { att += 1; maxDef += 1; }
-        });
-
-        const ter = duelState.terrain;
-        if (ter) {
-          if (ter.terrainKind === 'CATHEDRAL') {
-            if (c.alignment === 'Divin' || c.family === 'Ordre') maxDef += 2;
-            if (c.alignment === 'Chaos') att = Math.max(0, att - 1);
-          } else if (ter.terrainKind === 'ABYSS') {
-            att += c.alignment === 'Chaos' ? 3 : 2;
-          }
-        }
-
-        return { att, def: Math.min(curDef, maxDef), maxDef };
-      }
-
-      function canAffordCost(side, costObj) {
-        if (!costObj) return true;
-        const bags = duelState[side].bags;
-        const temp = {};
-        FIVE_MANA_TYPES.forEach(t => { temp[t] = bags[t].cur; });
-
-        for (const [fam, req] of Object.entries(costObj)) {
-          if (fam === 'Commune') continue;
-          if ((temp[fam] || 0) < req) return false;
-          temp[fam] -= req;
-        }
-        const comm = costObj.Commune || 0;
-        const totalRem = Object.values(temp).reduce((a, b) => a + b, 0);
-        return totalRem >= comm;
-      }
-
-      function spendCost(side, costObj) {
-        if (!costObj) return;
-        const bags = duelState[side].bags;
-        for (const [fam, req] of Object.entries(costObj)) {
-          if (fam === 'Commune') continue;
-          bags[fam].cur = Math.max(0, bags[fam].cur - req);
-        }
-        let commLeft = costObj.Commune || 0;
-        if (commLeft > 0) {
-          for (const t of FIVE_MANA_TYPES) {
-            if (commLeft <= 0) break;
-            const take = Math.min(bags[t].cur, commLeft);
-            bags[t].cur -= take;
-            commLeft -= take;
-          }
-        }
-      }
-
-      function pickBagForTurnStart(fam) {
-        if (!isLocalTurn()) return;
-        const me = mySideId();
-        const bag = duelState[me].bags[fam];
-        if (!bag) return;
-
-        if (duelState.phase === 'MANA_CAP') {
-          if (bag.max >= 10) return showToast('Capacité maximale de 10 déjà atteinte.', true);
-          bag.max += 1;
-          duelState.phase = 'MANA_DIST';
-          duelState.manaLeftToDistribute = 3;
-          pushDuelLog(`${duelState[me].name} élève la capacité de la bourse ${fam} à ${bag.max}.`, me);
-          renderArenaSection();
-          broadcastDuelSync();
-        } else if (duelState.phase === 'MANA_DIST') {
-          if (bag.cur >= bag.max) return showToast(`La bourse ${fam} est pleine (${bag.cur}/${bag.max}).`, true);
-          bag.cur += 1;
-          duelState.manaLeftToDistribute -= 1;
-          const anyRoom = FIVE_MANA_TYPES.some(t => duelState[me].bags[t].cur < duelState[me].bags[t].max);
-          if (duelState.manaLeftToDistribute <= 0 || !anyRoom) {
-            duelState.manaLeftToDistribute = 0;
-            duelState.phase = 'ACTION';
-            pushDuelLog(`${duelState[me].name} engage la phase d’actions.`, 'info');
-          }
-          renderArenaSection();
-          broadcastDuelSync();
-        }
-      }
-
-      function healCharacter(side, slotId, amt) {
-        const u = duelState[side].board[slotId];
-        if (!u) return;
-        const { maxDef } = computeUnitStats(side, slotId);
-        const prev = u.def;
-        u.def = Math.min(maxDef, u.def + amt);
-        if (u.def > prev) {
-          pushDuelLog(`${u.card.name} récupère ${u.def - prev} DEF (${u.def}/${maxDef}).`, side);
-        }
-      }
-
-      function reviveLastCharacter(side, reviveDef) {
-        const st = duelState[side];
-        let foundIdx = -1;
-        for (let i = st.discard.length - 1; i >= 0; i--) {
-          if (st.discard[i].category === 'Personnage') {
-            foundIdx = i;
-            break;
-          }
-        }
-        if (foundIdx === -1) return;
-        const deadCard = st.discard[foundIdx];
-        const freeSlot = BOARD_SLOTS.find(s =>
-          isSlotOpen(side, s.id) &&
-          !st.board[s.id] &&
-          (deadCard.placeRule === 'ANY' || deadCard.placeRule === s.id)
-        );
-        if (!freeSlot) return;
-
-        st.discard.splice(foundIdx, 1);
-        st.board[freeSlot.id] = {
-          card: deadCard,
-          def: Math.min(deadCard.def, reviveDef),
-          bonusAtt: 0,
-          bonusMaxDef: 0,
-          summonedTurn: true,
-          movedTurn: false,
-          attackedTurn: false
-        };
-        pushDuelLog(`${deadCard.name} est rappelé du cimetière avec ${reviveDef} DEF.`, side);
-      }
-
-      function runSummonTriggers(side, slotId) {
-        const opp = side === 'p1' ? 'p2' : 'p1';
-        const u = duelState[side].board[slotId];
-        if (!u) return;
-
-        if (u.card.id === 'vol_vespera' || u.card.id === 'wor_fenrir') {
-          const enemies = Object.entries(duelState[opp].board).filter(([, eu]) => eu !== null);
-          if (enemies.length > 0) {
-            enemies.sort((a, b) => a[1].def - b[1].def);
-            inflictDamage(opp, enemies[0][0], 2, side);
-          }
-        }
-        if (u.card.id === 'mag_malakor') {
-          Object.keys(duelState[opp].board).forEach(k => {
-            if (duelState[opp].board[k]) inflictDamage(opp, k, 2, side);
-          });
-        }
-        if (u.card.id === 'ord_seraphin') {
-          Object.entries(duelState[side].board).forEach(([k, au]) => {
-            if (au && au.card.alignment === 'Divin') healCharacter(side, k, 3);
-          });
-        }
-        if (u.card.id === 'syl_druide') {
-          const injured = Object.entries(duelState[side].board).filter(([k, au]) => au && au.def < computeUnitStats(side, k).maxDef);
-          if (injured.length > 0) {
-            injured.sort((a, b) => a[1].def - b[1].def);
-            healCharacter(side, injured[0][0], 2);
-          }
-        }
-        if (u.card.id === 'syl_sylvana') {
-          reviveLastCharacter(side, 4);
-        }
-      }
-
-      function executeSummon(side, handIdx, slotId) {
-        const st = duelState[side];
-        const card = CARD_BY_ID[st.hand[handIdx]];
-        spendCost(side, card.cost);
-        st.hand.splice(handIdx, 1);
-        st.board[slotId] = {
-          card,
-          def: card.def,
-          bonusAtt: 0,
-          bonusMaxDef: 0,
-          summonedTurn: true,
-          movedTurn: false,
-          attackedTurn: false
-        };
-        const zLabel = (BOARD_SLOTS.find(s => s.id === slotId) || {}).label || slotId;
-        pushDuelLog(`${st.name} invoque ${card.name} en [${zLabel}].`, side);
-        runSummonTriggers(side, slotId);
-        duelState.pending = null;
-        evaluateBoardDeathsAndVictory();
-        renderArenaSection();
-        broadcastDuelSync();
-      }
-
-      function playNonCharacterCard(side, handIdx) {
-        const st = duelState[side];
-        const card = CARD_BY_ID[st.hand[handIdx]];
-        spendCost(side, card.cost);
-        st.hand.splice(handIdx, 1);
-
-        if (card.category === 'Terrain') {
-          if (duelState.terrain) {
-            duelState[side].discard.push(duelState.terrain);
-            pushDuelLog(`Le terrain « ${duelState.terrain.name} » est remplacé.`, 'info');
-          }
-          duelState.terrain = card;
-          pushDuelLog(`${st.name} établit le Terrain : ${card.name}.`, side);
-        } else if (card.category === 'Objet') {
-          st.discard.push(card);
-          pushDuelLog(`${st.name} utilise l'Objet : ${card.name}.`, side);
-          if (card.itemKind === 'HEAL_4') {
-            const allies = Object.entries(st.board).filter(([, u]) => u !== null);
-            if (allies.length > 0) {
-              allies.sort((a, b) => a[1].def - b[1].def);
-              healCharacter(side, allies[0][0], 4);
-            }
-          } else if (card.itemKind === 'BUFF_ATT_2') {
-            const allies = Object.entries(st.board).filter(([, u]) => u !== null);
-            if (allies.length > 0) {
-              allies.sort((a, b) => computeUnitStats(side, b[0]).att - computeUnitStats(side, a[0]).att);
-              allies[0][1].bonusAtt += 2;
-              pushDuelLog(`${allies[0][1].card.name} reçoit +2 ATT permanent.`, side);
-            }
-          } else if (card.itemKind === 'RESURRECT_5') {
-            reviveLastCharacter(side, 5);
-          } else if (card.itemKind === 'UNLOCK_DRAW') {
-            st.extraBackSlots = Math.min(2, (st.extraBackSlots || 0) + 1);
-            drawCardForSide(side);
-            pushDuelLog('1 emplacement arrière déverrouillé + 1 carte piochée.', side);
-          }
-        }
-
-        evaluateBoardDeathsAndVictory();
-        renderArenaSection();
-        broadcastDuelSync();
-      }
-
-      function handleHandCardClick(handIdx) {
-        if (!isLocalTurn() || duelState.phase !== 'ACTION') {
-          return showToast('Achevez d’abord le rituel de mana de début de tour.', true);
-        }
-        const me = mySideId();
-        const card = CARD_BY_ID[duelState[me].hand[handIdx]];
-        if (!card) return;
-        if (!canAffordCost(me, card.cost)) {
-          return showToast(`Mana insuffisant pour ${card.name}.`, true);
-        }
-        if (card.category === 'Personnage') {
-          const hasValid = BOARD_SLOTS.some(s =>
-            isSlotOpen(me, s.id) &&
-            !duelState[me].board[s.id] &&
-            (card.placeRule === 'ANY' || card.placeRule === s.id)
-          );
-          if (!hasValid) return showToast('Aucun emplacement libre et compatible.', true);
-          duelState.pending = { type: 'SUMMON', handIdx };
-          duelState.selectedSlot = null;
-          showToast(`Glissez ${card.name} vers un emplacement allié libre.`);
-          renderArenaSection();
-        } else {
-          playNonCharacterCard(me, handIdx);
-        }
-      }
-
-      function tryDropHandCardOnTarget(handIdx, dropSide, dropSlot, isTerrainDrop) {
-        if (!isLocalTurn() || duelState.phase !== 'ACTION') {
-          showToast('Achevez d’abord le rituel de mana de début de tour.', true);
-          return false;
-        }
-        const me = mySideId();
-        const card = CARD_BY_ID[duelState[me].hand[handIdx]];
-        if (!card) return false;
-        if (!canAffordCost(me, card.cost)) {
-          showToast(`Mana insuffisant pour ${card.name}.`, true);
-          return false;
-        }
-
-        if (card.category === 'Personnage') {
-          if (dropSide !== me || !dropSlot) {
-            showToast('Glissez le personnage sur l’un de vos emplacements libres.', true);
-            return false;
-          }
-          if (!isSlotOpen(me, dropSlot) || duelState[me].board[dropSlot]) {
-            showToast('Cet emplacement est verrouillé ou déjà occupé.', true);
-            return false;
-          }
-          if (card.placeRule !== 'ANY' && card.placeRule !== dropSlot) {
-            showToast(card.restrictionText || 'Emplacement non autorisé pour ce personnage.', true);
-            return false;
-          }
-          executeSummon(me, handIdx, dropSlot);
-          return true;
-        }
-
-        if (card.category === 'Terrain') {
-          if (isTerrainDrop || dropSide === me || dropSide === oppSideId()) {
-            playNonCharacterCard(me, handIdx);
-            return true;
-          }
-          showToast('Glissez la carte Terrain sur la zone centrale de Terrain.', true);
-          return false;
-        }
-
-        if (card.category === 'Objet') {
-          if (dropSide || isTerrainDrop) {
-            playNonCharacterCard(me, handIdx);
-            return true;
-          }
-          showToast('Glissez l’Objet sur le plateau de jeu pour l’activer.', true);
-          return false;
-        }
-
-        return false;
-      }
-
-      function tryDropBoardUnitOnTarget(fromSlot, dropSide, dropSlot) {
-        if (!isLocalTurn() || duelState.phase !== 'ACTION') {
-          showToast('Achevez d’abord le rituel de mana de début de tour.', true);
-          return false;
-        }
-        const me = mySideId();
-        const opp = oppSideId();
-        const unit = duelState[me].board[fromSlot];
-        if (!unit || !dropSlot) return false;
-
-        if (dropSide === opp) {
-          const targetUnit = duelState[opp].board[dropSlot];
-          if (!targetUnit) return false;
-          if (unit.summonedTurn) {
-            showToast('Invocation récente : attaque impossible ce tour.', true);
-            return false;
-          }
-          if (unit.attackedTurn) {
-            showToast('Ce personnage a déjà attaqué ce tour.', true);
-            return false;
-          }
-          if (!canAffordCost(me, unit.card.attackCost)) {
-            showToast('Mana d’attaque insuffisant.', true);
-            return false;
-          }
-          if (unit.card.attackRule !== 'ANY' && unit.card.attackRule !== dropSlot) {
-            showToast('Portée d’attaque incompatible avec cette zone adverse.', true);
-            return false;
-          }
-          resolveAttack(me, fromSlot, opp, dropSlot);
-          return true;
-        }
-
-        if (dropSide === me && dropSlot !== fromSlot) {
-          if (unit.movedTurn) {
-            showToast('Ce personnage s’est déjà déplacé ce tour.', true);
-            return false;
-          }
-          if (!canAffordCost(me, { Commune: 1 })) {
-            showToast('1 mana de n’importe quelle famille requis pour se déplacer.', true);
-            return false;
-          }
-          if (!isSlotOpen(me, dropSlot) || duelState[me].board[dropSlot]) {
-            showToast('Emplacement de destination indisponible.', true);
-            return false;
-          }
-          if (unit.card.placeRule !== 'ANY' && unit.card.placeRule !== dropSlot) {
-            showToast(unit.card.restrictionText || 'Déplacement interdit vers cet emplacement.', true);
-            return false;
-          }
-          spendCost(me, { Commune: 1 });
-          duelState[me].board[dropSlot] = unit;
-          duelState[me].board[fromSlot] = null;
-          unit.movedTurn = true;
-          duelState.pending = null;
-          duelState.selectedSlot = dropSlot;
-          pushDuelLog(`${duelState[me].name} déplace ${unit.card.name} vers ${dropSlot} (1 mana).`, me);
-          renderArenaSection();
-          broadcastDuelSync();
-          return true;
-        }
-
-        return false;
-      }
-
-      let activePointerDrag = null;
-
-      function clearArenaDragHighlights() {
-        document.querySelectorAll('.drag-hover-active').forEach(el => el.classList.remove('drag-hover-active'));
-        document.querySelectorAll('[data-drag-valid-zone]').forEach(el => {
-          el.classList.remove('slot-highlight-valid', 'slot-highlight-target');
-          el.removeAttribute('data-drag-valid-zone');
-        });
-      }
-
-      function highlightValidDropTargetsForDrag(dragSpec) {
-        clearArenaDragHighlights();
-        if (!duelState || !isLocalTurn() || duelState.phase !== 'ACTION') return;
-        const me = mySideId();
-        const opp = oppSideId();
-
-        if (dragSpec.kind === 'HAND') {
-          const card = CARD_BY_ID[duelState[me].hand[dragSpec.handIdx]];
-          if (!card || !canAffordCost(me, card.cost)) return;
-
-          if (card.category === 'Personnage') {
-            document.querySelectorAll(`.board-slot-el[data-board-side="${me}"]`).forEach(slotEl => {
-              const sId = slotEl.getAttribute('data-board-slot');
-              if (isSlotOpen(me, sId) && !duelState[me].board[sId] && (card.placeRule === 'ANY' || card.placeRule === sId)) {
-                slotEl.classList.add('slot-highlight-valid');
-                slotEl.setAttribute('data-drag-valid-zone', '1');
-              }
-            });
-          } else if (card.category === 'Terrain') {
-            const tBox = document.getElementById('arena-terrain-box');
-            if (tBox) {
-              tBox.classList.add('slot-highlight-valid');
-              tBox.setAttribute('data-drag-valid-zone', '1');
-            }
-          } else if (card.category === 'Objet') {
-            document.querySelectorAll(`.board-slot-el[data-board-side="${me}"]`).forEach(slotEl => {
-              const sId = slotEl.getAttribute('data-board-slot');
-              if (isSlotOpen(me, sId)) {
-                slotEl.classList.add('slot-highlight-valid');
-                slotEl.setAttribute('data-drag-valid-zone', '1');
-              }
-            });
-          }
-        } else if (dragSpec.kind === 'BOARD') {
-          const unit = duelState[me].board[dragSpec.fromSlot];
-          if (!unit) return;
-
-          if (!unit.summonedTurn && !unit.attackedTurn && canAffordCost(me, unit.card.attackCost)) {
-            document.querySelectorAll(`.board-slot-el[data-board-side="${opp}"]`).forEach(slotEl => {
-              const sId = slotEl.getAttribute('data-board-slot');
-              if (duelState[opp].board[sId] && (unit.card.attackRule === 'ANY' || unit.card.attackRule === sId)) {
-                slotEl.classList.add('slot-highlight-target');
-                slotEl.setAttribute('data-drag-valid-zone', '1');
-              }
-            });
-          }
-
-          if (!unit.movedTurn && canAffordCost(me, { Commune: 1 })) {
-            document.querySelectorAll(`.board-slot-el[data-board-side="${me}"]`).forEach(slotEl => {
-              const sId = slotEl.getAttribute('data-board-slot');
-              if (sId !== dragSpec.fromSlot && isSlotOpen(me, sId) && !duelState[me].board[sId] && (unit.card.placeRule === 'ANY' || unit.card.placeRule === sId)) {
-                slotEl.classList.add('slot-highlight-valid');
-                slotEl.setAttribute('data-drag-valid-zone', '1');
-              }
-            });
-          }
-        }
-      }
-
-      function positionDragGhost(clientX, clientY) {
-        const ghost = document.getElementById('arena-drag-ghost');
-        if (!ghost) return;
-        ghost.style.left = `${clientX}px`;
-        ghost.style.top = `${clientY}px`;
-      }
-
-      function resolveDropAtPoint(clientX, clientY, dragSpec) {
-        const ghost = document.getElementById('arena-drag-ghost');
-        if (ghost) ghost.style.display = 'none';
-        const hitEl = document.elementFromPoint(clientX, clientY);
-        if (ghost && !ghost.classList.contains('hidden')) ghost.style.display = '';
-
-        clearArenaDragHighlights();
-        if (!hitEl) return false;
-
-        const slotEl = hitEl.closest('.board-slot-el');
-        const terrainHit = Boolean(hitEl.closest('#arena-terrain-box'));
-        const dropSide = slotEl ? slotEl.getAttribute('data-board-side') : null;
-        const dropSlot = slotEl ? slotEl.getAttribute('data-board-slot') : null;
-
-        if (dragSpec.kind === 'HAND') {
-          return tryDropHandCardOnTarget(dragSpec.handIdx, dropSide, dropSlot, terrainHit);
-        }
-        if (dragSpec.kind === 'BOARD') {
-          return tryDropBoardUnitOnTarget(dragSpec.fromSlot, dropSide, dropSlot);
-        }
-        return false;
-      }
-
-      function bindArenaDragListeners() {
-        if (window.__arenaDragBound) return;
-        window.__arenaDragBound = true;
-
-        window.addEventListener('pointermove', (ev) => {
-          if (!activePointerDrag) return;
-          const dx = ev.clientX - activePointerDrag.startX;
-          const dy = ev.clientY - activePointerDrag.startY;
-          if (!activePointerDrag.dragging && Math.hypot(dx, dy) > 8) {
-            activePointerDrag.dragging = true;
-            const ghost = document.getElementById('arena-drag-ghost');
-            if (ghost) {
-              ghost.innerHTML = activePointerDrag.ghostHTML;
-              ghost.classList.remove('hidden');
-            }
-            highlightValidDropTargetsForDrag(activePointerDrag);
-          }
-
-          if (activePointerDrag.dragging) {
-            ev.preventDefault();
-            positionDragGhost(ev.clientX, ev.clientY);
-            document.querySelectorAll('.drag-hover-active').forEach(el => el.classList.remove('drag-hover-active'));
-            const hitEl = document.elementFromPoint(ev.clientX, ev.clientY);
-            const hoverTarget = hitEl && (hitEl.closest('.board-slot-el') || hitEl.closest('#arena-terrain-box'));
-            if (hoverTarget) hoverTarget.classList.add('drag-hover-active');
-          }
-        }, { passive: false });
-
-        window.addEventListener('pointerup', (ev) => {
-          if (!activePointerDrag) return;
-          const spec = activePointerDrag;
-          activePointerDrag = null;
-          const ghost = document.getElementById('arena-drag-ghost');
-          if (ghost) {
-            ghost.classList.add('hidden');
-            ghost.innerHTML = '';
-          }
-          if (spec.dragging) {
-            resolveDropAtPoint(ev.clientX, ev.clientY, spec);
-            setTimeout(() => {
-              window.__suppressNextClick = false;
-            }, 40);
-          } else {
-            clearArenaDragHighlights();
-            window.__suppressNextClick = false;
-          }
-        });
-
-        window.addEventListener('pointercancel', () => {
-          activePointerDrag = null;
-          const ghost = document.getElementById('arena-drag-ghost');
-          if (ghost) {
-            ghost.classList.add('hidden');
-            ghost.innerHTML = '';
-          }
-          clearArenaDragHighlights();
-          window.__suppressNextClick = false;
-        });
-      }
-
-      function handleBoardSlotClick(side, slotId) {
-        if (!isLocalTurn() || duelState.phase !== 'ACTION') return;
-        const me = mySideId();
-        const opp = oppSideId();
-        const pend = duelState.pending;
-
-        if (pend && pend.type === 'SUMMON' && side === me) {
-          const card = CARD_BY_ID[duelState[me].hand[pend.handIdx]];
-          if (!isSlotOpen(me, slotId) || duelState[me].board[slotId]) return;
-          if (card.placeRule !== 'ANY' && card.placeRule !== slotId) {
-            return showToast(card.restrictionText || 'Emplacement non autorisé.', true);
-          }
-          executeSummon(me, pend.handIdx, slotId);
-          return;
-        }
-
-        if (pend && pend.type === 'MOVE' && side === me) {
-          const mover = duelState[me].board[pend.fromSlot];
-          if (!mover || !isSlotOpen(me, slotId) || duelState[me].board[slotId]) return;
-          if (mover.card.placeRule !== 'ANY' && mover.card.placeRule !== slotId) {
-            return showToast(mover.card.restrictionText || 'Déplacement interdit ici.', true);
-          }
-          spendCost(me, { Commune: 1 });
-          duelState[me].board[slotId] = mover;
-          duelState[me].board[pend.fromSlot] = null;
-          mover.movedTurn = true;
-          duelState.pending = null;
-          duelState.selectedSlot = slotId;
-          pushDuelLog(`${duelState[me].name} déplace ${mover.card.name} (1 mana).`, me);
-          renderArenaSection();
-          broadcastDuelSync();
-          return;
-        }
-
-        if (pend && pend.type === 'ATTACK' && side === opp) {
-          const attUnit = duelState[me].board[pend.fromSlot];
-          const defUnit = duelState[opp].board[slotId];
-          if (!attUnit || !defUnit) return;
-          if (attUnit.card.attackRule !== 'ANY' && attUnit.card.attackRule !== slotId) {
-            return showToast('Portée d’attaque incompatible.', true);
-          }
-          resolveAttack(me, pend.fromSlot, opp, slotId);
-          return;
-        }
-
-        if (side === me && duelState[me].board[slotId]) {
-          duelState.pending = null;
-          duelState.selectedSlot = duelState.selectedSlot === slotId ? null : slotId;
-          renderArenaSection();
-        }
-      }
-
-      function rollDiceForCard(diceType) {
-        const maxFace = diceType === 'D4' ? 4 : (diceType === 'D20' ? 20 : 6);
-        const val = Math.floor(Math.random() * maxFace) + 1;
-        let outcome = 'HIT';
-        if (diceType === 'D6') {
-          if (val === 1) outcome = 'FAIL';
-          else if (val === 6) outcome = 'CRIT';
-        } else if (diceType === 'D4') {
-          if (val === 1) outcome = 'FAIL';
-          else if (val === 4) outcome = 'CRIT';
-        } else if (diceType === 'D20') {
-          if (val <= 2) outcome = 'FAIL';
-          else if (val >= 18) outcome = 'CRIT';
-        }
-        return { val, maxFace, outcome };
-      }
-
-      function inflictDamage(targetSide, targetSlot, amount, attackerSide) {
-        const u = duelState[targetSide].board[targetSlot];
-        if (!u) return;
-        let dmg = amount;
-        if (u.card.id === 'com_golem') {
-          dmg = Math.max(1, dmg - 1);
-        }
-        u.def = Math.max(0, u.def - dmg);
-        pushDuelLog(`${u.card.name} subit ${dmg} dégâts (reste ${u.def} DEF).`, attackerSide);
-      }
-
-      function resolveAttack(attSide, attSlot, defSide, defSlot) {
-        const attUnit = duelState[attSide].board[attSlot];
-        const defUnit = duelState[defSide].board[defSlot];
-        if (!attUnit || !defUnit) return;
-
-        spendCost(attSide, attUnit.card.attackCost);
-        attUnit.attackedTurn = true;
-        duelState.pending = null;
-
-        const r = rollDiceForCard(attUnit.card.dice);
-        const { att } = computeUnitStats(attSide, attSlot);
-
-        const diceBox = document.getElementById('arena-dice-face');
-        if (diceBox) {
-          diceBox.classList.remove('dice-spin');
-          void diceBox.offsetWidth;
-          diceBox.classList.add('dice-spin');
-        }
-
-        if (r.outcome === 'FAIL') {
-          duelState.dice = { face: String(r.val), title: `Lancer ${attUnit.card.dice}`, status: `${r.val} — Échec !` };
-          pushDuelLog(`[Dé ${r.val}/${r.maxFace}] ${attUnit.card.name} manque sa cible.`, attSide);
-        } else {
-          const isCrit = r.outcome === 'CRIT';
-          const dmg = isCrit ? att * 2 : att;
-          duelState.dice = {
-            face: String(r.val),
-            title: `Lancer ${attUnit.card.dice}`,
-            status: isCrit ? `${r.val} — Coup Critique (×2) !` : `${r.val} — Touche (${dmg} dégâts)`
-          };
-          pushDuelLog(`[Dé ${r.val}/${r.maxFace}] ${isCrit ? 'COUP CRITIQUE ! ' : ''}${attUnit.card.name} frappe ${defUnit.card.name} (${dmg}).`, isCrit ? 'crit' : attSide);
-          inflictDamage(defSide, defSlot, dmg, attSide);
-        }
-
-        evaluateBoardDeathsAndVictory();
-        renderArenaSection();
-        broadcastDuelSync();
-      }
-
-      function evaluateBoardDeathsAndVictory() {
-        ['p1', 'p2'].forEach(side => {
-          const killerSide = side === 'p1' ? 'p2' : 'p1';
-          Object.entries(duelState[side].board).forEach(([slotId, u]) => {
-            if (u && u.def <= 0) {
-              pushDuelLog(`${u.card.name} tombe au combat et rejoint le cimetière.`, killerSide);
-              duelState[side].discard.push(u.card);
-              duelState[side].board[slotId] = null;
-              duelState[killerSide].kos += 1;
-              if (duelState.selectedSlot === slotId) duelState.selectedSlot = null;
-            }
-          });
-        });
-
-        if (duelState.p1.kos >= 4 || duelState.p2.kos >= 4) {
-          const p1Won = duelState.p1.kos >= 4;
-          duelState.phase = 'OVER';
-          const winnerName = p1Won ? duelState.p1.name : duelState.p2.name;
-          let rewardNote = '';
-          if (p1Won && duelState.mode === 'ai') {
-            economyState.shards += DUEL_WIN_SHARDS;
-            persistEconomy();
-            rewardNote = `<p class="font-display text-xs uppercase tracking-wider text-emerald-300">Récompense : +${DUEL_WIN_SHARDS} Éclats d'Astrée !</p>`;
-          }
-          openDialogModal(`
-            <div class="text-center space-y-4 py-3">
-              <div class="font-display text-xs uppercase tracking-[0.22em] text-[#c8a45d]">Fin de l'Affrontement</div>
-              <h3 class="font-display text-2xl font-black text-[#f4dfaa]">Victoire de ${winnerName}</h3>
-              <p class="font-body text-base text-[#dfd3be]">Bilan des K.O. : ${duelState.p1.name} (${duelState.p1.kos}) — ${duelState.p2.name} (${duelState.p2.kos}).</p>
-              ${rewardNote}
-              <button type="button" id="btn-modal-replay" class="btn-brass px-5 py-2.5 font-display font-bold text-xs uppercase tracking-wider">
-                Relancer un Duel
-              </button>
-            </div>
-          `);
-          const replayBtn = document.getElementById('btn-modal-replay');
-          if (replayBtn) {
-            replayBtn.addEventListener('click', () => {
-              closeDialogModal();
-              initDuelState(duelMode);
-            });
-          }
-        }
-      }
-
-      function drawCardForSide(side) {
-        const st = duelState[side];
-        if (st.deck.length > 0) {
-          const nextId = st.deck.shift();
-          st.hand.push(nextId);
-          return CARD_BY_ID[nextId];
-        }
-        return null;
-      }
-
-      function applyTerrainStartTurn(side) {
-        if (duelState.terrain && duelState.terrain.terrainKind === 'FOREST') {
-          Object.entries(duelState[side].board).forEach(([slotId, u]) => {
-            if (u && (u.card.family === 'Sylvestre' || u.card.family === 'Mage')) {
-              healCharacter(side, slotId, 1);
-            }
+        if (peerConnection && peerConnection.open) {
+          peerConnection.send({
+            type: 'STATE_SYNC',
+            code: activeRoomCode,
+            senderRole: onlineRole,
+            state: payloadState
           });
         }
       }
@@ -3921,7 +3484,7 @@
       }
 
       /* ======================================================================
-         10. RENDU DE L'ARÈNE VERTICALE (FACE À FACE & ÉVENTAIL DE MAIN)
+         10. RENDU DE L'ARÈNE VERTICALE & ÉVÉNEMENTS
          ====================================================================== */
       function renderBagsRowHTML(side, allowPick, compactOpp = false) {
         const bags = duelState[side].bags;
@@ -4021,11 +3584,7 @@
                 <span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase ${unit.summonedTurn ? 'bg-zinc-800 text-zinc-400' : (readyToAct ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-zinc-800 text-zinc-500')}">
                   ${unit.summonedTurn ? 'Repos' : (readyToAct ? 'Prêt' : 'Épuisé')}
                 </span>
-                <button
-                  type="button"
-                  data-inspect-card="${unit.card.id}"
-                  title="Afficher la carte en grand"
-                  class="w-5 h-5 rounded bg-zinc-800/95 hover:bg-amber-500 hover:text-black text-amber-200 border border-amber-500/40 text-[10px] font-bold flex items-center justify-center transition cursor-pointer">
+                <button type="button" data-inspect-card="${unit.card.id}" title="Afficher la carte en grand" class="w-5 h-5 rounded bg-zinc-800/95 hover:bg-amber-500 hover:text-black text-amber-200 border border-amber-500/40 text-[10px] font-bold flex items-center justify-center transition cursor-pointer">
                   ⤢
                 </button>
               </div>
@@ -4117,7 +3676,6 @@
           btn.addEventListener('click', () => pickBagForTurnStart(btn.getAttribute('data-pick-bag')));
         });
 
-        // Rendu vertical face-à-face : Réserve Adv -> Front Adv -> Terrain -> Front Joueur -> Réserve Joueur
         const oppRearEl = document.getElementById('opp-rear-grid');
         const oppFrontEl = document.getElementById('opp-front-grid');
         const plFrontEl = document.getElementById('player-front-grid');
@@ -4230,7 +3788,6 @@
           toolbar.innerHTML = '<span class="text-zinc-400 text-[11px]">Sélectionnez un de vos combattants sur le plateau pour le déplacer, attaquer ou l’afficher en grand.</span>';
         }
 
-        // Éventail tactile de la main en bas de l'écran (lisibilité renforcée + clic pour agrandir)
         const handRow = document.getElementById('player-hand-row');
         const totalCards = mySt.hand.length;
         const isMobileViewport = window.innerWidth < 640;
@@ -4298,7 +3855,6 @@
           });
         });
 
-        // Permettre d'ouvrir la vue agrandie sur les cartes de l'arène via leur bouton dédié
         [oppRearEl, oppFrontEl, plFrontEl, plRearEl].forEach(container => {
           container.querySelectorAll('[data-inspect-card]').forEach(btn => {
             btn.addEventListener('click', (ev) => {
@@ -4319,9 +3875,11 @@
             if (tab) setActiveTab(tab);
           });
         });
+
         document.getElementById('btn-toggle-music').addEventListener('click', () => {
           ambientMusicEngine.toggle();
         });
+
         document.getElementById('btn-open-rules').addEventListener('click', showRulesDialog);
         document.getElementById('btn-close-card-modal').addEventListener('click', closeCardModal);
         document.getElementById('btn-close-info-modal').addEventListener('click', closeDialogModal);
@@ -4360,41 +3918,27 @@
             handleOpenBooster('Voleur');
           }
         });
-        const altBoosterBtn = document.getElementById('btn-open-booster-alt');
-        if (altBoosterBtn) {
-          altBoosterBtn.addEventListener('click', () => handleOpenBooster('Voleur'));
-        }
+
         document.getElementById('btn-reveal-next-card').addEventListener('click', () => {
           revealBoosterCardsUpTo(boosterRevealedCount + 1);
         });
         document.getElementById('btn-reveal-all-cards').addEventListener('click', () => {
           revealBoosterCardsUpTo(boosterSessionCards.length);
         });
-        document.getElementById('btn-clear-booster').addEventListener('click', () => {
+
+        const closeBoosterOverlay = () => {
           boosterSessionCards = [];
           boosterRevealedCount = 0;
           boosterAnimatedIndices = new Set();
           boosterPeelingIndex = -1;
           document.getElementById('legendary-pull-banner').classList.add('hidden');
           document.getElementById('booster-pull-area').classList.add('hidden');
-        });
-        document.getElementById('btn-close-booster-overlay').addEventListener('click', () => {
-          boosterSessionCards = [];
-          boosterRevealedCount = 0;
-          boosterAnimatedIndices = new Set();
-          boosterPeelingIndex = -1;
-          document.getElementById('legendary-pull-banner').classList.add('hidden');
-          document.getElementById('booster-pull-area').classList.add('hidden');
-        });
+        };
+
+        document.getElementById('btn-clear-booster').addEventListener('click', closeBoosterOverlay);
+        document.getElementById('btn-close-booster-overlay').addEventListener('click', closeBoosterOverlay);
         document.getElementById('booster-pull-area').addEventListener('click', (e) => {
-          if (e.target.id === 'booster-pull-area') {
-            boosterSessionCards = [];
-            boosterRevealedCount = 0;
-            boosterAnimatedIndices = new Set();
-            boosterPeelingIndex = -1;
-            document.getElementById('legendary-pull-banner').classList.add('hidden');
-            document.getElementById('booster-pull-area').classList.add('hidden');
-          }
+          if (e.target.id === 'booster-pull-area') closeBoosterOverlay();
         });
 
         ['col-filter-family', 'col-filter-type', 'col-filter-rarity', 'col-filter-alignment'].forEach(id => {
@@ -4428,34 +3972,17 @@
           enterCombatStage('online', false);
         });
 
-        document.getElementById('btn-mode-ai').addEventListener('click', () => {
-          duelMode = 'ai';
-          activeRoomCode = null;
-          document.getElementById('btn-mode-ai').className = 'btn-brass px-4 py-2 text-xs font-display font-extrabold uppercase tracking-wider';
-          document.getElementById('btn-mode-online').className = 'btn-iron px-4 py-2 text-xs font-display font-bold uppercase tracking-wider';
-          document.getElementById('online-lobby-box').classList.add('hidden');
-          document.getElementById('arena-mode-status').textContent = 'Mode actif : Duel contre l\'Automate';
-          initDuelState('ai');
-        });
-
-        document.getElementById('btn-mode-online').addEventListener('click', () => {
-          duelMode = 'online';
-          ensureBroadcastChannel();
-          document.getElementById('btn-mode-online').className = 'btn-brass px-4 py-2 text-xs font-display font-extrabold uppercase tracking-wider';
-          document.getElementById('btn-mode-ai').className = 'btn-iron px-4 py-2 text-xs font-display font-bold uppercase tracking-wider';
-          document.getElementById('online-lobby-box').classList.remove('hidden');
-          document.getElementById('arena-mode-status').textContent = 'Mode actif : Table En Ligne (2 Joueurs)';
-        });
-
         function startOnlineHostRoom(code) {
+          const cleanCode = normalizeRoomCode(code);
           ensureBroadcastChannel();
-          activeRoomCode = code;
+          activeRoomCode = cleanCode;
           onlineRole = 'host';
           const pseudo = document.getElementById('online-pseudo-input').value.trim() || 'Hôte';
-          document.getElementById('online-room-code-text').textContent = code;
+          document.getElementById('online-room-code-text').textContent = cleanCode;
           document.getElementById('online-room-waiting').classList.remove('hidden');
           initDuelState('online', pseudo, 'Adversaire');
-          showToast(`Table ${code} ouverte. Partagez ce sceau pour affronter un duelliste.`);
+          hostPeerRoom(cleanCode, pseudo);
+          showToast(`Table ${cleanCode} ouverte. Partagez ce code à votre ami.`);
         }
 
         document.getElementById('btn-online-create').addEventListener('click', () => {
@@ -4470,7 +3997,7 @@
         });
 
         document.getElementById('btn-online-join').addEventListener('click', () => {
-          const code = (document.getElementById('online-join-code-input').value || '').trim().toUpperCase();
+          const code = normalizeRoomCode(document.getElementById('online-join-code-input').value);
           if (!code) return showToast('Inscrivez un code de table.', true);
           ensureBroadcastChannel();
           activeRoomCode = code;
@@ -4491,11 +4018,13 @@
             initDuelState('online', 'Hôte', guestName);
           }
 
+          joinPeerRoom(code, guestName);
+
           if (broadcastChannel) {
             broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName });
           }
           broadcastDuelSync();
-          showToast(`Entrée à la table ${code}.`);
+          showToast(`Connexion au salon ${code} en cours...`);
         });
 
         document.getElementById('btn-copy-room-code').addEventListener('click', () => {
@@ -4510,6 +4039,7 @@
         });
 
         document.getElementById('btn-leave-online-room').addEventListener('click', () => {
+          closePeerConnection();
           activeRoomCode = null;
           onlineRole = 'host';
           document.getElementById('online-room-waiting').classList.add('hidden');
