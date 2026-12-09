@@ -3353,13 +3353,44 @@
               renderArenaSection();
               showToast(`${duelState.p2.name} a rejoint la table.`);
             } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole) {
-              const keepPending = duelState ? duelState.pending : null;
-              const keepSelected = duelState ? duelState.selectedSlot : null;
-              duelState = msg.state;
-              if (duelState) {
-                duelState.pending = keepPending;
-                duelState.selectedSlot = keepSelected;
-              }
+            const keepPending = duelState ? duelState.pending : null;
+            const keepSelected = duelState ? duelState.selectedSlot : null;
+            duelState = msg.state;
+            if (duelState) {
+              duelState.pending = keepPending;
+              duelState.selectedSlot = keepSelected;
+            }
+            document.getElementById('online-room-waiting').classList.add('hidden');
+            renderArenaSection();
+          }
+        };
+      }
+    }
+
+    function broadcastDuelSync() {
+      if (duelMode !== 'online' || !activeRoomCode || !duelState) return;
+      ensureBroadcastChannel();
+      const payloadState = Object.assign({}, duelState, { pending: null, selectedSlot: null });
+      try {
+        localStorage.setItem(`arcana_room_state_${activeRoomCode}`, JSON.stringify(payloadState));
+      } catch (e) {}
+      if (broadcastChannel) {
+        broadcastChannel.postMessage({
+          type: 'STATE_SYNC',
+          code: activeRoomCode,
+          senderRole: onlineRole,
+          state: payloadState
+        });
+      }
+      if (peerConnection && peerConnection.open) {
+        peerConnection.send({
+          type: 'STATE_SYNC',
+          code: activeRoomCode,
+          senderRole: onlineRole,
+          state: payloadState
+        });
+      }
+    }
               document.getElementById('online-room-waiting').classList.add('hidden');
               renderArenaSection();
             }
