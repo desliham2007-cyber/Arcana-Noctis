@@ -629,7 +629,20 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 </style><style id="guest-combat-readability">
 @media(min-width:1000px){#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(170px,25vh,245px)!important;padding:7px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2)>div:first-child{height:clamp(65px,12vh,115px)!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2) .font-display{font-size:13px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:last-child{font-size:17px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:first-child span{font-size:9px!important}#arena-tabletop .status-tag{font-size:10px!important}}
 #arena-tabletop .status-art{min-height:48px}#arena-tabletop .status-tags{flex-wrap:wrap}#arena-tabletop [data-inspect-card]{width:28px;height:28px}
-</style></head>
+</style><style>
+#booster-pull-area .booster-visible-card {position:relative;perspective:1000px;}
+#booster-pull-area .an-reveal {animation:anFlip .72s cubic-bezier(.2,.7,.2,1) both;transform-origin:center;}
+#booster-pull-area .an-reveal::after {content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;box-shadow:0 0 35px var(--an-glow),inset 0 0 20px var(--an-glow);animation:anAura 1.4s ease-out both;}
+#booster-pull-area .an-back {background:radial-gradient(ellipse at center,#423053,#17111e 65%) !important;box-shadow:inset 0 0 0 5px #17111e,inset 0 0 0 6px #8f723b;transition:transform .2s,box-shadow .2s;}
+#booster-pull-area .an-back:hover {transform:translateY(-7px);box-shadow:0 0 22px #b99a58;}
+#booster-pull-area .an-seal {display:block;font-size:70px;color:#e5c882;text-shadow:0 0 22px #d9b970;}
+#booster-pull-area .an-opening {animation:anOpen .65s ease-out both;}
+@keyframes anFlip {0%{opacity:0;transform:rotateY(-90deg) scale(.8) translateY(20px)} 55%{opacity:1;transform:rotateY(12deg) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes anAura {0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+@keyframes anOpen {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#booster-pull-area .an-reveal,#booster-pull-area .an-reveal::after,#booster-pull-area .an-opening{animation:none!important}}
+</style>
+</head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -3378,12 +3391,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         updateEconomyUI();
         legendShown = false;
         boosterSessionCards = sortedPulled;
-        boosterRevealedCount = 1;
-        boosterAnimatedIndices = new Set([0]);
+        boosterRevealedCount = 0;
+        boosterAnimatedIndices = new Set();
         boosterPeelingIndex = -1;
 
         const overlay = document.getElementById('booster-pull-area');
-        if (overlay) overlay.classList.remove('hidden');
+        if (overlay) { overlay.classList.remove('hidden'); const panel=overlay.firstElementChild; panel.classList.remove('an-opening'); void panel.offsetWidth; panel.classList.add('an-opening'); }
         renderBoosterRevealGrid();
         playChimeSound(false);
         try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
@@ -3391,29 +3404,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function revealBoosterCardsUpTo(targetCount) {
-        const maxLen = boosterSessionCards.length;
-        const clamped = Math.max(1, Math.min(maxLen, targetCount));
-        if (clamped > boosterRevealedCount) {
-          const prevTopIdx = boosterRevealedCount - 1;
-          for (let i = boosterRevealedCount; i < clamped; i++) {
-            boosterAnimatedIndices.add(i);
-          }
-          if (clamped - boosterRevealedCount === 1 && prevTopIdx >= 0) {
-            boosterPeelingIndex = prevTopIdx;
-            renderBoosterRevealGrid();
-            setTimeout(() => {
-              boosterPeelingIndex = -1;
-              boosterRevealedCount = clamped;
-              const lastCard = boosterSessionCards[boosterRevealedCount - 1];
-              playChimeSound(lastCard?.rarity === 'Légendaire');
-              renderBoosterRevealGrid();
-            }, 340);
-            return;
-          }
-          boosterRevealedCount = clamped;
-          const lastCard = boosterSessionCards[boosterRevealedCount - 1];
-          playChimeSound(lastCard?.rarity === 'Légendaire');
-        }
+        const clamped=Math.min(boosterSessionCards.length,Math.max(0,targetCount));
+        if(clamped<=boosterRevealedCount)return;
+        for(let i=boosterRevealedCount;i<clamped;i++)boosterAnimatedIndices.add(i);
+        boosterRevealedCount=clamped;
+        playChimeSound(boosterSessionCards.slice(0,clamped).some(c=>['Légendaire','Mythique'].includes(c.rarity)));
         renderBoosterRevealGrid();
       }
 
@@ -3421,14 +3416,19 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const grid=document.getElementById('booster-pull-grid');
         const total=boosterSessionCards.length;
         if (!grid || !total) return;
-        const count=Math.min(total,Math.max(1,boosterRevealedCount));
-        document.getElementById('booster-reveal-progress').textContent=`Carte ${count} / ${total}`;
+        const count=Math.min(total,Math.max(0,boosterRevealedCount));
+        document.getElementById('booster-reveal-progress').textContent=`${count} / ${total} révélées`;
         grid.innerHTML='<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;padding:12px 0">'+boosterSessionCards.map((card,i)=>{
           let content;
-          if(i>=count) content=`<button type="button" data-booster-next style="width:100%;height:100%;min-height:320px;background:linear-gradient(145deg,#241631,#15100e);border:2px solid #8f723b;color:#e5c882;border-radius:8px;font-size:18px">✧<br>Arcana Noctis<br>Carte ${i+1}</button>`;
+          if(i>=count) content=`<button type="button" data-booster-next class="an-back" style="width:100%;height:100%;min-height:320px;background:linear-gradient(145deg,#241631,#15100e);border:2px solid #8f723b;color:#e5c882;border-radius:8px;font-size:18px"><span class="an-seal">✧</span>Arcana Noctis<br>Carte ${i+1}</button>`;
           else {try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}}
-          return `<div style="width:190px;min-height:320px;flex:0 0 190px" class="booster-visible-card">${content}</div>`;
+          const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6'})[card.rarity]||'#e5c882';
+          const fresh=i<count&&boosterAnimatedIndices.has(i);
+          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${fresh?'an-reveal':''}">${content}</div>`;
         }).join('')+'</div>';
+        boosterAnimatedIndices.clear();
+        document.getElementById('btn-reveal-next-card').disabled=count>=total;
+        document.getElementById('btn-reveal-all-cards').disabled=count>=total;
         grid.querySelectorAll('[data-booster-next]').forEach(el=>el.addEventListener('click',()=>revealBoosterCardsUpTo(count+1)));
         const legendary=boosterSessionCards.slice(0,count).filter(c=>['Légendaire','Mythique'].includes(c.rarity));
         document.getElementById('legendary-pull-banner').classList.toggle('hidden',!legendary.length);
