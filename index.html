@@ -3371,19 +3371,23 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       };
 
       async function handleOpenBooster(preferredFamily='Général') {
-        if(!onlineUser||onlineBusy)return;if(preferredFamily==='Mage')return showToast('Booster Mage indisponible : cartes à venir.',true);onlineBusy=true;
-        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));await refreshOnline();
-        legendShown = false;
-        boosterSessionCards = sortedPulled;
-        boosterRevealedCount = 1;
-        boosterAnimatedIndices = new Set([0]);
-        boosterPeelingIndex = -1;
-
-        const overlay = document.getElementById('booster-pull-area');
-        if (overlay) overlay.classList.remove('hidden');
-        renderBoosterRevealGrid();
-        playChimeSound(sortedPulled[0]?.rarity === 'Légendaire');
-        }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
+        const overlay=document.getElementById('booster-pull-area');
+        if(!onlineUser||onlineBusy||!overlay.classList.contains('hidden'))return;
+        if(preferredFamily==='Mage')return showToast('Booster Mage indisponible : cartes à venir.',true);
+        onlineBusy=true;
+        try {
+          const compatible=await result(sb.rpc('arcana_v36_catalog_ready'));
+          if(compatible!==true)throw Error('Catalogue Supabase incompatible avec V36. Aucun booster consommé. La migration SQL doit être corrigée.');
+          const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));
+          if(!Array.isArray(data?.cards)||data.cards.length!==5||data.cards.some(id=>!CARD_BY_ID[id]))throw Error('Le serveur a renvoyé un tirage incompatible. Vérifiez votre collection avant de réessayer.');
+          const sortedPulled=sortCardsByRarity(data.cards.map(id=>CARD_BY_ID[id]));
+          sortedPulled.forEach(c=>collectionCounts[c.id]=(collectionCounts[c.id]||0)+1);
+          legendShown=false;boosterSessionCards=sortedPulled;boosterRevealedCount=1;
+          boosterAnimatedIndices=new Set([0]);boosterPeelingIndex=-1;
+          overlay.classList.remove('hidden');overlay.style.display='flex';
+          renderBoosterRevealGrid();playChimeSound(false);
+          try {await refreshOnline();} catch(e){showToast('Cartes reçues. Actualisation de la collection impossible : '+e.message,true);}
+        }catch(e){showToast(e.message,true);}finally{onlineBusy=false;}
       }
 
       function revealBoosterCardsUpTo(targetCount) {
@@ -3461,7 +3465,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             stackCardsHTML.push(`
               <div
                 id="active-pocket-top-card"
-                style="z-index: ${zIdx};"
+                style="position:absolute;inset:0;z-index: ${zIdx};"
                 class="pocket-stack-card absolute inset-0 ${isPeeling ? 'pocket-peel-anim' : spotlightCls}">
                 ${isLeg ? '<div class="legendary-beam"></div><span class="legendary-spark" style="left:22%;top:72%"></span><span class="legendary-spark" style="left:74%;top:64%;animation-delay:0.4s"></span>' : ''}
                 ${renderCardElementHTML(card, { owned: collectionCounts[card.id] || 1 })}
@@ -3470,7 +3474,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           } else {
             stackCardsHTML.push(`
               <div
-                style="z-index: ${zIdx}; transform: translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg) scale(${scale});"
+                style="position:absolute;inset:0;z-index: ${zIdx}; transform: translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg) scale(${scale});"
                 class="pocket-stack-card absolute inset-0 pointer-events-none opacity-90">
                 <div class="w-full h-full rounded-[6px] border-2 border-[#8f723b] bg-gradient-to-b from-[#261836] via-[#130f1a] to-[#211412] shadow-xl flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-12 h-12 rounded-full border border-[#c8a45d]/60 bg-black/50 flex items-center justify-center text-[#e5c882] font-display text-sm font-black">
@@ -3487,7 +3491,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         grid.innerHTML = `
           <div class="flex flex-col items-center justify-center gap-3 py-2">
-            <div class="relative w-60 sm:w-64 aspect-[5/7.2] mx-auto select-none">
+            <div style="position:relative;width:min(256px,80vw);aspect-ratio:5/7.2;margin:auto" class="relative w-60 sm:w-64 aspect-[5/7.2] mx-auto select-none">
               ${stackCardsHTML.join('')}
             </div>
 
@@ -5377,6 +5381,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           boosterPeelingIndex = -1;
           document.getElementById('legendary-pull-banner').classList.add('hidden');
           document.getElementById('booster-pull-area').classList.add('hidden');
+          document.getElementById('booster-pull-area').style.display='none';
         };
 
         document.getElementById('btn-clear-booster').addEventListener('click', closeBoosterOverlay);
