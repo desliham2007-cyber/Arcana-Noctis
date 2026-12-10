@@ -629,7 +629,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 </style><style id="guest-combat-readability">
 @media(min-width:1000px){#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(170px,25vh,245px)!important;padding:7px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2)>div:first-child{height:clamp(65px,12vh,115px)!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2) .font-display{font-size:13px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:last-child{font-size:17px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:first-child span{font-size:9px!important}#arena-tabletop .status-tag{font-size:10px!important}}
 #arena-tabletop .status-art{min-height:48px}#arena-tabletop .status-tags{flex-wrap:wrap}#arena-tabletop [data-inspect-card]{width:28px;height:28px}
-</style></head>
+</style><style>#booster-pull-grid .booster-visible-card .tcg-card{width:100%;height:320px;min-height:320px;opacity:1;visibility:visible;transform:none;animation:none} #booster-pull-grid{min-height:340px}</style>
+</head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -3391,180 +3392,27 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function revealBoosterCardsUpTo(targetCount) {
-        const maxLen = boosterSessionCards.length;
-        const clamped = Math.max(1, Math.min(maxLen, targetCount));
-        if (clamped > boosterRevealedCount) {
-          const prevTopIdx = boosterRevealedCount - 1;
-          for (let i = boosterRevealedCount; i < clamped; i++) {
-            boosterAnimatedIndices.add(i);
-          }
-          if (clamped - boosterRevealedCount === 1 && prevTopIdx >= 0) {
-            boosterPeelingIndex = prevTopIdx;
-            renderBoosterRevealGrid();
-            setTimeout(() => {
-              boosterPeelingIndex = -1;
-              boosterRevealedCount = clamped;
-              const lastCard = boosterSessionCards[boosterRevealedCount - 1];
-              playChimeSound(lastCard?.rarity === 'Légendaire');
-              renderBoosterRevealGrid();
-            }, 340);
-            return;
-          }
-          boosterRevealedCount = clamped;
-          const lastCard = boosterSessionCards[boosterRevealedCount - 1];
-          playChimeSound(lastCard?.rarity === 'Légendaire');
-        }
+        if (!boosterSessionCards.length) return;
+        boosterRevealedCount = Math.min(boosterSessionCards.length, Math.max(1,targetCount));
         renderBoosterRevealGrid();
       }
-
       function renderBoosterRevealGrid() {
-        const grid = document.getElementById('booster-pull-grid');
-        const progressEl = document.getElementById('booster-reveal-progress');
-        const bannerEl = document.getElementById('legendary-pull-banner');
-        const namesEl = document.getElementById('legendary-pull-names');
-        if (!grid) return;
-
-        const total = boosterSessionCards.length;
-        if (!total) return;
-
-        if (progressEl) {
-          progressEl.textContent = `Carte ${boosterRevealedCount} / ${total}`;
-        }
-
-        const revealedSlice = boosterSessionCards.slice(0, boosterRevealedCount);
-        const legendaries = revealedSlice.filter(c => c.rarity === 'Mythique' || c.rarity === 'Légendaire');
-        if(legendaries.length && !legendShown){legendShown=true; legendaryShow(legendaries[0]);}
-        if (bannerEl && namesEl) {
-          if (legendaries.length > 0) {
-            bannerEl.classList.remove('hidden');
-            namesEl.textContent = legendaries.map(c => c.name).join(' • ');
-          } else {
-            bannerEl.classList.add('hidden');
-          }
-        }
-
-        const activeTopIdx = boosterRevealedCount - 1;
-        const hasMoreInStack = boosterRevealedCount < total;
-
-        // Pile interactive centrale (Pocket Stack) : la carte active est au-dessus, les suivantes empilées derrière
-        const stackCardsHTML = [];
-        for (let idx = total - 1; idx >= activeTopIdx; idx--) {
-          const card = boosterSessionCards[idx];
-          const depth = idx - activeTopIdx;
-          const isTop = idx === activeTopIdx;
-          const isPeeling = idx === boosterPeelingIndex;
-          const isLeg = ['Légendaire','Mythique'].includes(card.rarity);
-          const offsetX = depth * 6;
-          const offsetY = depth * 5;
-          const rot = depth % 2 === 0 ? depth * 1.4 : -depth * 1.4;
-          const scale = Math.max(0.88, 1 - depth * 0.03);
-          const zIdx = 30 - depth;
-
-          if (isTop) {
-            const spotlightCls = isLeg ? 'legendary-spotlight-card' : (boosterAnimatedIndices.has(idx) ? 'card-reveal-anim' : '');
-            stackCardsHTML.push(`
-              <div
-                id="active-pocket-top-card"
-                style="position:absolute;inset:0;z-index: ${zIdx};"
-                class="pocket-stack-card absolute inset-0 ${isPeeling ? 'pocket-peel-anim' : spotlightCls}">
-                ${isLeg ? '<div class="legendary-beam"></div><span class="legendary-spark" style="left:22%;top:72%"></span><span class="legendary-spark" style="left:74%;top:64%;animation-delay:0.4s"></span>' : ''}
-                ${renderCardElementHTML(card, { owned: collectionCounts[card.id] || 1 })}
-              </div>
-            `);
-          } else {
-            stackCardsHTML.push(`
-              <div
-                style="position:absolute;inset:0;z-index: ${zIdx}; transform: translate(${offsetX}px, ${offsetY}px) rotate(${rot}deg) scale(${scale});"
-                class="pocket-stack-card absolute inset-0 pointer-events-none opacity-90">
-                <div class="w-full h-full rounded-[6px] border-2 border-[#8f723b] bg-gradient-to-b from-[#261836] via-[#130f1a] to-[#211412] shadow-xl flex flex-col items-center justify-center p-4 text-center">
-                  <div class="w-12 h-12 rounded-full border border-[#c8a45d]/60 bg-black/50 flex items-center justify-center text-[#e5c882] font-display text-sm font-black">
-                    #${idx + 1}
-                  </div>
-                  <div class="font-display text-[10px] uppercase tracking-[0.2em] text-[#cbbba2] mt-2">Arcana Noctis</div>
-                </div>
-              </div>
-            `);
-          }
-        }
-
-        const previouslyPeeled = boosterSessionCards.slice(0, Math.max(0, activeTopIdx));
-
-        grid.innerHTML = `
-          <div class="flex flex-col items-center justify-center gap-3 py-2">
-            <div style="position:relative;width:min(256px,80vw);aspect-ratio:5/7.2;margin:auto" class="relative w-60 sm:w-64 aspect-[5/7.2] mx-auto select-none">
-              ${stackCardsHTML.join('')}
-            </div>
-
-            ${hasMoreInStack ? `
-              <button
-                type="button"
-                id="btn-peel-pocket-stack"
-                class="btn-brass px-5 py-2.5 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider shadow-lg">
-                Glisser la carte (${boosterRevealedCount}/${total}) →
-              </button>
-            ` : `
-              <div class="px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-display text-xs font-bold uppercase tracking-wider">
-                Toutes les ${total} cartes du paquet sont révélées
-              </div>
-            `}
-          </div>
-
-          ${previouslyPeeled.length > 0 ? `
-            <div class="border-t border-[#4a3a1e] pt-4 space-y-2.5">
-              <div class="font-display text-[11px] uppercase tracking-widest text-[#c8a45d] font-bold">
-                Cartes déjà retirées de la pile (${previouslyPeeled.length})
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                ${previouslyPeeled.map((c) => `
-                  <div>${renderCardElementHTML(c, { owned: collectionCounts[c.id] || 1 })}</div>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        `;
-
-        const peelBtn = document.getElementById('btn-peel-pocket-stack');
-        if (peelBtn) {
-          peelBtn.addEventListener('click', () => {
-            if (boosterPeelingIndex === -1 && boosterRevealedCount < total) {
-              revealBoosterCardsUpTo(boosterRevealedCount + 1);
-            }
-          });
-        }
-
-        const topCardEl = document.getElementById('active-pocket-top-card');
-        if (topCardEl && hasMoreInStack) {
-          let dragStartX = 0;
-          let dragStartY = 0;
-          let isSwiping = false;
-
-          topCardEl.addEventListener('pointerdown', (ev) => {
-            dragStartX = ev.clientX;
-            dragStartY = ev.clientY;
-            isSwiping = true;
-          });
-
-          topCardEl.addEventListener('pointermove', (ev) => {
-            if (!isSwiping || boosterPeelingIndex !== -1) return;
-            const dx = ev.clientX - dragStartX;
-            const dy = ev.clientY - dragStartY;
-            if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-              topCardEl.style.transform = `translate(${dx * 0.55}px, ${dy * 0.25}px) rotate(${dx * 0.06}deg)`;
-            }
-          });
-
-          topCardEl.addEventListener('pointerup', (ev) => {
-            if (!isSwiping) return;
-            isSwiping = false;
-            const dx = ev.clientX - dragStartX;
-            topCardEl.style.transform = '';
-            if (Math.abs(dx) > 36 && boosterPeelingIndex === -1) {
-              revealBoosterCardsUpTo(boosterRevealedCount + 1);
-            }
-          });
-        }
-
-        attachCardTiltAndInspectListeners(grid);
+        const grid=document.getElementById('booster-pull-grid');
+        const total=boosterSessionCards.length;
+        if (!grid || !total) return;
+        const count=Math.min(total,Math.max(1,boosterRevealedCount));
+        document.getElementById('booster-reveal-progress').textContent=`Carte ${count} / ${total}`;
+        grid.innerHTML='<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;padding:12px 0">'+boosterSessionCards.map((card,i)=>{
+          let content;
+          if(i>=count) content=`<button type="button" data-booster-next style="width:100%;height:100%;min-height:320px;background:linear-gradient(145deg,#241631,#15100e);border:2px solid #8f723b;color:#e5c882;border-radius:8px;font-size:18px">✧<br>Arcana Noctis<br>Carte ${i+1}</button>`;
+          else {try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}}
+          return `<div style="width:190px;min-height:320px;flex:0 0 190px" class="booster-visible-card">${content}</div>`;
+        }).join('')+'</div>';
+        grid.querySelectorAll('[data-booster-next]').forEach(el=>el.addEventListener('click',()=>revealBoosterCardsUpTo(count+1)));
+        const legendary=boosterSessionCards.slice(0,count).filter(c=>['Légendaire','Mythique'].includes(c.rarity));
+        document.getElementById('legendary-pull-banner').classList.toggle('hidden',!legendary.length);
+        document.getElementById('legendary-pull-names').textContent=legendary.map(c=>c.name).join(' • ');
+        try {attachCardTiltAndInspectListeners(grid);} catch(e){console.warn(e);}
       }
 
       function renderCollectionSection() {
