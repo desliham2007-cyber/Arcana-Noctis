@@ -624,7 +624,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 }
 @media(min-width:1000px) and (max-height:800px){#player-hand-row{--hand-zoom:.42;--hand-width:81px}}
 @media(prefers-reduced-motion:reduce){#player-hand-row .hand-fan-card{transition:none!important}}
-</style><style>.social-log{height:clamp(280px,48vh,620px);overflow:auto;background:#100e0c;border:1px solid #443727;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}.social-day{text-align:center;color:#a89c89;font-size:12px}.social-message{max-width:85%;padding:9px 13px;border-radius:12px;background:#302a23;overflow-wrap:anywhere;white-space:pre-wrap}.social-message.mine{align-self:flex-end;background:#493820;color:#f5e1b5}.social-message.theirs{align-self:flex-start}.social-message small,.social-trade small{font-size:11px;color:#b9ab95}.social-trade{align-self:center;width:min(100%,520px);border:1px solid #78613b;border-radius:12px;padding:12px;background:#211b14;margin:6px auto}.social-trade-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.social-trade-cols>div{background:#100e0c;border-radius:8px;padding:10px;overflow-wrap:anywhere}.social-composer{border:1px solid #665034;border-radius:12px;padding:14px;background:#211910}.social-composer[open]>summary{margin-bottom:14px}</style></head>
+</style><style>.social-log{height:clamp(280px,48vh,620px);overflow:auto;background:#100e0c;border:1px solid #443727;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}.social-day{text-align:center;color:#a89c89;font-size:12px}.social-message{max-width:85%;padding:9px 13px;border-radius:12px;background:#302a23;overflow-wrap:anywhere;white-space:pre-wrap}.social-message.mine{align-self:flex-end;background:#493820;color:#f5e1b5}.social-message.theirs{align-self:flex-start}.social-message small,.social-trade small{font-size:11px;color:#b9ab95}.social-trade{align-self:center;width:min(100%,520px);border:1px solid #78613b;border-radius:12px;padding:12px;background:#211b14;margin:6px auto}.social-trade-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.social-trade-cols>div{background:#100e0c;border-radius:8px;padding:10px;overflow-wrap:anywhere}.social-composer{border:1px solid #665034;border-radius:12px;padding:14px;background:#211910}.social-composer[open]>summary{margin-bottom:14px}</style><style>
+.status-art{position:relative;isolation:isolate}.status-fx{position:absolute;inset:0;pointer-events:none;z-index:2; border-radius:inherit}.status-tags{display:flex;flex-wrap:wrap;gap:3px;position:relative;z-index:12}.status-tag{font-size:9px;font-weight:700;padding:2px 5px;border:1px solid currentColor;border-radius:6px;background:#111e;line-height:1.2}.fx-vol{box-shadow:inset 0 0 18px #9eeaff;animation:statusWind 2s ease-in-out infinite}.status-art:has(.fx-vol) .protected-art{animation:statusFloat 2s ease-in-out infinite}.fx-feu{background:repeating-linear-gradient(105deg,transparent 0 15%,#ff651c66 22%,transparent 35%);box-shadow:inset 0 -18px 22px #ff4500aa;animation:statusFire .8s alternate infinite}.fx-poison{background:radial-gradient(ellipse at bottom,#76cf3866,transparent 75%);box-shadow:inset 0 0 14px #9be83e;animation:statusWind 2.5s infinite}.fx-flash{background:linear-gradient(115deg,transparent 42%,#fff6a6aa 49%,transparent 55%);animation:statusFire .6s alternate infinite}.fx-protect{border:2px solid #68baff;box-shadow:inset 0 0 16px #68baff88}.fx-link{border:3px dashed #77b657;box-shadow:inset 0 0 10px #438b38}.fx-att{box-shadow:inset 0 0 12px #ff4466}.fx-def{box-shadow:inset 0 0 12px #5effa1}.fx-null{background:#a65bdf33;border:2px dashed #bc83ff}.fx-energy{box-shadow:inset 0 0 18px #f5d65b}.fx-ice{box-shadow:inset 0 0 18px #8cecff}.fx-vol,.fx-poison,.fx-flash,.fx-feu{background-size:140% 140%}@keyframes statusWind{50%{opacity:.45;background-position:100% 100%}}@keyframes statusFloat{50%{transform:translateY(-5px)}}@keyframes statusFire{to{opacity:.5;background-position:100% 0}}@media(prefers-reduced-motion:reduce){.status-fx,.status-art .protected-art{animation:none!important}}
+</style><style id="guest-combat-readability">
+@media(min-width:1000px){#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(170px,25vh,245px)!important;padding:7px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2)>div:first-child{height:clamp(65px,12vh,115px)!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2) .font-display{font-size:13px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:last-child{font-size:17px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:first-child span{font-size:9px!important}#arena-tabletop .status-tag{font-size:10px!important}}
+#arena-tabletop .status-art{min-height:48px}#arena-tabletop .status-tags{flex-wrap:wrap}#arena-tabletop [data-inspect-card]{width:28px;height:28px}
+</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -802,7 +807,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           <select id="col-filter-rarity" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
             <option value="ALL">Tous rangs</option>
             <option value="Commune">Commune</option>
-            <option value="Rare">Rare</option>
+            <option value="Peu commune">Peu commune</option><option value="Rare">Rare</option>
             <option value="Épique">Épique</option>
             <option value="Mythique">Mythique (skin)</option><option value="Légendaire">Légendaire (Full Art)</option>
           </select>
@@ -2674,7 +2679,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function sortCardsByRarity(cardsList) {
-        const rankOrder = { Commune: 1, Rare: 2, Épique: 3, Légendaire: 4, Mythique: 5 };
+        const rankOrder = { Commune: 1, 'Peu commune': 2, Rare: 3, Épique: 4, Légendaire: 5, Mythique: 6 };
         return cardsList.slice().sort((a, b) => (rankOrder[a.rarity] || 0) - (rankOrder[b.rarity] || 0));
       }
 
@@ -2798,7 +2803,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const counts = {};
         return playerDeckIds.length === 20 && playerDeckIds.every(id => {
           counts[id] = (counts[id] || 0) + 1;
-          return playerDeckIds.filter(x=>baseId(x)===baseId(id)).length <= 3 && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
+          return playerDeckIds.filter(x=>baseId(x)===baseId(id)).length <= (baseId(id)==='an36_74'?5:3) && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
         });
       }
       function requirePlayableDeck() {
@@ -3366,8 +3371,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       };
 
       async function handleOpenBooster(preferredFamily='Général') {
-        if(!onlineUser||onlineBusy)return;onlineBusy=true;
-        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>CARD_BY_ID[id]));await refreshOnline();
+        if(!onlineUser||onlineBusy)return;if(preferredFamily==='Mage')return showToast('Booster Mage indisponible : cartes à venir.',true);onlineBusy=true;
+        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));await refreshOnline();
         legendShown = false;
         boosterSessionCards = sortedPulled;
         boosterRevealedCount = 1;
@@ -4820,6 +4825,16 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }).join('');
       }
 
+      function unitVisualStatuses(side,u){
+        const st=duelState[side],opp=duelState[side==='p1'?'p2':'p1'],a=[];
+        const add=(on,icon,label,fx,color)=>{if(on)a.push({icon,label,fx,color});};
+        const suppressed=u.flying&&Object.values(opp.board).some(v=>v&&baseId(v.card.id)==='an36_107');
+        add(u.flying&&!suppressed,'🪽','Vol','vol','#a5eaff');add(suppressed,'🪽','Vol neutralisé','null','#cda4ff');
+        add(u.burn>0,'🔥','Brûlure '+u.burn+'t','feu','#ffab65');add(u.poison>0,'☠','Poison '+u.poison+'t','poison','#b5ef70');add(u.flash>0,'⚡','Flash','flash','#fff49a');
+        add(u.fireResist,'🛡','Résistance feu','protect','#90caff');add(u.fireImmune>0,'🛡','Immunité feu '+u.fireImmune+'t','ice','#a5eaff');add(u.forestLink,'🌿','Lien forêt','link','#a3e68a');
+        add(u.bonusAtt>0,'⚔','ATT +'+u.bonusAtt,'att','#ff9aa9');add(u.bonusMaxDef>0,'💚','DEF +'+u.bonusMaxDef,'def','#91f5b2');add(u.energy,'✨','ATT ×2','energy','#ffe58a');add(u.triple,'🏹','Triple flèche','energy','#ffe58a');add(u.berry,'💧','Baie manatique','protect','#90caff');add(st.freeAttacks,'⚔','Attaque gratuite','energy','#ffe58a');add(st.blade,'⚔','Lame immortelle','energy','#ffe58a');add(st.jewel>0,'💎','Joyau perdu','protect','#90caff');add(st.pantacle>0,'🔮','Pantacle','null','#cda4ff');
+        add(baseId(u.card.id)!=='an36_110'&&Object.values(st.board).some(v=>v&&baseId(v.card.id)==='an36_110'),'🛡','Protégé par la Tour','protect','#90caff');return a;
+      }
       function renderSingleSlotHTML(side, slot) {
         const st = duelState[side];
         const me = mySideId();
@@ -4866,6 +4881,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
 
         const stats = computeUnitStats(side, slot.id);
+        const statuses=unitVisualStatuses(side,unit);
         const fMeta = FAMILIES[unit.card.family];
         const isSel = side === me && duelState.selectedSlot === slot.id;
         const readyToAct = !unit.summonedTurn && !unit.attackedTurn;
@@ -4889,10 +4905,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             </div>
 
             <div class="my-1.5 space-y-1.5 z-10">
-              <div class="w-full h-24 sm:h-28 rounded-xl overflow-hidden border border-amber-500/45 bg-black">
+              <div class="status-art w-full h-24 sm:h-28 rounded-xl overflow-hidden border border-amber-500/45 bg-black">
                 <div class="protected-art w-full h-full">${customArtwork(unit.card, isFullArt)}</div>
+                ${statuses.map(x=>`<span aria-hidden="true" class="status-fx fx-${x.fx}"></span>`).join('')}
               </div>
               <div>
+                <div class="status-tags">${statuses.map(x=>`<span class="status-tag" style="color:${x.color}" title="${x.label}">${x.icon} ${x.label}</span>`).join('')}</div>
                 <div class="font-display font-bold text-xs sm:text-sm text-white leading-tight">${unit.card.name}</div>
                 <div class="text-[10px] text-zinc-300 flex items-center gap-1 mt-0.5">${fMeta.icon} <span>${unit.card.family} • ${unit.card.dice}</span></div>
               </div>
