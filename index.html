@@ -1658,7 +1658,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       "Voleur": 2
     },
     "art": "assassin",
-    "abilityText": "Chargement requis avant attaque (non implémenté).",
+    "abilityText": "Charge son arme avant de pouvoir attaquer. Chaque action coûte 1 mana.",
     "att": 2,
     "attackCost": {
       "Voleur": 1
@@ -1820,7 +1820,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       "Commune": 2
     },
     "art": "mercenary",
-    "abilityText": "Attaques et déplacements +1 mana pendant 2 tours sauf en hauteur."
+    "abilityText": "Attaques et déplacements +1 mana pendant 2 tours sauf en hauteur.",
+    "terrainKind": "SAND"
   },
   {
     "id": "an36_72",
@@ -1846,7 +1847,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       "Commune": 2
     },
     "art": "mercenary",
-    "abilityText": "Immunité aux dégâts hors Divin et Chaos.",
+    "abilityText": "Immunité aux attaques hors Divin et Chaos.",
     "att": 1,
     "attackCost": {
       "Commune": 1
@@ -1889,7 +1890,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 15
+    "def": 15,
+    "wolf": true
   },
   {
     "id": "an36_91",
@@ -1910,7 +1912,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 5
+    "def": 5,
+    "wolf": true
   },
   {
     "id": "an36_92",
@@ -1920,7 +1923,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "category": "Objet",
     "alignment": "Aucun",
     "cost": {
-      "Worgen": 2
+      "Worgen/Sylvestre": 2
     },
     "art": "mercenary",
     "abilityText": "Résurrection à moitié DEF arrondie au supérieur ; lien rompu au déplacement."
@@ -1957,7 +1960,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 10
+    "def": 10,
+    "wolf": true
   },
   {
     "id": "an36_95",
@@ -2026,7 +2030,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 10
+    "def": 10,
+    "wolf": true
   },
   {
     "id": "an36_99",
@@ -2166,7 +2171,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 3
+    "def": 3,
+    "noAttack": true
   },
   {
     "id": "an36_106",
@@ -2234,7 +2240,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       "Ordre": 2
     },
     "art": "mercenary",
-    "abilityText": "Toutes les Tours peuvent atteindre toutes les cibles."
+    "abilityText": "Toutes les Tours peuvent atteindre toutes les cibles.",
+    "terrainKind": "TOWERS"
   },
   {
     "id": "an36_110",
@@ -3879,6 +3886,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function canAffordCost(side, costObj) {
+        if(costObj?.['Worgen/Sylvestre'])return duelState[side].bags.Worgen.cur+duelState[side].bags.Sylvestre.cur>=costObj['Worgen/Sylvestre'];
         if (!costObj) return true;
         const bags = duelState[side].bags;
         const temp = {};
@@ -3906,7 +3914,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (!costObj) return false;
         if (!canAffordCost(side, costObj)) return false;
         const bags = duelState[side].bags;
-
+        if(costObj['Worgen/Sylvestre']){let n=costObj['Worgen/Sylvestre'];for(const f of ['Worgen','Sylvestre']){const k=Math.min(n,bags[f].cur);bags[f].cur-=k;n-=k;}return true;}
         for (const [fam, req] of Object.entries(costObj)) {
           if (!req || req <= 0 || fam === 'Commune') continue;
           bags[fam].cur -= req;
@@ -3978,7 +3986,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           }
         }
 
-        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); if(baseId(card.id)==='an36_94')att*=slotId==='melee'?1.5:slotId==='high'?.5:1; if(baseId(card.id)==='an36_98'&&slotId==='high'||baseId(card.id)==='an36_99'&&slotId==='melee')att/=2; const curDef = Math.max(1, maxDef - (u.damageTaken || 0));
+        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); if(baseId(card.id)==='an36_94')att*=slotId==='melee'?1.5:slotId==='high'?.5:1; if(baseId(card.id)==='an36_98'&&slotId==='high'||baseId(card.id)==='an36_99'&&slotId==='melee')att/=2; if(baseId(card.id)==='an36_91'&&slotId==='melee'){const n=['p1','p2'].flatMap(x=>Object.values(duelState[x].board)).filter(v=>v&&baseId(v.card.id)==='an36_91').length;att*=n>=2?2+1.5*(n-2):1;} const curDef = Math.max(0, maxDef - (u.damageTaken || 0));
         return { att: Math.max(0, att), maxDef, def: curDef };
       }
 
@@ -3994,7 +4002,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
         const u = duelState[side].board[slotId];
         if (!u || rawAmount <= 0) return false;
-        let dmg = rawAmount; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
+        let dmg = rawAmount; if(sourceName==='Brûlure'){if(u.fireImmune>0)return false;if(u.fireResist)dmg=Math.ceil(dmg/2);} if(duelState[side].jewel>0)dmg/=2; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
         if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
         }
@@ -4005,6 +4013,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         pushDuelLog(`${sourceName} inflige ${dmg} dégât(s) à ${u.card.name} (${Math.max(0, totalHp - u.damageTaken)}/${totalHp} DEF).`, 'info');
 
         if (u.damageTaken >= totalHp) {
+          if(u.forestLink){u.forestLink=false;u.bonusAtt=0;u.bonusMaxDef=0;u.flying=false;u.fireResist=false;u.fireImmune=0;u.energy=false;u.triple=false;u.berry=false;u.damageTaken=u.card.def-Math.ceil(u.card.def/2);pushDuelLog(`${u.card.name} revient grâce au Lien de la forêt.`, 'gold');return false;}
           duelState[side].board[slotId] = null;
           duelState[side].discard.push(u.card);
           const opp = side === 'p1' ? 'p2' : 'p1';
@@ -4056,7 +4065,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function applyTerrainStartTurn(side) {
-        if (!duelState) return; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(u.flash>0)u.flash--;if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
+        if (!duelState) return; const st=duelState[side];st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0){u.poison--;damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_68'){const o=duelState[side==='p1'?'p2':'p1'];if(Object.values(o.board).filter(Boolean).length<Object.values(st.board).filter(Boolean).length)for(const v of Object.values(o.board))if(v&&baseId(v.card.id)!=='an36_111')v.poison=3;}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
         if (duelState.terrain.terrainKind === 'FOREST') {
           Object.entries(duelState[side].board).forEach(([slotId, u]) => {
             if (!u) return;
@@ -4180,6 +4189,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card) return false;
+        const id=baseId(card.id), targeted=['an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
+        if(targeted.includes(id)){const choices=Object.entries(st.board).filter(([k,u])=>u&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt('Choisissez un allié :\n'+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
+        if(['an36_67','an36_114'].includes(id)&&st.unlockedBack>=2)return false;
+        if(id==='an36_64'&&!FIVE_MANA_TYPES.some(f=>st.bags[f].max>1))return false;
         if (!spendCost(side, card.cost)) {
           showToast('Mana insuffisant pour jouer cette carte.', true);
           return false;
@@ -4191,13 +4204,15 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           if (duelState.terrain) {
             duelState[side].discard.push(duelState.terrain);
           }
-          duelState.terrain = card.terrainKind==='DESTROY'?null:card; if(!duelState.terrain)st.discard.push(card);
+          duelState.terrain = card.terrainKind==='DESTROY'?null:{...card,remaining:4}; if(!duelState.terrain)st.discard.push(card);
           pushDuelLog(`${st.name} déploie le Terrain : ${card.name}.`, 'gold');
           return true;
         }
 
         if (card.category === 'Objet') {
           st.discard.push(card);
+          if(target){if(id==='an36_77')target.fireResist=true;if(id==='an36_65')target.flying=true;if(id==='an36_89')target.bonusMaxDef=(target.bonusMaxDef||0)+2;if(id==='an36_92')target.forestLink=true;if(id==='an36_93')target.fireImmune=3;if(id==='an36_96')target.energy=true;if(id==='an36_97')target.berry=true;if(id==='an36_100'){target.flying=true;target.bonusAtt=(target.bonusAtt||0)+1;target.bonusMaxDef=(target.bonusMaxDef||0)+1;}if(id==='an36_106')target.triple=true;pushDuelLog(`${card.name} équipe ${target.card.name}.`,'gold');return true;}
+          if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){st.blade=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);st.bags[f].max--;st.bags[f].cur=Math.min(st.bags[f].cur,st.bags[f].max);for(let i=0;i<2;i++){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack=st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.burn=0;u.poison=0;u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
           if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jades=(st.jades||0)+1;checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
             const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
             if (wounded.length > 0) {
@@ -4257,12 +4272,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           showToast('Déplacement interdit vers cet emplacement.', true);
           return false;
         }
-        if (!unit.card.freeMove && !spendCost(side, { Commune: 1 })) {
+        if (!spendCost(side, { Commune: Math.max(0,1+(duelState.terrain?.terrainKind==='SAND'&&fromSlot!=='high'?1:0)-(unit.card.freeMove?1:0)) })) {
           showToast('1 mana requis pour déplacer une unité.', true);
           return false;
         }
 
-        st.board[toSlot] = unit;
+        unit.forestLink=false; st.board[toSlot] = unit;
         st.board[fromSlot] = null;
         unit.movedTurn = true;
         duelState.selectedSlot = toSlot;
@@ -4283,17 +4298,19 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         return { face: r, outcome: r === 1 ? 'FAIL' : (r === 6 ? 'CRIT' : 'HIT') };
       }
 
+      function attackCostFor(side,slot){const st=duelState[side],u=st.board[slot];const c=st.freeAttacks?{}:{...u.card.attackCost};if(duelState.terrain?.terrainKind==='SAND'&&slot!=='high')c.Commune=(c.Commune||0)+1;return c;}
+      function canTarget(side,slot,ts){const o=side==='p1'?'p2':'p1',u=duelState[side].board[slot],v=duelState[o].board[ts];if(!u||!v)return false;const id=baseId(u.card.id),vid=baseId(v.card.id);if(vid!=='an36_110'&&Object.values(duelState[o].board).some(x=>x&&baseId(x.card.id)==='an36_110'))return false;const flying=(x,s)=>x.flying&&!Object.values(duelState[s==='p1'?'p2':'p1'].board).some(z=>z&&baseId(z.card.id)==='an36_107');if(flying(v,o)&&slot!=='high'&&!flying(u,side)&&id!=='an36_103')return false;return u.card.attackRule==='ANY'||u.card.attackRule===ts||(duelState.terrain?.terrainKind==='TOWERS'&&['an36_110','an36_112'].includes(id));}
       function canUnitAttackNow(side, slotId) {
         if (!duelState || duelState.phase === 'OVER') return false;
         if (duelState.activeSide !== side || duelState.phase !== 'ACTION') return false;
         const unit = duelState[side] && duelState[side].board ? duelState[side].board[slotId] : null;
         if (!unit || !unit.card) return false;
         if(unit.card.noAttack || (unit.card.wolf && Object.values(duelState[side==='p1'?'p2':'p1'].board).some(u=>u?.card.noAttack)))return false; if (unit.summonedTurn || unit.attackedTurn) return false;
-        if (!canAffordCost(side, unit.card.attackCost)) return false;
+        if (!canAffordCost(side, attackCostFor(side,slotId))) return false;
 
         const opp = side === 'p1' ? 'p2' : 'p1';
         const hasTarget = Object.entries(duelState[opp].board).some(([ts, tu]) =>
-          tu !== null && (unit.card.attackRule === 'ANY' || unit.card.attackRule === ts)
+          tu !== null && canTarget(side,slotId,ts)
         );
         return hasTarget;
       }
@@ -4323,17 +4340,17 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (unit.attackedTurn) {
           return `${unit.card.name} a déjà attaqué ce tour-ci.`;
         }
-        if (!canAffordCost(side, unit.card.attackCost)) {
+        if (!canAffordCost(side, attackCostFor(side,slotId))) {
           return `Mana insuffisant pour l'attaque de ${unit.card.name}.`;
         }
         const opp = side === 'p1' ? 'p2' : 'p1';
         const validTargets = Object.entries(duelState[opp].board).filter(([ts, tu]) =>
-          tu !== null && (unit.card.attackRule === 'ANY' || unit.card.attackRule === ts)
+          tu !== null && canTarget(side,slotId,ts)
         );
         if (validTargets.length === 0) {
           return `Aucune cible adverse valide à portée pour ${unit.card.name}.`;
         }
-        if (targetSlot && unit.card.attackRule !== 'ANY' && unit.card.attackRule !== targetSlot) {
+        if (targetSlot && !canTarget(side,slotId,targetSlot)) {
           return `${unit.card.name} ne peut pas cibler l'emplacement ${BOARD_SLOTS.find(s => s.id === targetSlot)?.label || targetSlot}.`;
         }
         return null;
@@ -4357,13 +4374,15 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
         // Toutes les vérifications sont déjà faites par getAttackBlockerReason :
         // le mana n'est dépensé qu'UNE seule fois, une fois l'attaque validée.
-        if (!spendCost(attSide, attUnit.card.attackCost)) {
+        if (!spendCost(attSide, attackCostFor(attSide,fromSlot))) {
           showCenterError('Mana insuffisant pour lancer cette attaque.');
           return false;
         }
 
         attUnit.attackedTurn = true;
-        const stats = computeUnitStats(attSide, fromSlot);
+        if(baseId(attUnit.card.id)==='an36_86'&&!attUnit.charged){attUnit.charged=true;pushDuelLog(`${attUnit.card.name} charge son arme.`,'info');return true;}if(baseId(attUnit.card.id)==='an36_86')attUnit.charged=false;
+        const energy=attUnit.energy,triple=attUnit.triple;attUnit.energy=false;attUnit.triple=false;const blade=duelState[attSide].blade&&fromSlot==='melee';if(blade)duelState[attSide].blade=false;
+        const stats = computeUnitStats(attSide, fromSlot);if(energy)stats.att*=2;if(blade)stats.att+=rollDiceForCard('D4').face;
         const roll = rollDiceForCard(attUnit.card.dice); if(attUnit.card.neverMiss && roll.outcome==='FAIL')roll.outcome='HIT'; if(attUnit.card.meleeFail && fromSlot==='melee' && roll.face<=2)roll.outcome='FAIL'; if(attUnit.card.doubleMelee && targetSlot==='melee')stats.att*=2;
         if(attUnit.flash>0&&roll.face<=4||baseId(attUnit.card.id)==='an36_102'&&roll.face<=2)roll.outcome='FAIL'; reportAdd(attSide, "attacks");
         if (roll.outcome !== "FAIL") reportAdd(attSide, "hits");
@@ -4381,7 +4400,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          damageUnit(defSide, targetSlot, dmg, attUnit.card.name); if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
+          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(baseId(v.card.id)==='an36_73'&&!['Divin','Chaos'].includes(attUnit.card.alignment))continue;damageUnit(defSide,k,dmg,attUnit.card.name);} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
         }
         return true;
       }
@@ -4394,9 +4413,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (duelState.phase === 'MANA_CAP') {
           if (bag.max >= 10) return showToast('Capacité maximale (10) déjà atteinte.', true);
           bag.max += 1;
-          duelState.manaLeftToDistribute = 3;
+          duelState.manaLeftToDistribute = 2;
           duelState.phase = 'MANA_DIST';
-          pushDuelLog(`Capacité de ${fam} portée à ${bag.max}. Répartissez 3 manas.`, 'info');
+          pushDuelLog(`Capacité de ${fam} portée à ${bag.max}. Répartissez 2 manas.`, 'info');
           renderArenaSection();
           broadcastDuelSync();
         } else if (duelState.phase === 'MANA_DIST') {
@@ -4406,7 +4425,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           duelState.manaLeftToDistribute -= 1;
           if (duelState.manaLeftToDistribute <= 0) {
             duelState.phase = 'ACTION';
-            pushDuelLog('Répartition des 3 manas terminée — Phase d’Actions ouverte.', 'gold');
+            pushDuelLog('Répartition des 2 manas terminée — Phase d’Actions ouverte.', 'gold');
           }
           renderArenaSection();
           broadcastDuelSync();
@@ -4697,7 +4716,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
       function executeAITurn() {
         if (!duelState || duelState.phase === 'OVER') return;
-        const ai = duelState.p2;
+        const ai = duelState.p2; duelState.phase='ACTION';
 
         Object.values(ai.board).forEach(u => {
           if (u) { u.summonedTurn = false; u.movedTurn = false; u.attackedTurn = false; }
@@ -4710,12 +4729,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const capFam = handFams[0] || FIVE_MANA_TYPES[duelState.turn % FIVE_MANA_TYPES.length];
         if (ai.bags[capFam].max < 10) ai.bags[capFam].max += 1;
 
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 2; i++) {
           const choices = handFams.concat(FIVE_MANA_TYPES).filter(f => ai.bags[f].cur < ai.bags[f].max);
           if (choices.length > 0) ai.bags[choices[0]].cur += 1;
         }
 
-        pushDuelLog(`--- Tour ${duelState.turn} de ${ai.name} (+1 cap. ${capFam}, +3 manas) ---`, 'ai');
+        pushDuelLog(`--- Tour ${duelState.turn} de ${ai.name} (+1 cap. ${capFam}, +2 manas) ---`, 'ai');
 
         for (let idx = ai.hand.length - 1; idx >= 0; idx--) {
           const card = CARD_BY_ID[ai.hand[idx]];
@@ -4736,9 +4755,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         Object.entries(ai.board).forEach(([attSlot, u]) => {
           if (duelState.phase === 'OVER' || !u || u.summonedTurn || u.attackedTurn) return;
-          if (!canAffordCost('p2', u.card.attackCost)) return;
+          if (!canAffordCost('p2', attackCostFor('p2',attSlot))) return;
           const targets = Object.entries(duelState.p1.board).filter(([ts, tu]) =>
-            tu !== null && (u.card.attackRule === 'ANY' || u.card.attackRule === ts)
+            tu !== null && canTarget('p2',attSlot,ts)
           );
           if (targets.length > 0) {
             targets.sort((a, b) => computeUnitStats('p1', a[0]).def - computeUnitStats('p1', b[0]).def);
