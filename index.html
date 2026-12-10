@@ -5516,5 +5516,13 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       });
     })();
   </script>
+
+<style>
+#an-update-038{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-038[hidden]{display:none}#an-update-038 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-038 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-038 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-038{animation:none}}
+</style>
+<div id="an-update-038" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.38</h2><ul><li>Objectif de combat : 5 K.O.</li><li>Contre le bot : 15 Éclats d’Astrée par point, victoire ou défaite.</li><li>Légendaires : 0,5 % par tirage.</li><li>Mythiques : 0,1 % par tirage.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<script>
+(()=>{const modal=document.getElementById('an-update-038'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.38';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+</script>
 </body>
 </html>
