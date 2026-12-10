@@ -1417,1658 +1417,6 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
          ====================================================================== */
       const CARDS_CATALOG = [
   {
-    "id": "an36_01",
-    "name": "Veilleur",
-    "family": "Ordre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 1
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 2,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_02",
-    "name": "Templier",
-    "family": "Ordre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 1
-    },
-    "art": "paladin",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 2,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "synergy": {
-      "allyFamily": "Ordre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_03",
-    "name": "Pèlerin",
-    "family": "Ordre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 1
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 2,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_04",
-    "name": "Archiviste",
-    "family": "Ordre",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 1
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 3,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_05",
-    "name": "Gardienne",
-    "family": "Ordre",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 2
-    },
-    "art": "paladin",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 3,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "synergy": {
-      "allyFamily": "Ordre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_06",
-    "name": "Héraut",
-    "family": "Ordre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 2
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 3,
-    "attackCost": {
-      "Ordre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_07",
-    "name": "Exorciste",
-    "family": "Ordre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 2
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 4,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_08",
-    "name": "Justicière",
-    "family": "Ordre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 2
-    },
-    "art": "paladin",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 4,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "synergy": {
-      "allyFamily": "Ordre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_09",
-    "name": "Prêtre",
-    "family": "Ordre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 3
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 4,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_10",
-    "name": "Chevalier",
-    "family": "Ordre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 3
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 5,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_11",
-    "name": "Oracle sacré",
-    "family": "Ordre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 3
-    },
-    "art": "paladin",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 5,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "synergy": {
-      "allyFamily": "Ordre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_12",
-    "name": "Archange",
-    "family": "Ordre",
-    "rarity": "Légendaire",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 3
-    },
-    "art": "paladin",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 5,
-    "attackCost": {
-      "Ordre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_13",
-    "name": "Reliquaire",
-    "family": "Ordre",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Ordre": 2
-    },
-    "art": "paladin",
-    "abilityText": "Soigne 4 DEF à un allié blessé.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_14",
-    "name": "Apprenti",
-    "family": "Mage",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 1
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 2,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_15",
-    "name": "Runiste",
-    "family": "Mage",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 1
-    },
-    "art": "mage",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 2,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "synergy": {
-      "allyFamily": "Mage",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_16",
-    "name": "Pyromancien",
-    "family": "Mage",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 1
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 2,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_17",
-    "name": "Cryomancienne",
-    "family": "Mage",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 1
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 3,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_18",
-    "name": "Sorcier",
-    "family": "Mage",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 2
-    },
-    "art": "mage",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 3,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "synergy": {
-      "allyFamily": "Mage",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_19",
-    "name": "Alchimiste",
-    "family": "Mage",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 2
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 3,
-    "attackCost": {
-      "Mage": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_20",
-    "name": "Invocatrice",
-    "family": "Mage",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 2
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 4,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_21",
-    "name": "Astronome",
-    "family": "Mage",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 2
-    },
-    "art": "mage",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 4,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "synergy": {
-      "allyFamily": "Mage",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_22",
-    "name": "Illusionniste",
-    "family": "Mage",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 3
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 4,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_23",
-    "name": "Nécromancien",
-    "family": "Mage",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 3
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 5,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_24",
-    "name": "Arcaniste",
-    "family": "Mage",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 3
-    },
-    "art": "mage",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 5,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "synergy": {
-      "allyFamily": "Mage",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_25",
-    "name": "Archimage",
-    "family": "Mage",
-    "rarity": "Légendaire",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 3
-    },
-    "art": "mage",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 5,
-    "attackCost": {
-      "Mage": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_26",
-    "name": "Grimoire",
-    "family": "Mage",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Mage": 2
-    },
-    "art": "mage",
-    "abilityText": "Soigne 4 DEF à un allié blessé.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_27",
-    "name": "Éclaireur des bois",
-    "family": "Sylvestre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 1
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 2,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_28",
-    "name": "Dryade",
-    "family": "Sylvestre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 1
-    },
-    "art": "druid",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 2,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "synergy": {
-      "allyFamily": "Sylvestre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_29",
-    "name": "Herboriste",
-    "family": "Sylvestre",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 1
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 2,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_30",
-    "name": "Ronce vivante",
-    "family": "Sylvestre",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 1
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 3,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_31",
-    "name": "Faune",
-    "family": "Sylvestre",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 2
-    },
-    "art": "druid",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 3,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "synergy": {
-      "allyFamily": "Sylvestre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_32",
-    "name": "Gardien vert",
-    "family": "Sylvestre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 2
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 3,
-    "attackCost": {
-      "Sylvestre": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_33",
-    "name": "Chasseresse",
-    "family": "Sylvestre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 2
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 4,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_34",
-    "name": "Esprit du chêne",
-    "family": "Sylvestre",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 2
-    },
-    "art": "druid",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 4,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "synergy": {
-      "allyFamily": "Sylvestre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_35",
-    "name": "Druidesse",
-    "family": "Sylvestre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 3
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 4,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_36",
-    "name": "Ent ancien",
-    "family": "Sylvestre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 3
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 5,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_37",
-    "name": "Fée nocturne",
-    "family": "Sylvestre",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 3
-    },
-    "art": "druid",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 5,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "synergy": {
-      "allyFamily": "Sylvestre",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_38",
-    "name": "Reine des bois",
-    "family": "Sylvestre",
-    "rarity": "Légendaire",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 3
-    },
-    "art": "druid",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 5,
-    "attackCost": {
-      "Sylvestre": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_39",
-    "name": "Graine sacrée",
-    "family": "Sylvestre",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Sylvestre": 2
-    },
-    "art": "druid",
-    "abilityText": "Soigne 4 DEF à un allié blessé.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_40",
-    "name": "Louveteau",
-    "family": "Worgen",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 1
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 2,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonHeal": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_41",
-    "name": "Loup gris",
-    "family": "Worgen",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 1
-    },
-    "art": "worgen",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 2,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "synergy": {
-      "allyFamily": "Worgen",
-      "att": 2
-    },
-    "wolf": true
-  },
-  {
-    "id": "an36_42",
-    "name": "Traqueur",
-    "family": "Worgen",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 1
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 2,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonDamage": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_43",
-    "name": "Loup noir",
-    "family": "Worgen",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 1
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 3,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_44",
-    "name": "Guetteur",
-    "family": "Worgen",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 2
-    },
-    "art": "worgen",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 3,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "synergy": {
-      "allyFamily": "Worgen",
-      "att": 2
-    },
-    "wolf": true
-  },
-  {
-    "id": "an36_45",
-    "name": "Chasseur lunaire",
-    "family": "Worgen",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 2
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 3,
-    "attackCost": {
-      "Worgen": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonDamage": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_46",
-    "name": "Louve blanche",
-    "family": "Worgen",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 2
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 4,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonHeal": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_47",
-    "name": "Griffe rouge",
-    "family": "Worgen",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 2
-    },
-    "art": "worgen",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 4,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "synergy": {
-      "allyFamily": "Worgen",
-      "att": 2
-    },
-    "wolf": true
-  },
-  {
-    "id": "an36_48",
-    "name": "Alpha",
-    "family": "Worgen",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 3
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 4,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonDamage": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_49",
-    "name": "Loup spectral",
-    "family": "Worgen",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 3
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 5,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonHeal": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_50",
-    "name": "Bête lunaire",
-    "family": "Worgen",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 3
-    },
-    "art": "worgen",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 5,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "synergy": {
-      "allyFamily": "Worgen",
-      "att": 2
-    },
-    "wolf": true
-  },
-  {
-    "id": "an36_51",
-    "name": "Roi de la meute",
-    "family": "Worgen",
-    "rarity": "Légendaire",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 3
-    },
-    "art": "worgen",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 5,
-    "attackCost": {
-      "Worgen": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonDamage": 2,
-    "wolf": true
-  },
-  {
-    "id": "an36_52",
-    "name": "Totem lunaire",
-    "family": "Worgen",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Worgen": 2
-    },
-    "art": "worgen",
-    "abilityText": "Soigne 4 DEF à un allié blessé.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_53",
-    "name": "Voyageur",
-    "family": "Commune",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 1
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 2,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_54",
-    "name": "Forgeronne",
-    "family": "Commune",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 1
-    },
-    "art": "mercenary",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 2,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "synergy": {
-      "allyFamily": "Commune",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_55",
-    "name": "Écuyer",
-    "family": "Commune",
-    "rarity": "Commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 1
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 2,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 4,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_56",
-    "name": "Marchand",
-    "family": "Commune",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 1
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_57",
-    "name": "Sentinelle errante",
-    "family": "Commune",
-    "rarity": "Peu commune",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "synergy": {
-      "allyFamily": "Commune",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_58",
-    "name": "Mercenaire",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_59",
-    "name": "Guérisseuse",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 4,
-    "attackCost": {
-      "Commune": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_60",
-    "name": "Golem errant",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 4,
-    "attackCost": {
-      "Commune": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "synergy": {
-      "allyFamily": "Commune",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_61",
-    "name": "Éveline",
-    "family": "Commune",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Divin",
-    "cost": {
-      "Commune": 3
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : inflige 2 dégâts à un ennemi.",
-    "att": 4,
-    "attackCost": {
-      "Commune": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 6,
-    "summonDamage": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_62",
-    "name": "Abyssal",
-    "family": "Commune",
-    "rarity": "Épique",
-    "category": "Personnage",
-    "alignment": "Chaos",
-    "cost": {
-      "Commune": 3
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à l’allié le plus blessé.",
-    "att": 5,
-    "attackCost": {
-      "Commune": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "summonHeal": 2,
-    "wolf": false
-  },
-  {
-    "id": "an36_63",
-    "name": "Dragon ancien",
-    "family": "Commune",
-    "rarity": "Légendaire",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 3
-    },
-    "art": "mercenary",
-    "abilityText": " +2 ATT avec un autre allié de cette famille.",
-    "att": 5,
-    "attackCost": {
-      "Commune": 2
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 7,
-    "synergy": {
-      "allyFamily": "Commune",
-      "att": 2
-    },
-    "wolf": false
-  },
-  {
-    "id": "an36_64",
-    "name": "Manarique",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_65",
-    "name": "Pigeon voyageur",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2
-  },
-  {
-    "id": "an36_66",
-    "name": "Ange gardien",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2
-  },
-  {
-    "id": "an36_67",
-    "name": "Table vide",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "Soigne 4 DEF à un allié.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_68",
-    "name": "Démon déchu",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2
-  },
-  {
-    "id": "an36_69",
-    "name": "Pantacle",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "Soigne 4 DEF à un allié.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_70",
-    "name": "Créature abyssale",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2
-  },
-  {
-    "id": "an36_71",
-    "name": "Terrain sableux",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Terrain",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "Terrain sans bonus."
-  },
-  {
-    "id": "an36_72",
-    "name": "Lame immortelle",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Objet",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "Soigne 4 DEF à un allié.",
-    "itemKind": "HEAL_4"
-  },
-  {
-    "id": "an36_73",
-    "name": "Ombre",
-    "family": "Commune",
-    "rarity": "Rare",
-    "category": "Personnage",
-    "alignment": "Aucun",
-    "cost": {
-      "Commune": 2
-    },
-    "art": "mercenary",
-    "abilityText": "À l’invocation : soigne 2 DEF à un allié.",
-    "att": 3,
-    "attackCost": {
-      "Commune": 1
-    },
-    "dice": "D6",
-    "placeRule": "ANY",
-    "attackRule": "ANY",
-    "def": 5,
-    "summonHeal": 2
-  },
-  {
     "id": "an36_74",
     "name": "Jade des Abysses",
     "family": "Voleur",
@@ -3355,6 +1703,658 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "art": "assassin",
     "abilityText": "Sur 1 ou 2 : divise les dégâts ennemis par deux pendant un tour.",
     "itemKind": "JEWEL"
+  },
+  {
+    "id": "an36_64",
+    "name": "Manarique",
+    "family": "Commune",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 0
+    },
+    "art": "mercenary",
+    "abilityText": "Sacrifie une capacité de mana pour obtenir 2 mana."
+  },
+  {
+    "id": "an36_65",
+    "name": "Pigeon voyageur",
+    "family": "Commune",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Donne le Vol à un allié jusqu’à sa mort."
+  },
+  {
+    "id": "an36_66",
+    "name": "Ange gardien",
+    "family": "Commune",
+    "rarity": "Épique",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 4
+    },
+    "art": "mercenary",
+    "abilityText": "Attaques gratuites pendant un tour."
+  },
+  {
+    "id": "an36_67",
+    "name": "Table vide",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Débloque temporairement un emplacement."
+  },
+  {
+    "id": "an36_68",
+    "name": "Démon déchu",
+    "family": "Commune",
+    "rarity": "Légendaire",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Si moins de personnages adverses : poison, 1 DEF par tour pendant 3 tours.",
+    "att": 1,
+    "attackCost": {
+      "Commune": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an36_69",
+    "name": "Pantacle",
+    "family": "Commune",
+    "rarity": "Peu commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Annule les effets actifs pendant 2 tours."
+  },
+  {
+    "id": "an36_70",
+    "name": "Créature abyssale",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Attaque gratuite hors corps à corps.",
+    "att": 1,
+    "attackCost": {},
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 2
+  },
+  {
+    "id": "an36_71",
+    "name": "Terrain sableux",
+    "family": "Commune",
+    "rarity": "Peu commune",
+    "category": "Terrain",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Attaques et déplacements +1 mana pendant 2 tours sauf en hauteur."
+  },
+  {
+    "id": "an36_72",
+    "name": "Lame immortelle",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Ajoute un D4 à la prochaine attaque au corps à corps."
+  },
+  {
+    "id": "an36_73",
+    "name": "Ombre",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Immunité aux dégâts hors Divin et Chaos.",
+    "att": 1,
+    "attackCost": {
+      "Commune": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 1
+  },
+  {
+    "id": "an36_89",
+    "name": "Bouclier boisé",
+    "family": "Worgen",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 2
+    },
+    "art": "mercenary",
+    "abilityText": "+2 DEF actuelle et maximale.",
+    "itemKind": "SHIELD"
+  },
+  {
+    "id": "an36_90",
+    "name": "Loup guerrier",
+    "family": "Worgen",
+    "rarity": "Rare",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Tous les dégâts reçus divisés par deux. Attaque au corps à corps uniquement.",
+    "att": 3,
+    "attackCost": {
+      "Worgen": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 15
+  },
+  {
+    "id": "an36_91",
+    "name": "Loup de meute",
+    "family": "Worgen",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Bonus de meute : ×2 avec deux Loups de meute, puis +1,5 par loup supplémentaire.",
+    "att": 2,
+    "attackCost": {
+      "Worgen": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an36_92",
+    "name": "Lien de la forêt",
+    "family": "Worgen",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Résurrection à moitié DEF arrondie au supérieur ; lien rompu au déplacement."
+  },
+  {
+    "id": "an36_93",
+    "name": "Collier tressé de feuille",
+    "family": "Worgen",
+    "rarity": "Peu commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 1
+    },
+    "art": "mercenary",
+    "abilityText": "Immunité au feu pendant 3 tours."
+  },
+  {
+    "id": "an36_94",
+    "name": "Loup sauvage",
+    "family": "Worgen",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 2
+    },
+    "art": "mercenary",
+    "abilityText": "ATT ×1,5 au corps à corps, ×0,5 en hauteur.",
+    "att": 3,
+    "attackCost": {
+      "Worgen": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 10
+  },
+  {
+    "id": "an36_95",
+    "name": "Archer enflammé",
+    "family": "Worgen",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 1
+    },
+    "art": "mercenary",
+    "abilityText": "Attaque à distance uniquement. Brûlure 1 dégât pendant 3 tours.",
+    "att": 1,
+    "attackCost": {
+      "Worgen": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 2,
+    "burn": true
+  },
+  {
+    "id": "an36_96",
+    "name": "Boule d’énergie",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Double la prochaine ATT d’un Worgen ou Sylvestre."
+  },
+  {
+    "id": "an36_97",
+    "name": "Baie manatique",
+    "family": "Worgen",
+    "rarity": "Épique",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 6
+    },
+    "art": "mercenary",
+    "abilityText": "+2 mana Worgen par tour tant que le porteur vit."
+  },
+  {
+    "id": "an36_98",
+    "name": "Loup citadin",
+    "family": "Worgen",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Worgen": 2
+    },
+    "art": "mercenary",
+    "abilityText": "ATT divisée par deux en hauteur.",
+    "att": 2,
+    "attackCost": {
+      "Worgen": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 10
+  },
+  {
+    "id": "an36_99",
+    "name": "Guerrier elfique",
+    "family": "Sylvestre",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "ATT divisée par deux au corps à corps.",
+    "att": 2,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 7
+  },
+  {
+    "id": "an36_100",
+    "name": "Aigle géant",
+    "family": "Sylvestre",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Vol, +1 ATT et DEF max à un Sylvestre ou Worgen."
+  },
+  {
+    "id": "an36_101",
+    "name": "Elfe cendré",
+    "family": "Sylvestre",
+    "rarity": "Rare",
+    "category": "Personnage",
+    "alignment": "Chaos",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Les alliés gagnent +2 ATT permanente à chaque attaque réussie.",
+    "att": 2,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 7
+  },
+  {
+    "id": "an36_102",
+    "name": "Elfe angélique",
+    "family": "Sylvestre",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Attaque au corps à corps, D6 >2. Soigne un autre allié de 2 DEF.",
+    "att": 3,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 4
+  },
+  {
+    "id": "an36_103",
+    "name": "Viseur d’élite",
+    "family": "Sylvestre",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Atteint toutes les cibles, même volantes.",
+    "att": 2,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 4
+  },
+  {
+    "id": "an36_104",
+    "name": "Elfe",
+    "family": "Sylvestre",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Déplacement gratuit.",
+    "att": 1,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 4,
+    "freeMove": true
+  },
+  {
+    "id": "an36_105",
+    "name": "Arbre sacré",
+    "family": "Sylvestre",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Soigne tous les autres alliés de 1 DEF par tour.",
+    "att": 0,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 3
+  },
+  {
+    "id": "an36_106",
+    "name": "Triple flèche",
+    "family": "Sylvestre",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Prochaine attaque : trois cibles, un seul dé."
+  },
+  {
+    "id": "an36_107",
+    "name": "Seigneur elfique",
+    "family": "Sylvestre",
+    "rarity": "Légendaire",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Sylvestre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Supprime le Vol adverse. Flèche d’eau : soigne un allié de 2 DEF.",
+    "att": 1,
+    "attackCost": {
+      "Sylvestre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an36_108",
+    "name": "Combattant M.1",
+    "family": "Ordre",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Détruit à l’apparition d’un Manipulateur adverse.",
+    "att": 2,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an36_109",
+    "name": "Mont vertigineux",
+    "family": "Ordre",
+    "rarity": "Peu commune",
+    "category": "Terrain",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Toutes les Tours peuvent atteindre toutes les cibles."
+  },
+  {
+    "id": "an36_110",
+    "name": "Tour novatrice",
+    "family": "Ordre",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Protège ses alliés du ciblage. Flash : D6 >4 pendant un tour.",
+    "att": 1,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "melee",
+    "attackRule": "ANY",
+    "def": 3
+  },
+  {
+    "id": "an36_111",
+    "name": "Boofon",
+    "family": "Ordre",
+    "rarity": "Épique",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Immunité aux malus, pas aux dégâts directs.",
+    "att": 2,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 7
+  },
+  {
+    "id": "an36_112",
+    "name": "Tour de l’Ordre",
+    "family": "Ordre",
+    "rarity": "Légendaire",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "ATT égale aux derniers dégâts reçus ; choisit son type d’attaque.",
+    "att": 8,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 7
+  },
+  {
+    "id": "an36_113",
+    "name": "Sorcier M.2",
+    "family": "Ordre",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Soigne un allié de 1 DEF et brûle la cible pendant 3 tours.",
+    "att": 1,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 3,
+    "burn": true
+  },
+  {
+    "id": "an36_114",
+    "name": "Engagement permanent",
+    "family": "Ordre",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Débloque définitivement un emplacement arrière.",
+    "itemKind": "UNLOCK_ONLY"
+  },
+  {
+    "id": "an36_115",
+    "name": "Les Dés",
+    "family": "Ordre",
+    "rarity": "Rare",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Ordre": 2
+    },
+    "art": "mercenary",
+    "abilityText": "À l’invocation : ATT D4, DEF D6.",
+    "att": 1,
+    "attackCost": {
+      "Ordre": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 1
   }
 ];
 
@@ -4978,8 +3978,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           }
         }
 
-        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); const curDef = Math.max(1, maxDef - (u.damageTaken || 0));
-        return { att: Math.max(1, att), maxDef, def: curDef };
+        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); if(baseId(card.id)==='an36_94')att*=slotId==='melee'?1.5:slotId==='high'?.5:1; if(baseId(card.id)==='an36_98'&&slotId==='high'||baseId(card.id)==='an36_99'&&slotId==='melee')att/=2; const curDef = Math.max(1, maxDef - (u.damageTaken || 0));
+        return { att: Math.max(0, att), maxDef, def: curDef };
       }
 
       function healUnit(side, slotId, amount) {
@@ -4994,7 +3994,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
         const u = duelState[side].board[slotId];
         if (!u || rawAmount <= 0) return false;
-        let dmg = rawAmount;
+        let dmg = rawAmount; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
         if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
         }
@@ -5056,7 +4056,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function applyTerrainStartTurn(side) {
-        if (!duelState || !duelState.terrain) return;
+        if (!duelState) return; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(u.flash>0)u.flash--;if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
         if (duelState.terrain.terrainKind === 'FOREST') {
           Object.entries(duelState[side].board).forEach(([slotId, u]) => {
             if (!u) return;
@@ -5070,7 +4070,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
       }
 
-      function triggerOnSummonEffects(side, slotId, card) {
+      function triggerOnSummonEffects(side, slotId, card) { if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
  if(card.summonHeal){const k=Object.keys(duelState[side].board).sort((a,b)=>(duelState[side].board[b]?.damageTaken||0)-(duelState[side].board[a]?.damageTaken||0))[0];healUnit(side,k,card.summonHeal);} if(card.summonDamage){const o=side==='p1'?'p2':'p1';const k=Object.keys(duelState[o].board).find(k=>duelState[o].board[k]);if(k)damageUnit(o,k,card.summonDamage,card.name);}
         const opp = side === 'p1' ? 'p2' : 'p1';
         if (baseId(card.id) === 'vol_arba' || baseId(card.id) === 'ord_seraphin' || baseId(card.id) === 'mag_chrono') {
@@ -5198,7 +4198,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         if (card.category === 'Objet') {
           st.discard.push(card);
-          if(card.itemKind==='JADE'){st.jades=(st.jades||0)+1;checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
+          if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jades=(st.jades||0)+1;checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
             const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
             if (wounded.length > 0) {
               wounded.sort((a, b) => (b[1].damageTaken || 0) - (a[1].damageTaken || 0));
@@ -5350,7 +4350,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           showCenterError('Cible ou attaquant introuvable sur le plateau.');
           return false;
         }
-        const blocker = getAttackBlockerReason(attSide, fromSlot, targetSlot);
+        if((['an36_90','an36_102'].includes(baseId(attUnit.card.id))&&fromSlot!=='melee')||(baseId(attUnit.card.id)==='an36_95'&&fromSlot!=='ranged')||baseId(attUnit.card.id)==='an36_105'||(baseId(defUnit.card.id)!=='an36_110'&&Object.values(duelState[defSide].board).some(u=>u&&baseId(u.card.id)==='an36_110'))){showCenterError('Attaque interdite par une capacité.');return false;} const blocker = getAttackBlockerReason(attSide, fromSlot, targetSlot);
         if (blocker) {
           showCenterError(blocker);
           return false;
@@ -5365,7 +4365,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         attUnit.attackedTurn = true;
         const stats = computeUnitStats(attSide, fromSlot);
         const roll = rollDiceForCard(attUnit.card.dice); if(attUnit.card.neverMiss && roll.outcome==='FAIL')roll.outcome='HIT'; if(attUnit.card.meleeFail && fromSlot==='melee' && roll.face<=2)roll.outcome='FAIL'; if(attUnit.card.doubleMelee && targetSlot==='melee')stats.att*=2;
-        reportAdd(attSide, "attacks");
+        if(attUnit.flash>0&&roll.face<=4||baseId(attUnit.card.id)==='an36_102'&&roll.face<=2)roll.outcome='FAIL'; reportAdd(attSide, "attacks");
         if (roll.outcome !== "FAIL") reportAdd(attSide, "hits");
         if (roll.outcome === "CRIT") reportAdd(attSide, "crits");
         duelState.dice = {
@@ -5381,7 +4381,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          damageUnit(defSide, targetSlot, dmg, attUnit.card.name); if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
+          damageUnit(defSide, targetSlot, dmg, attUnit.card.name); if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
         }
         return true;
       }
