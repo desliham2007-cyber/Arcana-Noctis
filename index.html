@@ -1036,7 +1036,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               <div>
                 <div class="flex items-center gap-2">
                   <span id="arena-p2-name" class="font-display font-bold text-sm text-rose-200">Seigneur IA</span>
-                  <span id="arena-p2-ko" class="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/45 text-rose-200 font-display font-bold text-[11px]">0 / 4 K.O.</span>
+                  <span id="arena-p2-ko" class="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/45 text-rose-200 font-display font-bold text-[11px]">0 / 5 K.O.</span>
                 </div>
                 <div class="flex items-center gap-2.5 text-[11px] text-zinc-400">
                   <span>Main : <strong id="opp-hand-count" class="text-zinc-200">5</strong></span>
@@ -1125,7 +1125,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2">
               <div class="flex items-center gap-2 pr-2 border-r border-zinc-800">
                 <span id="arena-p1-name" class="font-display font-bold text-xs text-emerald-300">Vous</span>
-                <span id="arena-p1-ko" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-display font-bold text-[11px]">0 / 4 K.O.</span>
+                <span id="arena-p1-ko" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-display font-bold text-[11px]">0 / 5 K.O.</span>
                 <span class="text-[11px] text-zinc-400">Deck:<strong id="arena-p1-deck" class="text-zinc-200 ml-0.5">15</strong></span>
                 <button type="button" id="btn-player-graveyard" class="text-[11px] text-emerald-300 hover:text-emerald-200 underline cursor-pointer">
                   Défausse (<span id="player-graveyard-count">0</span>)
@@ -2414,7 +2414,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       const boosterPrice = family => family === "Général" ? BOOSTER_COST_SHARDS : BOOSTER_COST_SHARDS + 50;
       const DAILY_FREE_BOOSTERS = 5;
       const RECHARGE_MS = 15 * 60 * 1000;
-      const DUEL_WIN_SHARDS = 50;
+      const DUEL_POINT_SHARDS = 15;
 
       let collectionCounts = {};
       let playerDeckIds = [];
@@ -2494,8 +2494,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             </div>
             <div class="space-y-2.5 text-xs sm:text-sm text-[#dfd3be] font-body leading-relaxed">
               <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
-                <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">1. Victoire (4 K.O.)</strong>
-                Éliminez <strong>4 personnages adverses</strong> pour remporter le duel et gagner <strong>+50 Éclats d'Astrée</strong>.
+                <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">1. Victoire (5 K.O.)</strong>
+                Éliminez <strong>5 personnages adverses</strong> pour remporter le duel ; chaque K.O. rapporte <strong>15 Éclats d'Astrée</strong>, même en cas de défaite.
               </div>
               <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
                 <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">2. Rituel de Début de Tour</strong>
@@ -3249,7 +3249,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         },
         {
           title: '5. Combat & Récompenses',
-          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 4 K.O. et gagner +50 Éclats !',
+          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 5 K.O. ; chaque K.O. rapporte 15 Éclats !',
           runAction: () => {
             setActiveTab('arena');
             enterCombatStage('ai', false);
@@ -3892,7 +3892,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
       function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
         const u = duelState[side].board[slotId];
-        if (!u || rawAmount <= 0) return false;
+        if (!u || rawAmount <= 0 || duelState.phase === 'OVER') return false;
         let dmg = rawAmount; if(sourceName==='Brûlure'){if(u.fireImmune>0)return false;if(u.fireResist)dmg=Math.ceil(dmg/2);} if(duelState[side].jewel>0)dmg/=2; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
         if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
@@ -3909,7 +3909,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           duelState[side].discard.push(u.card);
           const opp = side === 'p1' ? 'p2' : 'p1';
           duelState[opp].kos += 1; if(duelState[side].jades>0)duelState[side].jades--; if(u.card.deathDamage) for(const k of Object.keys(duelState[opp].board)) damageUnit(opp,k,u.card.deathDamage,u.card.name);
-          pushDuelLog(`${u.card.name} est mis K.O. ! (${duelState[opp].name} : ${duelState[opp].kos}/4 K.O.)`, 'gold');
+          pushDuelLog(`${u.card.name} est mis K.O. ! (${duelState[opp].name} : ${duelState[opp].kos}/5 K.O.)`, 'gold');
           checkVictoryCondition();
           return true;
         }
@@ -3920,26 +3920,20 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (!duelState || duelState.phase === 'OVER') return false;
         const me = mySideId();
         const opp = oppSideId();
-        if (duelState[me].kos >= 4 || duelState[me].jades >= 3) {
+        if (duelState[me].kos >= 5 || duelState[me].jades >= 3) {
           duelState.phase = 'OVER';
           duelState.endedAt = Date.now();
-          if (false) {
-            duelState.rewardClaimed = true;
-            economyState.shards += DUEL_WIN_SHARDS;
-            persistEconomy();
-            pushDuelLog(`Victoire ! Vous remportez +${DUEL_WIN_SHARDS} Éclats d'Astrée.`, 'gold');
-            showToast(`Victoire ! +${DUEL_WIN_SHARDS} Éclats d'Astrée gagnés.`);
-          } else {
-            pushDuelLog(`${duelState[me].name} remporte le duel (4 K.O.) !`, 'gold');
-          }
+          duelState.winner = me;
+          pushDuelLog(`${duelState[me].name} remporte le duel !`, 'gold');
           broadcastDuelSync();
           queueDuelReport();
           return true;
         }
-        if (duelState[opp].kos >= 4 || duelState[opp].jades >= 3) {
+        if (duelState[opp].kos >= 5 || duelState[opp].jades >= 3) {
           duelState.phase = 'OVER';
           duelState.endedAt = Date.now();
-          pushDuelLog(`${duelState[opp].name} remporte le duel (4 K.O.).`, 'ai');
+          duelState.winner = opp;
+          pushDuelLog(`${duelState[opp].name} remporte le duel.`, 'ai');
           broadcastDuelSync();
           queueDuelReport();
           return true;
@@ -4833,8 +4827,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         document.getElementById('arena-p1-name').textContent = mySt.name;
         document.getElementById('arena-p2-name').textContent = oppSt.name;
-        document.getElementById('arena-p1-ko').textContent = `${mySt.kos} / 4 K.O.`;
-        document.getElementById('arena-p2-ko').textContent = `${oppSt.kos} / 4 K.O.`;
+        document.getElementById('arena-p1-ko').textContent = `${mySt.kos} / 5 K.O.`;
+        document.getElementById('arena-p2-ko').textContent = `${oppSt.kos} / 5 K.O.`;
         document.getElementById('arena-p1-deck').textContent = String(mySt.deck.length);
         document.getElementById('arena-p2-deck').textContent = String(oppSt.deck.length);
         document.getElementById('opp-hand-count').textContent = String(oppSt.hand.length);
@@ -4847,7 +4841,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         guide.classList.toggle('hidden', duelState.mode !== 'tutorial');
         if (duelState.mode === 'tutorial') {
           const units = Object.values(mySt.board).filter(Boolean);
-          let lesson = 'Objectif : éliminez 4 personnages adverses. Les capacités se déclenchent automatiquement selon leur texte.';
+          let lesson = 'Objectif : éliminez 5 personnages adverses. Les capacités se déclenchent automatiquement selon leur texte.';
           if (duelState.phase === 'OVER') lesson = 'Tutoriel terminé ! Vous pouvez le rejouer depuis le menu Arène.';
           else if (!isLocalTurn()) lesson = 'Observez le bot. Les dégâts restent sur les personnages entre les tours.';
           else if (duelState.phase === 'MANA_CAP') lesson = 'Augmentez un sac de mana. Ordre est conseillé pour jouer la Cathédrale plus tard.';
@@ -5428,23 +5422,39 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
       let reportShown = null, reportTimer = null;
       function reportAdd(side,key,n=1){ const r=duelState?.[side]?.report; if(r) r[key]=(r[key]||0)+n; }
+      const rewardRequests = new Map();
+      async function claimCombatReward(state){
+        if(!onlineUser || state.mode !== 'ai' || state.phase !== 'OVER') return;
+        const id=state.reportId;
+        if(!id || rewardRequests.has(id) || state.rewardClaimed) return;
+        rewardRequests.set(id,true);
+        state.rewardStatus='pending';
+        try {
+          const amount=await result(sb.rpc('claim_duel_reward',{p_duel_id:id,p_points:Math.min(5,state.p1.kos)}));
+          state.rewardClaimed=true; state.rewardAmount=amount; state.rewardStatus='done';
+          showToast(`+${amount} Éclats d’Astrée`);
+          try { await refreshOnline(); } catch(e){ console.warn(e); }
+        } catch(e){ state.rewardStatus='error'; state.rewardError=e.message; }
+        finally { rewardRequests.delete(id); if(duelState===state && document.getElementById('duel-report')) showDuelReport(); }
+      }
       function queueDuelReport(){
         if(!duelState || duelState.phase!=='OVER') return;
         const id=duelState.reportId || duelState.startedAt || duelState;
         if(reportShown===id) return;
+        claimCombatReward(duelState);
         reportShown=id; document.getElementById("report-reopen")?.classList.remove("hidden"); clearTimeout(reportTimer);
         reportTimer=setTimeout(()=>{if(duelState?.phase==='OVER' && (duelState.reportId||duelState.startedAt||duelState)===id) showDuelReport();},850);
       }
       function showDuelReport(){
         if(!duelState || duelState.phase!=='OVER') return;
         document.getElementById('duel-report')?.remove();
-        const a=duelState[mySideId()], b=duelState[oppSideId()], win=a.kos>=4;
+        const a=duelState[mySideId()], b=duelState[oppSideId()], win=duelState.winner ? duelState.winner===mySideId() : (a.kos>=5 || a.jades>=3);
         const el=document.createElement('div'); el.id='duel-report'; el.className='duel-report '+(win?'won':'lost'); el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Résultat du duel');
         const rows=[['K.O.',a.kos,b.kos],...([['Cartes jouées','played'],['Attaques','attacks'],['Attaques réussies','hits'],['Coups critiques','crits'],['DEF retirée','damage'],['DEF soignée','healing']].map(([label,key])=>[label,a.report?.[key]??'—',b.report?.[key]??'—']))];
         const seconds=Math.max(0,Math.floor(((duelState.endedAt||Date.now())-(duelState.startedAt||Date.now()))/1000));
-        el.innerHTML=`<div class="report-rays"></div><div class="report-panel"><div class="report-emblem">${win?'♛':'⚔'}</div><div class="report-kicker">ARCANA NOCTIS • FIN DU DUEL</div><h2>${win?'VICTOIRE':'DÉFAITE'}</h2><p>${safeText(win?a.name:b.name)} remporte le duel</p><div class="report-score">${a.kos} <span>—</span> ${b.kos}</div><p>Tour ${duelState.turn}${duelState.startedAt?' · '+Math.floor(seconds/60)+' min '+seconds%60+' s':''}</p>${win&&duelMode==='ai'&&duelState.rewardClaimed?`<div class="report-reward">+${DUEL_WIN_SHARDS} Éclats d’Astrée</div>`:''}<table><thead><tr><th>Résumé</th><th>${safeText(a.name)}</th><th>${safeText(b.name)}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><details><summary>Derniers événements du combat</summary>${duelState.logs.slice(0,8).map(l=>`<p>${safeText(l.msg)}</p>`).join('')}</details><div class="report-actions"><button class="btn-brass" data-report-close>Voir le plateau</button><button class="btn-iron" data-report-menu>Menu combat</button></div></div>`;
+        el.innerHTML=`<div class="report-rays"></div><div class="report-panel"><div class="report-emblem">${win?'♛':'⚔'}</div><div class="report-kicker">ARCANA NOCTIS • FIN DU DUEL</div><h2>${win?'VICTOIRE':'DÉFAITE'}</h2><p>${safeText(win?a.name:b.name)} remporte le duel</p><div class="report-score">${a.kos} <span>—</span> ${b.kos}</div><p>Tour ${duelState.turn}${duelState.startedAt?' · '+Math.floor(seconds/60)+' min '+seconds%60+' s':''}</p>${duelMode==='ai'?`<div class="report-reward">${duelState.rewardClaimed?`+${duelState.rewardAmount} Éclats d’Astrée`:duelState.rewardStatus==='error'?`Récompense non enregistrée : ${safeText(duelState.rewardError)} <button data-reward-retry>Réessayer</button>`:'Enregistrement de la récompense…'}</div>`:''}<table><thead><tr><th>Résumé</th><th>${safeText(a.name)}</th><th>${safeText(b.name)}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><details><summary>Derniers événements du combat</summary>${duelState.logs.slice(0,8).map(l=>`<p>${safeText(l.msg)}</p>`).join('')}</details><div class="report-actions"><button class="btn-brass" data-report-close>Voir le plateau</button><button class="btn-iron" data-report-menu>Menu combat</button></div></div>`;
         if(win) for(let i=0;i<36;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--delay:${Math.random()*3}s;--drift:${Math.random()*120-60}px`;el.append(p);}
-        document.body.append(el); el.querySelector('[data-report-close]').onclick=()=>el.remove(); el.querySelector('[data-report-menu]').onclick=()=>{el.remove();showCombatMenu();}; el.querySelector('button').focus();
+        document.body.append(el); const retry=el.querySelector('[data-reward-retry]'); if(retry) retry.onclick=()=>claimCombatReward(duelState); el.querySelector('[data-report-close]').onclick=()=>el.remove(); el.querySelector('[data-report-menu]').onclick=()=>{el.remove();showCombatMenu();}; el.querySelector('button').focus();
         el.addEventListener('keydown',e=>{if(e.key==='Escape')el.remove();});
       }
       document.addEventListener('click',e=>{if(e.target.closest('#report-reopen'))showDuelReport();});
