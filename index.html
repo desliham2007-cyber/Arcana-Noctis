@@ -629,8 +629,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 </style><style id="guest-combat-readability">
 @media(min-width:1000px){#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(170px,25vh,245px)!important;padding:7px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2)>div:first-child{height:clamp(65px,12vh,115px)!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:nth-child(2) .font-display{font-size:13px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:last-child{font-size:17px!important}#arena-tabletop .board-slot-el:not(.stone-pedestal)>div:first-child span{font-size:9px!important}#arena-tabletop .status-tag{font-size:10px!important}}
 #arena-tabletop .status-art{min-height:48px}#arena-tabletop .status-tags{flex-wrap:wrap}#arena-tabletop [data-inspect-card]{width:28px;height:28px}
-</style><style>#booster-pull-grid .booster-visible-card .tcg-card{width:100%;height:320px;min-height:320px;opacity:1;visibility:visible;transform:none;animation:none} #booster-pull-grid{min-height:340px}</style>
-</head>
+</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -730,7 +729,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               </div>
               <div class="bg-[#14100d] border border-[#4a3a1e] px-3 py-1.5 text-xs">
                 <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Prix sans booster gratuit</span>
-                <span class="font-display text-base font-black text-[#f0dec0]">100 / 150 Éclats</span>
+                <span class="font-display text-base font-black text-[#f0dec0]">100 Éclats</span>
               </div>
             </div>
           </div>
@@ -2707,7 +2706,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
 
-      const sb = window.supabase?.createClient('https://gfocvzcsfbvozgvhlyun.supabase.co','sb_publishable_VRUdYYCBw6kJ0C43C9TDVw_OT_Roc7z');
+      const sb = window.supabase?.createClient('https://szruifhivrsyisgbbqus.supabase.co','sb_publishable_Q5K-HVe4YXnnYOznFBmLGw_wKwIniKQ');
       let onlineUser=null, onlineBusy=false, deckQueue=Promise.resolve();
       async function result(q){const r=await q;if(r.error)throw Error(r.error.message);return r.data;}
       async function refreshOnline(loadDeck=false){
@@ -3037,7 +3036,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         const fiveGrid = document.getElementById('five-family-boosters-grid');
         if (fiveGrid) {
-          fiveGrid.innerHTML = ['Général', ...FIVE_MANA_TYPES].map((fam) => {
+          fiveGrid.innerHTML = ['Général'].map((fam) => {
             const meta = FAMILIES[fam] || FAMILIES.Commune;
             const featured = fam === 'Général';
             const costLabel = freeRemaining > 0 ? `Gratuit • sinon ${boosterPrice(fam)} Éclats` : `${boosterPrice(fam)} Éclats`;
@@ -3372,30 +3371,52 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       };
 
       async function handleOpenBooster(preferredFamily='Général') {
-        const overlay=document.getElementById('booster-pull-area');
-        if(!onlineUser||onlineBusy||!overlay.classList.contains('hidden'))return;
-        if(preferredFamily==='Mage')return showToast('Booster Mage indisponible : cartes à venir.',true);
-        onlineBusy=true;
-        try {
-          const compatible=await result(sb.rpc('arcana_v36_catalog_ready'));
-          if(compatible!==true)throw Error('Catalogue Supabase incompatible avec V36. Aucun booster consommé. La migration SQL doit être corrigée.');
-          const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));
-          if(!Array.isArray(data?.cards)||data.cards.length!==5||data.cards.some(id=>!CARD_BY_ID[id]))throw Error('Le serveur a renvoyé un tirage incompatible. Vérifiez votre collection avant de réessayer.');
-          const sortedPulled=sortCardsByRarity(data.cards.map(id=>CARD_BY_ID[id]));
-          sortedPulled.forEach(c=>collectionCounts[c.id]=(collectionCounts[c.id]||0)+1);
-          legendShown=false;boosterSessionCards=sortedPulled;boosterRevealedCount=1;
-          boosterAnimatedIndices=new Set([0]);boosterPeelingIndex=-1;
-          overlay.classList.remove('hidden');overlay.style.display='flex';
-          renderBoosterRevealGrid();playChimeSound(false);
-          try {await refreshOnline();} catch(e){showToast('Cartes reçues. Actualisation de la collection impossible : '+e.message,true);}
-        }catch(e){showToast(e.message,true);}finally{onlineBusy=false;}
+        if(!onlineUser||onlineBusy)return;preferredFamily='Général';onlineBusy=true;
+        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));
+        economyState={shards:data.shards,freeStock:data.free_stock,rechargeAt:data.recharge_at?Date.parse(data.recharge_at):Date.now()+RECHARGE_MS};
+        for(const c of sortedPulled)collectionCounts[c.id]=(collectionCounts[c.id]||0)+1;
+        updateEconomyUI();
+        legendShown = false;
+        boosterSessionCards = sortedPulled;
+        boosterRevealedCount = 1;
+        boosterAnimatedIndices = new Set([0]);
+        boosterPeelingIndex = -1;
+
+        const overlay = document.getElementById('booster-pull-area');
+        if (overlay) overlay.classList.remove('hidden');
+        renderBoosterRevealGrid();
+        playChimeSound(false);
+        try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
+        }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
       }
 
       function revealBoosterCardsUpTo(targetCount) {
-        if (!boosterSessionCards.length) return;
-        boosterRevealedCount = Math.min(boosterSessionCards.length, Math.max(1,targetCount));
+        const maxLen = boosterSessionCards.length;
+        const clamped = Math.max(1, Math.min(maxLen, targetCount));
+        if (clamped > boosterRevealedCount) {
+          const prevTopIdx = boosterRevealedCount - 1;
+          for (let i = boosterRevealedCount; i < clamped; i++) {
+            boosterAnimatedIndices.add(i);
+          }
+          if (clamped - boosterRevealedCount === 1 && prevTopIdx >= 0) {
+            boosterPeelingIndex = prevTopIdx;
+            renderBoosterRevealGrid();
+            setTimeout(() => {
+              boosterPeelingIndex = -1;
+              boosterRevealedCount = clamped;
+              const lastCard = boosterSessionCards[boosterRevealedCount - 1];
+              playChimeSound(lastCard?.rarity === 'Légendaire');
+              renderBoosterRevealGrid();
+            }, 340);
+            return;
+          }
+          boosterRevealedCount = clamped;
+          const lastCard = boosterSessionCards[boosterRevealedCount - 1];
+          playChimeSound(lastCard?.rarity === 'Légendaire');
+        }
         renderBoosterRevealGrid();
       }
+
       function renderBoosterRevealGrid() {
         const grid=document.getElementById('booster-pull-grid');
         const total=boosterSessionCards.length;
@@ -5229,7 +5250,6 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           boosterPeelingIndex = -1;
           document.getElementById('legendary-pull-banner').classList.add('hidden');
           document.getElementById('booster-pull-area').classList.add('hidden');
-          document.getElementById('booster-pull-area').style.display='none';
         };
 
         document.getElementById('btn-clear-booster').addEventListener('click', closeBoosterOverlay);
