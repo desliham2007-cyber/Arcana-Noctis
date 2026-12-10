@@ -751,7 +751,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
           <span id="hud-free-packs" class="font-display font-extrabold text-emerald-300">5/5</span>
         </div>
 
-        <button type="button" id="btn-toggle-music" aria-pressed="false" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
+        <button type="button" id="bell49" class="btn-iron px-3 py-2" hidden aria-label="Notifications">🔔</button><button type="button" id="btn-toggle-music" aria-pressed="false" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
           <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2">
             <path d="M9 18V5l12-2v13" />
             <circle cx="6" cy="18" r="3" />
@@ -2688,6 +2688,14 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
             </div>
           ` : ''}
         `;
+        if(card.category==='Personnage'||card.boardObject){
+          const section=document.createElement('section');section.className='slots49';
+          const h=document.createElement('strong');h.textContent='Emplacements d’invocation';section.append(h);
+          for(const [id,label] of [['melee','Corps à corps'],['high','Hauteur'],['ranged','Distance'],['back1','Arrière 1'],['back2','Arrière 2']]){
+            const allowed=card.placeRule==='ANY'||card.placeRule===id||(card.placeRule==='BACK'&&id.startsWith('back'));
+            const item=document.createElement('div');item.className=allowed?'slot49 yes49':'slot49';item.textContent=(allowed?'✓ ':'× ')+label+(allowed&&id.startsWith('back')&&card.placeRule!=='BACK'?' (si débloqué)':'');section.append(item);
+          }info.append(section);
+        }
         if (combat) {
           if (combat.side && combat.slot) {
             const stats = computeUnitStats(combat.side, combat.slot);
@@ -3650,6 +3658,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
         } catch (e) {}
         peerConnection = null;
         peerInstance = null;
+        resetChat49();
       }
 
       function hostPeerRoom(code, hostName) {
@@ -3666,6 +3675,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
               }
             });
             conn.on('data', (msg) => {
+              if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
               if (msg && msg.type === 'ROOM_JOIN' && duelState) {
                 duelState.p2.name = msg.guestName || 'Adversaire';
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
@@ -3693,6 +3703,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
               conn.send({ type: 'ROOM_JOIN', code, guestName });
             });
             conn.on('data', (msg) => {
+              if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
               if (msg && msg.type === 'STATE_SYNC' && msg.state) {
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
@@ -5526,6 +5537,16 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
         window.addEventListener('blur',reset);window.addEventListener('resize',reset);
       })();
 
+
+      let chat49=[], unread49=0, chatOpen49=false, notes49=[], noteUnread49=0, socialBusy49=false, seen49=new Set(), presence49=new Map(), baseline49=false, account49='';
+      function resetChat49(){chat49=[];unread49=0;chatOpen49=false;draw49();}
+      function receive49(msg){if(typeof msg.body!=='string'||!msg.body.trim()||msg.body.length>500)return;chat49.push({body:msg.body,mine:false});if(!chatOpen49)unread49++;draw49();}
+      function draw49(){const root=document.getElementById('pvp49');if(!root)return;root.hidden=!(peerConnection?.open&&duelState?.mode==='online'&&!document.getElementById('section-arena').classList.contains('hidden')&&!document.getElementById('arena-battle-stage').classList.contains('hidden'));root.querySelector('summary').textContent='Discussion PvP'+(unread49?' ('+unread49+')':'');const log=root.querySelector('.log49');log.replaceChildren();for(const m of chat49.slice(-100)){const e=document.createElement('p');e.className=m.mine?'mine49':'';e.textContent=(m.mine?'Moi : ':'Adversaire : ')+m.body;log.append(e);}log.scrollTop=log.scrollHeight;}
+      function note49(label,body,friend){notes49.unshift({label,body,friend});notes49=notes49.slice(0,100);noteUnread49++;drawNotes49();showToast(label+' — '+body);}
+      function drawNotes49(){const b=document.getElementById('bell49'),log=document.getElementById('notes49');if(!b)return;b.textContent='🔔'+(noteUnread49?' '+noteUnread49:'');log.replaceChildren();for(const n of notes49){const e=document.createElement('button');e.type='button';e.textContent=n.label+' — '+n.body;e.onclick=()=>{if(n.friend){selectedFriend=n.friend;setActiveTab('guild');}document.getElementById('notice49').hidden=true;};log.append(e);}if(!notes49.length)log.textContent='Aucune notification.';}
+      async function poll49(){if(!onlineUser||socialBusy49)return;socialBusy49=true;try{const me=onlineUser.id;if(account49!==me){account49=me;baseline49=false;seen49.clear();presence49.clear();notes49=[];noteUnread49=0;drawNotes49();}const [messages,friends,names]=await Promise.all([result(sb.from('friend_messages').select('id,sender_id,created_at').eq('receiver_id',me).order('created_at',{ascending:false}).limit(100)),result(sb.from('friendships').select('*').eq('status','accepted')),result(sb.rpc('social_names'))]);const ids=new Set(friends.map(f=>f.sender_id===me?f.receiver_id:f.sender_id));const name=id=>names.find(n=>n.id===id)?.username||'Un ami';for(const m of messages.reverse()){if(baseline49&&!seen49.has(m.id)&&!(selectedFriend===m.sender_id&&!document.getElementById('section-guild').classList.contains('hidden')))note49('Nouveau message',name(m.sender_id),m.sender_id);seen49.add(m.id);}const current=new Map();for(let offset=0;;offset+=50){const rows=await result(sb.rpc('community_players',{p_search:'',p_offset:offset}));for(const r of rows)if(ids.has(r.id))current.set(r.id,r.is_online);if(rows.length<50||current.size===ids.size)break;}for(const [id,on] of current)if(baseline49&&on&&presence49.get(id)===false)note49('Ami connecté',name(id));presence49=current;baseline49=true;}catch(e){console.warn('Notifications',e.message)}finally{socialBusy49=false;}}
+      window.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('pvp49');root.addEventListener('toggle',()=>{chatOpen49=root.open;if(root.open)unread49=0;draw49();});root.querySelector('form').onsubmit=e=>{e.preventDefault();const input=root.querySelector('input'),body=input.value.trim();if(!body||!peerConnection?.open)return;try{peerConnection.send({type:'PVP_CHAT',body});chat49.push({body,mine:true});input.value='';draw49();}catch(e){showToast('Message non envoyé',true);}};document.getElementById('bell49').onclick=()=>{const p=document.getElementById('notice49');p.hidden=!p.hidden;if(!p.hidden){noteUnread49=0;drawNotes49();}};document.getElementById('close49').onclick=()=>document.getElementById('notice49').hidden=true;setInterval(()=>{draw49();document.getElementById('bell49').hidden=!onlineUser;},500);setInterval(poll49,8000);});
+
       window.addEventListener('DOMContentLoaded', () => {
         setInterval(()=>{if(!document.hidden)refreshRecharge();},1000);
         document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-background',document.hidden);if(!document.hidden)refreshRecharge();});
@@ -5550,9 +5571,9 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.44</h2><ul><li>Transitions fluides entre les menus.</li><li>Apparition progressive des cartes et fenêtres.</li><li>Particules dorées et réactions des boutons.</li><li>Animations de combat V0.43 conservées.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.49</h2><ul><li>Discussion privée en PvP.</li><li>Notifications sociales.</li><li>Emplacements d’invocation dans les détails des cartes.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.44';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.49';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
@@ -5563,5 +5584,7 @@ for(const id of ['collection-cards-grid','deck-available-grid','five-family-boos
 document.addEventListener('click',e=>{if(reduced.matches||!e.detail||!e.target.closest('button:not(:disabled),[role="button"]')||e.target.closest('#arena-battle-stage'))return;const r=document.createElement('span');r.className='an-menu-ripple';r.setAttribute('aria-hidden','true');r.style.left=(e.clientX-26)+'px';r.style.top=(e.clientY-26)+'px';document.body.append(r);setTimeout(()=>r.remove(),500)},{passive:true});
 })();
 </script>
-</body>
+<style>
+#pvp49,#notice49{position:fixed;right:16px;z-index:90;width:min(320px,calc(100vw - 32px));background:#19141e;border:1px solid #b99a58;border-radius:12px;color:#f0dfbd;padding:12px;box-shadow:0 8px 30px #0009}#pvp49{bottom:16px}#notice49{top:85px}#pvp49[hidden],#notice49[hidden],#bell49[hidden]{display:none!important}#pvp49 summary{cursor:pointer;font-weight:bold}#pvp49 .log49,#notes49{max-height:210px;overflow:auto}#pvp49 p,#notes49 button{display:block;width:100%;padding:7px;margin:4px 0;background:#33283b;border-radius:5px;overflow-wrap:anywhere;text-align:left}#pvp49 .mine49{background:#493b24;text-align:right}#pvp49 form{display:flex;gap:6px;margin-top:8px}#pvp49 input{min-width:0;flex:1;background:#0e0b12;padding:7px;color:white}.slots49{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:10px;border:1px solid #806638;border-radius:8px}.slots49 strong{grid-column:1/-1;color:#e5c785}.slot49{padding:5px;background:#302b35;color:#a49baa;font-size:12px;border-radius:4px}.yes49{background:#183c2b;color:#b5edc7}
+</style><details id="pvp49" hidden><summary>Discussion PvP</summary><div class="log49" role="log"></div><form><input maxlength="500" aria-label="Message de combat" placeholder="Écrire un message…"><button class="btn-brass" type="submit">Envoyer</button></form></details><aside id="notice49" hidden><button id="close49" style="float:right" aria-label="Fermer">×</button><strong>Notifications</strong><div id="notes49"></div></aside></body>
 </html>
