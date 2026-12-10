@@ -2401,8 +2401,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
   }
 ];
 
+      CARDS_CATALOG.push(...[{"id": "an39_w1", "name": "Worgen sombre", "family": "Worgen", "rarity": "Légendaire", "category": "Personnage", "alignment": "Aucun", "cost": {"Worgen": 3}, "art": "mercenary", "abilityText": "+1/+1 aux loups non anthropomorphes alliés tant qu’il vit. Seul parmi ses alliés : 6/6.", "att": 3, "attackCost": {"Worgen": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3}, {"id": "an39_w2", "name": "Loup d'or", "family": "Worgen", "rarity": "Commune", "category": "Personnage", "alignment": "Divin", "cost": {"Worgen": 2}, "art": "mercenary", "abilityText": "Vol. Chaque tour, donne +1 DEF à un allié choisi pendant un tour.", "wolf": true, "att": 0, "attackCost": {"Worgen": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3}, {"id": "an39_w3", "name": "Bouclier dépliable", "family": "Worgen", "rarity": "Rare", "category": "Objet", "alignment": "Aucun", "cost": {"Worgen": 2}, "art": "mercenary", "abilityText": "Équipe un allié. Contre la prochaine attaque sur D20 > 3, puis disparaît."}, {"id": "an39_w4", "name": "Forêt désenchantée", "family": "Worgen", "rarity": "Peu commune", "category": "Terrain", "alignment": "Aucun", "cost": {"Worgen": 1}, "art": "mercenary", "abilityText": "Tous les personnages en hauteur gagnent +1 ATT.", "terrainKind": "WOR_FOREST"}, {"id": "an39_w5", "name": "Loup corrompu", "family": "Worgen", "rarity": "Peu commune", "category": "Personnage", "alignment": "Chaos", "cost": {"Worgen": 1}, "art": "mercenary", "abilityText": "Créature du Chaos.", "wolf": true, "att": 2, "attackCost": {"Worgen": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3}, {"id": "an39_w6", "name": "Champignon poison", "family": "Worgen", "rarity": "Peu commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Worgen": 2}, "art": "mercenary", "abilityText": "À l’invocation et au déplacement : poison 1 DEF par tour, 3 tours. En mêlée, tous les ennemis ; ailleurs, en face. Annulé à sa mort.", "att": 1, "attackCost": {"Worgen": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 7}, {"id": "an39_w7", "name": "Soldat boisé", "family": "Worgen", "rarity": "Commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Worgen": 3}, "art": "mercenary", "abilityText": "Atteint toutes les cibles, même volantes. En mêlée, échoue sur 1 ou 2.", "meleeFail": true, "att": 4, "attackCost": {"Worgen": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 7}]);
       const mythicNames = ['Éclipse éternelle','Couronne astrale','Nuit des étoiles','Floraison cosmique','Lune de sang'];
-      CARDS_CATALOG.push(...CARDS_CATALOG.filter(c=>c.rarity==='Légendaire').map((c,i)=>({...c,id:c.id+'_mythique',baseId:c.id,rarity:'Mythique',skinName:mythicNames[i % mythicNames.length]})));
+      CARDS_CATALOG.push(...CARDS_CATALOG.filter(c=>c.rarity==='Légendaire' && c.id!=='an39_w1').map((c,i)=>({...c,id:c.id+'_mythique',baseId:c.id,rarity:'Mythique',skinName:mythicNames[i % mythicNames.length]})));
       const baseId = id => String(id).replace(/_mythique$/, '');
       const CARD_BY_ID = Object.fromEntries(CARDS_CATALOG.map(c => [c.id, c]));
 
@@ -3852,7 +3853,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const card = u.card;
 
         let att = card.att + (u.bonusAtt || 0);
-        let maxDef = card.def + (u.bonusMaxDef || 0);
+        let maxDef = card.def + (u.bonusMaxDef || 0) + (u.goldWard||0);
+        if(baseId(card.id)==='an39_w1' && Object.values(st.board).filter(Boolean).length===1){att+=3;maxDef+=3;}
+        if(card.wolf) {const n=Object.values(st.board).filter(v=>v&&baseId(v.card.id)==='an39_w1').length;att+=n;maxDef+=n;}
+        if(duelState.terrain?.terrainKind==='WOR_FOREST'&&slotId==='high')att++;
         // Synergies propres à chaque carte, recalculées selon le plateau.
         const synergy = card.synergy;
         if (synergy) {
@@ -3927,6 +3931,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         if (u.damageTaken >= totalHp) {
           if(u.forestLink){u.forestLink=false;u.bonusAtt=0;u.bonusMaxDef=0;u.flying=false;u.fireResist=false;u.fireImmune=0;u.energy=false;u.triple=false;u.berry=false;u.damageTaken=u.card.def-Math.ceil(u.card.def/2);pushDuelLog(`${u.card.name} revient grâce au Lien de la forêt.`, 'gold');return false;}
+          if(u.sporeId)for(const x of ['p1','p2'])for(const v of Object.values(duelState[x].board))if(v?.sporePoison)delete v.sporePoison[u.sporeId];
           duelState[side].board[slotId] = null;
           duelState[side].discard.push(u.card);
           const opp = side === 'p1' ? 'p2' : 'p1';
@@ -3972,7 +3977,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function applyTerrainStartTurn(side) {
-        if (!duelState) return; const st=duelState[side];st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0){u.poison--;damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_68'){const o=duelState[side==='p1'?'p2':'p1'];if(Object.values(o.board).filter(Boolean).length<Object.values(st.board).filter(Boolean).length)for(const v of Object.values(o.board))if(v&&baseId(v.card.id)!=='an36_111')v.poison=3;}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
+        if (!duelState) return; const st=duelState[side];st.wardPending39=true; if(side!==mySideId() && duelMode!=='online'){wards39(side);st.wardPending39=false;}st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0||Object.values(u.sporePoison||{}).some(n=>n>0)){if(u.poison>0)u.poison--;for(const id of Object.keys(u.sporePoison||{})){if(--u.sporePoison[id]<=0)delete u.sporePoison[id];}damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_68'){const o=duelState[side==='p1'?'p2':'p1'];if(Object.values(o.board).filter(Boolean).length<Object.values(st.board).filter(Boolean).length)for(const v of Object.values(o.board))if(v&&baseId(v.card.id)!=='an36_111')v.poison=3;}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
         if (duelState.terrain.terrainKind === 'FOREST') {
           Object.entries(duelState[side].board).forEach(([slotId, u]) => {
             if (!u) return;
@@ -3986,7 +3991,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
       }
 
-      function triggerOnSummonEffects(side, slotId, card) { if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
+      function spores39(side,slot){const u=duelState[side].board[slot];if(!u||baseId(u.card.id)!=='an39_w6')return;u.sporeId ||= 'spore-'+Math.random().toString(36).slice(2);const opp=side==='p1'?'p2':'p1';for(const [k,v] of Object.entries(duelState[opp].board)){if(v&&(slot==='melee'||slot===k)&&baseId(v.card.id)!=='an36_111'){v.sporePoison ||= {};v.sporePoison[u.sporeId]=3;}}}
+      function wards39(side){const st=duelState[side];for(const u of Object.values(st.board))if(u)u.goldWard=0;for(const [k,u] of Object.entries(st.board)){if(!u||baseId(u.card.id)!=='an39_w2')continue;const choices=Object.entries(st.board).filter(([j,v])=>v&&j!==k);if(!choices.length)continue;let idx=0;if(side===mySideId()&&choices.length>1){const a=window.prompt('Loup d’or : choisissez un allié à protéger :\n'+choices.map(([j,v],i)=>`${i+1}. ${v.card.name} (${j})`).join('\n'),'1');idx=Number(a)-1;if(!choices[idx])idx=0;}choices[idx][1].goldWard=(choices[idx][1].goldWard||0)+1;}}
+      function triggerOnSummonEffects(side, slotId, card) {if(baseId(card.id)==='an39_w2')duelState[side].board[slotId].flying=true;spores39(side,slotId); if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
  if(card.summonHeal){const k=Object.keys(duelState[side].board).sort((a,b)=>(duelState[side].board[b]?.damageTaken||0)-(duelState[side].board[a]?.damageTaken||0))[0];healUnit(side,k,card.summonHeal);} if(card.summonDamage){const o=side==='p1'?'p2':'p1';const k=Object.keys(duelState[o].board).find(k=>duelState[o].board[k]);if(k)damageUnit(o,k,card.summonDamage,card.name);}
         const opp = side === 'p1' ? 'p2' : 'p1';
         if (baseId(card.id) === 'vol_arba' || baseId(card.id) === 'ord_seraphin' || baseId(card.id) === 'mag_chrono') {
@@ -4096,7 +4103,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card) return false;
-        const id=baseId(card.id), targeted=['an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
+        const id=baseId(card.id), targeted=['an39_w3','an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
         if(targeted.includes(id)){const choices=Object.entries(st.board).filter(([k,u])=>u&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt('Choisissez un allié :\n'+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
         if(['an36_67','an36_114'].includes(id)&&st.unlockedBack>=2)return false;
         if(id==='an36_64'&&!FIVE_MANA_TYPES.some(f=>st.bags[f].max>1))return false;
@@ -4118,8 +4125,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         if (card.category === 'Objet') {
           st.discard.push(card);
-          if(target){if(id==='an36_77')target.fireResist=true;if(id==='an36_65')target.flying=true;if(id==='an36_89')target.bonusMaxDef=(target.bonusMaxDef||0)+2;if(id==='an36_92')target.forestLink=true;if(id==='an36_93')target.fireImmune=3;if(id==='an36_96')target.energy=true;if(id==='an36_97')target.berry=true;if(id==='an36_100'){target.flying=true;target.bonusAtt=(target.bonusAtt||0)+1;target.bonusMaxDef=(target.bonusMaxDef||0)+1;}if(id==='an36_106')target.triple=true;pushDuelLog(`${card.name} équipe ${target.card.name}.`,'gold');return true;}
-          if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){st.blade=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);st.bags[f].max--;st.bags[f].cur=Math.min(st.bags[f].cur,st.bags[f].max);for(let i=0;i<2;i++){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack=st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.burn=0;u.poison=0;u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
+          if(target){if(id==='an39_w3')target.foldShield=true;if(id==='an36_77')target.fireResist=true;if(id==='an36_65')target.flying=true;if(id==='an36_89')target.bonusMaxDef=(target.bonusMaxDef||0)+2;if(id==='an36_92')target.forestLink=true;if(id==='an36_93')target.fireImmune=3;if(id==='an36_96')target.energy=true;if(id==='an36_97')target.berry=true;if(id==='an36_100'){target.flying=true;target.bonusAtt=(target.bonusAtt||0)+1;target.bonusMaxDef=(target.bonusMaxDef||0)+1;}if(id==='an36_106')target.triple=true;pushDuelLog(`${card.name} équipe ${target.card.name}.`,'gold');return true;}
+          if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){st.blade=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);st.bags[f].max--;st.bags[f].cur=Math.min(st.bags[f].cur,st.bags[f].max);for(let i=0;i<2;i++){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack=st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.burn=0;u.poison=0;u.sporePoison={};u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
           if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jades=(st.jades||0)+1;checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
             const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
             if (wounded.length > 0) {
@@ -4186,7 +4193,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
         unit.forestLink=false; st.board[toSlot] = unit;
         st.board[fromSlot] = null;
-        unit.movedTurn = true;
+        unit.movedTurn = true;spores39(side,toSlot);
         duelState.selectedSlot = toSlot;
         pushDuelLog(`${unit.card.name} se déplace vers ${BOARD_SLOTS.find(s => s.id === toSlot).label}.`, 'info');
         return true;
@@ -4206,7 +4213,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
 
       function attackCostFor(side,slot){const st=duelState[side],u=st.board[slot];const c=st.freeAttacks?{}:{...u.card.attackCost};if(duelState.terrain?.terrainKind==='SAND'&&slot!=='high')c.Commune=(c.Commune||0)+1;return c;}
-      function canTarget(side,slot,ts){const o=side==='p1'?'p2':'p1',u=duelState[side].board[slot],v=duelState[o].board[ts];if(!u||!v)return false;const id=baseId(u.card.id),vid=baseId(v.card.id);if(vid!=='an36_110'&&Object.values(duelState[o].board).some(x=>x&&baseId(x.card.id)==='an36_110'))return false;const flying=(x,s)=>x.flying&&!Object.values(duelState[s==='p1'?'p2':'p1'].board).some(z=>z&&baseId(z.card.id)==='an36_107');if(flying(v,o)&&slot!=='high'&&!flying(u,side)&&id!=='an36_103')return false;return u.card.attackRule==='ANY'||u.card.attackRule===ts||(duelState.terrain?.terrainKind==='TOWERS'&&['an36_110','an36_112'].includes(id));}
+      function canTarget(side,slot,ts){const o=side==='p1'?'p2':'p1',u=duelState[side].board[slot],v=duelState[o].board[ts];if(!u||!v)return false;const id=baseId(u.card.id),vid=baseId(v.card.id);if(vid!=='an36_110'&&Object.values(duelState[o].board).some(x=>x&&baseId(x.card.id)==='an36_110'))return false;const flying=(x,s)=>x.flying&&!Object.values(duelState[s==='p1'?'p2':'p1'].board).some(z=>z&&baseId(z.card.id)==='an36_107');if(flying(v,o)&&slot!=='high'&&!flying(u,side)&&!['an36_103','an39_w7'].includes(id))return false;return u.card.attackRule==='ANY'||u.card.attackRule===ts||(duelState.terrain?.terrainKind==='TOWERS'&&['an36_110','an36_112'].includes(id));}
       function canUnitAttackNow(side, slotId) {
         if (!duelState || duelState.phase === 'OVER') return false;
         if (duelState.activeSide !== side || duelState.phase !== 'ACTION') return false;
@@ -4307,7 +4314,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(baseId(v.card.id)==='an36_73'&&!['Divin','Chaos'].includes(attUnit.card.alignment))continue;damageUnit(defSide,k,dmg,attUnit.card.name);} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
+          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}if(baseId(v.card.id)==='an36_73'&&!['Divin','Chaos'].includes(attUnit.card.alignment))continue;damageUnit(defSide,k,dmg,attUnit.card.name);} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);
         }
         return true;
       }
@@ -4841,6 +4848,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       function renderArenaSection() {
         ambientMusicEngine.refreshMode();
         if (!duelState) return;
+        if(isLocalTurn() && duelState.phase!=='OVER' && duelState[mySideId()].wardPending39){duelState[mySideId()].wardPending39=false;wards39(mySideId());broadcastDuelSync();}
         queueDuelReport();
         document.getElementById("report-reopen")?.classList.toggle("hidden",duelState.phase!=="OVER");
         const me = mySideId();
@@ -5541,11 +5549,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
   </script>
 
 <style>
-#an-update-038{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-038[hidden]{display:none}#an-update-038 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-038 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-038 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-038{animation:none}}
+#an-update-039{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-039[hidden]{display:none}#an-update-039 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-039 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-039 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-039{animation:none}}
 </style>
-<div id="an-update-038" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.38</h2><ul><li>3 mana obtenus par tour.</li><li>Objectif de combat : 5 K.O.</li><li>Contre le bot : 15 Éclats d’Astrée par point, victoire ou défaite.</li><li>Légendaires : 0,5 % par tirage.</li><li>Mythiques : 0,1 % par tirage.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-039" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.39</h2><ul><li>7 nouvelles cartes Worgen.</li><li>16 cartes Worgen au catalogue.</li><li>Nouvelles capacités : vol, poison, protection et synergies.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-038'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.38';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-039'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.39';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 </body>
 </html>
