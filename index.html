@@ -845,7 +845,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             <option value="ALL">Tous alignements</option>
             <option value="Chaos">Chaos</option>
             <option value="Divin">Divin</option>
-            <option value="Aucun">Aucun</option>
+            <option value="Aucun">Neutre (personnages)</option>
           </select>
         </div>
       </div>
@@ -1798,7 +1798,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Commune",
     "rarity": "Légendaire",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Divin",
     "cost": {
       "Commune": 2
     },
@@ -1832,7 +1832,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Commune",
     "rarity": "Commune",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Chaos",
     "cost": {
       "Commune": 2
     },
@@ -1878,7 +1878,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Commune",
     "rarity": "Commune",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Chaos",
     "cost": {
       "Commune": 2
     },
@@ -2130,7 +2130,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Sylvestre",
     "rarity": "Peu commune",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Divin",
     "cost": {
       "Sylvestre": 2
     },
@@ -2348,7 +2348,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Ordre",
     "rarity": "Peu commune",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Chaos",
     "cost": {
       "Ordre": 2
     },
@@ -2384,7 +2384,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
     "family": "Ordre",
     "rarity": "Rare",
     "category": "Personnage",
-    "alignment": "Aucun",
+    "alignment": "Chaos",
     "cost": {
       "Ordre": 2
     },
@@ -2531,6 +2531,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }).join('');
       }
 
+      function alignmentBadge(card) {
+        if (card.category !== 'Personnage') return '';
+        if (card.alignment === 'Chaos') return '<span style="color:#f87171" title="Chaos">✦ Chaos</span>';
+        if (card.alignment === 'Divin') return '<span style="color:#e5c882" title="Divin">✧ Divin</span>';
+        return '';
+      }
       function renderCardElementHTML(card, options = {}) {
         if (!card) return '';
         const rMeta = RARITY_META[card.rarity] || RARITY_META.Commune;
@@ -2568,7 +2574,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
                   <div class="font-display font-black text-xs text-[#fef08a] leading-tight truncate">${card.name}</div>${card.skinName ? `<div class="mythic-subtitle">${card.skinName}</div>` : ''}
                   <div class="flex items-center justify-between text-[10px] text-[#f3e8d2] font-semibold">
                     <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
-                    <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
+                    <span>${card.category} ${alignmentBadge(card)}</span>
                   </div>
                 </div>
 
@@ -2619,7 +2625,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               <div class="font-display font-bold text-xs text-[#f4dfaa] leading-tight truncate">${card.name}</div>${card.skinName ? `<div class="mythic-subtitle">${card.skinName}</div>` : ''}
               <div class="flex items-center justify-between text-[10px] text-[#cbbba2]">
                 <span class="inline-flex items-center gap-1">${fMeta.icon} ${card.family}</span>
-                <span>${card.category}${card.alignment && card.alignment !== 'Aucun' ? ` • ${card.alignment}` : ''}</span>
+                <span>${card.category} ${alignmentBadge(card)}</span>
               </div>
             </div>
 
@@ -2656,7 +2662,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           <div class="space-y-1">
             <span class="font-display text-[10px] uppercase tracking-[0.2em] text-[#c8a45d]">${card.family} • ${card.rarity}</span>
             <h3 class="font-display text-2xl font-bold text-[#f4dfaa]">${card.name}</h3>
-            <p class="text-xs text-[#a89882]">Catégorie : ${card.category} • Alignement : ${card.alignment || 'Aucun'} • Possédés : ×${owned}</p>
+            <p class="text-xs text-[#a89882]">Catégorie : ${card.category} ${card.category === 'Personnage' ? `• Alignement : ${alignmentBadge(card) || 'Neutre'}` : ''} • Possédés : ×${owned}</p>
           </div>
           <div class="p-3.5 rounded-xl bg-[#14100d] border border-[#5e4921] font-body text-sm text-[#dfd3be] leading-relaxed">
             ${card.restrictionText ? `<div class="text-amber-300 font-bold text-xs mb-1">${card.restrictionText}</div>` : ''}
@@ -3483,7 +3489,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           if (famFilter !== 'ALL' && card.family !== famFilter) return false;
           if (typeFilter !== 'ALL' && card.category !== typeFilter) return false;
           if (rarFilter !== 'ALL' && card.rarity !== rarFilter) return false;
-          if (alignFilter !== 'ALL' && card.alignment !== alignFilter) return false;
+          if (alignFilter !== 'ALL' && (card.category !== 'Personnage' || card.alignment !== alignFilter)) return false;
           return true;
         });
 
@@ -3586,7 +3592,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               if (!card) return '';
               return `
                 <div class="flex items-center justify-between gap-2 bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 rounded text-xs">
-                  <span class="truncate text-[#f0dec0] font-semibold">${card.name}</span>
+                  <span class="truncate text-[#f0dec0] font-semibold">${card.name} ${alignmentBadge(card)}</span>
                   <div class="flex items-center gap-2 shrink-0">
                     <span class="text-[#e5c882] font-bold">×${deckCounts[id]}</span>
                     <button type="button" data-list-rem="${id}" class="text-rose-400 hover:text-rose-300 font-bold px-1 cursor-pointer">✕</button>
@@ -4809,7 +4815,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
               <div>
                 <div class="status-tags">${statuses.map(x=>`<span class="status-tag" style="color:${x.color}" title="${x.label}">${x.icon} ${x.label}</span>`).join('')}</div>
                 <div class="font-display font-bold text-xs sm:text-sm text-white leading-tight">${unit.card.name}</div>
-                <div class="text-[10px] text-zinc-300 flex items-center gap-1 mt-0.5">${fMeta.icon} <span>${unit.card.family} • ${unit.card.dice}</span></div>
+                <div class="text-[10px] text-zinc-300 flex items-center gap-1 mt-0.5">${fMeta.icon} <span>${unit.card.family} • ${unit.card.dice} ${alignmentBadge(unit.card)}</span></div>
               </div>
             </div>
 
