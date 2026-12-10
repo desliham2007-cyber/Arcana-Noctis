@@ -5470,9 +5470,14 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 
       let legendShown=false;
       const safeText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      // Illustration personnalisée : ajouter image: 'images/nom.png' dans CARDS_CATALOG.
+      // Illustrations externes : illustrations/famille/nom_de_carte.webp
+      function artworkSlug(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
       function customArtwork(c,full){
-        return c.rarity==='Mythique' ? `<div class="mythic-art w-full h-full">${c.skinImage ? `<img class="w-full h-full object-cover" src="${safeText(c.skinImage)}">` : buildArtworkMarkup(c.art,c.family,true)}</div>` : c.image ? `<img class="w-full h-full object-cover" src="${safeText(c.image)}" alt="${safeText(c.name)}">` : buildArtworkMarkup(c.art,c.family,full);
+        const mythic=c.rarity==='Mythique';
+        const path=(mythic?c.skinImage:c.image)||`illustrations/${mythic?'mythique':artworkSlug(c.family)}/${artworkSlug(c.name)}.webp`;
+        const fallback=buildArtworkMarkup(c.art,c.family,mythic||full);
+        const markup=`<div style="position:relative;width:100%;height:100%;overflow:hidden"><div style="position:absolute;inset:0">${fallback}</div><img src="${safeText(path)}" alt="${safeText(c.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${mythic?'cover':'contain'};visibility:hidden;background:#101014" onload="this.style.visibility='visible'" onerror="this.remove()"></div>`;
+        return mythic?`<div class="mythic-art w-full h-full">${markup}</div>`:markup;
       }
       function slotElement(side,slot){return document.querySelector(`[data-board-side="${side}"][data-board-slot="${slot}"]`);}
       function ghost(el){if(!el)return;const r=el.getBoundingClientRect(),g=el.cloneNode(true);Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:100,pointerEvents:'none'});document.body.append(g);return {g,r};}
