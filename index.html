@@ -642,6 +642,18 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 @keyframes anOpen {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#booster-pull-area .an-reveal,#booster-pull-area .an-reveal::after,#booster-pull-area .an-opening{animation:none!important}}
 </style>
+<style>
+#booster-pull-area:not(.hidden){animation:ritualDark .8s ease-out both;background:radial-gradient(ellipse at center,#24172be8,#030205fa 75%)!important;z-index:60}
+#booster-pull-area>.grimoire-panel{background:transparent!important;box-shadow:none!important;border-color:transparent!important;}
+.an-ritual-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:365px;isolation:isolate;}
+.an-ritual-stage::before{content:'';position:absolute;width:310px;height:310px;border:1px solid #b99a5866;border-radius:50%;box-shadow:0 0 55px #b99a5829,inset 0 0 55px #b99a5829;background:repeating-conic-gradient(from 0deg,#b99a581a 0deg 1deg,transparent 1deg 30deg);animation:ritualSpin 28s linear infinite;z-index:-1;pointer-events:none}
+.an-stack{position:relative;width:190px;height:320px;animation:ritualFloat 3s ease-in-out infinite;}
+#booster-pull-area .an-stack .an-back{position:absolute;inset:0;width:190px;height:320px;border:2px solid #b99a58;border-radius:10px;color:#e5c882;transform:translate(var(--dx),var(--dy)) rotate(var(--rot));box-shadow:0 8px 24px #000b,inset 0 0 0 5px #17111e,inset 0 0 0 6px #8f723b;}
+.an-stack .an-back:not(:last-child){pointer-events:none}.an-stack .an-back:last-child{cursor:pointer}.an-stack .an-back:last-child:hover{filter:brightness(1.3)}
+.an-recap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:12px 0}.an-ritual-caption{text-align:center;color:#e5c882;letter-spacing:.15em;font-size:12px;text-transform:uppercase}.an-ritual-stage .an-reveal{animation:ritualRise .85s cubic-bezier(.15,.7,.2,1) both!important}
+@keyframes ritualDark{from{background:transparent;backdrop-filter:blur(0)}to{backdrop-filter:blur(12px)}}@keyframes ritualSpin{to{transform:rotate(360deg)}}@keyframes ritualFloat{50%{transform:translateY(-8px)}}@keyframes ritualRise{0%{opacity:0;transform:perspective(900px) rotateY(-100deg) translateY(40px) scale(.8)}60%{opacity:1;transform:perspective(900px) rotateY(8deg) scale(1.08)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#booster-pull-area:not(.hidden),.an-ritual-stage::before,.an-stack,#booster-pull-area .an-ritual-stage .an-reveal{animation:none!important}}
+</style>
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
@@ -1192,7 +1204,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             Tout Révéler
           </button>
           <button type="button" id="btn-clear-booster" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
-            Ajouter à la collection et fermer
+            Terminer et fermer
           </button>
         </div>
       </div>
@@ -3418,14 +3430,15 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         if (!grid || !total) return;
         const count=Math.min(total,Math.max(0,boosterRevealedCount));
         document.getElementById('booster-reveal-progress').textContent=`${count} / ${total} révélées`;
-        grid.innerHTML='<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;padding:12px 0">'+boosterSessionCards.map((card,i)=>{
+        const face=(card,i)=>{
           let content;
-          if(i>=count) content=`<button type="button" data-booster-next class="an-back" style="width:100%;height:100%;min-height:320px;background:linear-gradient(145deg,#241631,#15100e);border:2px solid #8f723b;color:#e5c882;border-radius:8px;font-size:18px"><span class="an-seal">✧</span>Arcana Noctis<br>Carte ${i+1}</button>`;
-          else {try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}}
+          try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}
           const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6'})[card.rarity]||'#e5c882';
-          const fresh=i<count&&boosterAnimatedIndices.has(i);
-          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${fresh?'an-reveal':''}">${content}</div>`;
-        }).join('')+'</div>';
+          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${boosterAnimatedIndices.has(i)?'an-reveal':''}">${content}</div>`;
+        };
+        const remaining=total-count;
+        const stack=remaining?`<div class="an-stack">${Array.from({length:remaining},(_,j)=>`<button type="button" class="an-back" ${j===remaining-1?'data-booster-next aria-label="Révéler la carte suivante"':'disabled aria-hidden="true"'} style="--dx:${(remaining-1-j)*5}px;--dy:${-(remaining-1-j)*5}px;--rot:${(remaining-1-j)*2}deg"><span class="an-seal">✧</span>ARCANA NOCTIS<br><small>${remaining} carte(s) restante(s)</small></button>`).join('')}</div>`:'';
+        grid.innerHTML=remaining?`<div class="an-ritual-caption">${count?'Le sceau suivant attend':'Cliquez sur le sceau pour révéler votre destin'}</div><div class="an-ritual-stage" style="gap:32px;flex-wrap:wrap">${count?face(boosterSessionCards[count-1],count-1):''}${stack}</div><div class="an-recap">${boosterSessionCards.slice(0,Math.max(0,count-1)).map(face).join('')}</div>`:`<div class="an-ritual-caption">Le rituel est achevé</div><div class="an-recap">${boosterSessionCards.map(face).join('')}</div>`;
         boosterAnimatedIndices.clear();
         document.getElementById('btn-reveal-next-card').disabled=count>=total;
         document.getElementById('btn-reveal-all-cards').disabled=count>=total;
