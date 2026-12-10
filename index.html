@@ -665,7 +665,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 .arcana-heading,.arcana-type{background:linear-gradient(110deg,#e1d3b6,#b6a48a);color:#211a18;border:1px solid #352b23;border-radius:4px;padding:2% 3%;box-shadow:0 1px 2px #0008;font-family:Georgia,serif;font-weight:bold}
 .arcana-heading{font-size:7.5cqw;line-height:1.05;min-height:10%;}.arcana-heading>span{min-width:0;overflow-wrap:anywhere}.arcana-cost{display:flex;flex-shrink:0;align-items:center;gap:2px}.arcana-picture{position:relative;z-index:1;width:100%;aspect-ratio:4/3;flex:none;overflow:hidden;border:1px solid #171316;background:#101014;box-shadow:0 0 0 1px #bba67b}.arcana-type{font-size:5.7cqw;line-height:1.1;min-height:7%}.arcana-rules{position:relative;z-index:2;flex:1;min-height:0;overflow:hidden;background:linear-gradient(120deg,#eee4ce,#cdbb9c);color:#282019;border:1px solid #51432f;border-radius:3px;padding:4%;font:5.9cqw/1.23 Georgia,serif;overflow-wrap:anywhere}.arcana-rules strong{display:block;color:#733a25;font-size:.9em}.arcana-footer{font-size:5.2cqw;color:#fff0d4;font-family:Georgia,serif;line-height:1.1}.arcana-footer b{background:#e2d3b4;color:#211b17;border:1px solid #30251d;border-radius:4px;padding:2% 3%;white-space:nowrap;font-size:7cqw}.arcana-classic .card-shine-layer{pointer-events:none}
 </style>
-</head>
+<style>
+.booster-visible-card{position:relative!important;overflow:visible!important}.new-ribbon42{position:absolute;right:-15px;top:24px;z-index:30;background:linear-gradient(110deg,#fff1ad,#c99a3c);color:#32200b;font:bold 12px Cinzel,serif;padding:7px 12px;box-shadow:0 3px 12px #0009;transform:rotate(8deg);pointer-events:none;border:1px solid #fff1ad;animation:ribbon42 .45s ease-out}@keyframes ribbon42{from{opacity:0;transform:rotate(8deg) scale(.5)}to{opacity:1;transform:rotate(8deg) scale(1)}}
+#tutorial-combat-guide:not(.hidden){padding:16px 20px!important;border:2px solid #e5c882!important;box-shadow:0 0 24px #d4ad5140!important;flex-shrink:0}#mentor-message{font-size:clamp(16px,1.5vw,22px)!important;line-height:1.45!important;color:#fff0d0!important}.mentor-name{font-size:19px!important}#interactive-tutorial-card{max-width: min(650px,95vw)!important}#tutorial-step-title{font-size:24px!important}#tutorial-step-desc{font-size:18px!important;line-height:1.5!important}
+</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -3390,11 +3393,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
       };
 
+      let newPull42=new Set();
       async function handleOpenBooster(preferredFamily='Général') {
         if(!onlineUser||onlineBusy)return;preferredFamily='Général';onlineBusy=true;
         try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));
         economyState={shards:data.shards,freeStock:data.free_stock,rechargeAt:data.recharge_at?Date.parse(data.recharge_at):Date.now()+RECHARGE_MS};
-        for(const c of sortedPulled)collectionCounts[c.id]=(collectionCounts[c.id]||0)+1;
+        newPull42=new Set(); for(const [i,c] of sortedPulled.entries()){if(!collectionCounts[c.id])newPull42.add(i);collectionCounts[c.id]=(collectionCounts[c.id]||0)+1;}
         updateEconomyUI();
         legendShown = false;
         boosterSessionCards = sortedPulled;
@@ -3429,7 +3433,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
           let content;
           try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}
           const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6'})[card.rarity]||'#e5c882';
-          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${boosterAnimatedIndices.has(i)?'an-reveal':''}">${content}</div>`;
+          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${boosterAnimatedIndices.has(i)?'an-reveal':''}">${content}${newPull42.has(i)?'<span class="new-ribbon42">✦ NOUVEAU</span>':''}</div>`;
         };
         const remaining=total-count;
         const stack=remaining?`<div class="an-stack">${Array.from({length:remaining},(_,j)=>`<button type="button" class="an-back" ${j===remaining-1?'data-booster-next aria-label="Révéler la carte suivante"':'disabled aria-hidden="true"'} style="--dx:${(remaining-1-j)*5}px;--dy:${-(remaining-1-j)*5}px;--rot:${(remaining-1-j)*2}deg"><span class="an-seal">✧</span>ARCANA NOCTIS<br><small>${remaining} carte(s) restante(s)</small></button>`).join('')}</div>`:'';
@@ -4573,24 +4577,25 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
         }
       }
 
-      function executeAITurn() {
+      async function executeAITurn() {
         if (!duelState || duelState.phase === 'OVER') return;
-        const ai = duelState.p2; duelState.phase='ACTION';
+        const current=duelState; const pause=async(ms)=>{renderArenaSection();await new Promise(r=>setTimeout(r,ms));return duelState===current&&current.phase!=='OVER'&&current.activeSide==='p2';}; const ai = duelState.p2; duelState.phase='ACTION';
 
         Object.values(ai.board).forEach(u => {
           if (u) { u.summonedTurn = false; u.movedTurn = false; u.attackedTurn = false; }
         });
 
-        drawCardForSide('p2');
+        drawCardForSide('p2');pushDuelLog('Le bot pioche une carte.','ai');if(!await pause(650))return;
         applyTerrainStartTurn('p2');if(duelState.phase==='OVER')return;
 
         const handFams = ai.hand.map(id => CARD_BY_ID[id] && CARD_BY_ID[id].family).filter(f => FIVE_MANA_TYPES.includes(f));
         const capFam = handFams[0] || FIVE_MANA_TYPES[duelState.turn % FIVE_MANA_TYPES.length];
         if (ai.bags[capFam].max < 10) ai.bags[capFam].max += 1;
 
+        pushDuelLog('Le bot augmente la capacité : '+capFam,'ai');if(!await pause(600))return;
         for (let i = 0; i < 3; i++) {
           const choices = handFams.concat(FIVE_MANA_TYPES).filter(f => ai.bags[f].cur < ai.bags[f].max);
-          if (choices.length > 0) ai.bags[choices[0]].cur += 1;
+          if (choices.length > 0) {ai.bags[choices[0]].cur += 1;if(!await pause(350))return;}
         }
 
         pushDuelLog(`--- Tour ${duelState.turn} de ${ai.name} (+1 cap. ${capFam}, +3 manas) ---`, 'ai');
@@ -4610,20 +4615,21 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
             );
             if (slot) executeSummon('p2', idx, slot.id);
           }
+          if(!await pause(850))return;
         }
 
         ordre41('p2');
-        Object.entries(ai.board).forEach(([attSlot, u]) => {
-          if (duelState.phase === 'OVER' || !u || u.summonedTurn || u.attackedTurn) return;
-          if (!canAffordCost('p2', attackCostFor('p2',attSlot))) return;
+        for(const [attSlot,u] of Object.entries(ai.board)){
+          if (duelState.phase === 'OVER' || !u || u.summonedTurn || u.attackedTurn) continue;
+          if (!canAffordCost('p2', attackCostFor('p2',attSlot))) continue;
           const targets = Object.entries(duelState.p1.board).filter(([ts, tu]) =>
             tu !== null && canTarget('p2',attSlot,ts)
           );
           if (targets.length > 0) {
             targets.sort((a, b) => computeUnitStats('p1', a[0]).def - computeUnitStats('p1', b[0]).def);
-            resolveAttack('p2', attSlot, 'p1', targets[0][0]);
+            pushDuelLog(u.card.name+' prépare son attaque.','ai');if(!await pause(450))return;resolveAttack('p2', attSlot, 'p1', targets[0][0]);if(!await pause(1500))return;
           }
-        });
+        }
 
         if (duelState.phase === 'OVER') return;
 
@@ -5450,9 +5456,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
       }
       function slotElement(side,slot){return document.querySelector(`[data-board-side="${side}"][data-board-slot="${slot}"]`);}
       function ghost(el){if(!el)return;const r=el.getBoundingClientRect(),g=el.cloneNode(true);Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:100,pointerEvents:'none'});document.body.append(g);return {g,r};}
-      function animateAttack(a,f,b,t,outcome){const x=ghost(slotElement(a,f)),y=slotElement(b,t)?.getBoundingClientRect();if(!x||!y){x?.g.remove();return;}const dx=y.left+y.width/2-x.r.left-x.r.width/2,dy=y.top+y.height/2-x.r.top-x.r.height/2;x.g.animate([{transform:'scale(1)'},{transform:'scale(1.08) translateY(12px)',offset:.18},{transform:`translate(${dx*.85}px,${dy*.85}px) scale(.85)`,filter:'brightness(1.6)',offset:.58},{transform:'scale(1)',opacity:0}],{duration:600}).onfinish=()=>x.g.remove();if(outcome==='FAIL')floatText(y,'RATÉ','#ddd',350);}
+      function animateAttack(a,f,b,t,outcome){const x=ghost(slotElement(a,f)),y=slotElement(b,t)?.getBoundingClientRect();if(!x||!y){x?.g.remove();return;}const dx=y.left+y.width/2-x.r.left-x.r.width/2,dy=y.top+y.height/2-x.r.top-x.r.height/2;x.g.animate([{transform:'scale(1)'},{transform:'scale(1.08) translateY(12px)',offset:.18},{transform:`translate(${dx*.85}px,${dy*.85}px) scale(.85)`,filter:'brightness(1.6)',offset:.58},{transform:'scale(1)',opacity:0}],{duration:1100}).onfinish=()=>x.g.remove();if(outcome==='FAIL')floatText(y,'RATÉ','#ddd',650);else if(outcome==='CRIT')floatText(y,'CRITIQUE !','#ffd477',650);}
       function floatText(r,txt,color,delay=0){setTimeout(()=>{const e=document.createElement('div');e.textContent=txt;Object.assign(e.style,{position:'fixed',left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',color,font:'900 32px Cinzel,serif',textShadow:'0 2px 6px black',zIndex:110,pointerEvents:'none'});document.body.append(e);e.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-20px) scale(1.2)',opacity:1,offset:.25},{transform:'translate(-50%,-85px)',opacity:0}],{duration:1000}).onfinish=()=>e.remove();},delay);}
-      function battleImpact(side,slot,dmg,dead){const x=ghost(slotElement(side,slot));if(!x)return;x.g.style.visibility='hidden';setTimeout(()=>{x.g.style.visibility='visible';x.g.animate([{transform:'translateX(0)',filter:'brightness(2)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:dead?'scale(.65)':'translateX(0)',opacity:0,filter:dead?'blur(9px)':'brightness(1)'}],{duration:450}).onfinish=()=>x.g.remove();},350);floatText(x.r,'−'+dmg,'#fca5a5',350);}
+      function battleImpact(side,slot,dmg,dead){const x=ghost(slotElement(side,slot));if(!x)return;x.g.style.visibility='hidden';setTimeout(()=>{x.g.style.visibility='visible';x.g.animate([{transform:'translateX(0)',filter:'brightness(2)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:dead?'scale(.65)':'translateX(0)',opacity:0,filter:dead?'blur(9px)':'brightness(1)'}],{duration:450}).onfinish=()=>x.g.remove();},650);floatText(x.r,'−'+dmg,'#fca5a5',650);}
       function mythicShow(c){
         const e=document.createElement('div'); e.className='mythic-reveal';
         e.innerHTML=`<div class="mythic-halo"></div><div class="mythic-reveal-content"><div class="mythic-kicker">✧ 0,1 % · SKIN MYTHIQUE ✧</div><h2>${c.skinName}</h2><div class="mythic-reveal-card">${renderCardElementHTML(c)}</div><p>${c.name} · Apparence alternative</p><button class="btn-brass p-3">Continuer</button></div>`;
@@ -5503,9 +5509,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.41</h2><ul><li>4 nouvelles cartes Ordre.</li><li>Vol de vie, puissance croissante, production de mana et manipulation.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.42</h2><ul><li>Ruban pour les nouvelles cartes dans les boosters.</li><li>Tours du bot progressifs et attaques animées.</li><li>Didacticiel plus lisible.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.41';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.42';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 </body>
 </html>
