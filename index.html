@@ -595,7 +595,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main{max-
 #section-arena:has(#arena-battle-stage:not(.hidden)){max-width:none;padding-bottom:0}
 #arena-battle-stage:not(.hidden):not(:has(#online-lobby-box:not(.hidden))){display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,25%);gap:5px;align-items:start}
 #arena-battle-stage>div{margin:0!important}#arena-battle-stage>div:first-child,#online-lobby-box{grid-column:1/-1}
-#arena-battle-stage>div:has(#opp-mana-bags){grid-column:1/-1;padding:4px 10px!important}
+#arena-battle-stage>div:has(#opp-mana-bags):not(#arena-tabletop){grid-column:1/-1;padding:4px 10px!important}
 #arena-tabletop{grid-column:1;grid-row:auto;padding:5px!important;display:flex;flex-direction:column;gap:3px}
 #arena-tabletop>div{margin:0!important}#arena-tabletop>div:first-child,#arena-tabletop>div:last-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:center}
 #arena-tabletop>div:first-child>div:not([id]),#arena-tabletop>div:last-child>div:not([id]){display:none}
@@ -704,7 +704,78 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
 .legend47 .premium-orn47{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20170%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%3E%3Cstop%20stop-color%3D%22%23fff1b0%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%238c541e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e7b85b%22%2F%3E%3C%2FlinearGradient%3E%3Cg%20id%3D%22c%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2032V8Q2%202%208%202H32%20M5%2026Q22%2019%2011%2010Q4%205%2017%205Q28%205%2020%2016Q15%2023%2011%2017%20M5%2020Q27%2026%2029%205%20M8%208Q18%2020%2025%208%20M2%2036Q12%2030%207%2024%22%2F%3E%3Cpath%20d%3D%22M5%2033Q17%2028%2015%2021%20M33%205Q28%2017%2021%2015%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22166%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22110%22%20height%3D%22160%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23e7b85b%22%20stroke-width%3D%22.45%22%2F%3E%3Cuse%20href%3D%22%23c%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%200%29%20scale%28-1%201%29%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%280%20170%29%20scale%281%20-1%29%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%20170%29%20scale%28-1%20-1%29%22%2F%3E%3Cpath%20d%3D%22M3%2042V128%20M117%2042V128%20M3%2070Q13%2085%203%20100%20M117%2070Q107%2085%20117%20100%20M40%203Q60%2013%2080%203%20M40%20167Q60%20157%2080%20167%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E")}
 .mythic47 .premium-orn47{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20170%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%3E%3Cstop%20stop-color%3D%22%23f7eaff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%237c8be0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4fff0%22%2F%3E%3C%2FlinearGradient%3E%3Cg%20id%3D%22c%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2032V8Q2%202%208%202H32%20M5%2026Q22%2019%2011%2010Q4%205%2017%205Q28%205%2020%2016Q15%2023%2011%2017%20M5%2020Q27%2026%2029%205%20M8%208Q18%2020%2025%208%20M2%2036Q12%2030%207%2024%22%2F%3E%3Cpath%20d%3D%22M5%2033Q17%2028%2015%2021%20M33%205Q28%2017%2021%2015%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22166%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22110%22%20height%3D%22160%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23a4fff0%22%20stroke-width%3D%22.45%22%2F%3E%3Cuse%20href%3D%22%23c%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%200%29%20scale%28-1%201%29%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%280%20170%29%20scale%281%20-1%29%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate%28120%20170%29%20scale%28-1%20-1%29%22%2F%3E%3Cpath%20d%3D%22M3%2042V128%20M117%2042V128%20M3%2070Q13%2085%203%20100%20M117%2070Q107%2085%20117%20100%20M40%203Q60%2013%2080%203%20M40%20167Q60%20157%2080%20167%22%20fill%3D%22none%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E")}
 </style>
-<style>.die54{position:fixed;z-index:180;pointer-events:none;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;perspective:500px}.die54-cube{width:78px;height:78px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;background:linear-gradient(145deg,#fff1ce,#b48a4b);border:2px solid #fff0c4;border-radius:15px;box-shadow:0 7px 0 #715027,0 12px 35px #000b;font-size:30px;color:#352416;font-weight:bold;animation:die54roll .55s ease-out}.die54-cube i{width:11px;height:11px;border-radius:50%}.die54-cube .pip{background:#38251a;box-shadow:inset 0 2px 3px #0008}.die54 span{opacity:0;color:#f5e4bd;background:#17121ddd;padding:5px 12px;border-radius:8px;font-weight:bold}.die54.settled span{opacity:1}.die54.CRIT .die54-cube{box-shadow:0 7px 0 #715027,0 0 45px #ffd36b}.die54.FAIL .die54-cube{box-shadow:0 7px 0 #715027,0 0 30px #ef4444}@keyframes die54roll{0%{transform:translate(-100px,-80px) rotateX(0) rotateZ(-80deg)}55%{transform:translate(25px,12px) rotateX(330deg) rotateZ(25deg)}100%{transform:none}}@media(prefers-reduced-motion:reduce){.die54-cube{animation:none}}</style></head>
+<style>.die54{position:fixed;z-index:180;pointer-events:none;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;perspective:500px}.die54-cube{width:78px;height:78px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;background:linear-gradient(145deg,#fff1ce,#b48a4b);border:2px solid #fff0c4;border-radius:15px;box-shadow:0 7px 0 #715027,0 12px 35px #000b;font-size:30px;color:#352416;font-weight:bold;animation:die54roll .55s ease-out}.die54-cube i{width:11px;height:11px;border-radius:50%}.die54-cube .pip{background:#38251a;box-shadow:inset 0 2px 3px #0008}.die54 span{opacity:0;color:#f5e4bd;background:#17121ddd;padding:5px 12px;border-radius:8px;font-weight:bold}.die54.settled span{opacity:1}.die54.CRIT .die54-cube{box-shadow:0 7px 0 #715027,0 0 45px #ffd36b}.die54.FAIL .die54-cube{box-shadow:0 7px 0 #715027,0 0 30px #ef4444}@keyframes die54roll{0%{transform:translate(-100px,-80px) rotateX(0) rotateZ(-80deg)}55%{transform:translate(25px,12px) rotateX(330deg) rotateZ(25deg)}100%{transform:none}}@media(prefers-reduced-motion:reduce){.die54-cube{animation:none}}</style><style id="arena-v55">
+/* Unified battlefield; retain all existing controls and IDs. */
+#arena-battle-stage:not(.hidden):not(:has(#online-lobby-box:not(.hidden))){display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#594b302e,transparent 58%),linear-gradient(180deg,#291b2466,#16151b 45%,#182b2466);border:0;box-shadow:none;padding:0 12px 12px;overflow:visible}
+#arena-battle-stage>div:has(#opp-mana-bags),#arena-battle-stage>div:has(#arena-mana-wizard),#arena-battle-stage>div:has(#player-hand-row),#arena-battle-stage>div:first-child,#arena-tabletop{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:0}
+#arena-tabletop{overflow:visible!important;padding:4px 100px 4px 8px!important;display:flex;flex-direction:column;gap:3px;position:relative}
+#arena-tabletop>div:first-child,#arena-tabletop>div:last-child{display:flex!important;flex-direction:column;align-items:stretch;gap:3px;position:relative}
+#arena-tabletop>div:first-child>div:not([id]),#arena-tabletop>div:last-child>div:not([id]){display:none!important}
+#opp-rear-grid,#player-rear-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:42%;max-width:320px;margin:0 auto!important;gap:8px}
+#opp-front-grid,#player-front-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:72%;max-width:610px;margin:0 auto!important;gap:10px;align-items:center}
+#opp-rear-grid>div,#player-rear-grid>div{grid-column:auto!important;grid-row:auto!important}
+#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(75px,12vh,140px)!important;min-height:0!important;padding:3px!important}
+#arena-tabletop .stone-pedestal{background:radial-gradient(ellipse,#c5aa6b12,transparent 72%)!important;border:1px dashed #bda67455!important;box-shadow:none!important;border-radius:12px!important}
+#arena-tabletop .stone-pedestal.slot-highlight-valid{outline:2px solid #91f6b6;box-shadow:0 0 18px #4ade8055!important}
+#arena-tabletop>div:nth-child(2){background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid #bba06a44!important;border-bottom:1px solid #bba06a44!important;margin:3px 0!important;padding:3px 0!important}
+#arena-tabletop>div:nth-child(2)>div>div:last-child{background:transparent!important;border:0!important}
+#opp-mana-bags,#player-mana-bags{position:absolute!important;right:4px;top:50%;transform:translateY(-50%);display:flex!important;flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:3px!important;width:86px;z-index:6}
+#opp-mana-bags>div,#player-mana-bags>button{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 3px!important;min-height:26px;border-radius:45% 45% 35% 35%!important;box-shadow:inset 0 0 8px currentColor,0 2px 5px #0007!important;font-size:10px!important}
+#player-mana-bags>button>span:nth-child(2){display:none!important}
+#player-mana-bags>button:disabled{opacity:1!important}
+#arena-battle-stage>div:has(#player-hand-row){margin-top:-18px!important;z-index:5;padding:0!important;overflow:visible!important;pointer-events:none}
+#arena-battle-stage>div:has(#player-hand-row)>*{pointer-events:auto}
+#player-hand-row{min-height:0!important;overflow:visible!important;justify-content:center!important;padding:0 12px 8px!important}
+#arena-battle-stage>div:has(#arena-mana-wizard){padding:4px 8px 18px!important;position:relative;z-index:7}
+#arena-battle-stage>div:has(#arena-mana-wizard)>.flex{flex-direction:row!important;align-items:center!important}
+#arena-mana-wizard:not(.hidden){flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
+#ui-action-hint,#selected-unit-toolbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important}
+@media(max-width:999px){#arena-tabletop{padding-right:70px!important}#opp-mana-bags,#player-mana-bags{width:62px}#opp-front-grid,#player-front-grid{width:96%;gap:4px}#opp-rear-grid,#player-rear-grid{width:60%}#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal{height:clamp(80px,15vh,125px)!important}#player-hand-row{overflow-x:auto!important;justify-content:flex-start!important}#arena-battle-stage>div:has(#player-hand-row){margin-top:-8px!important}}
+</style>
+<style>
+/* Compact battle layout: viewport-aware, no changes to combat logic. */
+@media (min-width: 760px) {
+body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) header {display:none}
+body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {padding:0 10px!important}
+#arena-battle-stage:not(.hidden):not(:has(#online-lobby-box:not(.hidden))) {padding:0 8px 2px!important;gap:0!important}
+#arena-battle-stage>div:first-child {padding:2px 6px!important;gap:3px!important}
+#arena-battle-stage>div:first-child button {padding:3px 8px!important}
+#arena-battle-stage>div:has(#arena-p2-name) {padding:2px 8px!important}
+#arena-tabletop {padding-top:0!important;padding-bottom:0!important;gap:0!important}
+#arena-tabletop>div:first-child,#arena-tabletop>div:last-child {gap:0!important}
+#arena-tabletop #opp-rear-grid,#arena-tabletop #player-rear-grid,#arena-tabletop #opp-front-grid,#arena-tabletop #player-front-grid {margin:0 auto!important;gap:5px!important}
+#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal {height:clamp(54px,calc((100dvh - 270px)/4),125px)!important;padding:2px!important}
+#arena-tabletop>div:nth-child(2) {margin:1px 0!important;padding:1px 0!important}
+#arena-battle-stage>div:has(#arena-mana-wizard) {padding:2px 6px!important}
+#arena-battle-stage>div:has(#arena-mana-wizard)>* {margin-top:2px!important}
+#arena-mana-wizard {padding:3px 6px!important;gap:3px!important}
+#btn-end-turn {padding:4px 12px!important}
+#arena-battle-stage>div:has(#player-hand-row) {margin-top:-8px!important}
+#player-hand-row {--hand-zoom:.42;--hand-width:clamp(66px,10vh,100px);padding:0 8px 2px!important}
+#player-hand-row .hand-fan-card>div:first-child {zoom:.42!important}
+#opp-mana-bags,#player-mana-bags {gap:2px!important}
+#opp-mana-bags>div,#player-mana-bags>button {min-height:22px;padding:2px!important}
+}
+@media (min-width:760px) and (max-height:740px) {
+#player-hand-row {--hand-width:76px}
+#player-hand-row .hand-fan-card>div:first-child {zoom:.37!important}
+#arena-tabletop .board-slot-el,#arena-tabletop .stone-pedestal {height:clamp(50px,calc((100dvh - 255px)/4),105px)!important}
+}
+</style>
+<style>
+/* Remove redundant instructions between board and hand; retain controls and tutorial. */
+#arena-battle-stage > div:has(> #player-hand-row) > div:first-child {display:none!important}
+#ui-action-hint {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+#selected-unit-toolbar:empty {display:none!important}
+</style>
+<style>
+/* Larger mana bags only; absolute columns do not affect board layout. */
+#opp-mana-bags,#player-mana-bags {width:96px!important;gap:4px!important;}
+#opp-mana-bags>div,#player-mana-bags>button {min-height:clamp(28px,4.6vh,40px)!important;font-size:13px!important;padding:3px!important;}
+#opp-mana-bags>div>span,#player-mana-bags>button>span {font-size:inherit!important;}
+@media(max-width:999px){#opp-mana-bags,#player-mana-bags{width:66px!important;}}
+</style>
+</head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -1099,7 +1170,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
                 </div>
               </div>
             </div>
-            <div id="opp-mana-bags" class="flex flex-wrap items-center gap-1"></div>
+            
           </div>
         </div>
 
@@ -1116,6 +1187,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
               <span class="text-[10px] text-zinc-500">Corps à corps • À distance • En hauteur</span>
             </div>
             <div id="opp-front-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+<div id="opp-mana-bags" class="flex flex-wrap items-center gap-1"></div>
           </div>
 
           <div class="relative my-2 py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#110f19] via-[#1c1726] to-[#110f19] border-y-2 border-amber-400/50 shadow-inner">
@@ -1156,6 +1228,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
               <span class="text-[10px] text-zinc-500">2 emplacements déblocables</span>
             </div>
             <div id="player-rear-grid" class="grid grid-cols-2 gap-2.5 max-w-md mx-auto"></div>
+<div id="player-mana-bags" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
         
 </div>
@@ -1181,7 +1254,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
                   Défausse (<span id="player-graveyard-count">0</span>)
                 </button>
               </div>
-              <div id="player-mana-bags" class="flex flex-wrap items-center gap-1.5"></div>
+              
             </div>
 
             <div class="flex items-center justify-end gap-2 shrink-0">
@@ -4214,7 +4287,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
       }
 
       function closeBack54(side,slot){const st=duelState[side];if(st.tempBack54===slot){st.unlockedBack=Math.max(0,st.unlockedBack-1);delete st.tempBack54;}}
-      function boardDie54(face,outcome,type){const root=document.getElementById('arena-battle-stage');if(!root)return;const r=root.getBoundingClientRect();const e=document.createElement('div');e.className='die54 '+outcome;e.style.left=(r.left+r.width/2)+'px';e.style.top=Math.max(100,Math.min(innerHeight-100,r.top+r.height/2))+'px';const d=document.createElement('div');d.className='die54-cube';const pip=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];function paint(n){d.replaceChildren();if(type==='D6'||!type){for(let i=0;i<9;i++){const x=document.createElement('i');if(pip[n-1]?.includes(i))x.className='pip';d.append(x);}}else{d.textContent=n;}}paint(face);const label=document.createElement('span');label.textContent=outcome==='CRIT'?'CRITIQUE':outcome==='FAIL'?'ÉCHEC':'TOUCHÉ';e.append(d,label);document.body.append(e);if(!reducedFX()){const t=setInterval(()=>paint(1+Math.floor(Math.random()*(type==='D20'?20:type==='D4'?4:6))),85);setTimeout(()=>{clearInterval(t);paint(face);e.classList.add('settled');},550);}else e.classList.add('settled');setTimeout(()=>e.remove(),1450);}
+      function boardDie54(face,outcome,type){const root=document.getElementById('arena-tabletop');if(!root)return;const r=root.getBoundingClientRect();const e=document.createElement('div');e.className='die54 '+outcome;e.style.left=(r.left+r.width/2)+'px';e.style.top=Math.max(100,Math.min(innerHeight-100,r.top+r.height/2))+'px';const d=document.createElement('div');d.className='die54-cube';const pip=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];function paint(n){d.replaceChildren();if(type==='D6'||!type){for(let i=0;i<9;i++){const x=document.createElement('i');if(pip[n-1]?.includes(i))x.className='pip';d.append(x);}}else{d.textContent=n;}}paint(face);const label=document.createElement('span');label.textContent=outcome==='CRIT'?'CRITIQUE':outcome==='FAIL'?'ÉCHEC':'TOUCHÉ';e.append(d,label);document.body.append(e);if(!reducedFX()){const t=setInterval(()=>paint(1+Math.floor(Math.random()*(type==='D20'?20:type==='D4'?4:6))),85);setTimeout(()=>{clearInterval(t);paint(face);e.classList.add('settled');},550);}else e.classList.add('settled');setTimeout(()=>e.remove(),1450);}
       function rollDiceForCard(diceType) {
         if (diceType === 'D4') {
           const r = Math.floor(Math.random() * 4) + 1;
