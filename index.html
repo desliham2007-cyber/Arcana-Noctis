@@ -854,7 +854,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             <circle cx="6" cy="18" r="3" />
             <circle cx="18" cy="16" r="3" />
           </svg>
-          <span id="music-toggle-label">Musique : Off</span>
+          <span id="music-toggle-label">Audio : 40 %</span>
         </button>
 
         <button type="button" id="btn-quick-test-duel" class="btn-brass flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 font-display font-extrabold text-[10.5px] sm:text-[11px] uppercase tracking-wider text-center">
@@ -1483,6 +1483,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
   <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
+<style>#audio-dialog66{background:#19141e;color:#eee3cf;border:1px solid #b99a58;border-radius:14px;padding:24px;width:min(380px,90vw);margin:auto;box-shadow:0 12px 50px #000b}#audio-dialog66::backdrop{background:#0009}#audio-dialog66 input[type=range]{width:100%;accent-color:#c8a45d}#audio-dialog66 label{display:block;margin:16px 0}#audio-dialog66 output{float:right}#audio-battle66{display:none;position:fixed;top:8px;right:8px;z-index:85;padding:7px 10px}body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) #audio-battle66{display:block}</style>
+<button id="audio-battle66" class="btn-iron" type="button" aria-label="Paramètres audio">⚙ Audio</button>
+<dialog id="audio-dialog66" aria-labelledby="audio-title66"><h2 id="audio-title66" class="font-display text-xl text-amber-200">Paramètres audio</h2><label>Musique d’ambiance <output id="audio-music-value66"></output><input id="audio-music66" type="range" min="0" max="100"></label><label>Effets sonores <output id="audio-effects-value66"></output><input id="audio-effects66" type="range" min="0" max="100"></label><label><input id="audio-mute66" type="checkbox"> Couper tous les sons</label><button id="audio-close66" class="btn-brass p-2 w-full" type="button">Fermer</button></dialog>
   <script>
     (function () {
       'use strict';
@@ -3124,6 +3127,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function playChimeSound(isLegendary = false) {
+        if(!effectsVolume66())return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
@@ -3135,7 +3139,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           if (isLegendary) {
             osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.35);
           }
-          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.setValueAtTime(Math.max(.0001,0.05*effectsVolume66()), ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -3738,119 +3742,18 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (card) card.classList.add('hidden');
       }
 
+      const audioPrefs66 = (()=>{let v={music:40,effects:70,mute:false};try{const x=JSON.parse(localStorage.getItem('arcana-audio-66')||'{}');for(const k of ['music','effects'])if(Number.isFinite(x[k]))v[k]=Math.max(0,Math.min(100,x[k]));v.mute=x.mute===true;}catch(e){}return v;})();
       const ambientMusicEngine = {
-        playing: false, enabled: true, mode: "menu", ctx: null, timer: null, bus: null, generation: 0,
-        syncToggleButtonUI() {
-          const btn = document.getElementById('btn-toggle-music');
-          const lbl = document.getElementById('music-toggle-label');
-          if (btn) btn.setAttribute('aria-pressed', String(this.enabled));
-          if (lbl) lbl.textContent = this.enabled ? 'Musique : On' : 'Musique : Off';
-        },
-        note(midi, time, duration, volume, instrument, pan = 0) {
-          const ctx=this.ctx, f=440*2**((midi-69)/12), env=ctx.createGain(), filter=ctx.createBiquadFilter();
-          const choir=instrument.startsWith('choir'), brass=instrument==='brass', attack=Math.min(duration*.35,choir?1.8:brass?.28:1.15), release=choir?2.8:brass?.65:2.1;
-          env.gain.setValueAtTime(.0001,time);
-          env.gain.exponentialRampToValueAtTime(volume,time+attack);
-          env.gain.linearRampToValueAtTime(volume*.78,time+duration*.78);
-          env.gain.exponentialRampToValueAtTime(.0001,time+duration+release);
-          filter.type='lowpass';filter.frequency.value=choir?2300:instrument==='cello'?950:brass?2900:1900;env.connect(filter);
-          if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;filter.connect(p);p.connect(this.bus);}else filter.connect(this.bus);
-          const voices=choir?[-12,-4,5,11]:[-7,3,9];
-          const harmonics=choir?[1,.6,.35,.22,.15,.09,.05,.03]:[1,.52,.25,.13,.07,.04];
-          for(const d of voices){
-            const lfo=ctx.createOscillator(),depth=ctx.createGain();lfo.frequency.value=3.7+Math.random()*1.3;depth.gain.value=choir?4:6;lfo.connect(depth);lfo.start(time);lfo.stop(time+duration+release+.1);
-            harmonics.forEach((amp,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),hz=f*(i+1);o.frequency.value=hz;o.detune.value=d;depth.connect(o.detune);
-              const formant=choir?(.25+1.3*Math.exp(-((hz-650)**2)/85000)+.7*Math.exp(-((hz-1100)**2)/120000)):1;
-              g.gain.value=amp*formant/voices.length;o.connect(g);g.connect(env);o.start(time);o.stop(time+duration+release+.1);});
-          }
-        },
-        percussion(time, accent) {
-          const ctx=this.ctx, o=ctx.createOscillator(), g=ctx.createGain();
-          o.frequency.setValueAtTime(accent?105:82,time);o.frequency.exponentialRampToValueAtTime(38,time+.32);
-          g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(accent?.23:.12,time+.025);g.gain.exponentialRampToValueAtTime(.0001,time+.65);
-          o.connect(g);g.connect(this.bus);o.start(time);o.stop(time+.7);
-        },
-        async toggle() {
-          this.enabled=!this.enabled;this.syncToggleButtonUI();
-          if(this.playing || this.enabled) await this.switchPlayback();
-        },
-        refreshMode() {
-          const visible=id=>!document.getElementById(id)?.classList.contains('hidden');
-          const mode=duelState && duelState.phase!=='OVER' && visible('section-arena') && visible('arena-battle-stage') && (duelState.mode==='ai'||Boolean(activeRoomCode)) ? 'battle':'menu';
-          if(mode===this.mode)return;
-          this.mode=mode;
-          if(this.playing){this.switchPlayback();if(this.enabled)this.switchPlayback();}
-        },
-        async autoStart() { if(this.enabled && !this.playing) await this.switchPlayback(); },
-        async switchPlayback() {
-          const token=++this.generation;
-          if(this.playing){this.playing=false;clearInterval(this.timer);this.timer=null;if(this.bus){const old=this.bus;old.gain.setTargetAtTime(0,this.ctx.currentTime,.35);setTimeout(()=>old.disconnect(),2400);}this.syncToggleButtonUI();return;}
-          try{
-            const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-            if(!this.ctx)this.ctx=new AudioCtx();this.playing=true;this.syncToggleButtonUI();await this.ctx.resume();
-            if(token!==this.generation||!this.playing)return;
-            const ctx=this.ctx,bus=ctx.createGain();this.bus=bus;bus.gain.value=0;bus.gain.setTargetAtTime(this.mode==='battle'?.24:.17,ctx.currentTime,.45);
-            const comp=ctx.createDynamicsCompressor();comp.threshold.value=-19;comp.ratio.value=3;bus.connect(comp);comp.connect(ctx.destination);
-            const reverb=ctx.createConvolver(), impulse=ctx.createBuffer(2,Math.floor(ctx.sampleRate*5.2),ctx.sampleRate);
-            for(let c=0;c<2;c++){const data=impulse.getChannelData(c);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3.2);}
-            reverb.buffer=impulse;const wet=ctx.createGain();wet.gain.value=.48;bus.connect(reverb);reverb.connect(wet);wet.connect(comp);
-            // Original through-composed cinematic cue: no rhythmic ostinato.
-            const scenes=[
-              [7.4,[38,50,57,65],null,.65], [8.2,[34,46,53,62],69,.76],
-              [6.8,[41,53,60,67],72,.83], [9.1,[36,48,55,64],67,.70],
-              [7.6,[43,55,62,70],74,.95], [8.7,[34,46,53,65],77,1.08],
-              [7.3,[38,50,57,65],76,1.12], [9.4,[33,45,52,64],72,.94],
-              [8.1,[34,46,53,62],69,.78], [10.2,[38,50,57,65],null,.55]
-            ];
-            const battle=this.mode==='battle';
-            // Original boss cue in F minor, 144 BPM, 32 bars.
-            const battleScenes = [
-              [41,48,53,56],[40,47,52,55],[41,48,53,56],[37,44,49,53],
-              [34,41,46,49],[35,42,47,50],[36,43,48,52],[36,43,46,52],
-              [41,48,53,56],[44,51,56,60],[37,44,49,53],[36,43,48,52],
-              [34,41,46,49],[38,45,50,53],[37,44,49,53],[36,43,46,52],
-              [29,41,48,56],[30,42,49,57],[29,41,48,56],[36,43,48,52],
-              [37,44,49,53],[39,46,51,55],[34,41,46,49],[36,43,46,52],
-              [41,48,53,56],[44,51,56,60],[39,46,51,55],[37,44,49,53],
-              [34,41,46,49],[35,42,47,50],[36,43,48,52],[36,43,46,52]
-            ];
-            const beat=60/144;
-            const bossTone=(m,t,d,v,type,pan=0)=>{
-              const g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=type==='organ'?2800: type==='brass'?1800:3600;
-              g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.055,d*.3));g.gain.exponentialRampToValueAtTime(.0001,t+d+.09);g.connect(f);
-              if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;f.connect(p);p.connect(bus);}else f.connect(bus);
-              const partials=type==='organ'?[[1,1],[2,.45],[3,.22],[4,.15]]:type==='bell'?[[1,1],[2.76,.35],[5.4,.15]]:[[1,1],[2,.36],[3,.18]];
-              for(const [ratio,amp] of partials){const o=ctx.createOscillator(),a=ctx.createGain();o.type=type==='strings'?'sawtooth':type==='brass'?'triangle':'sine';o.frequency.value=440*2**((m-69)/12)*ratio;a.gain.value=amp/2;o.connect(a);a.connect(g);o.start(t);o.stop(t+d+.12);}
-            };
-            const drum=(t,heavy)=>{this.percussion(t,heavy);const n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.32),ctx.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.exp(-i/(ctx.sampleRate*.065));const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=n;f.type='lowpass';f.frequency.value=heavy?850:2400;g.gain.value=heavy?.23:.09;src.connect(f);f.connect(g);g.connect(bus);src.start(t);};
-            let step=0,next=ctx.currentTime+.12;
-            const tick=()=>{if(!this.playing||token!==this.generation)return;if(next<ctx.currentTime)next=ctx.currentTime+.05;
-              while(next<ctx.currentTime+.25){
-                if(battle){
-                  const bar=step%32,ch=battleScenes[bar],peak=bar>=24,breakdown=bar>=16&&bar<20, len=beat*4;
-                  const power=peak?1.25:breakdown?.65:1;
-                  bossTone(ch[0]-12,next,len,.15*power,'organ');
-                  for(let j=0;j<8;j++){const t=next+j*beat/2;const pattern=[0,2,1,3,0,2,3,1];bossTone(ch[pattern[j]]+12,t,beat*.37,.075*power,'strings',j%2?.55:-.55);if(!breakdown&&j%2===0)drum(t,j===0||j===4);}
-                  for(let k=1;k<4;k++){this.note(ch[k]+(k===3?12:0),next,len*.8,.105*power,k===3?'choir':'choirLow', (k-2)*.55);}
-                  for(const j of [0,3,6]){if(!breakdown)bossTone(ch[0]+12,next+j*beat/2,beat*.48,.12*power,'brass',-.2);}
-                  if(bar%4===0)bossTone(ch[0]+24,next,len,.09,'bell',.4);
-                  if(peak){bossTone(ch[3]+12,next+beat,len-beat,.09,'brass',.35);drum(next+beat*3.5,true);}
-                  step++;next+=len;continue;
-                }
-                const [len,ch,lead,sw]=scenes[step%scenes.length];
-                this.note(ch[0],next,len-1,.095*sw,'cello',-.23);
-                this.note(ch[1],next+.35,len-1.4,.046*sw,'strings',-.48);
-                this.note(ch[2],next+.7,len-1.7,.045*sw,'strings',.48);
-                this.note(ch[1],next+.8,len-1.7,.055*sw,'choirLow',-.35);
-                this.note(ch[2],next+1.1,len-2,.047*sw,'choirLow',.3);
-                this.note(ch[3]+12,next+1.4,len-2.2,.050*sw,'choir',.18);
-                if(lead!==null)this.note(lead,next+2,len-3,.048*sw,'strings',-.12);
-                if(step%10>=4&&step%10<=7)this.note(ch[2]+12,next+2.4,len-3.1,.035*sw,'choir',-.32);
-                step++;next+=len;
-              }};tick();this.timer=setInterval(tick,65);
-          }catch(e){if(token===this.generation){this.playing=false;clearInterval(this.timer);this.syncToggleButtonUI();}}
-        }
+        mode:'menu', unlocked:false, tracks:{}, frame:0, pending:null,
+        syncToggleButtonUI(){const b=document.getElementById('btn-toggle-music');b?.setAttribute('aria-label','Paramètres audio');const l=document.getElementById('music-toggle-label');if(l)l.textContent='Audio : '+(audioPrefs66.mute?'Off':audioPrefs66.music+' %');},
+        getTrack(mode){if(!this.tracks[mode]){const a=new Audio('musiques/'+({menu:'menu',battle:'combat',shop:'magasin'}[mode])+'.mp3');a.loop=true;a.preload='none';a.volume=0;this.tracks[mode]=a;}return this.tracks[mode];},
+        refreshMode(){const visible=id=>{const el=document.getElementById(id);return !!el&&!el.classList.contains('hidden')&&!el.hidden;};const mode=duelState&&!['OVER','WAITING'].includes(duelState.phase)&&visible('section-arena')&&visible('arena-battle-stage')?'battle':visible('section-shop')?'shop':'menu';if(mode!==this.mode){this.mode=mode;if(this.unlocked)this.update();}},
+        async autoStart(){if(this.unlocked)return;this.unlocked=true;await this.update();},
+        async update(){const mode=this.mode, target=audioPrefs66.mute?0:audioPrefs66.music/100;const token={};this.pending=token;cancelAnimationFrame(this.frame);const next=this.getTrack(mode);if(target>0&&next.paused){try{await next.play();}catch(e){if(this.pending===token)this.unlocked=false;return;}}if(this.pending!==token){if(this.mode!==mode||audioPrefs66.mute||!audioPrefs66.music)next.pause();return;}const entries=Object.entries(this.tracks).map(([k,a])=>[a,a.volume,k===mode?target:0]);const t=performance.now();const tick=now=>{if(this.pending!==token)return;const f=Math.min(1,(now-t)/850);for(const [a,from,to] of entries)a.volume=Math.max(0,Math.min(1,from+(to-from)*f));if(f<1)this.frame=requestAnimationFrame(tick);else for(const [a,,to] of entries)if(!to)a.pause();};this.frame=requestAnimationFrame(tick);},
+        toggle(){const d=document.getElementById('audio-dialog66');if(!d.open)d.showModal();},
+        save(){try{localStorage.setItem('arcana-audio-66',JSON.stringify(audioPrefs66));}catch(e){}this.syncToggleButtonUI();if(this.unlocked)this.update();else this.autoStart();}
       };
+      function effectsVolume66(){return audioPrefs66.mute?0:audioPrefs66.effects/100;}
 
       let newPull42=new Set();
       async function handleOpenBooster(preferredFamily='Général') {
@@ -5679,6 +5582,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           });
         });
 
+        const audioDialog=document.getElementById('audio-dialog66');
+        for(const k of ['music','effects']){const el=document.getElementById('audio-'+k+'66'),out=document.getElementById('audio-'+k+'-value66');el.value=audioPrefs66[k];out.textContent=el.value+' %';el.addEventListener('input',()=>{audioPrefs66[k]=Number(el.value);out.textContent=el.value+' %';ambientMusicEngine.save();});}
+        const mute=document.getElementById('audio-mute66');mute.checked=audioPrefs66.mute;mute.onchange=()=>{audioPrefs66.mute=mute.checked;ambientMusicEngine.save();};
+        document.getElementById('audio-battle66').onclick=()=>ambientMusicEngine.toggle();
+        document.getElementById('audio-close66').onclick=()=>audioDialog.close();
         document.getElementById('btn-toggle-music').addEventListener('click', () => {
           ambientMusicEngine.toggle();
         });
@@ -6028,7 +5936,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         const e=document.createElement('div'); e.className='mythic-reveal';
         e.innerHTML=`<div class="mythic-halo"></div><div class="mythic-reveal-content"><div class="mythic-kicker">✧ 0,1 % · SKIN MYTHIQUE ✧</div><h2>${c.skinName}</h2><div class="mythic-reveal-card">${renderCardElementHTML(c)}</div><p>${c.name} · Apparence alternative</p><button class="btn-brass p-3">Continuer</button></div>`;
         document.body.append(e); e.querySelector('button').onclick=()=>e.remove();
-        try{const A=window.AudioContext||window.webkitAudioContext,ctx=new A();ctx.resume();[220,329.63,440,659.25,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.6);});setTimeout(()=>ctx.close(),2600);}catch(e){}
+        try{if(!effectsVolume66())return;const A=window.AudioContext||window.webkitAudioContext,ctx=new A();ctx.resume();[220,329.63,440,659.25,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055*effectsVolume66(),t+.15);g.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.6);});setTimeout(()=>ctx.close(),2600);}catch(e){}
       }
       function legendaryShow(c){if(c.rarity==='Mythique')return mythicShow(c);const e=document.createElement('div');e.className='creator-legend';e.innerHTML=`<div class="creator-rays"></div><div class="creator-legend-content"><div class="font-display text-2xl text-amber-200">LÉGENDAIRE</div><div class="w-56 mx-auto my-4">${renderCardElementHTML(c)}</div><button class="btn-brass p-3">Continuer</button></div>`;for(let i=0;i<32;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--d:${Math.random()*2}s;--y:${Math.random()*100}%`;e.append(p);}document.body.append(e);e.querySelector('button').onclick=()=>e.remove();}
       (() => {
@@ -6068,10 +5976,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         updateDeckCounterBadge();
         ambientMusicEngine.syncToggleButtonUI();
         bindAllUIEvents();
-        const unlockMusic = e => { if(e.target?.closest?.('#btn-toggle-music')) return; if(ambientMusicEngine.ctx?.state==='suspended') ambientMusicEngine.ctx.resume().catch(()=>{}); else ambientMusicEngine.autoStart(); };
+        const unlockMusic = () => ambientMusicEngine.autoStart();
+        const audioObserver=new MutationObserver(()=>ambientMusicEngine.refreshMode());
+        for(const id of ['section-arena','arena-battle-stage'])audioObserver.observe(document.getElementById(id),{attributes:true,attributeFilter:['class','hidden']});
         document.addEventListener('pointerdown',unlockMusic);
         document.addEventListener('keydown',unlockMusic);
-        ambientMusicEngine.autoStart();
         renderCollectionSection();
         renderDeckBuilderSection();
         if (hasPlayableDeck()) initDuelState('ai');
