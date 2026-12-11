@@ -1878,7 +1878,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       "Voleur": 2
     },
     "art": "assassin",
-    "abilityText": "Une seule Jade par tour. 3 Jades posées : victoire. Perd une Jade à chaque mort alliée.",
+    "abilityText": "Nécessite un personnage allié vivant sur le terrain. Une seule Jade par tour. 3 Jades posées : victoire. Perd une Jade à chaque mort alliée.",
     "itemKind": "JADE"
   },
   {
@@ -2920,7 +2920,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             <div class="space-y-2.5 text-xs sm:text-sm text-[#dfd3be] font-body leading-relaxed">
               <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
                 <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">1. Victoire (5 K.O.)</strong>
-                Éliminez <strong>5 personnages adverses</strong> pour remporter le duel ; chaque K.O. rapporte <strong>15 Éclats d'Astrée</strong>, même en cas de défaite.
+                Éliminez <strong>5 personnages adverses</strong> pour remporter le duel ; en PvP, chaque K.O. rapporte <strong>30 Éclats d'Astrée</strong>, même en cas de défaite. Contre le bot, une victoire rapporte 25 Éclats, une défaite 0.
               </div>
               <div class="p-3 rounded-xl bg-[#14100d] border border-[#4a3a1e]">
                 <strong class="text-[#e5c882] font-display uppercase text-xs block mb-1">2. Rituel de Début de Tour</strong>
@@ -3681,7 +3681,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         },
         {
           title: '5. Combat & Récompenses',
-          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 5 K.O. ; chaque K.O. rapporte 15 Éclats !',
+          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 5 K.O. ; 30 Éclats par K.O. en PvP ; 25 par victoire contre le bot !',
           runAction: () => {
             setActiveTab('arena');
             enterCombatStage('ai', false);
@@ -4521,6 +4521,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card) return false;
+        if (card.itemKind === 'JADE' && !Object.entries(st.board).some(([slot,u])=>u && u.card.category==='Personnage' && computeUnitStats(side,slot).def>0)) {
+          if(side===mySideId()) showToast('Il faut un personnage allié vivant pour jouer une Jade des Abysses.',true);
+          return false;
+        }
         if (card.itemKind === 'JADE' && st.jadePlayedTurn === duelState.turn) {
           if (side === mySideId()) showToast('Une seule Jade des Abysses peut être posée par tour.', true);
           return false;
@@ -5910,18 +5914,20 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       let reportShown = null, reportTimer = null;
       function reportAdd(side,key,n=1){ const r=duelState?.[side]?.report; if(r) r[key]=(r[key]||0)+n; }
       const rewardRequests = new Map();
+      const localRewards61 = new Map();
       async function claimCombatReward(state){
-        if(!onlineUser || state.mode !== 'ai' || state.phase !== 'OVER') return;
+        if(!onlineUser || !['ai','online'].includes(state.mode) || state.phase !== 'OVER') return;
         const id=state.reportId;
-        if(!id || rewardRequests.has(id) || state.rewardClaimed) return;
+        if(!id || rewardRequests.has(id) || localRewards61.get(id)?.status==='done') return;
         rewardRequests.set(id,true);
-        state.rewardStatus='pending';
+        localRewards61.set(id,{status:'pending'});
         try {
-          const amount=await result(sb.rpc('claim_duel_reward',{p_duel_id:id,p_points:Math.min(5,state.p1.kos)}));
-          state.rewardClaimed=true; state.rewardAmount=amount; state.rewardStatus='done';
+          const side=mySideId(); const win=state.winner ? state.winner===side : (state[side].kos>=5 || state[side].jades>=3);
+          const amount=await result(sb.rpc('claim_duel_reward_v61',{p_duel_id:id,p_points:Math.max(0,Math.min(5,state[side].kos)),p_mode:state.mode,p_win:win}));
+          localRewards61.set(id,{status:'done',amount});
           showToast(`+${amount} Éclats d’Astrée`);
           try { await refreshOnline(); } catch(e){ console.warn(e); }
-        } catch(e){ state.rewardStatus='error'; state.rewardError=e.message; }
+        } catch(e){ localRewards61.set(id,{status:'error',error:e.message}); }
         finally { rewardRequests.delete(id); if(duelState===state && document.getElementById('duel-report')) showDuelReport(); }
       }
       function queueDuelReport(){
@@ -5939,7 +5945,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         const el=document.createElement('div'); el.id='duel-report'; el.className='duel-report '+(win?'won':'lost'); el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Résultat du duel');
         const rows=[['K.O.',a.kos,b.kos],...([['Cartes jouées','played'],['Attaques','attacks'],['Attaques réussies','hits'],['Coups critiques','crits'],['DEF retirée','damage'],['DEF soignée','healing']].map(([label,key])=>[label,a.report?.[key]??'—',b.report?.[key]??'—']))];
         const seconds=Math.max(0,Math.floor(((duelState.endedAt||Date.now())-(duelState.startedAt||Date.now()))/1000));
-        el.innerHTML=`<div class="report-rays"></div><div class="report-panel"><div class="report-emblem">${win?'♛':'⚔'}</div><div class="report-kicker">ARCANA NOCTIS • FIN DU DUEL</div><h2>${win?'VICTOIRE':'DÉFAITE'}</h2><p>${safeText(win?a.name:b.name)} remporte le duel</p><div class="report-score">${a.kos} <span>—</span> ${b.kos}</div><p>Tour ${duelState.turn}${duelState.startedAt?' · '+Math.floor(seconds/60)+' min '+seconds%60+' s':''}</p>${duelMode==='ai'?`<div class="report-reward">${duelState.rewardClaimed?`+${duelState.rewardAmount} Éclats d’Astrée`:duelState.rewardStatus==='error'?`Récompense non enregistrée : ${safeText(duelState.rewardError)} <button data-reward-retry>Réessayer</button>`:'Enregistrement de la récompense…'}</div>`:''}<table><thead><tr><th>Résumé</th><th>${safeText(a.name)}</th><th>${safeText(b.name)}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><details><summary>Derniers événements du combat</summary>${duelState.logs.slice(0,8).map(l=>`<p>${safeText(l.msg)}</p>`).join('')}</details><div class="report-actions"><button class="btn-brass" data-report-close>Voir le plateau</button><button class="btn-iron" data-report-menu>Menu combat</button></div></div>`;
+        el.innerHTML=`<div class="report-rays"></div><div class="report-panel"><div class="report-emblem">${win?'♛':'⚔'}</div><div class="report-kicker">ARCANA NOCTIS • FIN DU DUEL</div><h2>${win?'VICTOIRE':'DÉFAITE'}</h2><p>${safeText(win?a.name:b.name)} remporte le duel</p><div class="report-score">${a.kos} <span>—</span> ${b.kos}</div><p>Tour ${duelState.turn}${duelState.startedAt?' · '+Math.floor(seconds/60)+' min '+seconds%60+' s':''}</p>${['ai','online'].includes(duelMode)&&onlineUser?`<div class="report-reward">${localRewards61.get(duelState.reportId)?.status==='done'?`+${localRewards61.get(duelState.reportId).amount} Éclats d’Astrée`:localRewards61.get(duelState.reportId)?.status==='error'?`Récompense non enregistrée : ${safeText(localRewards61.get(duelState.reportId).error)} <button data-reward-retry>Réessayer</button>`:'Enregistrement de la récompense…'}</div>`:''}<table><thead><tr><th>Résumé</th><th>${safeText(a.name)}</th><th>${safeText(b.name)}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><details><summary>Derniers événements du combat</summary>${duelState.logs.slice(0,8).map(l=>`<p>${safeText(l.msg)}</p>`).join('')}</details><div class="report-actions"><button class="btn-brass" data-report-close>Voir le plateau</button><button class="btn-iron" data-report-menu>Menu combat</button></div></div>`;
         if(win) for(let i=0;i<36;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--delay:${Math.random()*3}s;--drift:${Math.random()*120-60}px`;el.append(p);}
         document.body.append(el); const retry=el.querySelector('[data-reward-retry]'); if(retry) retry.onclick=()=>claimCombatReward(duelState); el.querySelector('[data-report-close]').onclick=()=>el.remove(); el.querySelector('[data-report-menu]').onclick=()=>{el.remove();showCombatMenu();}; el.querySelector('button').focus();
         el.addEventListener('keydown',e=>{if(e.key==='Escape')el.remove();});
@@ -6027,9 +6033,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.58</h2><ul><li>Les quinze cartes Mage rejoignent le booster général.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.61.1</h2><ul><li>PvP : 30 Éclats par K.O. • Bot : 25 par victoire. Les Jades nécessitent un allié vivant.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.60';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.61.1';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
