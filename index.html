@@ -801,7 +801,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 #arena-tabletop .status-tag .effect-circle{width:26px;height:26px;border:2px solid currentColor;background:radial-gradient(circle at 35% 25%,#49434e,#17131c 72%);box-shadow:inset 0 1px 2px #ffffff55,0 3px 0 #09080b,0 4px 5px #000a}
 #arena-tabletop .status-tag small{background:#17131c;border-radius:8px;padding:1px 3px;line-height:14px}
 </style>
-</head>
+<style>@keyframes wait57{50%{opacity:.55}} #arena-turn-banner.wait57{animation:wait57 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#arena-turn-banner.wait57{animation:none}}</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -3759,6 +3759,24 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
          6. ÉTAT DU DUEL, INITIALISATION & CONNEXION PEERJS / SALON EN LIGNE
          ====================================================================== */
       let duelState = null;
+      let drawView57 = {id:null, hand:[], deck:0};
+      function startOnline57(guestName){
+        if(!duelState || duelState.phase!=='WAITING' || onlineRole!=='host')return false;
+        duelState.p2.name=guestName||'Adversaire';
+        for(const side of ['p1','p2']){const st=duelState[side];st.hand=st.deck.splice(0,5);}
+        duelState.phase='MANA_CAP';duelState.startedAt=Date.now();
+        document.getElementById('online-room-waiting')?.classList.add('hidden');
+        return true;
+      }
+      function animateHand57(row,st){
+        const id=duelState.reportId+':'+mySideId();
+        const fresh=drawView57.id!==id;
+        const count=fresh?st.hand.length:Math.min(st.hand.length,Math.max(0,drawView57.deck-st.deck.length));
+        drawView57={id,hand:st.hand.slice(),deck:st.deck.length};
+        if(!count||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        const cards=Array.from(row.querySelectorAll('.hand-fan-card')).slice(-count);
+        cards.forEach((card,i)=>{const inner=card.firstElementChild;if(!inner?.animate)return;const distance=Math.max(150,innerHeight-card.getBoundingClientRect().top+40);inner.animate([{transform:`translateY(${distance}px) rotate(-12deg)`,opacity:0},{transform:'translateY(-12px) rotate(2deg)',opacity:1,offset:.78},{transform:'translateY(0)',opacity:1}],{duration:480,delay:i*120,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'});});
+      }
       let duelMode = 'ai';
       let onlineRole = 'host';
       let activeRoomCode = null;
@@ -3790,18 +3808,17 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             conn.on('open', () => {
               if (duelState) {
                 duelState.p1.name = hostName;
-                broadcastDuelSync();
               }
             });
             conn.on('data', (msg) => {
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
               if (msg && msg.type === 'ROOM_JOIN' && duelState) {
-                duelState.p2.name = msg.guestName || 'Adversaire';
+                if(!startOnline57(msg.guestName))return;
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
                 broadcastDuelSync();
                 renderArenaSection();
                 showToast(`${duelState.p2.name} a rejoint la table.`);
-              } else if (msg && msg.type === 'STATE_SYNC' && msg.state) {
+              } else if (msg && msg.type === 'STATE_SYNC' && msg.state && duelState?.phase!=='WAITING' && msg.state.phase!=='WAITING') {
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 renderArenaSection();
               }
@@ -3823,7 +3840,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             });
             conn.on('data', (msg) => {
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
-              if (msg && msg.type === 'STATE_SYNC' && msg.state) {
+              if (msg && msg.type === 'STATE_SYNC' && msg.state && msg.state.phase!=='WAITING') {
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
                 renderArenaSection();
@@ -3864,8 +3881,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           report: { attacks: 0, hits: 0, crits: 0, damage: 0, healing: 0, played: 0 },
           unlockedBack: 0,
           bags: createFreshBags(),
-          deck: deckList.slice(5),
-          hand: deckList.slice(0, 5),
+          deck: mode==='online'?deckList:deckList.slice(5),
+          hand: mode==='online'?[]:deckList.slice(0, 5),
           discard: [],
           board: { melee: null, ranged: null, high: null, back1: null, back2: null }
         });
@@ -3877,7 +3894,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           startedAt: Date.now(),
           turn: 1,
           activeSide: 'p1',
-          phase: 'MANA_CAP',
+          phase: mode==='online'?'WAITING':'MANA_CAP',
           manaLeftToDistribute: 0,
           terrain: null,
           dice: { face: 'D6', title: 'Dé (D6)', status: 'Prêt', spinning: false },
@@ -3903,7 +3920,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function isLocalTurn() {
-        if (!duelState || duelState.phase === 'OVER') return false;
+        if (!duelState || ['OVER','WAITING'].includes(duelState.phase)) return false;
         if (duelMode !== 'online') return duelState.activeSide === 'p1';
         return duelState.activeSide === mySideId();
       }
@@ -4665,12 +4682,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             const msg = ev.data;
             if (!msg || !msg.code) return;
             if (msg.type === 'ROOM_JOIN' && activeRoomCode === msg.code && onlineRole === 'host' && duelState) {
-              duelState.p2.name = msg.guestName || 'Adversaire';
+              if(!startOnline57(msg.guestName))return;
               duelState.logs.push({ msg: `${duelState.p2.name} a rejoint la table ${msg.code}.`, tone: 'gold' });
               broadcastDuelSync();
               renderArenaSection();
               showToast(`${duelState.p2.name} a rejoint la table.`);
-            } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole) {
+            } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole && msg.state?.phase!=='WAITING' && !(onlineRole==='host'&&duelState?.phase==='WAITING')) {
               const keepPending = duelState ? duelState.pending : null;
               const keepSelected = duelState ? duelState.selectedSlot : null;
               const keepTurn = duelState ? duelState.turn : 1;
@@ -4693,7 +4710,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function broadcastDuelSync() {
-        if (duelMode !== 'online' || !activeRoomCode || !duelState) return;
+        if (duelMode !== 'online' || !activeRoomCode || !duelState || duelState.phase==='WAITING') return;
         ensureBroadcastChannel();
         const payloadState = Object.assign({}, duelState, { pending: null, selectedSlot: null });
         try {
@@ -5041,8 +5058,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         }
         const banner = document.getElementById('arena-turn-banner');
         const wiz = document.getElementById('arena-mana-wizard');
+        banner.classList.toggle('wait57',duelState.phase==='WAITING');
 
-        if (duelState.phase === 'OVER') {
+        if(duelState.phase==='WAITING'){banner.textContent='En attente d’un adversaire…';wiz.classList.add('hidden');}
+        else if (duelState.phase === 'OVER') {
           banner.textContent = 'Partie Terminée';
           wiz.classList.add('hidden');
         } else if (!isLocalTurn()) {
@@ -5241,6 +5260,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           `;
         }).join('');
 
+        animateHand57(handRow,mySt);
         handRow.querySelectorAll('[data-zoom-hand-card]').forEach(zoomBtn => {
           zoomBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
@@ -5509,18 +5529,6 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName: pseudo });
           }
           joinPeerRoom(code, pseudo);
-          try {
-            const raw = localStorage.getItem(`arcana_room_state_${code}`);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (parsed && parsed.p1) {
-                duelState = parsed;
-                duelState.p2.name = pseudo;
-                renderArenaSection();
-                broadcastDuelSync();
-              }
-            }
-          } catch (e) {}
           showToast(`Connexion au salon ${code}...`);
         });
 
@@ -5552,8 +5560,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         document.getElementById('btn-restart-duel').addEventListener('click', () => {
           if (!duelState) return;
           if (duelState.mode === 'online') {
-            initDuelState('online', duelState.p1.name, duelState.p2.name);
-            broadcastDuelSync();
+            if(onlineRole!=='host'||duelState.phase==='WAITING')return;
+            const guest=duelState.p2.name;initDuelState('online',duelState.p1.name,guest);startOnline57(guest);renderArenaSection();broadcastDuelSync();
           } else {
             initDuelState('ai');
           }
