@@ -2866,15 +2866,35 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
         ambientMusicEngine.refreshMode();
       }
 
+      function isStartingCharacter(id) {
+        return CARDS_CATALOG.some(c => c.id === id && c.category === 'Personnage');
+      }
+      function guaranteeStartingCharacter(deckList) {
+        const deck = deckList.slice();
+        if (!deck.slice(0, 5).some(isStartingCharacter)) {
+          const candidates = deck.map((id, i) => isStartingCharacter(id) ? i : -1).filter(i => i >= 5);
+          if (candidates.length) {
+            const j = candidates[Math.floor(Math.random() * candidates.length)];
+            const i = Math.floor(Math.random() * 5);
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+        }
+        return deck;
+      }
       function hasPlayableDeck() {
         const counts = {};
-        return playerDeckIds.length === 20 && playerDeckIds.every(id => {
+        return playerDeckIds.length === 20 && playerDeckIds.some(isStartingCharacter) && playerDeckIds.every(id => {
           counts[id] = (counts[id] || 0) + 1;
           return playerDeckIds.filter(x=>baseId(x)===baseId(id)).length <= (baseId(id)==='an36_74'?5:3) && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
         });
       }
       function requirePlayableDeck() {
         if (hasPlayableDeck()) return true;
+        if (!playerDeckIds.some(isStartingCharacter)) {
+          showToast('Votre deck doit contenir au moins un Personnage.', true);
+          setActiveTab('deck');
+          return false;
+        }
         showToast('Ouvrez des boosters et composez un deck valide de 20 cartes possédées.', true);
         setActiveTab('deck');
         return false;
@@ -3735,9 +3755,11 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
         duelMode = mode;
         const trainingDeck = CARDS_CATALOG.filter(c=>c.category==='Personnage').slice(0,20).map(c=>c.id);
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
-        const p2Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id)).slice(0, 20);
+        const p2Deck = mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
 
-        const createSide = (name, deckList) => ({
+        const createSide = (name, originalDeck) => {
+          const deckList = guaranteeStartingCharacter(originalDeck);
+          return ({
           name,
           kos: 0,
           report: { attacks: 0, hits: 0, crits: 0, damage: 0, healing: 0, played: 0 },
@@ -3748,6 +3770,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
           discard: [],
           board: { melee: null, ranged: null, high: null, back1: null, back2: null }
         });
+        };
 
         duelState = {
           mode,
