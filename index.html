@@ -3188,9 +3188,30 @@ function chooseDeck672(){
 }
 const levels69={easy:['Facile',10,5],normal:['Normal',25,15],hard:['Difficile',40,20],expert:['Expert',50,25]};
 let botConfig69={difficulty:'normal',family:''}, choosingBot69=false;
-function chooseBot69(){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='grimoire-panel';d.style.cssText='color:#f4dfaa;padding:24px;width:min(520px,94vw);max-height:90vh;overflow:auto;z-index:10030';d.innerHTML=`<h2 class="font-display text-xl">Préparation du combat</h2><label class="block mt-4">Difficulté<select class="btn-iron w-full p-3" data-level>${Object.entries(levels69).map(([k,v])=>`<option value="${k}" ${k==='normal'?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="block mt-4">Famille principale<select class="btn-iron w-full p-3" data-family><option value="">Aléatoire</option>${FIVE_MANA_TYPES.map(f=>`<option>${f}</option>`).join('')}</select></label><p class="my-4" data-info></p><p class="text-sm">Version 0.69.1 : comportement du bot encore identique entre les niveaux.</p><div class="flex gap-3 mt-4"><button class="btn-iron p-3" data-cancel>Annuler</button><button class="btn-brass p-3" data-go>Choisir mon deck</button></div>`;document.body.append(d);const level=d.querySelector('[data-level]');const update=()=>{const v=levels69[level.value];d.querySelector('[data-info]').textContent=`${v[1]} Éclats / KO · ${v[2]} victoire · Quêtes : ${level.value==='easy'?'non':'oui'}`;};level.onchange=update;update();let answer=null;d.querySelector('[data-go]').onclick=()=>{answer={difficulty:level.value,family:d.querySelector('[data-family]').value};d.close();};d.querySelector('[data-cancel]').onclick=()=>d.close();d.onclose=()=>{d.remove();resolve(answer);};d.showModal();});}
+function chooseBot69(){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='grimoire-panel';d.style.cssText='color:#f4dfaa;padding:24px;width:min(520px,94vw);max-height:90vh;overflow:auto;z-index:10030';d.innerHTML=`<h2 class="font-display text-xl">Préparation du combat</h2><label class="block mt-4">Difficulté<select class="btn-iron w-full p-3" data-level>${Object.entries(levels69).map(([k,v])=>`<option value="${k}" ${k==='normal'?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="block mt-4">Famille principale<select class="btn-iron w-full p-3" data-family><option value="">Aléatoire</option>${FIVE_MANA_TYPES.map(f=>`<option>${f}</option>`).join('')}</select></label><p class="my-4" data-info></p><p class="text-sm">Version 0.69.2 : decks adaptés à la difficulté ; refonte tactique prévue en 0.69.3.</p><div class="flex gap-3 mt-4"><button class="btn-iron p-3" data-cancel>Annuler</button><button class="btn-brass p-3" data-go>Choisir mon deck</button></div>`;document.body.append(d);const level=d.querySelector('[data-level]');const update=()=>{const v=levels69[level.value];d.querySelector('[data-info]').textContent=`${v[1]} Éclats / KO · ${v[2]} victoire · Quêtes : ${level.value==='easy'?'non':'oui'}`;};level.onchange=update;update();let answer=null;d.querySelector('[data-go]').onclick=()=>{answer={difficulty:level.value,family:d.querySelector('[data-family]').value};d.close();};d.querySelector('[data-cancel]').onclick=()=>d.close();d.onclose=()=>{d.remove();resolve(answer);};d.showModal();});}
 async function startBot672(){if(choosingBot69)return false;choosingBot69=true;try{const config=await chooseBot69();if(!config||!await chooseDeck672())return false;botConfig69=config;initDuelState('ai',activeAccountPseudo||'Vous','Automate · '+levels69[config.difficulty][0]);enterCombatStage('ai',false);return true;}finally{choosingBot69=false;}}
-function botDeck69(){const main=botConfig69.family||shuffleArray(FIVE_MANA_TYPES.slice())[0];const second=shuffleArray(FIVE_MANA_TYPES.filter(f=>f!==main))[0];const pool=CARDS_CATALOG.filter(c=>!c.baseId&&[main,second,'Commune'].includes(c.family));const chars=shuffleArray(pool.filter(c=>c.category==='Personnage'&&c.family===main));const rest=shuffleArray(pool.filter(c=>!chars.slice(0,6).includes(c)));return shuffleArray([...chars.slice(0,6),...rest].slice(0,20).map(c=>c.id));}
+function botDeck69(){
+ const level=botConfig69.difficulty, advanced=['hard','expert'].includes(level), main=botConfig69.family||shuffleArray(FIVE_MANA_TYPES)[0];
+ const partners={Mage:['Ordre','Worgen','Sylvestre'],Ordre:['Mage','Sylvestre'],Worgen:['Sylvestre','Mage'],Sylvestre:['Worgen','Mage','Ordre','Voleur'],Voleur:['Sylvestre']};
+ const second=shuffleArray(advanced?partners[main]:FIVE_MANA_TYPES.filter(f=>f!==main))[0];
+ const families=[main,second,'Commune'], pool=CARDS_CATALOG.filter(c=>families.includes(c.family));
+ const weights={easy:[60,25,10,4,.9,.1],normal:[40,30,20,8,1.8,.2],hard:[25,30,25,15,4,1],expert:[15,25,30,20,8,2]}[level]||[40,30,20,8,1.8,.2];
+ const rarities=['Commune','Peu commune','Rare','Épique','Légendaire','Mythique'];
+ const deck=[], counts={}; const cost=c=>Object.values(c.cost||{}).reduce((a,b)=>a+Number(b||0),0);
+ const legal=c=> (counts[baseId(c.id)]||0)<(baseId(c.id)==='an36_74'?5:3);
+ function pick(filter){const choices=pool.filter(c=>legal(c)&&filter(c));if(!choices.length)return false;
+ const weighted=choices.map(c=>{const group=choices.filter(x=>x.rarity===c.rarity).length;let w=(weights[rarities.indexOf(c.rarity)]||.1)/group;
+ if(advanced){w*=c.family===main?2:1;w*=c.category==='Personnage'?Math.max(.4,(2+(c.att||0)+(c.def||0)*.35)/(1+cost(c)*.5)):1; if(c.synergy?.allyFamily&&families.includes(c.synergy.allyFamily))w*=2; if(main==='Worgen'&&c.wolf)w*=1.6; if(Object.keys(c.cost||{}).some(k=>k.split('/').every(f=>FIVE_MANA_TYPES.includes(f)&&!families.includes(f))))w*=.15; }
+ return w;});let r=Math.random()*weighted.reduce((a,b)=>a+b,0), i=0;while(i<choices.length-1&&(r-=weighted[i])>0)i++;const c=choices[i];deck.push(c);counts[baseId(c.id)]=(counts[baseId(c.id)]||0)+1;return true;}
+ const char=c=>c.category==='Personnage';
+ for(let i=0;i<6;i++)pick(c=>char(c)&&c.family===main&&(!advanced||cost(c)<=3))||pick(c=>char(c)&&c.family===main);
+ while(deck.filter(char).length<(advanced?14:11)&&pick(char)){}
+ while(deck.length<20&&deck.filter(c=>c.family===main).length<10&&pick(c=>c.family===main)){}
+ while(deck.length<20&&pick(c=>c.category!=='Terrain'||deck.filter(x=>x.category==='Terrain').length<2)){}
+ const chars=deck.filter(char), avg=key=>chars.reduce((a,c)=>a+(c[key]||0),0)/Math.max(1,chars.length);
+ const personality=avg('att')>=3?'Agressif':avg('def')>=6?'Défensif':deck.some(c=>c.synergy||/soigne|boost|alliés/i.test(c.abilityText||''))?'Tacticien':chars.filter(c=>cost(c)<=2).length>=chars.length*.7?'Économe': 'Équilibré';
+ botConfig69.personality=personality;botConfig69.families=[main,second];return shuffleArray(deck.map(c=>c.id));
+}
 
 
 function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.replaceChildren();document.getElementById('deck67-count').textContent=decks67.length+' / 5 decks';const button=(label,fn)=>{const b=document.createElement('button');b.className='btn-iron p-2 m-1';b.textContent=label;b.onclick=fn;return b;};for(const d of decks67){const tile=document.createElement('article');tile.className='tile';tile.innerHTML=deckBox672(d);const h=document.createElement('h3');h.textContent=d.name;tile.append(h);const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes';tile.append(p,button('Modifier',()=>open67(d)),button('Supprimer',async()=>{if(busy67||!confirm('Supprimer ce deck ?'))return;busy67=true;try{await result(sb.rpc('delete_named_deck67',{p_id:d.id}));await refreshOnline();restore67();drawDecks67();}catch(e){showToast(e.message,true);}finally{busy67=false;}}));grid.append(tile);}if(decks67.length<5)grid.append(button('+ Créer un deck',()=>open67(null)));}
@@ -4142,6 +4163,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
         const p2Deck = mode === 'ai' ? botDeck69() : mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
 
+        if(mode==='ai') p2Name += ' · '+botConfig69.personality;
         const createSide = (name, originalDeck) => {
           const deckList = guaranteeStartingCharacter(originalDeck);
           return ({
@@ -4160,6 +4182,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         duelState = {
           mode,
           botDifficulty69: mode==='ai'?botConfig69.difficulty:null,
+          botPersonality692: mode==='ai'?botConfig69.personality:null,
           reportId: Date.now().toString(36)+Math.random().toString(36).slice(2),
           startedAt: Date.now(),
           turn: 1,
