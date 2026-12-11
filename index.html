@@ -3186,7 +3186,12 @@ function chooseDeck672(){
  confirm.onclick=()=>{const d=decks67.find(x=>x.id===chosen);if(onlineUser?.id!==account||!d||!hasPlayableDeck(d.cards)){finish(false);showToast('Deck indisponible.',true);return;}active67=d.id;playerDeckIds=d.cards.slice();updateDeckCounterBadge();finish(true);};document.body.append(root);
  });
 }
-async function startBot672(){if(!await chooseDeck672())return false;initDuelState('ai');enterCombatStage('ai',false);return true;}
+const levels69={easy:['Facile',10,5],normal:['Normal',25,15],hard:['Difficile',40,20],expert:['Expert',50,25]};
+let botConfig69={difficulty:'normal',family:''}, choosingBot69=false;
+function chooseBot69(){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='grimoire-panel';d.style.cssText='color:#f4dfaa;padding:24px;width:min(520px,94vw);max-height:90vh;overflow:auto;z-index:10030';d.innerHTML=`<h2 class="font-display text-xl">Préparation du combat</h2><label class="block mt-4">Difficulté<select class="btn-iron w-full p-3" data-level>${Object.entries(levels69).map(([k,v])=>`<option value="${k}" ${k==='normal'?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="block mt-4">Famille principale<select class="btn-iron w-full p-3" data-family><option value="">Aléatoire</option>${FIVE_MANA_TYPES.map(f=>`<option>${f}</option>`).join('')}</select></label><p class="my-4" data-info></p><p class="text-sm">Version 0.69.1 : comportement du bot encore identique entre les niveaux.</p><div class="flex gap-3 mt-4"><button class="btn-iron p-3" data-cancel>Annuler</button><button class="btn-brass p-3" data-go>Choisir mon deck</button></div>`;document.body.append(d);const level=d.querySelector('[data-level]');const update=()=>{const v=levels69[level.value];d.querySelector('[data-info]').textContent=`${v[1]} Éclats / KO · ${v[2]} victoire · Quêtes : ${level.value==='easy'?'non':'oui'}`;};level.onchange=update;update();let answer=null;d.querySelector('[data-go]').onclick=()=>{answer={difficulty:level.value,family:d.querySelector('[data-family]').value};d.close();};d.querySelector('[data-cancel]').onclick=()=>d.close();d.onclose=()=>{d.remove();resolve(answer);};d.showModal();});}
+async function startBot672(){if(choosingBot69)return false;choosingBot69=true;try{const config=await chooseBot69();if(!config||!await chooseDeck672())return false;botConfig69=config;initDuelState('ai',activeAccountPseudo||'Vous','Automate · '+levels69[config.difficulty][0]);enterCombatStage('ai',false);return true;}finally{choosingBot69=false;}}
+function botDeck69(){const main=botConfig69.family||shuffleArray(FIVE_MANA_TYPES.slice())[0];const second=shuffleArray(FIVE_MANA_TYPES.filter(f=>f!==main))[0];const pool=CARDS_CATALOG.filter(c=>!c.baseId&&[main,second,'Commune'].includes(c.family));const chars=shuffleArray(pool.filter(c=>c.category==='Personnage'&&c.family===main));const rest=shuffleArray(pool.filter(c=>!chars.slice(0,6).includes(c)));return shuffleArray([...chars.slice(0,6),...rest].slice(0,20).map(c=>c.id));}
+
 
 function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.replaceChildren();document.getElementById('deck67-count').textContent=decks67.length+' / 5 decks';const button=(label,fn)=>{const b=document.createElement('button');b.className='btn-iron p-2 m-1';b.textContent=label;b.onclick=fn;return b;};for(const d of decks67){const tile=document.createElement('article');tile.className='tile';tile.innerHTML=deckBox672(d);const h=document.createElement('h3');h.textContent=d.name;tile.append(h);const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes';tile.append(p,button('Modifier',()=>open67(d)),button('Supprimer',async()=>{if(busy67||!confirm('Supprimer ce deck ?'))return;busy67=true;try{await result(sb.rpc('delete_named_deck67',{p_id:d.id}));await refreshOnline();restore67();drawDecks67();}catch(e){showToast(e.message,true);}finally{busy67=false;}}));grid.append(tile);}if(decks67.length<5)grid.append(button('+ Créer un deck',()=>open67(null)));}
 
@@ -4135,7 +4140,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         duelMode = mode;
         const trainingDeck = CARDS_CATALOG.filter(c=>c.category==='Personnage').slice(0,20).map(c=>c.id);
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
-        const p2Deck = mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
+        const p2Deck = mode === 'ai' ? botDeck69() : mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
 
         const createSide = (name, originalDeck) => {
           const deckList = guaranteeStartingCharacter(originalDeck);
@@ -4154,6 +4159,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
 
         duelState = {
           mode,
+          botDifficulty69: mode==='ai'?botConfig69.difficulty:null,
           reportId: Date.now().toString(36)+Math.random().toString(36).slice(2),
           startedAt: Date.now(),
           turn: 1,
@@ -5923,8 +5929,8 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
         localRewards61.set(id,{status:'pending'});
         try {
           const side=mySideId(); const win=state.winner ? state.winner===side : (state[side].kos>=5 || state[side].jades>=3);
-          const amount=await result(sb.rpc('claim_duel_reward_v612',{p_duel_id:id,p_points:Math.max(0,Math.min(5,state[side].kos)),p_mode:state.mode,p_win:win,p_opponent:String(state[oppSideId()].name||'Adversaire').slice(0,100),p_opponent_points:Math.max(0,Math.min(5,state[oppSideId()].kos))}));
-          try { await result(sb.rpc('quest_match68',{p_id:id,p_stats:state[side].report||{}})); await loadQuest68(); } catch(e){console.warn('Quêtes',e);showToast('Progression des quêtes non enregistrée',true);}
+          const amount=await result(sb.rpc('claim_duel_reward_v691',{p_difficulty:state.mode==='ai'?(state.botDifficulty69||'normal'):null,p_duel_id:id,p_points:Math.max(0,Math.min(5,state[side].kos)),p_mode:state.mode,p_win:win,p_opponent:String(state[oppSideId()].name||'Adversaire').slice(0,100),p_opponent_points:Math.max(0,Math.min(5,state[oppSideId()].kos))}));
+          try { if(state.mode!=='ai'||state.botDifficulty69!=='easy') await result(sb.rpc('quest_match68',{p_id:id,p_stats:state[side].report||{}})); await loadQuest68(); } catch(e){console.warn('Quêtes',e);showToast('Progression des quêtes non enregistrée',true);}
           localRewards61.set(id,{status:'done',amount});
           showToast(`+${amount} Éclats d’Astrée`);
           try { await refreshOnline(); } catch(e){ console.warn(e); }
