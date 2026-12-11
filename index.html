@@ -2333,8 +2333,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       "Worgen": 3
     },
     "art": "mercenary",
-    "abilityText": "Tous les dégâts reçus divisés par deux. Attaque au corps à corps uniquement.",
-    "att": 3,
+    "abilityText": "50 % de chance de diviser par deux les dégâts de chaque attaque reçue. Attaque au corps à corps uniquement.",
+    "att": 1,
     "attackCost": {
       "Worgen": 1
     },
@@ -3210,7 +3210,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         communityEl('h2','Carrière · 10 dernières parties',root,'comm-collection-title');
         const body=communityEl('div','Chargement…',root);
         try{const rows=await result(sb.rpc('player_career_v612',{p_player:id}));body.replaceChildren();
-          if(!rows.length){communityEl('p','Aucune partie enregistrée depuis la V0.61.2.',body);return;}
+          if(!rows.length){communityEl('p','Aucune partie enregistrée depuis la V0.62.',body);return;}
           const wins=rows.filter(r=>r.match_win).length;
           communityEl('p',`${wins} victoire(s) · ${rows.length-wins} défaite(s) · ${Math.round(wins/rows.length*100)} % de victoires`,body,'career612-summary');
           const strip=communityEl('div','',body,'career612-strip');
@@ -4043,8 +4043,13 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
          ====================================================================== */
       let duelState = null;
       let drawView57 = {id:null, hand:[], deck:0};
-      function startOnline57(guestName){
+      function validRemoteDeck62(ids){
+        return Array.isArray(ids)&&ids.length===20&&ids.some(isStartingCharacter)&&ids.every(id=>typeof id==='string'&&Object.hasOwn(CARD_BY_ID,id)&&ids.filter(x=>baseId(x)===baseId(id)).length<=(baseId(id)==='an36_74'?5:3));
+      }
+      function startOnline57(guestName, guestDeck){
         if(!duelState || duelState.phase!=='WAITING' || onlineRole!=='host')return false;
+        if(!validRemoteDeck62(guestDeck)){showToast('Deck adverse invalide ou version incompatible.',true);return false;}
+        duelState.p2.deck=guaranteeStartingCharacter(shuffleArray(guestDeck));
         duelState.p2.name=guestName||'Adversaire';
         for(const side of ['p1','p2']){const st=duelState[side];st.hand=st.deck.splice(0,5);}
         duelState.phase='MANA_CAP';duelState.startedAt=Date.now();
@@ -4113,8 +4118,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             });
             conn.on('data', (msg) => {
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
+              if(duelState?.phase==='OVER' && msg?.type==='STATE_SYNC')return;
               if (msg && msg.type === 'ROOM_JOIN' && duelState) {
-                if(!startOnline57(msg.guestName))return;
+                if(!startOnline57(msg.guestName,msg.guestDeck))return;
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
                 broadcastDuelSync();
                 renderArenaSection();
@@ -4137,10 +4143,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             const conn = peerInstance.connect(`arcana-noctis-${code.toLowerCase()}`);
             peerConnection = conn;
             conn.on('open', () => {
-              conn.send({ type: 'ROOM_JOIN', code, guestName });
+              conn.send({ type: 'ROOM_JOIN', code, guestName, guestDeck:playerDeckIds.slice() });
             });
             conn.on('data', (msg) => {
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
+              if(duelState?.phase==='OVER' && msg?.type==='STATE_SYNC')return;
               if (msg && msg.type === 'STATE_SYNC' && msg.state && msg.state.phase!=='WAITING') {
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
@@ -4341,11 +4348,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         return prevDmg - u.damageTaken;
       }
 
-      function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
+      function damageUnit(side, slotId, rawAmount, sourceName = 'Effet', isAttack = false) {
         const u = duelState[side].board[slotId];
         if (!u || rawAmount < 0 || duelState.phase === 'OVER') return false; if(rawAmount===0&&u.damageTaken<computeUnitStats(side,slotId).maxDef)return false;
         if(baseId(u.card.id)==='an36_73'&&!u.pantacle54&&!['Créature abyssale','Éveline','Mage Evelin'].includes(sourceName))return false;
-        let dmg = rawAmount; if(sourceName==='Brûlure'){if(u.fireImmune>0)return false;if(u.fireResist)dmg=Math.ceil(dmg/2);} if(duelState[side].jewel>0)dmg/=2; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
+        let dmg = rawAmount; if(sourceName==='Brûlure'){if(u.fireImmune>0)return false;if(u.fireResist)dmg=Math.ceil(dmg/2);} if(duelState[side].jewel>0)dmg/=2; if(baseId(u.card.id)==='an36_90' && !u.pantacle54 && isAttack && dmg>0 && Math.random()<0.5){dmg/=2;pushDuelLog('Loup guerrier : Instinct protecteur, dégâts divisés par deux.','gold');} if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
         if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
         }
@@ -4762,7 +4769,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(blocked58(v,attUnit)){pushDuelLog('Sphère protectrice bloque l’attaque.','gold');continue;}if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}damageUnit(defSide,k,dmg*(baseId(v.card.id)==='an58_m5'&&attUnit.card.element==='water'?2:1)*(baseId(attUnit.card.id)==='an58_m8'&&!attUnit.pantacle54&&v.card.family==='Sylvestre'?2:1)*(baseId(v.card.id)==='an58_m8'&&!v.pantacle54&&attUnit.card.alignment==='Divin'?2:1),attUnit.card.name);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit))v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'&&!immune58(defUnit,attUnit)){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
+          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(blocked58(v,attUnit)){pushDuelLog('Sphère protectrice bloque l’attaque.','gold');continue;}if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}damageUnit(defSide,k,dmg*(baseId(v.card.id)==='an58_m5'&&attUnit.card.element==='water'?2:1)*(baseId(attUnit.card.id)==='an58_m8'&&!attUnit.pantacle54&&v.card.family==='Sylvestre'?2:1)*(baseId(v.card.id)==='an58_m8'&&!v.pantacle54&&attUnit.card.alignment==='Divin'?2:1),attUnit.card.name,true);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit))v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'&&!immune58(defUnit,attUnit)){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
         }
         return true;
       }
@@ -4998,12 +5005,12 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             const msg = ev.data;
             if (!msg || !msg.code) return;
             if (msg.type === 'ROOM_JOIN' && activeRoomCode === msg.code && onlineRole === 'host' && duelState) {
-              if(!startOnline57(msg.guestName))return;
+              if(!startOnline57(msg.guestName,msg.guestDeck))return;
               duelState.logs.push({ msg: `${duelState.p2.name} a rejoint la table ${msg.code}.`, tone: 'gold' });
               broadcastDuelSync();
               renderArenaSection();
               showToast(`${duelState.p2.name} a rejoint la table.`);
-            } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole && msg.state?.phase!=='WAITING' && !(onlineRole==='host'&&duelState?.phase==='WAITING')) {
+            } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole && msg.state?.phase!=='WAITING' && duelState?.phase!=='OVER' && !(onlineRole==='host'&&duelState?.phase==='WAITING')) {
               const keepPending = duelState ? duelState.pending : null;
               const keepSelected = duelState ? duelState.selectedSlot : null;
               const keepTurn = duelState ? duelState.turn : 1;
@@ -5014,7 +5021,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
                 ...msg.state,
                 turn: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepTurn : (msg.state.turn || keepTurn),
                 activeSide: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepActiveSide : (msg.state.activeSide || keepActiveSide),
-                phase: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepPhase : (msg.state.phase || keepPhase),
+                phase: msg.state.phase==='OVER'?'OVER':(duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepPhase : (msg.state.phase || keepPhase),
                 pending: keepPending,
                 selectedSlot: keepSelected
               };
@@ -5316,6 +5323,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (!duelState) return;
         if(isLocalTurn() && duelState.phase==='ACTION' && duelState[mySideId()].ordrePending41){ordre41(mySideId());broadcastDuelSync();}
         if(isLocalTurn() && duelState.phase!=='OVER' && duelState[mySideId()].wardPending39){duelState[mySideId()].wardPending39=false;wards39(mySideId());broadcastDuelSync();}
+        const quit62=document.getElementById('btn-restart-duel');
+        quit62.textContent=duelState.mode==='online'?(duelState.phase==='OVER'?'Menu combat':duelState.phase==='WAITING'?'Quitter le salon':'Abandonner'):'Abandonner / Relancer';
         queueDuelReport();
         document.getElementById("report-reopen")?.classList.toggle("hidden",duelState.phase!=="OVER");
         const me = mySideId();
@@ -5847,7 +5856,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           const pseudo = document.getElementById('online-pseudo-input').value.trim() || 'Invité';
           initDuelState('online', 'Hôte', pseudo);
           if (broadcastChannel) {
-            broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName: pseudo });
+            broadcastChannel.postMessage({ type: 'ROOM_JOIN', code, guestName: pseudo, guestDeck:playerDeckIds.slice() });
           }
           joinPeerRoom(code, pseudo);
           showToast(`Connexion au salon ${code}...`);
@@ -5881,8 +5890,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         document.getElementById('btn-restart-duel').addEventListener('click', () => {
           if (!duelState) return;
           if (duelState.mode === 'online') {
-            if(onlineRole!=='host'||duelState.phase==='WAITING')return;
-            const guest=duelState.p2.name;initDuelState('online',duelState.p1.name,guest);startOnline57(guest);renderArenaSection();broadcastDuelSync();
+            if(duelState.phase==='OVER'||duelState.phase==='WAITING'){closePeerConnection();activeRoomCode=null;showCombatMenu();return;}
+            if(!window.confirm('Abandonner cette partie ? Votre adversaire remportera le duel.'))return;
+            duelState.winner=oppSideId();duelState.phase='OVER';duelState.endedAt=Date.now();duelState.pending=null;duelState.selectedSlot=null;
+            pushDuelLog(duelState[mySideId()].name+' abandonne le duel.','gold');
+            broadcastDuelSync();renderArenaSection();return;
           } else {
             initDuelState('ai');
           }
@@ -6045,7 +6057,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.61.2</h2><ul><li>Carrière : consultez les dix dernières parties dans les profils du Hall des aventuriers.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.62</h2><ul><li>Carrière : consultez les dix dernières parties dans les profils du Hall des aventuriers.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
 (()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.61.2';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
