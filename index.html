@@ -3188,7 +3188,7 @@ function chooseDeck672(){
 }
 const levels69={easy:['Facile',10,5],normal:['Normal',25,15],hard:['Difficile',40,20],expert:['Expert',50,25]};
 let botConfig69={difficulty:'normal',family:''}, choosingBot69=false;
-function chooseBot69(){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='grimoire-panel';d.style.cssText='color:#f4dfaa;padding:24px;width:min(520px,94vw);max-height:90vh;overflow:auto;z-index:10030';d.innerHTML=`<h2 class="font-display text-xl">Préparation du combat</h2><label class="block mt-4">Difficulté<select class="btn-iron w-full p-3" data-level>${Object.entries(levels69).map(([k,v])=>`<option value="${k}" ${k==='normal'?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="block mt-4">Famille principale<select class="btn-iron w-full p-3" data-family><option value="">Aléatoire</option>${FIVE_MANA_TYPES.map(f=>`<option>${f}</option>`).join('')}</select></label><p class="my-4" data-info></p><p class="text-sm">Version 0.69.2 : decks adaptés à la difficulté ; refonte tactique prévue en 0.69.3.</p><div class="flex gap-3 mt-4"><button class="btn-iron p-3" data-cancel>Annuler</button><button class="btn-brass p-3" data-go>Choisir mon deck</button></div>`;document.body.append(d);const level=d.querySelector('[data-level]');const update=()=>{const v=levels69[level.value];d.querySelector('[data-info]').textContent=`${v[1]} Éclats / KO · ${v[2]} victoire · Quêtes : ${level.value==='easy'?'non':'oui'}`;};level.onchange=update;update();let answer=null;d.querySelector('[data-go]').onclick=()=>{answer={difficulty:level.value,family:d.querySelector('[data-family]').value};d.close();};d.querySelector('[data-cancel]').onclick=()=>d.close();d.onclose=()=>{d.remove();resolve(answer);};d.showModal();});}
+function chooseBot69(){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='grimoire-panel';d.style.cssText='color:#f4dfaa;padding:24px;width:min(520px,94vw);max-height:90vh;overflow:auto;z-index:10030';d.innerHTML=`<h2 class="font-display text-xl">Préparation du combat</h2><label class="block mt-4">Difficulté<select class="btn-iron w-full p-3" data-level>${Object.entries(levels69).map(([k,v])=>`<option value="${k}" ${k==='normal'?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="block mt-4">Famille principale<select class="btn-iron w-full p-3" data-family><option value="">Aléatoire</option>${FIVE_MANA_TYPES.map(f=>`<option>${f}</option>`).join('')}</select></label><p class="my-4" data-info></p><p class="text-sm">Version 0.69.3 : décisions tactiques adaptées à la difficulté et au deck.</p><div class="flex gap-3 mt-4"><button class="btn-iron p-3" data-cancel>Annuler</button><button class="btn-brass p-3" data-go>Choisir mon deck</button></div>`;document.body.append(d);const level=d.querySelector('[data-level]');const update=()=>{const v=levels69[level.value];d.querySelector('[data-info]').textContent=`${v[1]} Éclats / KO · ${v[2]} victoire · Quêtes : ${level.value==='easy'?'non':'oui'}`;};level.onchange=update;update();let answer=null;d.querySelector('[data-go]').onclick=()=>{answer={difficulty:level.value,family:d.querySelector('[data-family]').value};d.close();};d.querySelector('[data-cancel]').onclick=()=>d.close();d.onclose=()=>{d.remove();resolve(answer);};d.showModal();});}
 async function startBot672(){if(choosingBot69)return false;choosingBot69=true;try{const config=await chooseBot69();if(!config||!await chooseDeck672())return false;botConfig69=config;initDuelState('ai',activeAccountPseudo||'Vous','Automate · '+levels69[config.difficulty][0]);enterCombatStage('ai',false);return true;}finally{choosingBot69=false;}}
 function botDeck69(){
  const level=botConfig69.difficulty, advanced=['hard','expert'].includes(level), main=botConfig69.family||shuffleArray(FIVE_MANA_TYPES)[0];
@@ -5100,6 +5100,13 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       async function executeAITurn() {
         if (!duelState || duelState.phase === 'OVER') return;
         const current=duelState; const pause=async(ms)=>{renderArenaSection();await new Promise(r=>setTimeout(r,ms));return duelState===current&&current.phase!=='OVER'&&current.activeSide==='p2';}; const ai = duelState.p2; duelState.phase='ACTION';
+        const level=current.botDifficulty69||'normal', advanced=['hard','expert'].includes(level), expert=level==='expert', personality=current.botPersonality692;
+        const own=()=>Object.entries(ai.board).filter(([,u])=>u), enemies=()=>Object.entries(current.p1.board).filter(([,u])=>u);
+        const cost=c=>Object.values(c||{}).reduce((n,v)=>n+Number(v||0),0);
+        const noise=()=>Math.random()*(level==='easy'?8:level==='normal'?1.5:expert?.05:.4);
+        const threat=(side,k)=>{const u=current[side].board[k];return computeUnitStats(side,k).att+(u.card.abilityText?1:0)+(u.boostPower58?3:0)+(baseId(u.card.id)==='an36_110'?4:0);};
+        const useful=(u,v)=>!blocked58(v,u)&&!(baseId(v.card.id)==='an36_73'&&!v.pantacle54&&!['Créature abyssale','Éveline','Mage Evelin'].includes(u.card.name));
+        const attackScore=(k,t)=>{const u=ai.board[k],v=current.p1.board[t],hp=computeUnitStats('p1',t).def;let d=computeUnitStats('p2',k).att*(u.energy?2:1)*(u.card.doubleMelee&&t==='melee'?2:1);if(v.foldShield)d*=.15;if(baseId(v.card.id)==='an36_90'&&!v.pantacle54)d*=.75;if(current.p1.jewel)d/=2;if(!useful(u,v))return -100;return Math.min(d,hp)+ (d>=hp?8:d*2>=hp?2:0)+ (advanced?threat('p1',t)*(d>=hp?1.5:.25):0)-cost(attackCostFor('p2',k))*.45+noise();};
 
         Object.values(ai.board).forEach(u => {
           if (u) { u.summonedTurn = false; u.movedTurn = false; u.attackedTurn = false; }
@@ -5108,48 +5115,42 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         drawCardForSide('p2');pushDuelLog('Le bot pioche une carte.','ai');if(!await pause(650))return;
         applyTerrainStartTurn('p2');if(duelState.phase==='OVER')return;
 
-        const handFams = ai.hand.map(id => CARD_BY_ID[id] && CARD_BY_ID[id].family).filter(f => FIVE_MANA_TYPES.includes(f));
-        const capFam = handFams[0] || FIVE_MANA_TYPES[duelState.turn % FIVE_MANA_TYPES.length];
-        if (ai.bags[capFam].max < 10) ai.bags[capFam].max += 1;
-
-        pushDuelLog('Le bot augmente la capacité : '+capFam,'ai');if(!await pause(600))return;
-        for (let i = 0; i < 3; i++) {
-          const choices = handFams.concat(FIVE_MANA_TYPES).filter(f => ai.bags[f].cur < ai.bags[f].max);
-          if (choices.length > 0) {ai.bags[choices[0]].cur += 1;if(!await pause(350))return;}
-        }
-
-        pushDuelLog(`--- Tour ${duelState.turn} de ${ai.name} (+1 cap. ${capFam}, +3 manas) ---`, 'ai');
-
-        for (let idx = ai.hand.length - 1; idx >= 0; idx--) {
-          const card = CARD_BY_ID[ai.hand[idx]];
-          if (!card || !canAffordCost('p2', card.cost)) continue;
-          if (card.category === 'Terrain' && !duelState.terrain) {
-            playNonCharacterCard('p2', idx);
-          } else if (card.category === 'Objet'&&!card.boardObject) {
-            playNonCharacterCard('p2', idx);
-          } else if (card.category === 'Personnage'||card.boardObject) {
-            const slot = BOARD_SLOTS.find(s =>
-              isSlotOpen('p2', s.id) &&
-              !ai.board[s.id] &&
-              (card.placeRule === 'ANY' || card.placeRule === s.id)
-            );
-            if (slot) executeSummon('p2', idx, slot.id);
+        const handFams = ai.hand.map(id=>CARD_BY_ID[id]?.family).filter(f=>FIVE_MANA_TYPES.includes(f));
+        const demand=f=>handFams.filter(x=>x===f).length+own().reduce((n,[k,u])=>n+(!u.attackedTurn?Number(u.card.attackCost?.[f]||0)*2:0),0)+(advanced?ai.hand.reduce((n,id)=>n+Number(CARD_BY_ID[id]?.cost?.[f]||0),0)*.4:0);
+        const rank=f=>demand(f)/(1+ai.bags[f].cur)+noise();
+        const caps=FIVE_MANA_TYPES.filter(f=>ai.bags[f].max<10).map(f=>[f,rank(f)+(ai.bags[f].max===ai.bags[f].cur?2:0)]).sort((a,b)=>b[1]-a[1]);
+        const capFam=caps[0]?.[0];if(capFam)ai.bags[capFam].max++;
+        if(!await pause(450))return;
+        for(let i=0;i<3;i++){const choices=FIVE_MANA_TYPES.filter(f=>ai.bags[f].cur<ai.bags[f].max).map(f=>[f,rank(f)]).sort((a,b)=>b[1]-a[1]);if(!choices.length)break;ai.bags[choices[0][0]].cur++;if(!await pause(250))return;}
+        pushDuelLog(`--- Tour ${current.turn} de ${ai.name} ---`,'ai');
+        const playScore=c=>{const id=baseId(c.id), wounded=own().reduce((n,[k,u])=>n+(u.damageTaken||0),0);if(c.category==='Personnage'||c.boardObject)return 5+(c.att||0)*.7+(c.def||0)*.3-cost(c.cost)*.5+(own().length===0?10:0)+(personality==='Défensif'?(c.def||0)*.35:0);if(c.category==='Terrain')return current.terrain?-100:1;if(c.itemKind==='JADE')return own().length&&ai.jadePlayedTurn!==current.turn?5+(ai.jades||0)*5:-100;if(c.itemKind==='HEAL_4'||id==='an40_s5')return wounded?Math.min(wounded,4)*1.5+(personality==='Défensif'?2:0):-100;if(c.itemKind==='RESURRECT_5')return ai.discard.some(c=>c.category==='Personnage')&&BOARD_SLOTS.some(s=>isSlotOpen('p2',s.id)&&!ai.board[s.id])?9:-100;if(id==='an36_66')return own().filter(([k,u])=>!u.summonedTurn&&!u.attackedTurn).reduce((n,[k,u])=>n+cost(u.card.attackCost),0)>cost(c.cost)?8:-100;if(id==='an36_72'&&!ai.board.melee)return -100;if(['an58_m12','an40_s1'].includes(id))return enemies().length?5:-100;if(!own().length&&!['an36_64','an36_67','an36_114'].includes(id))return -100;return 2+(personality==='Tacticien'?1:0)-cost(c.cost)*.3;};
+        const rejected=new Set();
+        for(let step=0;step<20;step++){
+          const choices=ai.hand.map((id,idx)=>({id,idx,c:CARD_BY_ID[id]})).filter(x=>x.c&&!rejected.has(x.id)&&canAffordCost('p2',x.c.cost)).map(x=>({...x,score:playScore(x.c)+noise()})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+          if(!choices.length)break;const {c,idx,id}=choices[0];
+          // Keep enough mana for a valuable attack instead of spending it all on summons.
+          if(advanced&&own().length&&c.itemKind!=='JADE'&&baseId(c.id)!=='an36_66'){
+            const ready=own().filter(([k,u])=>canUnitAttackNow('p2',k)&&enemies().some(([t,v])=>canTarget('p2',k,t)&&useful(u,v)));
+            const total=FIVE_MANA_TYPES.reduce((n,f)=>n+ai.bags[f].cur,0);
+            if(ready.length&&total-cost(c.cost)<Math.min(...ready.map(([k])=>cost(attackCostFor('p2',k))))){rejected.add(id);continue;}
           }
-          if(!await pause(850))return;
+          let ok=false;if(c.category==='Personnage'||c.boardObject){const slots=BOARD_SLOTS.filter(s=>isSlotOpen('p2',s.id)&&!ai.board[s.id]&&(c.placeRule==='ANY'||c.placeRule===s.id));if(advanced)slots.sort((a,b)=>slotScore(b.id,c)-slotScore(a.id,c));if(slots.length)ok=executeSummon('p2',idx,slots[0].id);}else ok=playNonCharacterCard('p2',idx);
+          if(!ok){rejected.add(id);continue;}if(!await pause(650))return;
         }
-
+        function slotScore(k,c){return (k==='high'?2:0)+(baseId(c.id)==='an40_s2'&&k==='high'?8:0)+(['an36_90','an36_102'].includes(baseId(c.id))&&k==='melee'?8:0)+(baseId(c.id)==='an36_95'&&k==='ranged'?8:0)-(baseId(c.id)==='an36_70'&&k==='melee'?8:0);}
         ordre41('p2');
         for(const [k,u] of Object.entries(ai.board)){if(u?.boostPower58){const t=Object.keys(ai.board).find(j=>j!==k&&ai.board[j]&&!ai.board[j].boosted58&&computeUnitStats('p2',j).att>0);if(t)boost58('p2',k,t);}}
-        for(const [attSlot,u] of Object.entries(ai.board)){
-          if (duelState.phase === 'OVER' || !u || ai.board[attSlot] !== u || !canUnitAttackNow('p2',attSlot)) continue;
-          if(baseId(u.card.id)==='an58_m2'){const k=healTargets58('p2',attSlot).sort((a,b)=>ai.board[b].damageTaken-ai.board[a].damageTaken)[0];if(k&&ai.board[k].damageTaken>0)heal58('p2',attSlot,k);continue;}
-          const targets = Object.entries(duelState.p1.board).filter(([ts, tu]) =>
-            tu !== null && canTarget('p2',attSlot,ts)
-          );
-          if (targets.length > 0) {
-            targets.sort((a, b) => computeUnitStats('p1', a[0]).def - computeUnitStats('p1', b[0]).def);
-            pushDuelLog(u.card.name+' prépare son attaque.','ai');if(!await pause(450))return;if(ai.board[attSlot]!==u || !canUnitAttackNow('p2',attSlot) || !canTarget('p2',attSlot,targets[0][0]))continue;resolveAttack('p2', attSlot, 'p1', targets[0][0]);if(!await pause(1500))return;
+        for(let step=0;step<10;step++){
+          const actions=[];for(const [k,u] of own()){
+            if(!canUnitAttackNow('p2',k))continue;
+            if(baseId(u.card.id)==='an58_m2'){for(const t of healTargets58('p2',k))if(ai.board[t].damageTaken>0)actions.push({k,t,heal:true,score:Math.min(4,ai.board[t].damageTaken)*1.7+(personality==='Défensif'?3:0)+noise()});continue;}
+            if((['an36_90','an36_102'].includes(baseId(u.card.id))&&k!=='melee')||(baseId(u.card.id)==='an36_95'&&k!=='ranged')||baseId(u.card.id)==='an36_105')continue;
+            for(const [t,v] of enemies())if(canTarget('p2',k,t))actions.push({k,t,score:attackScore(k,t)});
           }
+          actions.sort((a,b)=>b.score-a.score);const best=actions[0];if(!best||best.score<0)break;
+          if(level==='easy'&&Math.random()<.12)break;
+          if(!await pause(350))return;
+          const ok=best.heal?heal58('p2',best.k,best.t):resolveAttack('p2',best.k,'p1',best.t);if(!ok)break;if(!await pause(1200))return;
         }
 
         if (duelState.phase === 'OVER') return;
@@ -6067,9 +6068,9 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.62</h2><ul><li>Carrière : consultez les dix dernières parties dans les profils du Hall des aventuriers.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.69.3</h2><ul><li>Quatre difficultés et decks adverses spécialisés.</li><li>IA : meilleure gestion du mana, des invocations, des soins et des cibles.</li><li>Personnalités tactiques et récompenses adaptées.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.61.2';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.69.3';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
