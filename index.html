@@ -1597,11 +1597,276 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
          3. CATALOGUE DES CARTES
          ====================================================================== */
       const CARDS_CATALOG = [
-{"id": "an58_m13", "name": "Potion Madness", "rarity": "Commune", "cost": {"Mage": 2}, "abilityText": "Soigne les alliés Chaos de 2 DEF au début de leurs deux prochains tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m14", "name": "Capacité développée", "rarity": "Rare", "cost": {"Mage": 2}, "abilityText": "Accorde à un Mage allié le Boost gratuit une fois par tour : double définitivement l’ATT d’un autre allié, non cumulable.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m15", "name": "Terre élémentaire", "rarity": "Peu commune", "cost": {"Mage": 2}, "abilityText": "Les attaques de feu, eau, vent et terre des deux joueurs gagnent +1 ATT tant que ce terrain est actif.", "family": "Mage", "category": "Terrain", "art": "mage", "terrainKind": "ELEMENTAL58"},
-{"id": "an58_m10", "name": "Parchemin de l'eau", "rarity": "Commune", "cost": {"Mage": 1}, "abilityText": "Double les soins reçus par les alliés pendant 3 tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m11", "name": "Sphère protectrice", "rarity": "Peu commune", "cost": {"Mage": 2}, "abilityText": "Protège un allié des attaques et de leurs effets sauf la foudre pendant 1 tour.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m12", "name": "Fiole de poison", "rarity": "Commune", "cost": {"Mage": 3}, "abilityText": "Empoisonne un ennemi pendant 3 tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},
-{"id": "an58_m7", "name": "Sorcier blanc", "family": "Mage", "rarity": "Rare", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage/Ordre": 2}, "art": "mage", "abilityText": "Invoque gratuitement une Tour de la main ou la première du deck, si un emplacement compatible est libre.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 2},{"id": "an58_m8", "name": "Mage noir", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Dégâts doublés contre Sylvestre. Subit le double des dégâts des personnages Divins.", "att": 3, "attackCost": {"Mage": 2}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 5},{"id": "an58_m9", "name": "Mage émancipé", "family": "Mage", "rarity": "Épique", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Tous les Worgen et Sylvestres alliés gagnent +2 DEF actuelle et maximale tant que ce Mage est actif. Cumulable.", "att": 0, "attackCost": {"Mage": 0}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 5},
-{"id": "an58_m4", "name": "Moine Inabysse", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Réduit de 2 ATT les attaques ennemies Chaos, sans cumul.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3},{"id": "an58_m5", "name": "Firvol", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 3}, "art": "mage", "abilityText": "Magie du feu : brûlure pendant 3 tours. Subit le double des dégâts d’eau.", "att": 4, "attackCost": {"Mage": 3}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3, "burn": true, "element": "fire"},{"id": "an58_m6", "name": "Mage Evelin", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Vol. À l’invocation, purifie les alliés adjacents, sauf en présence adjacente de Chaos ou d’un autre Mage Evelin. Peut blesser Ombre.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3},
-{"id": "an58_m1", "name": "Moine Mage", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 3}, "art": "mage", "abilityText": "Immunisé aux effets des attaques Chaos et Divin, mais pas à leurs dégâts.", "att": 2, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 7},{"id": "an58_m2", "name": "Mage de l'eau", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 4}, "art": "mage", "abilityText": "Soigne un allié adjacent de 4 DEF sur un jet réussi, à la place de son attaque.", "att": 0, "attackCost": {"Mage": 2}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 4},{"id": "an58_m3", "name": "Aũ Pa", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Magie du vent. Combat rapproché uniquement.", "element": "wind", "att": 4, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "melee", "attackRule": "ANY", "def": 6},
+  {
+    "id": "an58_m13",
+    "name": "Potion Madness",
+    "rarity": "Commune",
+    "cost": {
+      "Mage": 2
+    },
+    "abilityText": "Soigne les alliés Chaos de 2 DEF au début de leurs deux prochains tours.",
+    "family": "Mage",
+    "category": "Objet",
+    "art": "mage",
+    "itemKind": "MAGE58"
+  },
+  {
+    "id": "an58_m14",
+    "name": "Capacité développée",
+    "rarity": "Rare",
+    "cost": {
+      "Mage": 2
+    },
+    "abilityText": "Accorde à un Mage allié le Boost gratuit une fois par tour : double définitivement l’ATT d’un autre allié, non cumulable.",
+    "family": "Mage",
+    "category": "Objet",
+    "art": "mage",
+    "itemKind": "MAGE58"
+  },
+  {
+    "id": "an58_m15",
+    "name": "Terre élémentaire",
+    "rarity": "Peu commune",
+    "cost": {
+      "Mage": 2
+    },
+    "abilityText": "Les attaques de feu, eau, vent et terre des deux joueurs gagnent +1 ATT tant que ce terrain est actif.",
+    "family": "Mage",
+    "category": "Terrain",
+    "art": "mage",
+    "terrainKind": "ELEMENTAL58"
+  },
+  {
+    "id": "an58_m10",
+    "name": "Parchemin de l'eau",
+    "rarity": "Commune",
+    "cost": {
+      "Mage": 1
+    },
+    "abilityText": "Double les soins reçus par les alliés pendant 3 tours.",
+    "family": "Mage",
+    "category": "Objet",
+    "art": "mage",
+    "itemKind": "MAGE58"
+  },
+  {
+    "id": "an58_m11",
+    "name": "Sphère protectrice",
+    "rarity": "Peu commune",
+    "cost": {
+      "Mage": 2
+    },
+    "abilityText": "Protège un allié des attaques et de leurs effets sauf la foudre pendant 1 tour.",
+    "family": "Mage",
+    "category": "Objet",
+    "art": "mage",
+    "itemKind": "MAGE58"
+  },
+  {
+    "id": "an58_m12",
+    "name": "Fiole de poison",
+    "rarity": "Commune",
+    "cost": {
+      "Mage": 3
+    },
+    "abilityText": "Empoisonne un ennemi pendant 3 tours.",
+    "family": "Mage",
+    "category": "Objet",
+    "art": "mage",
+    "itemKind": "MAGE58"
+  },
+  {
+    "id": "an58_m7",
+    "name": "Sorcier blanc",
+    "family": "Mage",
+    "rarity": "Rare",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage/Ordre": 2
+    },
+    "art": "mage",
+    "abilityText": "Invoque gratuitement une Tour de la main ou la première du deck, si un emplacement compatible est libre.",
+    "att": 1,
+    "attackCost": {
+      "Mage": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 2
+  },
+  {
+    "id": "an58_m8",
+    "name": "Mage noir",
+    "family": "Mage",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage": 2
+    },
+    "art": "mage",
+    "abilityText": "Dégâts doublés contre Sylvestre. Subit le double des dégâts des personnages Divins.",
+    "att": 3,
+    "attackCost": {
+      "Mage": 2
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an58_m9",
+    "name": "Mage émancipé",
+    "family": "Mage",
+    "rarity": "Épique",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage": 2
+    },
+    "art": "mage",
+    "abilityText": "Tous les Worgen et Sylvestres alliés gagnent +2 DEF actuelle et maximale tant que ce Mage est actif. Cumulable.",
+    "att": 0,
+    "attackCost": {
+      "Mage": 0
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
+  },
+  {
+    "id": "an58_m4",
+    "name": "Moine Inabysse",
+    "family": "Mage",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Divin",
+    "cost": {
+      "Mage": 2
+    },
+    "art": "mage",
+    "abilityText": "Réduit de 2 ATT les attaques ennemies Chaos, sans cumul.",
+    "att": 1,
+    "attackCost": {
+      "Mage": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 3
+  },
+  {
+    "id": "an58_m5",
+    "name": "Firvol",
+    "family": "Mage",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage": 3
+    },
+    "art": "mage",
+    "abilityText": "Magie du feu : brûlure pendant 3 tours. Subit le double des dégâts d’eau.",
+    "att": 4,
+    "attackCost": {
+      "Mage": 3
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 3,
+    "burn": true,
+    "element": "fire"
+  },
+  {
+    "id": "an58_m6",
+    "name": "Mage Evelin",
+    "family": "Mage",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Divin",
+    "cost": {
+      "Mage": 2
+    },
+    "art": "mage",
+    "abilityText": "Vol. À l’invocation, purifie les alliés adjacents, sauf en présence adjacente de Chaos ou d’un autre Mage Evelin. Peut blesser Ombre.",
+    "att": 1,
+    "attackCost": {
+      "Mage": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 3
+  },
+  {
+    "id": "an58_m1",
+    "name": "Moine Mage",
+    "family": "Mage",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage": 3
+    },
+    "art": "mage",
+    "abilityText": "Immunisé aux effets des attaques Chaos et Divin, mais pas à leurs dégâts.",
+    "att": 2,
+    "attackCost": {
+      "Mage": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 7
+  },
+  {
+    "id": "an58_m2",
+    "name": "Mage de l'eau",
+    "family": "Mage",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Divin",
+    "cost": {
+      "Mage": 4
+    },
+    "art": "mage",
+    "abilityText": "Soigne un allié adjacent de 4 DEF sur un jet réussi, à la place de son attaque.",
+    "att": 0,
+    "attackCost": {
+      "Mage": 2
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 4
+  },
+  {
+    "id": "an58_m3",
+    "name": "Aũ Pa",
+    "family": "Mage",
+    "rarity": "Peu commune",
+    "category": "Personnage",
+    "alignment": "Aucun",
+    "cost": {
+      "Mage": 2
+    },
+    "art": "mage",
+    "abilityText": "Magie du vent. Combat rapproché uniquement.",
+    "element": "wind",
+    "att": 4,
+    "attackCost": {
+      "Mage": 1
+    },
+    "dice": "D6",
+    "placeRule": "melee",
+    "attackRule": "ANY",
+    "def": 6
+  },
   {
     "id": "an36_74",
     "name": "Jade des Abysses",
@@ -1778,8 +2043,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       "Voleur": 4
     },
     "art": "assassin",
-    "abilityText": "Double les dégâts contre le CàC.",
-    "att": 4,
+    "abilityText": "Peut cibler tous les emplacements adverses. Double les dégâts contre le CàC.",
+    "att": 3,
     "attackCost": {
       "Voleur": 2
     },
@@ -1891,18 +2156,18 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "itemKind": "JEWEL"
   },
   {
-  "id": "an36_64",
-  "name": "Manarique",
-  "family": "Commune",
-  "rarity": "Rare",
-  "category": "Objet",
-  "alignment": "Aucun",
-  "cost": {
-    "Commune": 0
+    "id": "an36_64",
+    "name": "Manarique",
+    "family": "Commune",
+    "rarity": "Rare",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 0
+    },
+    "art": "mercenary",
+    "abilityText": "Réduit une capacité de mana de 1 pendant 2 tours. Redistribue le surplus et donne 2 manas."
   },
-  "art": "mercenary",
-  "abilityText": "Réduit une capacité de mana de 1 pendant 2 tours. Redistribue le surplus et donne 2 manas."
-},
   {
     "id": "an36_65",
     "name": "Pigeon voyageur",
@@ -1930,39 +2195,39 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "abilityText": "Attaques gratuites pendant un tour."
   },
   {
-  "id": "an36_67",
-  "name": "Table vide",
-  "family": "Commune",
-  "rarity": "Commune",
-  "category": "Objet",
-  "alignment": "Aucun",
-  "cost": {
-    "Commune": 1
+    "id": "an36_67",
+    "name": "Table vide",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 1
+    },
+    "art": "mercenary",
+    "abilityText": "Débloque une réserve jusqu’au départ ou à la mort du personnage."
   },
-  "art": "mercenary",
-  "abilityText": "Débloque une réserve jusqu’au départ ou à la mort du personnage."
-},
   {
-  "id": "an36_68",
-  "name": "Démon déchu",
-  "family": "Commune",
-  "rarity": "Légendaire",
-  "category": "Personnage",
-  "alignment": "Divin",
-  "cost": {
-    "Commune": 3
+    "id": "an36_68",
+    "name": "Démon déchu",
+    "family": "Commune",
+    "rarity": "Légendaire",
+    "category": "Personnage",
+    "alignment": "Divin",
+    "cost": {
+      "Commune": 3
+    },
+    "art": "mercenary",
+    "abilityText": "À l’invocation : poison ennemi pendant 3 tours (1 DEF/tour). +1/+1 non cumulable tant que l’adversaire est en sous-effectif.",
+    "att": 1,
+    "attackCost": {
+      "Commune": 2
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 5
   },
-  "art": "mercenary",
-  "abilityText": "À l’invocation : poison ennemi pendant 3 tours (1 DEF/tour). +1/+1 non cumulable tant que l’adversaire est en sous-effectif.",
-  "att": 1,
-  "attackCost": {
-    "Commune": 2
-  },
-  "dice": "D6",
-  "placeRule": "ANY",
-  "attackRule": "ANY",
-  "def": 5
-},
   {
     "id": "an36_69",
     "name": "Pantacle",
@@ -1977,24 +2242,24 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "abilityText": "Annule les effets actifs pendant 2 tours."
   },
   {
-  "id": "an36_70",
-  "name": "Créature abyssale",
-  "family": "Commune",
-  "rarity": "Commune",
-  "category": "Personnage",
-  "alignment": "Chaos",
-  "cost": {
-    "Commune": 1
+    "id": "an36_70",
+    "name": "Créature abyssale",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Chaos",
+    "cost": {
+      "Commune": 1
+    },
+    "art": "mercenary",
+    "abilityText": "Attaque gratuite, interdite depuis le corps à corps.",
+    "att": 1,
+    "attackCost": {},
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 2
   },
-  "art": "mercenary",
-  "abilityText": "Attaque gratuite, interdite depuis le corps à corps.",
-  "att": 1,
-  "attackCost": {},
-  "dice": "D6",
-  "placeRule": "ANY",
-  "attackRule": "ANY",
-  "def": 2
-},
   {
     "id": "an36_71",
     "name": "Terrain sableux",
@@ -2023,26 +2288,26 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "abilityText": "Ajoute un D4 à la prochaine attaque au corps à corps."
   },
   {
-  "id": "an36_73",
-  "name": "Ombre",
-  "family": "Commune",
-  "rarity": "Commune",
-  "category": "Personnage",
-  "alignment": "Chaos",
-  "cost": {
-    "Commune": 2
+    "id": "an36_73",
+    "name": "Ombre",
+    "family": "Commune",
+    "rarity": "Commune",
+    "category": "Personnage",
+    "alignment": "Chaos",
+    "cost": {
+      "Commune": 2
+    },
+    "art": "mercenary",
+    "abilityText": "Immunité aux dégâts sauf Créature abyssale ou Éveline. Pantacle annule cette immunité.",
+    "att": 1,
+    "attackCost": {
+      "Commune": 1
+    },
+    "dice": "D6",
+    "placeRule": "ANY",
+    "attackRule": "ANY",
+    "def": 1
   },
-  "art": "mercenary",
-  "abilityText": "Immunité aux dégâts sauf Créature abyssale ou Éveline. Pantacle annule cette immunité.",
-  "att": 1,
-  "attackCost": {
-    "Commune": 1
-  },
-  "dice": "D6",
-  "placeRule": "ANY",
-  "attackRule": "ANY",
-  "def": 1
-},
   {
     "id": "an36_89",
     "name": "Bouclier boisé",
@@ -2076,7 +2341,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 15,
+    "def": 12,
     "wolf": true
   },
   {
@@ -2146,7 +2411,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 10,
+    "def": 7,
     "wolf": true
   },
   {
@@ -2216,7 +2481,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "dice": "D6",
     "placeRule": "ANY",
     "attackRule": "ANY",
-    "def": 10,
+    "def": 7,
     "wolf": true
   },
   {
@@ -2480,11 +2745,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "category": "Personnage",
     "alignment": "Aucun",
     "cost": {
-      "Ordre": 2
+      "Ordre": 4
     },
     "art": "mercenary",
     "abilityText": "ATT égale aux derniers dégâts reçus ; choisit son type d’attaque.",
-    "att": 8,
+    "att": 4,
     "attackCost": {
       "Ordre": 1
     },
@@ -2783,6 +3048,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           <div class="p-3.5 rounded-xl bg-[#14100d] border border-[#5e4921] font-body text-sm text-[#dfd3be] leading-relaxed">
             ${card.restrictionText ? `<div class="text-amber-300 font-bold text-xs mb-1">${card.restrictionText}</div>` : ''}
             <div>${card.abilityText}</div>
+            ${card.category === 'Personnage' ? `<div class="mt-2 text-amber-200 font-bold">${baseId(card.id)==='an58_m2'?'Coût du soin':'Coût d’attaque'} : ${card.noAttack?'Ne peut pas attaquer':Object.entries(card.attackCost||{}).filter(([f,n])=>n>0).map(([f,n])=>`${n} mana${n>1?'s':''} ${f==='Commune'?'au choix':f}`).join(' + ')||'Gratuit'}</div>` : ''}
           </div>
           ${(card.category === 'Personnage'||card.boardObject) ? `
             <div class="grid grid-cols-3 gap-2 text-center font-display text-xs">
@@ -5763,7 +6029,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 </style>
 <div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.58</h2><ul><li>Les quinze cartes Mage rejoignent le booster général.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.58';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.60';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
