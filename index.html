@@ -790,7 +790,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
               Ouvrir des boosters
             </h2>
             <p class="font-body text-sm sm:text-base text-[#bfb29e] leading-snug">
-              Ouvrez un paquet pour obtenir <strong class="text-[#e5c882]">5 cartes</strong>. Un booster gratuit se recharge toutes les 15 minutes (maximum 5).
+              Ouvrez un paquet pour obtenir <strong class="text-[#e5c882]">5 cartes</strong>. Un booster gratuit se recharge toutes les 12 minutes (maximum 5).
             </p>
             <details class="ui-probabilities"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Booster général</th><th>Par tirage aléatoire</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td></tr><tr><td>Commune</td><td>57,9 %</td></tr><tr><td>Peu commune</td><td>24 %</td></tr><tr><td>Rare</td><td>12,5 %</td></tr><tr><td>Épique</td><td>5 %</td></tr><tr><td>Légendaire</td><td>0,5 %</td></tr><tr><td>Mythique (skin)</td><td>0,1 %</td></tr></tbody></table><p>Une commune garantie et quatre tirages aléatoires. Chance par booster : légendaire 1,99 %, mythique 0,40 %.</p></div></details><p class="hidden"></p>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
@@ -1509,7 +1509,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
       "Voleur": 2
     },
     "art": "assassin",
-    "abilityText": "3 Jades posées : victoire. Perd une Jade à chaque mort alliée.",
+    "abilityText": "Une seule Jade par tour. 3 Jades posées : victoire. Perd une Jade à chaque mort alliée.",
     "itemKind": "JADE"
   },
   {
@@ -2469,7 +2469,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
       const BOOSTER_COST_SHARDS = 100;
       const boosterPrice = family => family === "Général" ? BOOSTER_COST_SHARDS : BOOSTER_COST_SHARDS + 50;
       const DAILY_FREE_BOOSTERS = 5;
-      const RECHARGE_MS = 15 * 60 * 1000;
+      const RECHARGE_MS = 12 * 60 * 1000;
       const DUEL_POINT_SHARDS = 15;
 
       let collectionCounts = {};
@@ -3261,7 +3261,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
       const TUTORIAL_STEPS = [
         {
           title: '1. Le Sanctuaire & vos Boosters',
-          desc: 'Ouvrez vos boosters gratuits rechargés toutes les 15 minutes ou utilisez vos Éclats d’Astrée pour enrichir la collection propre à votre compte.',
+          desc: 'Ouvrez vos boosters gratuits rechargés toutes les 12 minutes ou utilisez vos Éclats d’Astrée pour enrichir la collection propre à votre compte.',
           runAction: () => {
             setActiveTab('collection');
             handleOpenBooster('Général');
@@ -4087,6 +4087,10 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card) return false;
+        if (card.itemKind === 'JADE' && st.jadePlayedTurn === duelState.turn) {
+          if (side === mySideId()) showToast('Une seule Jade des Abysses peut être posée par tour.', true);
+          return false;
+        }
         const id=baseId(card.id), targeted=['an40_s1','an40_s6','an39_w3','an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
         if(targeted.includes(id)){const choices=Object.entries(id==='an40_s1'?duelState[side==='p1'?'p2':'p1'].board:st.board).filter(([k,u])=>u&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt((id==='an40_s1'?'Choisissez un ennemi :\n':'Choisissez un allié :\n')+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
         if(['an36_67','an36_114'].includes(id)&&st.unlockedBack>=2)return false;
@@ -4111,7 +4115,7 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
           st.discard.push(card);
           if(id==='an40_s5'){for(const k of Object.keys(st.board))healUnit(side,k,1);return true;} if(target){if(id==='an40_s1')target.clock40=3;if(id==='an40_s6')target.shrink40=2;if(id==='an39_w3')target.foldShield=true;if(id==='an36_77')target.fireResist=true;if(id==='an36_65')target.flying=true;if(id==='an36_89')target.bonusMaxDef=(target.bonusMaxDef||0)+2;if(id==='an36_92')target.forestLink=true;if(id==='an36_93')target.fireImmune=3;if(id==='an36_96')target.energy=true;if(id==='an36_97')target.berry=true;if(id==='an36_100'){target.flying=true;target.bonusAtt=(target.bonusAtt||0)+1;target.bonusMaxDef=(target.bonusMaxDef||0)+1;}if(id==='an36_106')target.triple=true;pushDuelLog(`${card.name} équipe ${target.card.name}.`,'gold');return true;}
           if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){st.blade=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);st.bags[f].max--;st.bags[f].cur=Math.min(st.bags[f].cur,st.bags[f].max);for(let i=0;i<2;i++){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack=st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.burn=0;u.poison=0;u.sporePoison={};u.clock40=0;u.bleed40=0;u.shrink40=0;u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
-          if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jades=(st.jades||0)+1;checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
+          if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jadePlayedTurn=duelState.turn;st.jades=(st.jades||0)+1;pushDuelLog(`${st.name} pose une Jade des Abysses (${st.jades}/3).`, 'gold');checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
             const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
             if (wounded.length > 0) {
               wounded.sort((a, b) => (b[1].damageTaken || 0) - (a[1].damageTaken || 0));
@@ -4668,14 +4672,13 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
 
         ordre41('p2');
         for(const [attSlot,u] of Object.entries(ai.board)){
-          if (duelState.phase === 'OVER' || !u || u.summonedTurn || u.attackedTurn) continue;
-          if (!canAffordCost('p2', attackCostFor('p2',attSlot))) continue;
+          if (duelState.phase === 'OVER' || !u || ai.board[attSlot] !== u || !canUnitAttackNow('p2',attSlot)) continue;
           const targets = Object.entries(duelState.p1.board).filter(([ts, tu]) =>
             tu !== null && canTarget('p2',attSlot,ts)
           );
           if (targets.length > 0) {
             targets.sort((a, b) => computeUnitStats('p1', a[0]).def - computeUnitStats('p1', b[0]).def);
-            pushDuelLog(u.card.name+' prépare son attaque.','ai');if(!await pause(450))return;resolveAttack('p2', attSlot, 'p1', targets[0][0]);if(!await pause(1500))return;
+            pushDuelLog(u.card.name+' prépare son attaque.','ai');if(!await pause(450))return;if(ai.board[attSlot]!==u || !canUnitAttackNow('p2',attSlot) || !canTarget('p2',attSlot,targets[0][0]))continue;resolveAttack('p2', attSlot, 'p1', targets[0][0]);if(!await pause(1500))return;
           }
         }
 
@@ -5571,9 +5574,9 @@ body:has(#arena-battle-stage:not(.hidden)) #an-menu-dust{display:none}
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.49</h2><ul><li>Discussion privée en PvP.</li><li>Notifications sociales.</li><li>Emplacements d’invocation dans les détails des cartes.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.50</h2><ul><li>Jade des Abysses : une seule pose par tour et par joueur.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.49';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.50';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
