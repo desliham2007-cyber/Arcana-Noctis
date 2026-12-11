@@ -801,7 +801,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 #arena-tabletop .status-tag .effect-circle{width:26px;height:26px;border:2px solid currentColor;background:radial-gradient(circle at 35% 25%,#49434e,#17131c 72%);box-shadow:inset 0 1px 2px #ffffff55,0 3px 0 #09080b,0 4px 5px #000a}
 #arena-tabletop .status-tag small{background:#17131c;border-radius:8px;padding:1px 3px;line-height:14px}
 </style>
-<style>@keyframes wait57{50%{opacity:.55}} #arena-turn-banner.wait57{animation:wait57 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#arena-turn-banner.wait57{animation:none}}</style><style>.career612{margin:18px 0;padding:16px;border:1px solid #735b36;border-radius:12px;background:#171316}.career612-summary{color:#e5c785;margin:10px 0}.career612-strip{display:flex;gap:4px;margin:12px 0}.career612-strip span{flex:1;text-align:center;border-radius:4px;padding:4px;color:white}.career612-strip .win{background:#286447}.career612-strip .loss{background:#8c3943}.career612-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #493b30;border-left:3px solid #8c3943}.career612-row.win{border-left-color:#42996b}.career612-row small{display:block;color:#b5a99b}.career612-row strong{overflow-wrap:anywhere}.career612-gain{color:#e5c785}</style></head>
+<style>@keyframes wait57{50%{opacity:.55}} #arena-turn-banner.wait57{animation:wait57 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#arena-turn-banner.wait57{animation:none}}</style><style>.career612{margin:18px 0;padding:16px;border:1px solid #735b36;border-radius:12px;background:#171316}.career612-summary{color:#e5c785;margin:10px 0}.career612-strip{display:flex;gap:4px;margin:12px 0}.career612-strip span{flex:1;text-align:center;border-radius:4px;padding:4px;color:white}.career612-strip .win{background:#286447}.career612-strip .loss{background:#8c3943}.career612-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #493b30;border-left:3px solid #8c3943}.career612-row.win{border-left-color:#42996b}.career612-row small{display:block;color:#b5a99b}.career612-row strong{overflow-wrap:anywhere}.career612-gain{color:#e5c785}</style><style>#deck67-list .tile{background:#1b1719;border:1px solid #59472f;border-radius:12px;padding:20px;text-align:center}#deck67-list .deck{position:relative;width:155px;height:220px;margin:12px auto 24px;filter:drop-shadow(12px 14px 8px #0009)}#deck67-list .deck:after{content:'';position:absolute;right:-20px;top:24px;width:20px;height:190px;background:linear-gradient(90deg,#403329,#1d1919);transform:skewY(-27deg);border:1px solid #93734a}#deck67-list .card{position:absolute;top:0;left:13px;width:129px;height:177px;border:3px double #d4b16a;border-radius:7px;background:#1a171a;overflow:hidden;padding:5px;font-size:12px}#deck67-list .card img{width:100%;height:115px;object-fit:cover}#deck67-list .front{position:absolute;bottom:0;left:0;width:155px;height:110px;background:linear-gradient(135deg,var(--c),#21191a);border:2px solid #a48a56;border-radius:0 0 7px 7px;box-shadow:inset 0 0 0 5px #0003;display:grid;place-items:center}#deck67-list .seal{border:1px solid #c6a363;transform:rotate(45deg);width:45px;height:45px;display:grid;place-items:center}#deck67-list .seal span{transform:rotate(-45deg);color:#d9bd80}
+#deck67-list .card{box-sizing:border-box} #deck67-list .card-art67{height:115px} #deck67-list .deck{margin:12px auto 24px} #deck67-list .tile{min-height:320px} [hidden]{display:none!important}</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -998,6 +999,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
     <!-- FORGE DE DECK -->
     <section id="section-deck" class="app-section hidden space-y-6">
+<div id="deck67-list"><h2 class="font-display text-3xl text-amber-200">Mes decks</h2><p id="deck67-count"></p><div id="deck67-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div></div>
+<div id="deck67-editor" hidden><div class="grimoire-panel p-4 space-y-3 mb-4"><button id="deck67-back" class="btn-iron p-2">← Mes decks / Annuler</button><label class="block">Nom du deck <input id="deck67-name" maxlength="40" class="bg-black border border-amber-800 p-2 w-full"></label><label class="block">Carte de couverture <select id="deck67-cover" class="bg-black border border-amber-800 p-2 w-full"></select></label><button id="deck67-save" class="btn-brass p-3">Enregistrer le deck</button></div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-4">
           <div class="grimoire-panel p-4 flex flex-wrap items-center justify-between gap-3">
@@ -1005,7 +1008,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
               <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f0dec0]">Créer votre deck</h2>
               <p class="font-body text-sm text-[#a89882]">20 cartes exactes requises • Maximum 3 exemplaires identiques.</p>
             </div>
-            <select id="deck-filter-family" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] cursor-pointer focus:outline-none focus:border-[#c8a45d]">
+            <input id="deck67-search" placeholder="Rechercher une carte" class="bg-black p-2 border border-amber-800"><select id="deck-filter-family" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] cursor-pointer focus:outline-none focus:border-[#c8a45d]">
               <option value="ALL">Toutes les familles</option>
               <option value="Voleur">Voleur</option>
               <option value="Ordre">Ordre</option>
@@ -1044,9 +1047,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           <div id="deck-items-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
 
           <button type="button" id="btn-go-arena-from-deck" class="btn-brass w-full py-3 font-display font-extrabold text-xs uppercase tracking-[0.14em]">
-            Descendre dans la Lice →
+            Enregistrer le deck
           </button>
         </div>
+      </div>
       </div>
     </section>
 
@@ -3153,12 +3157,23 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       const sb = window.supabase?.createClient('https://szruifhivrsyisgbbqus.supabase.co','sb_publishable_Q5K-HVe4YXnnYOznFBmLGw_wKwIniKQ');
       let onlineUser=null, onlineBusy=false, deckQueue=Promise.resolve();
       async function result(q){const r=await q;if(r.error)throw Error(r.error.message);return r.data;}
+
+let decks67=[],active67=null,editing67=false,editId67=null,busy67=false;
+const rank67=c=>['Commune','Peu commune','Rare','Épique','Légendaire','Mythique'].indexOf(c?.rarity);
+function covers67(ids){const cards=[...new Set(ids)].map(id=>CARD_BY_ID[id]).filter(Boolean);const max=Math.max(...cards.map(rank67));return cards.filter(c=>rank67(c)===max);}
+function updateCover67(){const el=document.getElementById('deck67-cover'),old=el.value,cs=covers67(playerDeckIds);el.replaceChildren();for(const c of cs)el.add(new Option(c.name,c.id));if(cs.some(c=>c.id===old))el.value=old;}
+function restore67(){const d=decks67.find(x=>x.id===active67)||decks67[0];active67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));updateDeckCounterBadge();}
+function cancel67(){if(busy67)return;editing67=false;restore67();renderDeckBuilderSection();}
+function open67(d){if(busy67||!onlineUser)return;editing67=true;editId67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));document.getElementById('deck67-name').value=d?.name||'Nouveau deck';document.getElementById('deck67-search').value='';renderDeckBuilderSection();if(covers67(playerDeckIds).some(c=>c.id===d?.cover_id))document.getElementById('deck67-cover').value=d.cover_id;window.scrollTo(0,0);}
+async function save67(){if(!editing67||busy67||!onlineUser)return;const name=document.getElementById('deck67-name').value.trim();if(!name)return showToast('Donnez un nom au deck.',true);busy67=true;try{const id=await result(sb.rpc('save_named_deck67',{p_id:editId67,p_name:name,p_cards:playerDeckIds.slice(),p_cover:document.getElementById('deck67-cover').value||null}));active67=id;editing67=false;await refreshOnline();showToast('Deck enregistré.');}catch(e){showToast('Sauvegarde : '+e.message,true);}finally{busy67=false;renderDeckBuilderSection();}}
+function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.replaceChildren();document.getElementById('deck67-count').textContent=decks67.length+' / 5 decks';const button=(label,fn)=>{const b=document.createElement('button');b.className='btn-iron p-2 m-1';b.textContent=label;b.onclick=fn;return b;};for(const d of decks67){const tile=document.createElement('article');tile.className='tile';const cs=covers67(d.cards),c=cs.find(x=>x.id===d.cover_id)||cs[0];const colors={Voleur:'#713f52',Worgen:'#4c6542',Ordre:'#6d5936',Mage:'#4e467b',Sylvestre:'#365f50',Commune:'#55505b'};const counts={};for(const id of d.cards){const f=CARD_BY_ID[id]?.family;if(f)counts[f]=(counts[f]||0)+1;}const family=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];tile.innerHTML=`<div class="deck" style="--c:${colors[family]||'#59452c'}"><div class="card"><div class="card-art67">${c?customArtwork(c,true):''}</div><span>${c?safeText(c.name):'Deck vide'}</span></div><div class="front"><div class="seal"><span>AN</span></div></div></div>`;const h=document.createElement('h3');h.textContent=d.name;tile.append(h);const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes'+(d.id===active67?' · Actif':'');tile.append(p,button('Modifier',()=>open67(d)),button('Activer',()=>{active67=d.id;restore67();drawDecks67();}),button('Supprimer',async()=>{if(busy67||!confirm('Supprimer ce deck ?'))return;busy67=true;try{await result(sb.rpc('delete_named_deck67',{p_id:d.id}));await refreshOnline();restore67();drawDecks67();}catch(e){showToast(e.message,true);}finally{busy67=false;}}));grid.append(tile);}if(decks67.length<5)grid.append(button('+ Créer un deck',()=>open67(null)));}
+
       async function refreshOnline(loadDeck=false){
         const u=onlineUser.id;
-        const [c,w,b,d]=await Promise.all([result(sb.from('collections').select('card_id,quantity')),result(sb.from('wallets').select('shards').single()),result(sb.from('boosters').select('*').single()),result(sb.from('decks').select('cards').order('created_at').limit(1))]);
+        const [c,w,b,d]=await Promise.all([result(sb.from('collections').select('card_id,quantity')),result(sb.from('wallets').select('shards').single()),result(sb.from('boosters').select('*').single()),result(sb.from('decks').select('id,name,cards,cover_id,created_at').eq('user_id',u).order('created_at').order('id'))]);
         collectionCounts=Object.assign(buildStarterCollection(),Object.fromEntries(c.map(x=>[x.card_id,x.quantity])));
         economyState={shards:w.shards,freeStock:b.free_stock,rechargeAt:b.recharge_at?Date.parse(b.recharge_at):Date.now()+RECHARGE_MS};
-        if(loadDeck)playerDeckIds=d[0]?.cards||[];
+        decks67=d;if(loadDeck){editing67=false;active67=d[0]?.id||null;}if(!editing67){playerDeckIds=(d.find(x=>x.id===active67)||d[0])?.cards?.slice()||[];}
         const used={};playerDeckIds=playerDeckIds.filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=collectionCounts[id]);
         updateEconomyUI();updateDeckCounterBadge();renderCollectionSection();renderDeckBuilderSection();
       }
@@ -3251,7 +3266,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (tabName === 'guild') renderGuild();
         if (tabName === 'community') {bindCommunity();renderCommunity();}
         if (tabName === 'grimoire') renderCollectionSection();
-        if (tabName === 'deck') renderDeckBuilderSection();
+        if(tabName!=='deck'&&editing67) cancel67(); if (tabName === 'deck') renderDeckBuilderSection();
         if (tabName === 'arena' && duelState) renderArenaSection();
         ambientMusicEngine.refreshMode();
       }
@@ -3587,7 +3602,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
       function persistCollection() {  }
 
-      function persistDeck() { updateDeckCounterBadge();if(!onlineUser)return;const cards=playerDeckIds.slice();deckQueue=deckQueue.catch(()=>{}).then(()=>result(sb.rpc('save_player_deck',{p_cards:cards}))).catch(e=>showToast('Deck non sauvegardé : '+e.message,true)); }
+      function persistDeck() { updateDeckCounterBadge(); }
 
       function updateDeckCounterBadge() {
         const badge = document.getElementById('nav-deck-count');
@@ -3845,6 +3860,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function renderDeckBuilderSection() {
+        document.getElementById('deck67-list').hidden=editing67;document.getElementById('deck67-editor').hidden=!editing67;
+        if(!editing67){drawDecks67();return;} updateCover67();
         const availGrid = document.getElementById('deck-available-grid');
         const itemsList = document.getElementById('deck-items-list');
         const breakdownEl = document.getElementById('deck-family-breakdown');
@@ -3858,7 +3875,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           deckCounts[id] = (deckCounts[id] || 0) + 1;
         });
 
-        const filtered = CARDS_CATALOG.filter(c => (collectionCounts[c.id] || 0) > 0 && (famFilter === 'ALL' || c.family === famFilter));
+        const filtered = CARDS_CATALOG.filter(c => (collectionCounts[c.id] || 0) > 0 && (famFilter === 'ALL' || c.family === famFilter) && c.name.toLowerCase().includes(document.getElementById('deck67-search').value.toLowerCase()));
         availGrid.innerHTML = filtered.map((card) => {
           const owned = collectionCounts[card.id] || 0;
           const inDeck = deckCounts[card.id] || 0;
@@ -3866,7 +3883,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             <div class="space-y-2 ${owned === 0 ? 'opacity-45' : ''}">
               ${renderCardElementHTML(card, { owned })}
               <div class="flex items-center justify-between gap-2 bg-[#14100d] border border-[#4a3a1e] px-2.5 py-1.5 rounded">
-                <span class="text-xs text-[#cbbba2]">Deck : <strong class="text-[#e5c882]">${inDeck}/3</strong></span>
+                <span class="text-xs text-[#cbbba2]">Deck : <strong class="text-[#e5c882]">${inDeck}/${baseId(card.id)==='an36_74'?5:3}</strong></span>
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-deck-rem="${card.id}" class="btn-iron w-7 h-7 font-bold text-xs">-</button>
                   <button type="button" data-deck-add="${card.id}" class="btn-brass w-7 h-7 font-bold text-xs">+</button>
@@ -5729,6 +5746,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           document.getElementById(id).addEventListener('change', renderCollectionSection);
         });
 
+        document.getElementById('deck67-search').oninput=renderDeckBuilderSection;document.getElementById('deck67-back').onclick=cancel67;document.getElementById('deck67-save').onclick=save67;
         document.getElementById('deck-filter-family').addEventListener('change', renderDeckBuilderSection);
         document.getElementById('btn-autofill-deck').addEventListener('click', () => {
           playerDeckIds = buildValid20Deck();
@@ -5743,9 +5761,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           showToast('Registre vidé.');
         });
         document.getElementById('btn-go-arena-from-deck').addEventListener('click', () => {
-          if (!requirePlayableDeck()) return;
-          setActiveTab('arena');
-          showCombatMenu();
+          save67();
         });
 
         document.getElementById('btn-mode-ai').addEventListener('click', () => {
