@@ -1597,6 +1597,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
          3. CATALOGUE DES CARTES
          ====================================================================== */
       const CARDS_CATALOG = [
+{"id": "an58_m13", "name": "Potion Madness", "rarity": "Commune", "cost": {"Mage": 2}, "abilityText": "Soigne les alliés Chaos de 2 DEF au début de leurs deux prochains tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m14", "name": "Capacité développée", "rarity": "Rare", "cost": {"Mage": 2}, "abilityText": "Accorde à un Mage allié le Boost gratuit une fois par tour : double définitivement l’ATT d’un autre allié, non cumulable.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m15", "name": "Terre élémentaire", "rarity": "Peu commune", "cost": {"Mage": 2}, "abilityText": "Les attaques de feu, eau, vent et terre des deux joueurs gagnent +1 ATT tant que ce terrain est actif.", "family": "Mage", "category": "Terrain", "art": "mage", "terrainKind": "ELEMENTAL58"},
+{"id": "an58_m10", "name": "Parchemin de l'eau", "rarity": "Commune", "cost": {"Mage": 1}, "abilityText": "Double les soins reçus par les alliés pendant 3 tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m11", "name": "Sphère protectrice", "rarity": "Peu commune", "cost": {"Mage": 2}, "abilityText": "Protège un allié des attaques et de leurs effets sauf la foudre pendant 1 tour.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},{"id": "an58_m12", "name": "Fiole de poison", "rarity": "Commune", "cost": {"Mage": 3}, "abilityText": "Empoisonne un ennemi pendant 3 tours.", "family": "Mage", "category": "Objet", "art": "mage", "itemKind": "MAGE58"},
+{"id": "an58_m7", "name": "Sorcier blanc", "family": "Mage", "rarity": "Rare", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage/Ordre": 2}, "art": "mage", "abilityText": "Invoque gratuitement une Tour de la main ou la première du deck, si un emplacement compatible est libre.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 2},{"id": "an58_m8", "name": "Mage noir", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Dégâts doublés contre Sylvestre. Subit le double des dégâts des personnages Divins.", "att": 3, "attackCost": {"Mage": 2}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 5},{"id": "an58_m9", "name": "Mage émancipé", "family": "Mage", "rarity": "Épique", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Tous les Worgen et Sylvestres alliés gagnent +2 DEF actuelle et maximale tant que ce Mage est actif. Cumulable.", "att": 0, "attackCost": {"Mage": 0}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 5},
+{"id": "an58_m4", "name": "Moine Inabysse", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Réduit de 2 ATT les attaques ennemies Chaos, sans cumul.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3},{"id": "an58_m5", "name": "Firvol", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 3}, "art": "mage", "abilityText": "Magie du feu : brûlure pendant 3 tours. Subit le double des dégâts d’eau.", "att": 4, "attackCost": {"Mage": 3}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3, "burn": true, "element": "fire"},{"id": "an58_m6", "name": "Mage Evelin", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Vol. À l’invocation, purifie les alliés adjacents, sauf en présence adjacente de Chaos ou d’un autre Mage Evelin. Peut blesser Ombre.", "att": 1, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 3},
+{"id": "an58_m1", "name": "Moine Mage", "family": "Mage", "rarity": "Commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 3}, "art": "mage", "abilityText": "Immunisé aux effets des attaques Chaos et Divin, mais pas à leurs dégâts.", "att": 2, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 7},{"id": "an58_m2", "name": "Mage de l'eau", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Divin", "cost": {"Mage": 4}, "art": "mage", "abilityText": "Soigne un allié adjacent de 4 DEF sur un jet réussi, à la place de son attaque.", "att": 0, "attackCost": {"Mage": 2}, "dice": "D6", "placeRule": "ANY", "attackRule": "ANY", "def": 4},{"id": "an58_m3", "name": "Aũ Pa", "family": "Mage", "rarity": "Peu commune", "category": "Personnage", "alignment": "Aucun", "cost": {"Mage": 2}, "art": "mage", "abilityText": "Magie du vent. Combat rapproché uniquement.", "element": "wind", "att": 4, "attackCost": {"Mage": 1}, "dice": "D6", "placeRule": "melee", "attackRule": "ANY", "def": 6},
   {
     "id": "an36_74",
     "name": "Jade des Abysses",
@@ -3992,7 +3997,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         const card = u.card;
 
         let att = card.att + (u.bonusAtt || 0); if(baseId(card.id)==='an41_o2')att*=Math.pow(2,u.balise41||0);
-        let maxDef = card.def + (u.bonusMaxDef || 0) + (u.goldWard||0);
+        let maxDef = card.def + (u.bonusMaxDef || 0) + (u.goldWard||0); if(["Worgen","Sylvestre"].includes(card.family))maxDef+=2*Object.values(st.board).filter(v=>v&&baseId(v.card.id)==="an58_m9"&&!v.pantacle54).length;
         if(baseId(card.id)==='an39_w1' && Object.values(st.board).filter(Boolean).length===1){att+=3;maxDef+=3;}
         if(card.wolf) {const n=Object.values(st.board).filter(v=>v&&baseId(v.card.id)==='an39_w1').length;att+=n;maxDef+=n;}
         if(duelState.terrain?.terrainKind==='WOR_FOREST'&&slotId==='high')att++;
@@ -4043,13 +4048,14 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           }
         }
 
-        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); if(baseId(card.id)==='an36_94')att*=slotId==='melee'?1.5:slotId==='high'?.5:1; if(baseId(card.id)==='an36_98'&&slotId==='high'||baseId(card.id)==='an36_99'&&slotId==='melee')att/=2; if(baseId(card.id)==='an36_91'&&slotId==='melee'){const n=['p1','p2'].flatMap(x=>Object.values(duelState[x].board)).filter(v=>v&&baseId(v.card.id)==='an36_91').length;att*=n>=2?2+1.5*(n-2):1;} if(duelState.terrain?.terrainKind==='ETERNAL_WOOD'&&['Sylvestre','Voleur'].includes(card.family))maxDef+=3; if(u.shrink40>0)att=Math.max(1,att-1); if(baseId(card.id)==='an40_s2'&&slotId!=='high')att=0; const curDef = Math.max(0, maxDef - (u.damageTaken || 0));
+        if(duelState.terrain?.terrainKind==='SUBURB' && ['Voleur','Worgen'].includes(card.family)) maxDef+=2; if(card.freeMove && slotId!=='melee') att=Math.ceil(att/7); if(baseId(card.id)==='an36_94')att*=slotId==='melee'?1.5:slotId==='high'?.5:1; if(baseId(card.id)==='an36_98'&&slotId==='high'||baseId(card.id)==='an36_99'&&slotId==='melee')att/=2; if(baseId(card.id)==='an36_91'&&slotId==='melee'){const n=['p1','p2'].flatMap(x=>Object.values(duelState[x].board)).filter(v=>v&&baseId(v.card.id)==='an36_91').length;att*=n>=2?2+1.5*(n-2):1;} if(duelState.terrain?.terrainKind==='ETERNAL_WOOD'&&['Sylvestre','Voleur'].includes(card.family))maxDef+=3; if(u.shrink40>0)att=Math.max(1,att-1);if(u.boosted58)att*=2;if(duelState.terrain?.terrainKind==='ELEMENTAL58'&&['fire','water','wind','earth'].includes(card.element))att++; if(baseId(card.id)==='an40_s2'&&slotId!=='high')att=0; const curDef = Math.max(0, maxDef - (u.damageTaken || 0));
         return { att: Math.max(0, att), maxDef, def: curDef };
       }
 
       function healUnit(side, slotId, amount) {
         const u = duelState[side].board[slotId];
         if (!u || amount <= 0) return 0;
+        if(duelState[side].waterScroll58>0)amount*=2;
         const prevDmg = u.damageTaken || 0;
         u.damageTaken = Math.max(0, prevDmg - amount);
         reportAdd(side, "healing", prevDmg - u.damageTaken);
@@ -4059,8 +4065,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
       function damageUnit(side, slotId, rawAmount, sourceName = 'Effet') {
         const u = duelState[side].board[slotId];
-        if (!u || rawAmount <= 0 || duelState.phase === 'OVER') return false;
-        if(baseId(u.card.id)==='an36_73'&&!u.pantacle54&&!['Créature abyssale','Éveline'].includes(sourceName))return false;
+        if (!u || rawAmount < 0 || duelState.phase === 'OVER') return false; if(rawAmount===0&&u.damageTaken<computeUnitStats(side,slotId).maxDef)return false;
+        if(baseId(u.card.id)==='an36_73'&&!u.pantacle54&&!['Créature abyssale','Éveline','Mage Evelin'].includes(sourceName))return false;
         let dmg = rawAmount; if(sourceName==='Brûlure'){if(u.fireImmune>0)return false;if(u.fireResist)dmg=Math.ceil(dmg/2);} if(duelState[side].jewel>0)dmg/=2; if(baseId(u.card.id)==='an36_90') dmg/=2; if(baseId(u.card.id)==='an36_112') u.bonusAtt=dmg-u.card.att;
         if (baseId(u.card.id) === 'com_golem') {
           dmg = Math.max(1, dmg - 1);
@@ -4080,6 +4086,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           duelState[opp].kos += 1; if(duelState[side].jades>0)duelState[side].jades--; if(u.card.deathDamage) for(const k of Object.keys(duelState[opp].board)) damageUnit(opp,k,u.card.deathDamage,u.card.name);
           pushDuelLog(`${u.card.name} est mis K.O. ! (${duelState[opp].name} : ${duelState[opp].kos}/5 K.O.)`, 'gold');
           checkVictoryCondition();
+          if(baseId(u.card.id)==='an58_m9')for(const [k,v] of Object.entries(duelState[side].board))if(v&&v.damageTaken>=computeUnitStats(side,k).maxDef)damageUnit(side,k,0,'Perte du bonus de DEF');
           return true;
         }
         return false;
@@ -4119,7 +4126,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function applyTerrainStartTurn(side) {
-        if (!duelState) return; const st=duelState[side];for(const m of st.manarique54||[])if(--m.left===0)st.bags[m.f].max=Math.min(10,st.bags[m.f].max+1);st.manarique54=(st.manarique54||[]).filter(m=>m.left>0);st.ordrePending41=true;for(const u of Object.values(st.board))if(u&&baseId(u.card.id)==='an41_o3'){const b=st.bags.Ordre;b.cur=Math.min(b.max,b.cur+1);}st.wardPending39=true; if(side!==mySideId() && duelMode!=='online'){wards39(side);st.wardPending39=false;}st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.bleed40){const n=u.bleed40;u.bleed40=0;damageUnit(side,k,n,'Saignement');}if(st.board[k]!==u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0||Object.values(u.sporePoison||{}).some(n=>n>0)){if(u.poison>0)u.poison--;for(const id of Object.keys(u.sporePoison||{})){if(--u.sporePoison[id]<=0)delete u.sporePoison[id];}damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
+        if (!duelState) return; const st=duelState[side];if(st.waterScroll58>0)st.waterScroll58--;for(const m of st.manarique54||[])if(--m.left===0)st.bags[m.f].max=Math.min(10,st.bags[m.f].max+1);st.manarique54=(st.manarique54||[]).filter(m=>m.left>0);st.ordrePending41=true;for(const u of Object.values(st.board))if(u&&baseId(u.card.id)==='an41_o3'){const b=st.bags.Ordre;b.cur=Math.min(b.max,b.cur+1);}st.wardPending39=true; if(side!==mySideId() && duelMode!=='online'){wards39(side);st.wardPending39=false;}st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.madness58>0){healUnit(side,k,2);u.madness58--;}if(u.bleed40){const n=u.bleed40;u.bleed40=0;damageUnit(side,k,n,'Saignement');}if(st.board[k]!==u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0||Object.values(u.sporePoison||{}).some(n=>n>0)){if(u.poison>0)u.poison--;for(const id of Object.keys(u.sporePoison||{})){if(--u.sporePoison[id]<=0)delete u.sporePoison[id];}damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
         if (duelState.terrain.terrainKind === 'FOREST') {
           Object.entries(duelState[side].board).forEach(([slotId, u]) => {
             if (!u) return;
@@ -4135,10 +4142,11 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
       function spores39(side,slot){const u=duelState[side].board[slot];if(!u||baseId(u.card.id)!=='an39_w6')return;u.sporeId ||= 'spore-'+Math.random().toString(36).slice(2);const opp=side==='p1'?'p2':'p1';for(const [k,v] of Object.entries(duelState[opp].board)){if(v&&(slot==='melee'||slot===k)&&baseId(v.card.id)!=='an36_111'){v.sporePoison ||= {};v.sporePoison[u.sporeId]=3;}}}
       function wards39(side){const st=duelState[side];for(const u of Object.values(st.board))if(u)u.goldWard=0;for(const [k,u] of Object.entries(st.board)){if(!u||baseId(u.card.id)!=='an39_w2')continue;const choices=Object.entries(st.board).filter(([j,v])=>v&&j!==k);if(!choices.length)continue;let idx=0;if(side===mySideId()&&choices.length>1){const a=window.prompt('Loup d’or : choisissez un allié à protéger :\n'+choices.map(([j,v],i)=>`${i+1}. ${v.card.name} (${j})`).join('\n'),'1');idx=Number(a)-1;if(!choices[idx])idx=0;}choices[idx][1].goldWard=(choices[idx][1].goldWard||0)+1;}}
-      function triggerOnSummonEffects(side, slotId, card) {if(baseId(card.id)==='an39_w2')duelState[side].board[slotId].flying=true;spores39(side,slotId); if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
+      function tower58(side){const st=duelState[side];for(const zone of ['hand','deck']){const cards=st[zone];if(!Array.isArray(cards))continue;for(let i=0;i<cards.length;i++){const c=CARD_BY_ID[cards[i]];if(!c||c.category!=='Personnage'||!/^Tour /i.test(c.name))continue;const k=Object.keys(st.board).find(k=>!st.board[k]&&isSlotOpen(side,k)&&(c.placeRule==='ANY'||c.placeRule===k||(c.placeRule==='BACK'&&k.startsWith('back'))));if(!k)continue;cards.splice(i,1);st.board[k]={card:c,damageTaken:0,bonusAtt:0,bonusMaxDef:0,summonedTurn:true,movedTurn:false,attackedTurn:false};pushDuelLog('Sorcier blanc invoque gratuitement '+c.name,'gold');triggerOnSummonEffects(side,k,c);return;}}}
+      function triggerOnSummonEffects(side, slotId, card) {if(baseId(card.id)==='an58_m7')tower58(side);if(baseId(card.id)==='an58_m6'){const st=duelState[side];st.board[slotId].flying=true;const near=healTargets58(side,slotId).map(k=>st.board[k]);if(!near.some(v=>v.card.alignment==='Chaos'||baseId(v.card.id)==='an58_m6')){for(const v of near){for(const k of ['burn','poison','flash','bleed40','clock40','shrink40','pantacle54'])v[k]=0;v.sporePoison={};}pushDuelLog('Mage Evelin : purification des alliés adjacents.','gold');}}if(baseId(card.id)==='an39_w2')duelState[side].board[slotId].flying=true;spores39(side,slotId); if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
  if(card.summonHeal){const k=Object.keys(duelState[side].board).sort((a,b)=>(duelState[side].board[b]?.damageTaken||0)-(duelState[side].board[a]?.damageTaken||0))[0];healUnit(side,k,card.summonHeal);} if(card.summonDamage){const o=side==='p1'?'p2':'p1';const k=Object.keys(duelState[o].board).find(k=>duelState[o].board[k]);if(k)damageUnit(o,k,card.summonDamage,card.name);}
         const opp = side === 'p1' ? 'p2' : 'p1';
-        if(baseId(card.id)==='an36_68')for(const v of Object.values(duelState[opp].board))if(v&&baseId(v.card.id)!=='an36_111')v.poison=3;
+        if(baseId(card.id)==='an36_68')for(const v of Object.values(duelState[opp].board))if(v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,{card}))v.poison=3;
         if(baseId(card.id)==='an41_o4'){for(const [k,v] of Object.entries(duelState[opp].board))if(v&&baseId(v.card.id)==='an36_108')damageUnit(opp,k,computeUnitStats(opp,k).def+1,card.name);}
         if (baseId(card.id) === 'vol_arba' || baseId(card.id) === 'ord_seraphin' || baseId(card.id) === 'mag_chrono') {
           unlockNextBackSlot(side);
@@ -4251,8 +4259,8 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           if (side === mySideId()) showToast('Une seule Jade des Abysses peut être posée par tour.', true);
           return false;
         }
-        const id=baseId(card.id), targeted=['an40_s1','an40_s6','an39_w3','an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
-        if(targeted.includes(id)){const choices=Object.entries(id==='an40_s1'?duelState[side==='p1'?'p2':'p1'].board:st.board).filter(([k,u])=>u&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt((id==='an40_s1'?'Choisissez un ennemi :\n':'Choisissez un allié :\n')+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
+        const id=baseId(card.id), targeted=['an58_m14','an58_m11','an58_m12','an40_s1','an40_s6','an39_w3','an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
+        if(targeted.includes(id)){const choices=Object.entries(['an40_s1','an58_m12'].includes(id)?duelState[side==='p1'?'p2':'p1'].board:st.board).filter(([k,u])=>u&&(id!=='an58_m14'||(u.card.family==='Mage'&&!u.boostPower58))&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt((['an40_s1','an58_m12'].includes(id)?'Choisissez un ennemi :\n':'Choisissez un allié :\n')+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
         if(['an36_67','an36_114'].includes(id)&&st.unlockedBack>=2)return false;
         if(id==='an36_64'&&!FIVE_MANA_TYPES.some(f=>st.bags[f].max>1))return false;
         if (!spendCost(side, card.cost)) {
@@ -4273,8 +4281,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
         if (card.category === 'Objet') {
           st.discard.push(card);
+          if(id==='an58_m13'){for(const u of Object.values(st.board))if(u?.card.alignment==='Chaos')u.madness58=2;return true;}if(id==='an58_m14'){target.boostPower58=true;return true;}if(id==='an58_m10'){st.waterScroll58=3;return true;}if(id==='an58_m11'){target.sphere58=1;return true;}if(id==='an58_m12'){if(baseId(target.card.id)!=='an36_111')target.poison=3;return true;}
           if(id==='an40_s5'){for(const k of Object.keys(st.board))healUnit(side,k,1);return true;} if(target){if(id==='an40_s1')target.clock40=3;if(id==='an40_s6')target.shrink40=2;if(id==='an39_w3')target.foldShield=true;if(id==='an36_77')target.fireResist=true;if(id==='an36_65')target.flying=true;if(id==='an36_89')target.bonusMaxDef=(target.bonusMaxDef||0)+2;if(id==='an36_92')target.forestLink=true;if(id==='an36_93')target.fireImmune=3;if(id==='an36_96')target.energy=true;if(id==='an36_97')target.berry=true;if(id==='an36_100'){target.flying=true;target.bonusAtt=(target.bonusAtt||0)+1;target.bonusMaxDef=(target.bonusMaxDef||0)+1;}if(id==='an36_106')target.triple=true;pushDuelLog(`${card.name} équipe ${target.card.name}.`,'gold');return true;}
-          if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){if(st.board.melee)st.board.melee.blade54=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);const b=st.bags[f];b.max--;let n=2+Math.max(0,b.cur-b.max);b.cur=Math.min(b.cur,b.max);(st.manarique54||=[]).push({f,left:2});while(n--){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack54='back'+st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.pantacle54=2;u.flying=false;u.blade54=false;u.burn=0;u.poison=0;u.sporePoison={};u.clock40=0;u.bleed40=0;u.shrink40=0;u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
+          if(id==='an36_66'){st.freeAttacks=true;return true;}if(id==='an36_72'){if(st.board.melee)st.board.melee.blade54=true;return true;}if(id==='an36_88'){const r=rollDiceForCard('D6');if(r.face<=2)st.jewel=1;pushDuelLog(`${card.name} : ${r.face}.`,'info');return true;}if(id==='an36_64'){const f=FIVE_MANA_TYPES.find(f=>st.bags[f].max>1);const b=st.bags[f];b.max--;let n=2+Math.max(0,b.cur-b.max);b.cur=Math.min(b.cur,b.max);(st.manarique54||=[]).push({f,left:2});while(n--){const k=FIVE_MANA_TYPES.find(f=>st.bags[f].cur<st.bags[f].max);if(k)st.bags[k].cur++;}return true;}if(id==='an36_67'){unlockNextBackSlot(side);st.tempBack54='back'+st.unlockedBack;return true;}if(id==='an36_69'){for(const x of ['p1','p2'])duelState[x].waterScroll58=0;for(const x of ['p1','p2'])for(const u of Object.values(duelState[x].board))if(u){u.pantacle54=2;u.sphere58=0;u.madness58=0;u.boostPower58=false;u.boosted58=false;u.flying=false;u.blade54=false;u.burn=0;u.poison=0;u.sporePoison={};u.clock40=0;u.bleed40=0;u.shrink40=0;u.flash=0;u.energy=false;u.triple=false;u.fireImmune=0;}return true;}
           if(card.itemKind==='UNLOCK_ONLY'){unlockNextBackSlot(side);} else if(card.itemKind==='SHIELD'){const u=Object.values(st.board).find(Boolean);if(u)u.bonusMaxDef=(u.bonusMaxDef||0)+2;} else if(card.itemKind==='JADE'){st.jadePlayedTurn=duelState.turn;st.jades=(st.jades||0)+1;pushDuelLog(`${st.name} pose une Jade des Abysses (${st.jades}/3).`, 'gold');checkVictoryCondition();} else if (card.itemKind === 'HEAL_4') {
             const wounded = Object.entries(st.board).filter(([, u]) => u && (u.damageTaken || 0) > 0);
             if (wounded.length > 0) {
@@ -4363,15 +4372,21 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
 
       function attackCostFor(side,slot){const st=duelState[side],u=st.board[slot];const c=st.freeAttacks?{}:{...u.card.attackCost};if(duelState.terrain?.terrainKind==='SAND'&&slot!=='high')c.Commune=(c.Commune||0)+1;return c;}
-      function canTarget(side,slot,ts){const o=side==='p1'?'p2':'p1',u=duelState[side].board[slot],v=duelState[o].board[ts];if(!u||!v||u.card.noAttack)return false;if(baseId(u.card.id)==='an36_70'&&slot==='melee')return false;if(baseId(u.card.id)==='an41_o2'&&slot==='melee'&&ts==='melee'&&duelState.terrain?.terrainKind!=='TOWERS')return false;if(baseId(u.card.id)==='an40_s2'&&slot!=='high')return false;const id=baseId(u.card.id),vid=baseId(v.card.id);if(vid!=='an36_110'&&Object.values(duelState[o].board).some(x=>x&&baseId(x.card.id)==='an36_110'))return false;const flying=(x,s)=>x.flying&&!Object.values(duelState[s==='p1'?'p2':'p1'].board).some(z=>z&&baseId(z.card.id)==='an36_107');if(flying(v,o)&&slot!=='high'&&!flying(u,side)&&!['an36_103','an39_w7'].includes(id))return false;return u.card.attackRule==='ANY'||u.card.attackRule===ts||(duelState.terrain?.terrainKind==='TOWERS'&&['an36_110','an36_112'].includes(id));}
+      function canTarget(side,slot,ts){const o=side==='p1'?'p2':'p1',u=duelState[side].board[slot],v=duelState[o].board[ts];if(!u||!v||u.card.noAttack||baseId(u.card.id)==='an58_m2')return false;if(baseId(u.card.id)==='an36_70'&&slot==='melee')return false;if(baseId(u.card.id)==='an41_o2'&&slot==='melee'&&ts==='melee'&&duelState.terrain?.terrainKind!=='TOWERS')return false;if(baseId(u.card.id)==='an40_s2'&&slot!=='high')return false;const id=baseId(u.card.id),vid=baseId(v.card.id);if(vid!=='an36_110'&&Object.values(duelState[o].board).some(x=>x&&baseId(x.card.id)==='an36_110'))return false;const flying=(x,s)=>x.flying&&!Object.values(duelState[s==='p1'?'p2':'p1'].board).some(z=>z&&baseId(z.card.id)==='an36_107');if(flying(v,o)&&slot!=='high'&&!flying(u,side)&&!['an36_103','an39_w7'].includes(id))return false;return u.card.attackRule==='ANY'||u.card.attackRule===ts||(duelState.terrain?.terrainKind==='TOWERS'&&['an36_110','an36_112'].includes(id));}
+      function healTargets58(side,slot){const adj={melee:['high','ranged'],high:['melee','ranged','back1'],ranged:['melee','high','back2'],back1:['high','back2'],back2:['ranged','back1']};return (adj[slot]||[]).filter(k=>duelState[side].board[k]);}
+      function boost58(side,slot,target){const st=duelState[side],u=st.board[slot],v=st.board[target];if(!u||!v||u===v||!u.boostPower58||u.pantacle54||u.boostTurn58===duelState.turn||v.boosted58||duelState.activeSide!==side||duelState.phase!=='ACTION')return false;u.boostTurn58=duelState.turn;v.boosted58=true;pushDuelLog(u.card.name+' renforce '+v.card.name+' : ATT ×2.','gold');return true;}
+      function heal58(side,slot,target){const u=duelState[side].board[slot];if(!u||baseId(u.card.id)!=='an58_m2'||u.pantacle54||u.summonedTurn||u.attackedTurn||duelState.activeSide!==side||duelState.phase!=='ACTION'||!healTargets58(side,slot).includes(target)||!spendCost(side,attackCostFor(side,slot)))return false;u.attackedTurn=true;const r=rollDiceForCard('D6');boardDie54(r.face,r.outcome,'D6');const n=r.outcome==='FAIL'?0:healUnit(side,target,4);pushDuelLog(`Mage de l'eau : dé ${r.face}, soin de ${n} DEF.`,'gold');return true;}
+      function blocked58(v,a){return v.sphere58>0&&!['lightning','foudre'].includes(a.card.element);}
+      function immune58(v,a){return blocked58(v,a)||baseId(v.card.id)==='an58_m1'&&!v.pantacle54&&['Chaos','Divin'].includes(a.card.alignment);}
       function canUnitAttackNow(side, slotId) {
         if (!duelState || duelState.phase === 'OVER') return false;
         if (duelState.activeSide !== side || duelState.phase !== 'ACTION') return false;
         const unit = duelState[side] && duelState[side].board ? duelState[side].board[slotId] : null;
         if (!unit || !unit.card) return false;
-        if(unit.card.noAttack || (unit.card.wolf && Object.values(duelState[side==='p1'?'p2':'p1'].board).some(u=>u&&baseId(u.card.id)==='an36_75')))return false; if (unit.summonedTurn || unit.attackedTurn) return false;
+        if((baseId(unit.card.id)==='an58_m9'&&computeUnitStats(side,slotId).att<=0)||unit.card.noAttack || (unit.card.wolf && Object.values(duelState[side==='p1'?'p2':'p1'].board).some(u=>u&&baseId(u.card.id)==='an36_75')))return false; if (unit.summonedTurn || unit.attackedTurn) return false;
         if (!canAffordCost(side, attackCostFor(side,slotId))) return false;
 
+        if(baseId(unit.card.id)==='an58_m2')return !unit.pantacle54&&healTargets58(side,slotId).length>0;
         const opp = side === 'p1' ? 'p2' : 'p1';
         const hasTarget = Object.entries(duelState[opp].board).some(([ts, tu]) =>
           tu !== null && canTarget(side,slotId,ts)
@@ -4398,7 +4413,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (!unit || !unit.card) {
           return 'Aucune unité sélectionnée sur cet emplacement.';
         }
-        if(unit.card.noAttack || (unit.card.wolf && Object.values(duelState[side==='p1'?'p2':'p1'].board).some(u=>u&&baseId(u.card.id)==='an36_75')))return 'Attaque interdite.'; if (unit.summonedTurn) {
+        if((baseId(unit.card.id)==='an58_m9'&&computeUnitStats(side,slotId).att<=0)||unit.card.noAttack || (unit.card.wolf && Object.values(duelState[side==='p1'?'p2':'p1'].board).some(u=>u&&baseId(u.card.id)==='an36_75')))return 'Attaque interdite.'; if (unit.summonedTurn) {
           return `${unit.card.name} vient d'être invoqué ce tour : il ne peut pas attaquer avant le prochain tour.`;
         }
         if (unit.attackedTurn) {
@@ -4447,7 +4462,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if(baseId(attUnit.card.id)==='an36_86'&&!attUnit.charged){attUnit.charged=true;pushDuelLog(`${attUnit.card.name} charge son arme.`,'info');return true;}if(baseId(attUnit.card.id)==='an36_86')attUnit.charged=false;
         const energy=attUnit.energy,triple=attUnit.triple;attUnit.energy=false;attUnit.triple=false;const blade=attUnit.blade54&&fromSlot==='melee';if(blade)attUnit.blade54=false;
         const stats = computeUnitStats(attSide, fromSlot);if(energy)stats.att*=2;if(blade)stats.att+=rollDiceForCard('D4').face;
-        const roll = rollDiceForCard(attUnit.card.dice); if(attUnit.card.neverMiss && roll.outcome==='FAIL')roll.outcome='HIT'; if(attUnit.card.meleeFail && fromSlot==='melee' && roll.face<=2)roll.outcome='FAIL'; if(attUnit.card.doubleMelee && targetSlot==='melee')stats.att*=2;
+        if(attUnit.card.alignment==='Chaos'&&Object.values(duelState[defSide].board).some(v=>v&&baseId(v.card.id)==='an58_m4'&&!v.pantacle54))stats.att=Math.max(0,stats.att-2); const roll = rollDiceForCard(attUnit.card.dice); if(attUnit.card.neverMiss && roll.outcome==='FAIL')roll.outcome='HIT'; if(attUnit.card.meleeFail && fromSlot==='melee' && roll.face<=2)roll.outcome='FAIL'; if(attUnit.card.doubleMelee && targetSlot==='melee')stats.att*=2;
         const effective40=roll.face+(attUnit.shrink40>0?2:0);if(attUnit.shrink40>0&&roll.outcome==='FAIL'&&effective40>1)roll.outcome='HIT';if(attUnit.flash>0&&effective40<=4||baseId(attUnit.card.id)==='an36_102'&&effective40<=2||attUnit.card.meleeFail&&fromSlot==='melee'&&effective40<=2)roll.outcome='FAIL'; reportAdd(attSide, "attacks");
         if (roll.outcome !== "FAIL") reportAdd(attSide, "hits");
         if (roll.outcome === "CRIT") reportAdd(attSide, "crits");
@@ -4465,7 +4480,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}damageUnit(defSide,k,dmg,attUnit.card.name);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111')v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
+          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(blocked58(v,attUnit)){pushDuelLog('Sphère protectrice bloque l’attaque.','gold');continue;}if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}damageUnit(defSide,k,dmg*(baseId(v.card.id)==='an58_m5'&&attUnit.card.element==='water'?2:1)*(baseId(attUnit.card.id)==='an58_m8'&&!attUnit.pantacle54&&v.card.family==='Sylvestre'?2:1)*(baseId(v.card.id)==='an58_m8'&&!v.pantacle54&&attUnit.card.alignment==='Divin'?2:1),attUnit.card.name);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit))v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'&&!immune58(defUnit,attUnit)){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(Object.values(duelState[attSide].board).some(u=>u&&baseId(u.card.id)==='an36_101'))attUnit.bonusAtt=(attUnit.bonusAtt||0)+2; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
         }
         return true;
       }
@@ -4534,6 +4549,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             }
             return;
           }
+          if(pend.type==='BOOST58'&&side===me){if(boost58(me,pend.fromSlot,slotId)){duelState.pending=null;renderArenaSection();broadcastDuelSync();}else showToast('Boost impossible.',true);return;}if(pend.type==='HEAL58'&&side===me){if(heal58(me,pend.fromSlot,slotId)){duelState.pending=null;renderArenaSection();}else showToast('Soin impossible.',true);return;}
           if (pend.type === 'MOVE' && side === me) {
             if (executeMove(me, pend.fromSlot, slotId)) {
               duelState.pending = null;
@@ -4677,7 +4693,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             }
           } else if (drag.kind === 'BOARD') {
             if (bSide === me && bSlot !== drag.fromSlot) {
-              if (executeMove(me, drag.fromSlot, bSlot)) {
+              if ((baseId(duelState[me].board[drag.fromSlot]?.card.id)==='an58_m2'&&duelState[me].board[bSlot])?heal58(me,drag.fromSlot,bSlot):executeMove(me, drag.fromSlot, bSlot)) {
                 duelState.pending = null;
                 renderArenaSection();
                 broadcastDuelSync();
@@ -4762,7 +4778,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           delete u.control41;const [j,v]=src;if(v.card.noAttack)continue;const targets=['p1','p2'].flatMap(x=>Object.entries(duelState[x].board).filter(([l,w])=>w&&w!==v&&w.card.category==='Personnage').map(([l,w])=>[x,l,w]));const cost=attackCostFor(opp,j);if(!targets.length||!canAffordCost(side,cost))continue;const target=choose(targets,'Manipulateur : choisir la victime');if(!target||!spendCost(side,cost))continue;const roll=rollDiceForCard(v.card.dice);const dmg=roll.outcome==='FAIL'?0:computeUnitStats(opp,j).att*(roll.outcome==='CRIT'?2:1);duelState.dice={face:String(roll.face),title:'Manipulation',status:roll.outcome,spinning:true};pushDuelLog('Manipulation : '+v.card.name+' → '+target[2].card.name+' ('+dmg+' dégâts)','gold');animateAttack(opp,j,target[0],target[1],roll.outcome,dmg);if(dmg>0)damageUnit(target[0],target[1],dmg,'Manipulateur');
         }
       }
-      function endEffects40(side){for(const [k,u] of Object.entries(duelState[side].board)){if(!u||duelState.phase==='OVER')continue;if(u.pantacle54>0)u.pantacle54--;if(u.shrink40>0)u.shrink40--;if(u.clock40>0&&--u.clock40===0){u.damageTaken=computeUnitStats(side,k).maxDef;damageUnit(side,k,1,'Montre de temps');}}}
+      function endEffects40(side){const other=side==='p1'?'p2':'p1';for(const v of Object.values(duelState[other].board))if(v?.sphere58>0)v.sphere58--;for(const [k,u] of Object.entries(duelState[side].board)){if(!u||duelState.phase==='OVER')continue;if(u.pantacle54>0)u.pantacle54--;if(u.shrink40>0)u.shrink40--;if(u.clock40>0&&--u.clock40===0){u.damageTaken=computeUnitStats(side,k).maxDef;damageUnit(side,k,1,'Montre de temps');}}}
       function finishCurrentTurn() {
         if (!isLocalTurn() || duelState.phase !== 'ACTION') return;
         const me = mySideId();
@@ -4834,8 +4850,10 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         }
 
         ordre41('p2');
+        for(const [k,u] of Object.entries(ai.board)){if(u?.boostPower58){const t=Object.keys(ai.board).find(j=>j!==k&&ai.board[j]&&!ai.board[j].boosted58&&computeUnitStats('p2',j).att>0);if(t)boost58('p2',k,t);}}
         for(const [attSlot,u] of Object.entries(ai.board)){
           if (duelState.phase === 'OVER' || !u || ai.board[attSlot] !== u || !canUnitAttackNow('p2',attSlot)) continue;
+          if(baseId(u.card.id)==='an58_m2'){const k=healTargets58('p2',attSlot).sort((a,b)=>ai.board[b].damageTaken-ai.board[a].damageTaken)[0];if(k&&ai.board[k].damageTaken>0)heal58('p2',attSlot,k);continue;}
           const targets = Object.entries(duelState.p1.board).filter(([ts, tu]) =>
             tu !== null && canTarget('p2',attSlot,ts)
           );
@@ -4906,7 +4924,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         const add=(on,icon,label,fx,color)=>{if(on)a.push({icon,label,fx,color});};
         add(u.bleed40,'🩸','Saignement : 2 DEF','feu','#ff8888');add(u.clock40>0,'⌛','Montre : '+u.clock40+'t','null','#e5c785');add(u.shrink40>0,'⬇','Faiblesse −1 ATT ('+u.shrink40+'t)','null','#cda4ff');add(u.shrink40>0,'⚡','Rapidité +2 ('+u.shrink40+'t)','flash','#fff49a');const suppressed=u.flying&&Object.values(opp.board).some(v=>v&&baseId(v.card.id)==='an36_107');
         add(u.flying&&!suppressed,'🪽','Vol','vol','#a5eaff');add(suppressed,'🪽','Vol neutralisé','null','#cda4ff');
-        add(u.burn>0,'🔥','Brûlure '+u.burn+'t','feu','#ffab65');add(u.poison>0,'☠','Poison '+u.poison+'t','poison','#b5ef70');add(u.flash>0,'⚡','Flash '+u.flash+'t','flash','#fff49a');
+        add(u.madness58>0,'✚','Soin '+u.madness58+'t','protect','#79bc8b');add(u.boosted58,'⚔','ATT ×2','protect','#e0a45f');add(u.boostPower58,'✦','Boost','protect','#e0a45f');add(st.waterScroll58>0,'💧','Soins ×2 '+st.waterScroll58+'t','protect','#90caff');add(u.sphere58>0,'🛡','Sphère '+u.sphere58+'t','protect','#90caff');add(u.burn>0,'🔥','Brûlure '+u.burn+'t','feu','#ffab65');add(u.poison>0,'☠','Poison '+u.poison+'t','poison','#b5ef70');add(u.flash>0,'⚡','Flash '+u.flash+'t','flash','#fff49a');
         add(u.fireResist,'🛡','Résistance feu','protect','#90caff');add(u.fireImmune>0,'🛡','Immunité feu '+u.fireImmune+'t','ice','#a5eaff');add(u.forestLink,'🌿','Lien forêt','link','#a3e68a');
         add(u.bonusAtt>0,'⚔','ATT +'+u.bonusAtt,'att','#ff9aa9');add(u.bonusMaxDef>0,'💚','DEF +'+u.bonusMaxDef,'def','#91f5b2');add(u.energy,'✨','ATT ×2','energy','#ffe58a');add(u.triple,'🏹','Triple flèche','energy','#ffe58a');add(u.berry,'💧','Baie manatique','protect','#90caff');add(st.freeAttacks,'⚔','Attaque gratuite','energy','#ffe58a');add(st.blade,'⚔','Lame immortelle','energy','#ffe58a');add(st.jewel>0,'💎','Joyau perdu','protect','#90caff');add(u.pantacle54>0||st.pantacle>0,'🔮','Pantacle '+(u.pantacle54||st.pantacle)+'t','null','#cda4ff');
         add(baseId(u.card.id)!=='an36_110'&&Object.values(st.board).some(v=>v&&baseId(v.card.id)==='an36_110'),'🛡','Protégé par la Tour','protect','#90caff');return a;
@@ -5203,8 +5221,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
               <button type="button" id="btn-unit-move" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-[11px] uppercase cursor-pointer">
                 Déplacer (1 Mana)
               </button>
+              ${selUnit.boostPower58?`<button type="button" id="btn-boost58" class="btn-brass" ${isLocalTurn()&&duelState.phase==='ACTION'&&!selUnit.pantacle54&&selUnit.boostTurn58!==duelState.turn?'':'disabled'}>Boost</button>`:''}
               <button type="button" id="btn-unit-attack" ${unitCanAttack ? '' : 'disabled'} class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold text-[11px] uppercase cursor-pointer">
-                Attaquer
+                ${baseId(selUnit.card.id)==='an58_m2'?'Soigner':'Attaquer'}
               </button>
             </div>
           `;
@@ -5219,7 +5238,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             showToast('Cliquez sur un emplacement allié libre.');
             renderArenaSection();
           });
+          document.getElementById('btn-boost58')?.addEventListener('click',()=>{duelState.pending={type:'BOOST58',fromSlot:duelState.selectedSlot};showToast('Choisissez un autre allié.');});
           document.getElementById('btn-unit-attack').addEventListener('click', () => {
+            if(baseId(selUnit.card.id)==='an58_m2'){duelState.pending={type:'HEAL58',fromSlot:duelState.selectedSlot};showToast('Choisissez un allié adjacent.');return;}
             const blocker = getAttackBlockerReason(me, duelState.selectedSlot, null);
             if (blocker) {
               showCenterError(blocker);
@@ -5732,6 +5753,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (hasPlayableDeck()) initDuelState('ai');
         setActiveTab('collection');
         bootOnline();
+
       });
     })();
   </script>
@@ -5739,9 +5761,9 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.50</h2><ul><li>Jade des Abysses : une seule pose par tour et par joueur.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.58</h2><ul><li>Les quinze cartes Mage rejoignent le booster général.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.50';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.58';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
