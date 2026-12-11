@@ -849,7 +849,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           <span id="hud-free-packs" class="font-display font-extrabold text-emerald-300">5/5</span>
         </div>
 
-        <button type="button" id="bell49" class="btn-iron px-3 py-2" hidden aria-label="Notifications">🔔</button><button type="button" id="btn-toggle-music" aria-pressed="false" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
+        <button id="quest68" type="button" class="btn-iron px-3 py-2" aria-label="Quêtes quotidiennes">📜 <span id="quest-dot68" hidden style="color:#ff5555">●</span></button><button type="button" id="bell49" class="btn-iron px-3 py-2" hidden aria-label="Notifications">🔔</button><button type="button" id="btn-toggle-music" aria-pressed="false" class="btn-iron px-2.5 sm:px-3 py-2 font-display font-bold text-[10.5px] sm:text-[11px] uppercase tracking-wider inline-flex items-center gap-1">
           <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2">
             <path d="M9 18V5l12-2v13" />
             <circle cx="6" cy="18" r="3" />
@@ -1489,7 +1489,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 
 <style>#audio-dialog66{background:#19141e;color:#eee3cf;border:1px solid #b99a58;border-radius:14px;padding:24px;width:min(380px,90vw);margin:auto;box-shadow:0 12px 50px #000b}#audio-dialog66::backdrop{background:#0009}#audio-dialog66 input[type=range]{width:100%;accent-color:#c8a45d}#audio-dialog66 label{display:block;margin:16px 0}#audio-dialog66 output{float:right}#audio-battle66{display:none;position:fixed;top:8px;right:8px;z-index:85;padding:7px 10px}body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) #audio-battle66{display:block}</style>
 <button id="audio-battle66" class="btn-iron" type="button" aria-label="Paramètres audio">⚙ Audio</button>
-<dialog id="audio-dialog66" aria-labelledby="audio-title66"><h2 id="audio-title66" class="font-display text-xl text-amber-200">Paramètres audio</h2><label>Musique d’ambiance <output id="audio-music-value66"></output><input id="audio-music66" type="range" min="0" max="100"></label><label>Effets sonores <output id="audio-effects-value66"></output><input id="audio-effects66" type="range" min="0" max="100"></label><label><input id="audio-mute66" type="checkbox"> Couper tous les sons</label><button id="audio-close66" class="btn-brass p-2 w-full" type="button">Fermer</button></dialog>
+<dialog id="quest-dialog68" style="background:#201a18;color:#eee0c6;border:1px solid #c8a45d;border-radius:12px;padding:24px;width:min(480px,95vw);max-height:85vh;overflow:auto"><h2 class="font-display text-xl text-amber-200">Quêtes quotidiennes</h2><p>Renouvellement à minuit (Paris). Récupérez vos Éclats avant minuit.</p><div id="quest-list68"></div><button id="quest-close68" class="btn-iron px-4 py-2 mt-4">Fermer</button></dialog><dialog id="audio-dialog66" aria-labelledby="audio-title66"><h2 id="audio-title66" class="font-display text-xl text-amber-200">Paramètres audio</h2><label>Musique d’ambiance <output id="audio-music-value66"></output><input id="audio-music66" type="range" min="0" max="100"></label><label>Effets sonores <output id="audio-effects-value66"></output><input id="audio-effects66" type="range" min="0" max="100"></label><label><input id="audio-mute66" type="checkbox"> Couper tous les sons</label><button id="audio-close66" class="btn-brass p-2 w-full" type="button">Fermer</button></dialog>
   <script>
     (function () {
       'use strict';
@@ -3202,7 +3202,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       async function enterOnline(user,pseudo){
         await result(sb.rpc('initialize_player',{p_username:pseudo||user.user_metadata?.username||('Joueur-'+user.id.slice(0,8))}));
         const profile=await result(sb.from('profiles').select('username').single());onlineUser=user;activeAccountCode=user.id;activeAccountPseudo=profile.username;
-        await refreshOnline(true);updateAccountBadgeUI();document.getElementById('online-gate')?.remove();presencePing();
+        await refreshOnline(true);void loadQuest68();updateAccountBadgeUI();document.getElementById('online-gate')?.remove();presencePing();
       }
       function authGate(message=''){
         document.getElementById('online-gate')?.remove();const gate=document.createElement('div');gate.id='online-gate';gate.style.cssText='position:fixed;inset:0;z-index:99999;background:#100d0b;display:grid;place-items:center;overflow:auto';
@@ -3795,7 +3795,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       let newPull42=new Set();
       async function handleOpenBooster(preferredFamily='Général') {
         if(!onlineUser||onlineBusy)return;preferredFamily='Général';onlineBusy=true;
-        try{const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));
+        try{await loadQuest68();const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));
         economyState={shards:data.shards,freeStock:data.free_stock,rechargeAt:data.recharge_at?Date.parse(data.recharge_at):Date.now()+RECHARGE_MS};
         newPull42=new Set(); for(const [i,c] of sortedPulled.entries()){if(!collectionCounts[c.id])newPull42.add(i);collectionCounts[c.id]=(collectionCounts[c.id]||0)+1;}
         updateEconomyUI();
@@ -3809,7 +3809,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         if (overlay) { overlay.classList.remove('hidden'); const panel=overlay.firstElementChild; panel.classList.remove('an-opening'); void panel.offsetWidth; panel.classList.add('an-opening'); }
         renderBoosterRevealGrid();
         playChimeSound(false);
-        try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
+        void loadQuest68();try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
         }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
       }
 
@@ -4227,7 +4227,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
 
       function payment40(side,costObj){const temp=Object.fromEntries(FIVE_MANA_TYPES.map(f=>[f,duelState[side].bags[f].cur]));for(const [f,n] of Object.entries(costObj||{})){if(n<=0||f==='Commune'||f.includes('/'))continue;if(!(f in temp)||temp[f]<n)return null;temp[f]-=n;}for(const [f,n] of Object.entries(costObj||{})){if(!f.includes('/'))continue;let left=n;for(const k of f.split('/')){const take=Math.min(left,temp[k]||0);temp[k]-=take;left-=take;}if(left>0)return null;}let wild=costObj?.Commune||0;while(wild-->0){const k=FIVE_MANA_TYPES.slice().sort((a,b)=>temp[b]-temp[a])[0];if(temp[k]<=0)return null;temp[k]--;}return temp;}
       function canAffordCost(side,costObj){return payment40(side,costObj)!==null;}
-      function spendCost(side,costObj){const p=payment40(side,costObj);if(!p)return false;for(const f of FIVE_MANA_TYPES)duelState[side].bags[f].cur=p[f];return true;}
+      function spendCost(side,costObj){const p=payment40(side,costObj);if(!p)return false;reportAdd(side,"mana",FIVE_MANA_TYPES.reduce((n,f)=>n+duelState[side].bags[f].cur-p[f],0));for(const f of FIVE_MANA_TYPES)duelState[side].bags[f].cur=p[f];return true;}
 
       function computeUnitStats(side, slotId) {
         const u = duelState[side].board[slotId];
@@ -4384,7 +4384,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       function spores39(side,slot){const u=duelState[side].board[slot];if(!u||baseId(u.card.id)!=='an39_w6')return;u.sporeId ||= 'spore-'+Math.random().toString(36).slice(2);const opp=side==='p1'?'p2':'p1';for(const [k,v] of Object.entries(duelState[opp].board)){if(v&&(slot==='melee'||slot===k)&&baseId(v.card.id)!=='an36_111'){v.sporePoison ||= {};v.sporePoison[u.sporeId]=3;}}}
       function wards39(side){const st=duelState[side];for(const u of Object.values(st.board))if(u)u.goldWard=0;for(const [k,u] of Object.entries(st.board)){if(!u||baseId(u.card.id)!=='an39_w2')continue;const choices=Object.entries(st.board).filter(([j,v])=>v&&j!==k);if(!choices.length)continue;let idx=0;if(side===mySideId()&&choices.length>1){const a=window.prompt('Loup d’or : choisissez un allié à protéger :\n'+choices.map(([j,v],i)=>`${i+1}. ${v.card.name} (${j})`).join('\n'),'1');idx=Number(a)-1;if(!choices[idx])idx=0;}choices[idx][1].goldWard=(choices[idx][1].goldWard||0)+1;}}
       function tower58(side){const st=duelState[side];for(const zone of ['hand','deck']){const cards=st[zone];if(!Array.isArray(cards))continue;for(let i=0;i<cards.length;i++){const c=CARD_BY_ID[cards[i]];if(!c||c.category!=='Personnage'||!/^Tour /i.test(c.name))continue;const k=Object.keys(st.board).find(k=>!st.board[k]&&isSlotOpen(side,k)&&(c.placeRule==='ANY'||c.placeRule===k||(c.placeRule==='BACK'&&k.startsWith('back'))));if(!k)continue;cards.splice(i,1);st.board[k]={card:c,damageTaken:0,bonusAtt:0,bonusMaxDef:0,summonedTurn:true,movedTurn:false,attackedTurn:false};pushDuelLog('Sorcier blanc invoque gratuitement '+c.name,'gold');triggerOnSummonEffects(side,k,c);return;}}}
-      function triggerOnSummonEffects(side, slotId, card) {if(baseId(card.id)==='an58_m7')tower58(side);if(baseId(card.id)==='an58_m6'){const st=duelState[side];st.board[slotId].flying=true;const near=healTargets58(side,slotId).map(k=>st.board[k]);if(!near.some(v=>v.card.alignment==='Chaos'||baseId(v.card.id)==='an58_m6')){for(const v of near){for(const k of ['burn','poison','flash','bleed40','clock40','shrink40','pantacle54'])v[k]=0;v.sporePoison={};}pushDuelLog('Mage Evelin : purification des alliés adjacents.','gold');}}if(baseId(card.id)==='an39_w2')duelState[side].board[slotId].flying=true;spores39(side,slotId); if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
+      function triggerOnSummonEffects(side, slotId, card) {if(card.category==='Personnage'){reportAdd(side,'summons');reportAdd(side,'summon_'+card.family);}if(baseId(card.id)==='an58_m7')tower58(side);if(baseId(card.id)==='an58_m6'){const st=duelState[side];st.board[slotId].flying=true;const near=healTargets58(side,slotId).map(k=>st.board[k]);if(!near.some(v=>v.card.alignment==='Chaos'||baseId(v.card.id)==='an58_m6')){for(const v of near){for(const k of ['burn','poison','flash','bleed40','clock40','shrink40','pantacle54'])v[k]=0;v.sporePoison={};}pushDuelLog('Mage Evelin : purification des alliés adjacents.','gold');}}if(baseId(card.id)==='an39_w2')duelState[side].board[slotId].flying=true;spores39(side,slotId); if(baseId(card.id)==='an36_115'){const u=duelState[side].board[slotId];u.card={...card,att:1+Math.floor(Math.random()*4),def:1+Math.floor(Math.random()*6)};}
  if(card.summonHeal){const k=Object.keys(duelState[side].board).sort((a,b)=>(duelState[side].board[b]?.damageTaken||0)-(duelState[side].board[a]?.damageTaken||0))[0];healUnit(side,k,card.summonHeal);} if(card.summonDamage){const o=side==='p1'?'p2':'p1';const k=Object.keys(duelState[o].board).find(k=>duelState[o].board[k]);if(k)damageUnit(o,k,card.summonDamage,card.name);}
         const opp = side === 'p1' ? 'p2' : 'p1';
         if(baseId(card.id)==='an36_68')for(const v of Object.values(duelState[opp].board))if(v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,{card}))v.poison=3;
@@ -4470,7 +4470,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
 
         if(card.placeRule==='BACK') st.unlockedBack=Math.max(st.unlockedBack, targetSlot==='back2'?2:1);
         st.hand.splice(handIdx, 1);
-        reportAdd(side, "played");
+        reportAdd(side, "played"); reportAdd(side,"family_"+card.family);
         const existing = st.board[targetSlot];
         if (existing) {
           st.discard.push(existing.card);
@@ -4512,7 +4512,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
           if(returnSlot!==null){chosen=choices.find(([k])=>k===returnSlot);if(!chosen)return false;}
           else if(side===mySideId()&&choices.length>1){const answer=window.prompt('Choisissez un personnage à défausser :\n'+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;chosen=choices[Number(answer)-1];if(!chosen)return false;}
           if(!spendCost(side,card.cost))return false;
-          const [slot,u]=chosen;st.hand.splice(handIdx,1);reportAdd(side,'played');
+          const [slot,u]=chosen;st.hand.splice(handIdx,1);reportAdd(side,'played');reportAdd(side,'family_'+card.family);reportAdd(side,'objects');
           if(u.sporeId)for(const x of ['p1','p2'])for(const v of Object.values(duelState[x].board))if(v?.sporePoison)delete v.sporePoison[u.sporeId];
           st.board[slot]=null;closeBack54(side,slot);st.discard.push(u.card,card);
           pushDuelLog(`${card.name} : ${u.card.name} est défaussé sans K.O.`, 'gold');
@@ -4529,7 +4529,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         }
 
         st.hand.splice(handIdx, 1);
-        reportAdd(side, "played");
+        reportAdd(side, "played"); reportAdd(side,"family_"+card.family); if(card.category=== "Objet")reportAdd(side,"objects");
         if (card.category === 'Terrain') {
           if (duelState.terrain) {
             duelState[side].discard.push(duelState.terrain);
@@ -5906,6 +5906,11 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
          ====================================================================== */
 
 
+
+let questData68=null;
+async function loadQuest68(){if(!onlineUser)return;try{questData68=await result(sb.rpc('quest_daily68'));document.getElementById('quest-dot68').hidden=!questData68.some(q=>!q.claimed&&q.progress>=q.target);if(document.getElementById('quest-dialog68')?.open)drawQuest68();}catch(e){console.warn('Quêtes',e);}}
+function drawQuest68(){const root=document.getElementById('quest-list68');root.replaceChildren();if(!questData68){root.textContent='Quêtes indisponibles. Vérifiez la migration SQL.';return;}for(const q of questData68){const el=document.createElement('section');el.style.cssText='padding:12px 0;border-bottom:1px solid #695334';const label=document.createElement('strong');label.textContent=q.label+' · '+q.reward+' Éclats';const bar=document.createElement('progress');bar.max=q.target;bar.value=q.progress;bar.style.cssText='width:100%;accent-color:#c8a45d';const count=document.createElement('p');count.textContent=q.progress+'/'+q.target;const b=document.createElement('button');b.className='btn-brass px-3 py-2';b.textContent=q.claimed?'Récupérée':'Récupérer';b.disabled=q.claimed||q.progress<q.target;b.onclick=async()=>{b.disabled=true;try{await result(sb.rpc('quest_claim68',{p_tier:q.tier,p_day:q.day}));await loadQuest68();await refreshOnline();}catch(e){showToast(e.message,true);await loadQuest68();}};el.append(label,bar,count,b);root.append(el);}}
+
       let reportShown = null, reportTimer = null;
       function reportAdd(side,key,n=1){ const r=duelState?.[side]?.report; if(r) r[key]=(r[key]||0)+n; }
       const rewardRequests = new Map();
@@ -5919,6 +5924,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         try {
           const side=mySideId(); const win=state.winner ? state.winner===side : (state[side].kos>=5 || state[side].jades>=3);
           const amount=await result(sb.rpc('claim_duel_reward_v612',{p_duel_id:id,p_points:Math.max(0,Math.min(5,state[side].kos)),p_mode:state.mode,p_win:win,p_opponent:String(state[oppSideId()].name||'Adversaire').slice(0,100),p_opponent_points:Math.max(0,Math.min(5,state[oppSideId()].kos))}));
+          try { await result(sb.rpc('quest_match68',{p_id:id,p_stats:state[side].report||{}})); await loadQuest68(); } catch(e){console.warn('Quêtes',e);showToast('Progression des quêtes non enregistrée',true);}
           localRewards61.set(id,{status:'done',amount});
           showToast(`+${amount} Éclats d’Astrée`);
           try { await refreshOnline(); } catch(e){ console.warn(e); }
@@ -6011,6 +6017,9 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         updateDeckCounterBadge();
         ambientMusicEngine.syncToggleButtonUI();
         bindAllUIEvents();
+        document.getElementById('quest68').onclick=async()=>{const d=document.getElementById('quest-dialog68');d.showModal();drawQuest68();await loadQuest68();};
+        document.getElementById('quest-close68').onclick=()=>document.getElementById('quest-dialog68').close();setInterval(loadQuest68,60000);
+
         const unlockMusic = () => ambientMusicEngine.autoStart();
         const audioObserver=new MutationObserver(()=>ambientMusicEngine.refreshMode());
         for(const id of ['section-arena','arena-battle-stage'])audioObserver.observe(document.getElementById(id),{attributes:true,attributeFilter:['class','hidden']});
