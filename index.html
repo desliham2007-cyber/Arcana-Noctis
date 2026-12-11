@@ -2156,6 +2156,19 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
     "itemKind": "JEWEL"
   },
   {
+    "id": "an65_c1",
+    "name": "Parchemin du retour",
+    "family": "Commune",
+    "rarity": "Épique",
+    "category": "Objet",
+    "alignment": "Aucun",
+    "cost": {
+      "Commune": 3
+    },
+    "art": "mercenary",
+    "abilityText": "Défaussez un personnage allié sans accorder de point à votre adversaire ni déclencher les effets liés à sa mort."
+  },
+  {
     "id": "an36_64",
     "name": "Manarique",
     "family": "Commune",
@@ -4536,7 +4549,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         return true;
       }
 
-      function playNonCharacterCard(side, handIdx) {
+      function playNonCharacterCard(side, handIdx, returnSlot = null) {
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card) return false;
@@ -4547,6 +4560,21 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         if (card.itemKind === 'JADE' && st.jadePlayedTurn === duelState.turn) {
           if (side === mySideId()) showToast('Une seule Jade des Abysses peut être posée par tour.', true);
           return false;
+        }
+        if(baseId(card.id)==='an65_c1'){
+          let choices=Object.entries(st.board).filter(([k,u])=>u&&u.card.category==='Personnage'&&computeUnitStats(side,k).def>0);
+          if(side!==mySideId()) choices=choices.filter(([k,u])=>computeUnitStats(side,k).def<=1&&u.card.def>1);
+          if(!choices.length){if(side===mySideId())showToast('Aucun personnage allié compatible.',true);return false;}
+          let chosen=choices[0];
+          if(returnSlot!==null){chosen=choices.find(([k])=>k===returnSlot);if(!chosen)return false;}
+          else if(side===mySideId()&&choices.length>1){const answer=window.prompt('Choisissez un personnage à défausser :\n'+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;chosen=choices[Number(answer)-1];if(!chosen)return false;}
+          if(!spendCost(side,card.cost))return false;
+          const [slot,u]=chosen;st.hand.splice(handIdx,1);reportAdd(side,'played');
+          if(u.sporeId)for(const x of ['p1','p2'])for(const v of Object.values(duelState[x].board))if(v?.sporePoison)delete v.sporePoison[u.sporeId];
+          st.board[slot]=null;closeBack54(side,slot);st.discard.push(u.card,card);
+          pushDuelLog(`${card.name} : ${u.card.name} est défaussé sans K.O.`, 'gold');
+          if(baseId(u.card.id)==='an58_m9')for(const [k,v] of Object.entries(st.board))if(v&&v.damageTaken>=computeUnitStats(side,k).maxDef)damageUnit(side,k,0,'Perte du bonus de DEF');
+          return true;
         }
         const id=baseId(card.id), targeted=['an58_m14','an58_m11','an58_m12','an40_s1','an40_s6','an39_w3','an36_77','an36_65','an36_89','an36_92','an36_93','an36_96','an36_97','an36_100','an36_106'];let target=null;
         if(targeted.includes(id)){const choices=Object.entries(['an40_s1','an58_m12'].includes(id)?duelState[side==='p1'?'p2':'p1'].board:st.board).filter(([k,u])=>u&&(id!=='an58_m14'||(u.card.family==='Mage'&&!u.boostPower58))&&(!['an36_96','an36_100'].includes(id)||['Worgen','Sylvestre'].includes(u.card.family)));if(!choices.length){showToast('Aucun allié compatible.',true);return false;}let idx=0;if(side===mySideId()&&choices.length>1){const answer=window.prompt((['an40_s1','an58_m12'].includes(id)?'Choisissez un ennemi :\n':'Choisissez un allié :\n')+choices.map(([k,u],i)=>`${i+1}. ${u.card.name} (${k})`).join('\n'),'1');if(answer===null)return false;idx=Number(answer)-1;if(!Number.isInteger(idx)||!choices[idx])return false;}target=choices[idx][1];}
@@ -4975,7 +5003,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
                 renderArenaSection();
                 broadcastDuelSync();
               }
-            } else if (playNonCharacterCard(me, drag.handIdx)) {
+            } else if (baseId(card.id)==='an65_c1' ? (bSide===me && playNonCharacterCard(me, drag.handIdx,bSlot)) : playNonCharacterCard(me, drag.handIdx)) {
               duelState.pending = null;
               renderArenaSection();
               broadcastDuelSync();
