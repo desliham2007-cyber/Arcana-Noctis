@@ -802,7 +802,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 #arena-tabletop .status-tag small{background:#17131c;border-radius:8px;padding:1px 3px;line-height:14px}
 </style>
 <style>@keyframes wait57{50%{opacity:.55}} #arena-turn-banner.wait57{animation:wait57 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#arena-turn-banner.wait57{animation:none}}</style><style>.career612{margin:18px 0;padding:16px;border:1px solid #735b36;border-radius:12px;background:#171316}.career612-summary{color:#e5c785;margin:10px 0}.career612-strip{display:flex;gap:4px;margin:12px 0}.career612-strip span{flex:1;text-align:center;border-radius:4px;padding:4px;color:white}.career612-strip .win{background:#286447}.career612-strip .loss{background:#8c3943}.career612-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #493b30;border-left:3px solid #8c3943}.career612-row.win{border-left-color:#42996b}.career612-row small{display:block;color:#b5a99b}.career612-row strong{overflow-wrap:anywhere}.career612-gain{color:#e5c785}</style><style>#deck67-list .tile{background:#1b1719;border:1px solid #59472f;border-radius:12px;padding:20px;text-align:center}#deck67-list .deck{position:relative;width:155px;height:220px;margin:12px auto 24px;filter:drop-shadow(12px 14px 8px #0009)}#deck67-list .deck:after{content:'';position:absolute;right:-20px;top:24px;width:20px;height:190px;background:linear-gradient(90deg,#403329,#1d1919);transform:skewY(-27deg);border:1px solid #93734a}#deck67-list .card{position:absolute;top:0;left:13px;width:129px;height:177px;border:3px double #d4b16a;border-radius:7px;background:#1a171a;overflow:hidden;padding:5px;font-size:12px}#deck67-list .card img{width:100%;height:115px;object-fit:cover}#deck67-list .front{position:absolute;bottom:0;left:0;width:155px;height:110px;background:linear-gradient(135deg,var(--c),#21191a);border:2px solid #a48a56;border-radius:0 0 7px 7px;box-shadow:inset 0 0 0 5px #0003;display:grid;place-items:center}#deck67-list .seal{border:1px solid #c6a363;transform:rotate(45deg);width:45px;height:45px;display:grid;place-items:center}#deck67-list .seal span{transform:rotate(-45deg);color:#d9bd80}
-#deck67-list .card{box-sizing:border-box} #deck67-list .card-art67{height:115px} #deck67-list .deck{margin:12px auto 24px} #deck67-list .tile{min-height:320px} [hidden]{display:none!important}</style></head>
+#deck67-list .card{box-sizing:border-box} #deck67-list .card-art67{height:115px} #deck67-list .deck{margin:12px auto 24px} #deck67-list .tile{min-height:320px} [hidden]{display:none!important}</style><style>#pick672 .tile{background:#1b1719;border:1px solid #59472f;border-radius:12px;padding:20px;text-align:center}#pick672 .deck{position:relative;width:155px;height:220px;margin:12px auto 24px;filter:drop-shadow(12px 14px 8px #0009)}#pick672 .deck:after{content:'';position:absolute;right:-20px;top:24px;width:20px;height:190px;background:linear-gradient(90deg,#403329,#1d1919);transform:skewY(-27deg);border:1px solid #93734a}#pick672 .card{position:absolute;top:0;left:13px;width:129px;height:177px;border:3px double #d4b16a;border-radius:7px;background:#1a171a;overflow:hidden;padding:5px;font-size:12px}#pick672 .card img{width:100%;height:115px;object-fit:cover}#pick672 .front{position:absolute;bottom:0;left:0;width:155px;height:110px;background:linear-gradient(135deg,var(--c),#21191a);border:2px solid #a48a56;border-radius:0 0 7px 7px;box-shadow:inset 0 0 0 5px #0003;display:grid;place-items:center}#pick672 .seal{border:1px solid #c6a363;transform:rotate(45deg);width:45px;height:45px;display:grid;place-items:center}#pick672 .seal span{transform:rotate(-45deg);color:#d9bd80}#pick672 .card{box-sizing:border-box}#pick672 .card-art67{height:115px}#pick672 .deck{margin:12px auto 24px}#pick672 .tile{min-height:320px}.pick672-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}#pick672 .tile:disabled{opacity:.4;cursor:not-allowed}#pick672 .chosen672{outline:2px solid #e8c67c;background:#34291c}#pick672 button:disabled{opacity:.4}</style></head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
   <header class="sticky top-0 z-40 border-b-2 border-[#5e4921] bg-[#120e0b]/95 backdrop-blur-sm shadow-[0_8px_24px_rgba(0,0,0,0.88)]">
@@ -3166,7 +3166,29 @@ function restore67(){const d=decks67.find(x=>x.id===active67)||decks67[0];active
 function cancel67(){if(busy67)return;editing67=false;restore67();renderDeckBuilderSection();}
 function open67(d){if(busy67||!onlineUser)return;editing67=true;editId67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));document.getElementById('deck67-name').value=d?.name||'Nouveau deck';document.getElementById('deck67-search').value='';renderDeckBuilderSection();if(covers67(playerDeckIds).some(c=>c.id===d?.cover_id))document.getElementById('deck67-cover').value=d.cover_id;window.scrollTo(0,0);}
 async function save67(){if(!editing67||busy67||!onlineUser)return;const name=document.getElementById('deck67-name').value.trim();if(!name)return showToast('Donnez un nom au deck.',true);busy67=true;try{const id=await result(sb.rpc('save_named_deck67',{p_id:editId67,p_name:name,p_cards:playerDeckIds.slice(),p_cover:document.getElementById('deck67-cover').value||null}));active67=id;editing67=false;await refreshOnline();showToast('Deck enregistré.');}catch(e){showToast('Sauvegarde : '+e.message,true);}finally{busy67=false;renderDeckBuilderSection();}}
-function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.replaceChildren();document.getElementById('deck67-count').textContent=decks67.length+' / 5 decks';const button=(label,fn)=>{const b=document.createElement('button');b.className='btn-iron p-2 m-1';b.textContent=label;b.onclick=fn;return b;};for(const d of decks67){const tile=document.createElement('article');tile.className='tile';const cs=covers67(d.cards),c=cs.find(x=>x.id===d.cover_id)||cs[0];const colors={Voleur:'#713f52',Worgen:'#4c6542',Ordre:'#6d5936',Mage:'#4e467b',Sylvestre:'#365f50',Commune:'#55505b'};const counts={};for(const id of d.cards){const f=CARD_BY_ID[id]?.family;if(f)counts[f]=(counts[f]||0)+1;}const family=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];tile.innerHTML=`<div class="deck" style="--c:${colors[family]||'#59452c'}"><div class="card"><div class="card-art67">${c?customArtwork(c,true):''}</div><span>${c?safeText(c.name):'Deck vide'}</span></div><div class="front"><div class="seal"><span>AN</span></div></div></div>`;const h=document.createElement('h3');h.textContent=d.name;tile.append(h);const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes'+(d.id===active67?' · Actif':'');tile.append(p,button('Modifier',()=>open67(d)),button('Activer',()=>{active67=d.id;restore67();drawDecks67();}),button('Supprimer',async()=>{if(busy67||!confirm('Supprimer ce deck ?'))return;busy67=true;try{await result(sb.rpc('delete_named_deck67',{p_id:d.id}));await refreshOnline();restore67();drawDecks67();}catch(e){showToast(e.message,true);}finally{busy67=false;}}));grid.append(tile);}if(decks67.length<5)grid.append(button('+ Créer un deck',()=>open67(null)));}
+function deckBox672(d){const cs=covers67(d.cards),c=cs.find(x=>x.id===d.cover_id)||cs[0];const colors={Voleur:'#713f52',Worgen:'#4c6542',Ordre:'#6d5936',Mage:'#4e467b',Sylvestre:'#365f50',Commune:'#55505b'};const counts={};for(const id of d.cards){const f=CARD_BY_ID[id]?.family;if(f)counts[f]=(counts[f]||0)+1;}const family=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];return `<div class="deck" style="--c:${colors[family]||'#59452c'}"><div class="card"><div class="card-art67">${c?customArtwork(c,true):''}</div><span>${c?safeText(c.name):'Deck vide'}</span></div><div class="front"><div class="seal"><span>AN</span></div></div></div>`;}
+
+let picking672=false, friendDeck672=null;
+function chooseDeck672(){
+ if(picking672||!onlineUser||busy67)return Promise.resolve(false);
+ if(editing67)cancel67();
+ picking672=true;
+ return new Promise(resolve=>{
+ const root=document.createElement('div');root.id='pick672';root.style.cssText='position:fixed;inset:0;z-index:10020;background:#000c;display:grid;place-items:center;padding:16px';
+ const panel=document.createElement('div');panel.className='pick672-panel';panel.style.cssText='background:#171319;border:1px solid #a48a56;border-radius:14px;padding:20px;width:min(100%,1000px);max-height:90vh;overflow:auto';root.append(panel);
+ panel.innerHTML='<h2 class="font-display text-2xl text-amber-200">Choisissez votre deck</h2><p>Un deck valide de 20 cartes est nécessaire.</p><div class="pick672-grid"></div><p class="pick672-msg"></p><div class="flex gap-3 mt-4"><button class="btn-iron" data-cancel>Annuler</button><button class="btn-brass" data-confirm disabled>Confirmer</button></div>';
+ const grid=panel.querySelector('.pick672-grid'), confirm=panel.querySelector('[data-confirm]');let chosen=null;const account=onlineUser.id;
+ function finish(ok){root.remove();document.removeEventListener('keydown',key);picking672=false;resolve(ok);}
+ function key(e){if(e.key==='Escape')finish(false);}
+ document.addEventListener('keydown',key);panel.querySelector('[data-cancel]').onclick=()=>finish(false);root.onclick=e=>{if(e.target===root)finish(false);};
+ for(const d of decks67){const valid=hasPlayableDeck(d.cards);const tile=document.createElement('button');tile.type='button';tile.className='tile';tile.disabled=!valid;tile.innerHTML=deckBox672(d);const h=document.createElement('h3');h.textContent=d.name;const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes'+(valid?'':' · Non jouable');tile.append(h,p);grid.append(tile);tile.onclick=()=>{chosen=d.id;grid.querySelectorAll('.tile').forEach(t=>t.classList.toggle('chosen672',t===tile));confirm.disabled=false;};}
+ if(!decks67.some(d=>hasPlayableDeck(d.cards)))panel.querySelector('.pick672-msg').textContent='Aucun deck jouable. Créez ou complétez un deck dans Mes decks.';
+ confirm.onclick=()=>{const d=decks67.find(x=>x.id===chosen);if(onlineUser?.id!==account||!d||!hasPlayableDeck(d.cards)){finish(false);showToast('Deck indisponible.',true);return;}active67=d.id;playerDeckIds=d.cards.slice();updateDeckCounterBadge();finish(true);};document.body.append(root);
+ });
+}
+async function startBot672(){if(!await chooseDeck672())return false;initDuelState('ai');enterCombatStage('ai',false);return true;}
+
+function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.replaceChildren();document.getElementById('deck67-count').textContent=decks67.length+' / 5 decks';const button=(label,fn)=>{const b=document.createElement('button');b.className='btn-iron p-2 m-1';b.textContent=label;b.onclick=fn;return b;};for(const d of decks67){const tile=document.createElement('article');tile.className='tile';tile.innerHTML=deckBox672(d);const h=document.createElement('h3');h.textContent=d.name;tile.append(h);const p=document.createElement('p');p.textContent=d.cards.length+'/20 cartes';tile.append(p,button('Modifier',()=>open67(d)),button('Supprimer',async()=>{if(busy67||!confirm('Supprimer ce deck ?'))return;busy67=true;try{await result(sb.rpc('delete_named_deck67',{p_id:d.id}));await refreshOnline();restore67();drawDecks67();}catch(e){showToast(e.message,true);}finally{busy67=false;}}));grid.append(tile);}if(decks67.length<5)grid.append(button('+ Créer un deck',()=>open67(null)));}
 
       async function refreshOnline(loadDeck=false){
         const u=onlineUser.id;
@@ -3192,7 +3214,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       async function bootOnline(){authGate('Connexion au serveur…');try{if(!sb)throw Error('Supabase indisponible');const {session}=await result(sb.auth.getSession());if(session)await enterOnline(session.user);else authGate();}catch(e){authGate(e.message);}}
       let selectedFriend='', socialTimerBusy=false, socialInvite=null, socialSeen=new Set(), chatRefresh=null;
       function launchFriendRoom(d,host){if(!requirePlayableDeck())return;activeRoomCode=d.room_code;onlineRole=host?'host':'guest';initDuelState('online',host?activeAccountPseudo:'Hôte',host?'Adversaire':activeAccountPseudo);setActiveTab('arena');enterCombatStage('online',false);document.getElementById('online-room-code-text').textContent=d.room_code;document.getElementById('online-room-waiting').classList.remove('hidden');if(host)hostPeerRoom(d.room_code,activeAccountPseudo);else joinPeerRoom(d.room_code,activeAccountPseudo);}
-      async function pollSocial(){if(!onlineUser||socialTimerBusy)return;socialTimerBusy=true;try{const me=onlineUser.id;const rows=await result(sb.from('friend_duels').select('*').gt('created_at',new Date(Date.now()-60000).toISOString()).order('created_at',{ascending:false}));const now=Date.now();let box=document.getElementById('friend-duel-popup');const incoming=rows.find(d=>d.receiver_id===me&&d.status==='pending'&&Date.parse(d.expires_at)>now&&!socialSeen.has(d.id));if(incoming&&!box){box=document.createElement('div');box.id='friend-duel-popup';box.style.cssText='position:fixed;right:20px;top:80px;z-index:9990;background:#211910;border:1px solid #b89450;padding:20px;border-radius:12px;color:#ffe4ae';document.body.append(box);box.dataset.id=incoming.id;const title=document.createElement('p');title.textContent='Invitation en duel';box.append(title);const timer=document.createElement('p');timer.dataset.count='1';box.append(timer);for(const [label,accept] of [['Accepter',true],['Refuser',false]]){const b=document.createElement('button');b.className='btn-iron mr-2';b.textContent=label;box.append(b);b.onclick=async()=>{if(accept&&!requirePlayableDeck())return;b.disabled=true;try{const d=await result(sb.rpc('answer_friend_duel',{p_id:incoming.id,p_accept:accept}));socialSeen.add(incoming.id);box.remove();if(accept){await new Promise(r=>setTimeout(r,2200));launchFriendRoom(d,false);}}catch(e){showToast(e.message,true);box.remove();}};}}if(box){const d=rows.find(x=>x.id===box.dataset.id);if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now)box.remove();else box.querySelector('[data-count]').textContent=Math.ceil((Date.parse(d.expires_at)-now)/1000)+' secondes restantes';}if(socialInvite){const d=rows.find(x=>x.id===socialInvite.id);if(d?.status==='accepted'){socialInvite=null;if(now-Date.parse(d.resolved_at)<10000)launchFriendRoom(d,true);}else if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now){socialInvite=null;showToast('Invitation terminée ou expirée.');}}if(chatRefresh&&!document.getElementById('section-guild').classList.contains('hidden'))await chatRefresh();}catch(e){console.warn('Social',e.message)}finally{socialTimerBusy=false;}}
+      async function pollSocial(){if(!onlineUser||socialTimerBusy)return;socialTimerBusy=true;try{const me=onlineUser.id;const rows=await result(sb.from('friend_duels').select('*').gt('created_at',new Date(Date.now()-60000).toISOString()).order('created_at',{ascending:false}));const now=Date.now();let box=document.getElementById('friend-duel-popup');const incoming=rows.find(d=>d.receiver_id===me&&d.status==='pending'&&Date.parse(d.expires_at)>now&&!socialSeen.has(d.id));if(incoming&&!box){box=document.createElement('div');box.id='friend-duel-popup';box.style.cssText='position:fixed;right:20px;top:80px;z-index:9990;background:#211910;border:1px solid #b89450;padding:20px;border-radius:12px;color:#ffe4ae';document.body.append(box);box.dataset.id=incoming.id;const title=document.createElement('p');title.textContent='Invitation en duel';box.append(title);const timer=document.createElement('p');timer.dataset.count='1';box.append(timer);for(const [label,accept] of [['Accepter',true],['Refuser',false]]){const b=document.createElement('button');b.className='btn-iron mr-2';b.textContent=label;box.append(b);b.onclick=async()=>{b.disabled=true;try{if(accept&&!await chooseDeck672()){b.disabled=false;return;}if(!box.isConnected||Date.parse(incoming.expires_at)<=Date.now()){showToast('Invitation expirée.',true);return;}const d=await result(sb.rpc('answer_friend_duel',{p_id:incoming.id,p_accept:accept}));socialSeen.add(incoming.id);box.remove();if(accept){await new Promise(r=>setTimeout(r,2200));launchFriendRoom(d,false);}}catch(e){showToast(e.message,true);box.remove();}};}}if(box){const d=rows.find(x=>x.id===box.dataset.id);if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now)box.remove();else box.querySelector('[data-count]').textContent=Math.ceil((Date.parse(d.expires_at)-now)/1000)+' secondes restantes';}if(socialInvite){const d=rows.find(x=>x.id===socialInvite.id);if(d?.status==='accepted'){socialInvite=null;if(now-Date.parse(d.resolved_at)<10000&&friendDeck672&&hasPlayableDeck(friendDeck672)){playerDeckIds=friendDeck672.slice();launchFriendRoom(d,true);}friendDeck672=null;}else if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now){socialInvite=null;showToast('Invitation terminée ou expirée.');}}if(chatRefresh&&!document.getElementById('section-guild').classList.contains('hidden'))await chatRefresh();}catch(e){console.warn('Social',e.message)}finally{socialTimerBusy=false;}}
       setInterval(pollSocial,1500);
       async function renderGuild(){
         const root=document.getElementById('guild-content');if(!root||!onlineUser)return;chatRefresh=null;root.replaceChildren();
@@ -3214,7 +3236,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         for(const r of pending){const line=el('div','',a,'guild-request');el('strong',name(other(r)),line);el('small',r.receiver_id===me?'Demande reçue':'Demande envoyée',line,'guild-muted');const actions=el('div','',line,'guild-actions');if(r.receiver_id===me)btn(actions,'Accepter',()=>result(sb.from('friendships').update({status:'accepted'}).eq('id',r.id)),true);btn(actions,r.receiver_id===me?'Refuser':'Annuler',()=>result(sb.from('friendships').delete().eq('id',r.id)),true);}
 
         function drawTrade(t,parent){const p=el('article','',parent,'social-trade');const status={pending:'En attente',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé'}[t.status];el('h3','⇄ '+(t.sender_id===me?'Échange proposé':'Échange reçu')+' · '+status,p,'text-amber-200 font-bold');el('small',new Date(t.created_at).toLocaleString('fr-FR'),p);const cols=el('div','',p,'social-trade-cols');for(const [label,cards,shards] of [[t.sender_id===me?'Tu donnes':'Tu reçois',t.offered_cards,t.offered_shards],[t.sender_id===me?'Tu reçois':'Tu donnes',t.requested_cards,t.requested_shards]]){const col=el('div','',cols);el('strong',label,col);for(const [id,n] of Object.entries(cards||{}))el('p',n+' × '+(CARD_BY_ID[id]?.name||id),col);if(shards)el('p','◆ '+shards+' éclats',col);if(!shards&&!Object.keys(cards||{}).length)el('p','Rien',col);}if(t.status==='pending')for(const [label,action] of (t.receiver_id===me?[['Accepter','accepted'],['Refuser','declined']]:[['Annuler','cancelled']]))btn(p,label,async()=>{await result(sb.rpc('resolve_trade',{p_trade:t.id,p_action:action}));await refreshOnline();if(chatRefresh)await chatRefresh();},false);}
-        if(selectedFriend){const friend=selectedFriend;const chat=panel(name(friend),main);chat.classList.add('guild-chat');const heading=chat.querySelector('h2');const head=el('div','',chat,'guild-chat-head');chat.prepend(head);el('span',name(friend).slice(0,2).toUpperCase(),head,'guild-avatar');head.append(heading);btn(head,'⚔ Inviter en duel (15 s)',async()=>{if(!requirePlayableDeck())return;if(socialInvite)throw Error('Invitation déjà en cours');socialInvite=await result(sb.rpc('invite_friend_duel',{p_friend:friend}));showToast('Invitation envoyée : 15 secondes.');});const log=el('div','',chat,'social-log');let last='';const pair=`and(sender_id.eq.${me},receiver_id.eq.${friend}),and(sender_id.eq.${friend},receiver_id.eq.${me})`;chatRefresh=async()=>{const [rows,offers]=await Promise.all([result(sb.from('friend_messages').select('*').or(pair).order('created_at',{ascending:false}).limit(100)),result(sb.from('trades').select('*').or(pair).order('created_at',{ascending:false}).limit(100))]);if(selectedFriend!==friend||!log.isConnected)return;const sig=JSON.stringify([rows,offers]);if(sig===last)return;const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<70;last=sig;const pos=log.scrollTop;log.replaceChildren();let day='';const events=[...rows.map(m=>({...m,kind:'message'})),...offers.map(t=>({...t,kind:'trade'}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));for(const m of events){const date=new Date(m.created_at),d=date.toLocaleDateString('fr-FR');if(d!==day){el('div',d,log,'social-day');day=d;}if(m.kind==='trade'){drawTrade(m,log);continue;}const line=el('div','',log,'social-message '+(m.sender_id===me?'mine':'theirs'));el('small',(m.sender_id===me?'Moi':name(friend))+' · '+date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),line);el('p',m.body,line);}if(!events.length)el('p','Commencez votre conversation !',log,'social-day');log.scrollTop=bottom?log.scrollHeight:pos;};await chatRefresh();const compose=el('div','',chat,'guild-compose');const msg=el('input','',compose,'guild-input');el('small','Les messages privés sont effacés chaque jour à minuit (heure de Paris). Les échanges restent disponibles.',chat,'social-day');msg.placeholder='Écrire un message…';msg.maxLength=1000;const send=btn(compose,'Envoyer',async()=>{if(!msg.value.trim())return;await result(sb.rpc('send_friend_message',{p_friend:friend,p_body:msg.value}));msg.value='';await chatRefresh();});msg.onkeydown=e=>{if(e.key==='Enter')send.click()};
+        if(selectedFriend){const friend=selectedFriend;const chat=panel(name(friend),main);chat.classList.add('guild-chat');const heading=chat.querySelector('h2');const head=el('div','',chat,'guild-chat-head');chat.prepend(head);el('span',name(friend).slice(0,2).toUpperCase(),head,'guild-avatar');head.append(heading);btn(head,'⚔ Inviter en duel (15 s)',async()=>{if(socialInvite)throw Error('Invitation déjà en cours');if(!await chooseDeck672())return;friendDeck672=playerDeckIds.slice();socialInvite=await result(sb.rpc('invite_friend_duel',{p_friend:friend}));showToast('Invitation envoyée : 15 secondes.');});const log=el('div','',chat,'social-log');let last='';const pair=`and(sender_id.eq.${me},receiver_id.eq.${friend}),and(sender_id.eq.${friend},receiver_id.eq.${me})`;chatRefresh=async()=>{const [rows,offers]=await Promise.all([result(sb.from('friend_messages').select('*').or(pair).order('created_at',{ascending:false}).limit(100)),result(sb.from('trades').select('*').or(pair).order('created_at',{ascending:false}).limit(100))]);if(selectedFriend!==friend||!log.isConnected)return;const sig=JSON.stringify([rows,offers]);if(sig===last)return;const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<70;last=sig;const pos=log.scrollTop;log.replaceChildren();let day='';const events=[...rows.map(m=>({...m,kind:'message'})),...offers.map(t=>({...t,kind:'trade'}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));for(const m of events){const date=new Date(m.created_at),d=date.toLocaleDateString('fr-FR');if(d!==day){el('div',d,log,'social-day');day=d;}if(m.kind==='trade'){drawTrade(m,log);continue;}const line=el('div','',log,'social-message '+(m.sender_id===me?'mine':'theirs'));el('small',(m.sender_id===me?'Moi':name(friend))+' · '+date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),line);el('p',m.body,line);}if(!events.length)el('p','Commencez votre conversation !',log,'social-day');log.scrollTop=bottom?log.scrollHeight:pos;};await chatRefresh();const compose=el('div','',chat,'guild-compose');const msg=el('input','',compose,'guild-input');el('small','Les messages privés sont effacés chaque jour à minuit (heure de Paris). Les échanges restent disponibles.',chat,'social-day');msg.placeholder='Écrire un message…';msg.maxLength=1000;const send=btn(compose,'Envoyer',async()=>{if(!msg.value.trim())return;await result(sb.rpc('send_friend_message',{p_friend:friend,p_body:msg.value}));msg.value='';await chatRefresh();});msg.onkeydown=e=>{if(e.key==='Enter')send.click()};
         const b=el('details','',main,'social-composer');el('summary','Proposer un échange avec '+name(friend),b,'text-amber-200 font-bold cursor-pointer');const remote=await result(sb.rpc('friend_collection',{p_friend:friend}));const columns=el('div','',b,'grid grid-cols-1 md:grid-cols-2 gap-3');function side(title,counts){const p=el('div','',columns,'border border-amber-900 rounded p-2 space-y-2');el('h3',title,p,'text-amber-200');const search=el('input','',p,'bg-black p-2 w-full');search.placeholder='Rechercher une carte';const sh=el('input','',p,'bg-black p-2 w-24');sh.type='number';sh.min=0;sh.value=0;el('span',' Éclats',p);const summary=el('p','Aucune carte sélectionnée',p,'text-sm text-amber-200');const list=el('div','',p,'grid grid-cols-2 gap-2 max-h-96 overflow-auto');const picks={};const entries=[];for(const c of CARDS_CATALOG){const max=counts[c.id]||0;if(!max)continue;const row=el('div','',list,'min-w-0');const art=el('div','',row);art.innerHTML=renderCardElementHTML(c,{owned:max});art.style.cursor='pointer';const q=el('input','',row,'bg-black w-full p-1');q.type='number';q.min=0;q.max=max;q.value=0;const update=()=>{q.value=Math.max(0,Math.min(max,Math.floor(Number(q.value)||0)));picks[c.id]=Number(q.value);summary.textContent=Object.entries(picks).filter(x=>x[1]).map(([id,n])=>n+' × '+CARD_BY_ID[id].name).join(' · ')||'Aucune carte sélectionnée';};q.oninput=update;art.onclick=()=>{q.value=Number(q.value)+1;update()};entries.push([c.name,row]);}search.oninput=()=>entries.forEach(([n,r])=>r.hidden=!n.toLowerCase().includes(search.value.toLowerCase()));return ()=>({shards:Number(sh.value),cards:Object.fromEntries(Object.entries(picks).filter(x=>x[1]))});}const give=side('Ta collection',collectionCounts),take=side('Collection de '+name(friend),Object.fromEntries(remote.map(x=>[x.card_id,x.quantity])));btn(b,'Proposer l’échange',async()=>{const g=give(),t=take();await result(sb.rpc('propose_trade',{p_receiver:friend,p_offered_cards:g.cards,p_requested_cards:t.cards,p_offered_shards:g.shards,p_requested_shards:t.shards}));},true);
         }else panel('Ajoute un ami pour discuter, échanger ou combattre.',main);
         const h=el('details','',main,'social-composer');el('summary','Historique général des échanges',h,'text-amber-200 font-bold cursor-pointer');for(const t of trades)drawTrade(t,h);
@@ -3295,11 +3317,11 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         }
         return deck;
       }
-      function hasPlayableDeck() {
+      function hasPlayableDeck(ids=playerDeckIds) {
         const counts = {};
-        return playerDeckIds.length === 20 && playerDeckIds.some(isStartingCharacter) && playerDeckIds.every(id => {
+        return ids.length === 20 && ids.some(isStartingCharacter) && ids.every(id => {
           counts[id] = (counts[id] || 0) + 1;
-          return playerDeckIds.filter(x=>baseId(x)===baseId(id)).length <= (baseId(id)==='an36_74'?5:3) && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
+          return ids.filter(x=>baseId(x)===baseId(id)).length <= (baseId(id)==='an36_74'?5:3) && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
         });
       }
       function requirePlayableDeck() {
@@ -3314,7 +3336,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         return false;
       }
       function enterCombatStage(mode = 'ai', openLobby = false) {
-        if (mode !== 'tutorial' && !requirePlayableDeck()) return false;
+        if (mode === 'ai' && !requirePlayableDeck()) return false;
         if (mode !== 'online' && duelMode === 'online') closePeerConnection();
         const menu = document.getElementById('arena-combat-menu');
         const stage = document.getElementById('arena-battle-stage');
@@ -3720,7 +3742,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
           desc: 'En début de tour dans l’Arène, choisissez +1 Capacité Max sur une bourse puis répartissez vos 3 manas.',
           runAction: () => {
             setActiveTab('arena');
-            enterCombatStage('ai', false);
+            startBot672();
           }
         },
         {
@@ -3728,7 +3750,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
           desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 5 K.O. ; 30 Éclats par K.O. et 50 de bonus de victoire en PvP ; 15 par K.O. et 25 de bonus de victoire contre le bot !',
           runAction: () => {
             setActiveTab('arena');
-            enterCombatStage('ai', false);
+            startBot672();
           }
         }
       ];
@@ -4068,6 +4090,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       }
 
       function joinPeerRoom(code, guestName) {
+        const selectedDeck672=playerDeckIds.slice();
         closePeerConnection();
         if (typeof Peer === 'undefined') return;
         try {
@@ -4076,7 +4099,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
             const conn = peerInstance.connect(`arcana-noctis-${code.toLowerCase()}`);
             peerConnection = conn;
             conn.on('open', () => {
-              conn.send({ type: 'ROOM_JOIN', code, guestName, guestDeck:playerDeckIds.slice() });
+              conn.send({ type: 'ROOM_JOIN', code, guestName, guestDeck:selectedDeck672 });
             });
             conn.on('data', (msg) => {
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
@@ -5693,14 +5716,12 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
 
         document.getElementById('btn-quick-test-duel').addEventListener('click', () => {
           setActiveTab('arena');
-          if (!enterCombatStage('ai', false)) return;
-          showToast('Combat engagé contre un Bot.');
+          startBot672();
         });
 
         document.getElementById('btn-menu-tutorial').addEventListener('click', () => enterCombatStage('tutorial', false));
         document.getElementById('btn-menu-launch-bot').addEventListener('click', () => {
-          if (!enterCombatStage('ai', false)) return;
-          showToast('Combat lancé contre le Bot.');
+          startBot672();
         });
 
         document.getElementById('btn-menu-open-online').addEventListener('click', () => {
@@ -5765,15 +5786,15 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         });
 
         document.getElementById('btn-mode-ai').addEventListener('click', () => {
-          enterCombatStage('ai', false);
+          startBot672();
         });
 
         document.getElementById('btn-mode-online').addEventListener('click', () => {
           enterCombatStage('online', false);
         });
 
-        function startOnlineHostRoom(code) {
-          if (!requirePlayableDeck()) return;
+        async function startOnlineHostRoom(code) {
+          if (!await chooseDeck672()) return;
           const cleanCode = normalizeRoomCode(code);
           ensureBroadcastChannel();
           activeRoomCode = cleanCode;
@@ -5795,13 +5816,12 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
 
         document.getElementById('btn-online-quickmatch').addEventListener('click', () => {
           startOnlineHostRoom('ARENA1');
-          showToast('Matchmaking rapide : table ARENA1 ouverte (ou rejoignez ARENA1).');
         });
 
-        document.getElementById('btn-online-join').addEventListener('click', () => {
-          if (!requirePlayableDeck()) return;
+        document.getElementById('btn-online-join').addEventListener('click', async () => {
           const code = normalizeRoomCode(document.getElementById('online-join-code-input').value);
           if (!code) return showToast('Entrez un code de salon.', true);
+          if (!await chooseDeck672()) return;
           ensureBroadcastChannel();
           activeRoomCode = code;
           onlineRole = 'guest';
@@ -5848,9 +5868,8 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
             pushDuelLog(duelState[mySideId()].name+' abandonne le duel.','gold');
             broadcastDuelSync();renderArenaSection();return;
           } else {
-            initDuelState('ai');
+            if(duelState.mode==='tutorial'){initDuelState('tutorial');renderArenaSection();}else startBot672();
           }
-          showToast('Nouveau duel engagé.');
         });
 
         const drawer = document.getElementById('chronicle-drawer');
