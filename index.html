@@ -3770,12 +3770,30 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       }
       function animateHand57(row,st){
         const id=duelState.reportId+':'+mySideId();
+        if(!row.getClientRects().length || !row.clientWidth)return;
         const fresh=drawView57.id!==id;
         const count=fresh?st.hand.length:Math.min(st.hand.length,Math.max(0,drawView57.deck-st.deck.length));
-        drawView57={id,hand:st.hand.slice(),deck:st.deck.length};
+        if(fresh){document.querySelectorAll('.draw-flight57').forEach(e=>e.remove());}
+        const now=performance.now();
+        const pending=fresh?[]:(drawView57.pending||[]).filter(p=>p.until>now);
+        drawView57={id,hand:st.hand.slice(),deck:st.deck.length,pending};
+        const cards=Array.from(row.querySelectorAll('.hand-fan-card'));
+        for(const p of pending){const el=cards[p.index];if(el && st.hand[p.index]===p.cid){el.style.visibility='hidden';setTimeout(()=>{el.style.visibility='';},Math.max(0,p.until-now));}}
         if(!count||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        const cards=Array.from(row.querySelectorAll('.hand-fan-card')).slice(-count);
-        cards.forEach((card,i)=>{const inner=card.firstElementChild;if(!inner?.animate)return;const distance=Math.max(150,innerHeight-card.getBoundingClientRect().top+40);inner.animate([{transform:`translateY(${distance}px) rotate(-12deg)`,opacity:0},{transform:'translateY(-12px) rotate(2deg)',opacity:1,offset:.78},{transform:'translateY(0)',opacity:1}],{duration:480,delay:i*120,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'});});
+        cards.slice(-count).forEach((card,i)=>{
+          const index=cards.length-count+i, inner=card.firstElementChild, rect=inner.getBoundingClientRect();
+          if(!rect.width||!rect.height)return;
+          const delay=i*155, duration=650, until=now+delay+duration;
+          const entry={index,cid:st.hand[index],until};pending.push(entry);
+          const ghost=document.createElement('div');ghost.className='draw-flight57';ghost.setAttribute('aria-hidden','true');
+          Object.assign(ghost.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',zIndex:'9999',pointerEvents:'none',opacity:'0'});
+          const clone=inner.cloneNode(true);clone.style.zoom='1';clone.style.width='192px';clone.style.transformOrigin='top left';clone.style.transform=`scale(${rect.width/192})`;ghost.append(clone);document.body.append(ghost);
+          card.style.visibility='hidden';
+          const distance=Math.max(160,window.innerHeight-rect.top+30);
+          const anim=ghost.animate([{transform:`translateY(${distance}px) rotate(-12deg)`,opacity:1},{transform:'translateY(-18px) rotate(3deg)',opacity:1,offset:.78},{transform:'translateY(0) rotate(0deg)',opacity:1}],{duration,delay,fill:'forwards',easing:'cubic-bezier(.18,.7,.25,1)'});
+          const finish=()=>{ghost.remove();card.style.visibility='';if(drawView57.id===id){drawView57.pending=drawView57.pending.filter(p=>p!==entry);const current=row.querySelector(`[data-play-hand="${index}"]`);if(current)current.style.visibility='';}};
+          anim.onfinish=finish;anim.oncancel=finish;
+        });
       }
       let duelMode = 'ai';
       let onlineRole = 'host';
@@ -5260,7 +5278,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
           `;
         }).join('');
 
-        animateHand57(handRow,mySt);
+        requestAnimationFrame(()=>{if(duelState && duelState[mySideId()]===mySt)animateHand57(handRow,mySt);});
         handRow.querySelectorAll('[data-zoom-hand-card]').forEach(zoomBtn => {
           zoomBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
