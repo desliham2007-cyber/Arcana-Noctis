@@ -997,6 +997,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         </div>
       </div>
 
+      <button class="btn-iron p-2" onclick="openRecycle71()">♻ Recyclage groupé</button>
       <div id="collection-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"></div>
     </section>
 
@@ -3887,6 +3888,24 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         try {attachCardTiltAndInspectListeners(grid);} catch(e){console.warn(e);}
       }
 
+const rates71={'Commune':1,'Peu commune':3,'Rare':8,'Épique':20,'Légendaire':100,'Mythique':500};
+let recycling71=false;
+async function openRecycle71(id=null){
+ if(!onlineUser||recycling71)return;
+ const modal=document.createElement('dialog');modal.style.cssText='background:#211910;color:#f0dec0;border:1px solid #b99a58;padding:22px;border-radius:12px;width:min(620px,94vw);max-height:85vh;overflow:auto';
+ const c=id?CARD_BY_ID[id]:null;
+ modal.innerHTML=`<h2 class="font-display text-xl text-amber-200">${c?'Recycler une carte':'Recyclage groupé'}</h2><div data-fields class="space-y-3 my-4"></div><pre data-summary style="white-space:pre-wrap;max-height:35vh;overflow:auto"></pre><p class="text-amber-300 my-3">Action irréversible. Les decks concernés seront automatiquement modifiés.</p><button class="btn-brass" data-go>Recycler</button> <button class="btn-iron" data-close>Annuler</button>`;
+ const fields=modal.querySelector('[data-fields]'),summary=modal.querySelector('[data-summary]'),go=modal.querySelector('[data-go]');
+ const input=(label,min,max,value)=>{const l=document.createElement('label');l.style.display='block';l.textContent=label+' ';const n=document.createElement('input');n.type='number';n.min=min;n.max=max;n.value=value;n.step=1;n.className='bg-black p-2 w-24';l.append(n);fields.append(l);return n;};
+ let qty,keep,family,checks=[];
+ if(c){const p=document.createElement('p');p.textContent=c.name+' · '+(collectionCounts[id]||0)+' possédée(s) · '+rates71[c.rarity]+' Éclats / carte';fields.append(p);qty=input('Quantité',1,collectionCounts[id]||0,1);const b=document.createElement('button');b.textContent='MAX';b.className='btn-iron';b.onclick=()=>{qty.value=qty.max;update()};fields.append(b);}
+ else{for(const r of Object.keys(rates71)){const l=document.createElement('label');l.style.display='block';const n=document.createElement('input');n.type='checkbox';n.value=r;n.checked=['Commune','Peu commune','Rare'].includes(r);l.append(n,document.createTextNode(' '+r+' · '+rates71[r]+' Éclats'));fields.append(l);checks.push(n);}family=document.createElement('select');family.className='bg-black p-2';for(const f of ['Toutes','Voleur','Ordre','Mage','Sylvestre','Worgen','Commune'])family.add(new Option(f,f));fields.append(family);keep=input('Exemplaires à conserver par carte',0,999999999,3);}
+ function picks(){if(c){const n=Number(qty.value);return Number.isInteger(n)&&n>0&&n<=(collectionCounts[id]||0)?{[id]:n}:{};}const n=Number(keep.value);if(!Number.isInteger(n)||n<0||keep.value==='')return {};return Object.fromEntries(CARDS_CATALOG.filter(x=>checks.some(k=>k.checked&&k.value===x.rarity)&&(family.value==='Toutes'||family.value===x.family)&&(collectionCounts[x.id]||0)>n).map(x=>[x.id,collectionCounts[x.id]-n]));}
+ function update(){const p=picks(),entries=Object.entries(p);const gain=entries.reduce((a,[k,n])=>a+n*rates71[CARD_BY_ID[k].rarity],0);const affected=decks67.filter(d=>entries.some(([k,n])=>d.cards.filter(x=>x===k).length>(collectionCounts[k]||0)-n));summary.textContent=entries.map(([k,n])=>n+' × '+CARD_BY_ID[k].name).join('\n')+'\n\n'+entries.reduce((a,[k,n])=>a+n,0)+' cartes · +'+gain+' Éclats'+(affected.length?'\nDecks concernés : '+affected.map(d=>d.name).join(', '):'');go.disabled=!entries.length||recycling71;}
+ fields.addEventListener('input',update);fields.addEventListener('change',update);modal.querySelector('[data-close]').onclick=()=>{if(!recycling71)modal.close()};modal.addEventListener('cancel',e=>{if(recycling71)e.preventDefault()});modal.addEventListener('close',()=>modal.remove());go.onclick=async()=>{if(recycling71)return;const p=picks();if(!Object.keys(p).length||!confirm('Confirmer définitivement le recyclage ?'))return;recycling71=true;go.disabled=true;try{const gain=await result(sb.rpc('recycle_cards71',{p_cards:p}));modal.close();showToast('Recyclage : +'+gain+' Éclats');try{await refreshOnline(true)}catch(e){showToast('Recyclage effectué. Actualisez la page : '+e.message,true)}}catch(e){showToast(e.message,true)}finally{recycling71=false;if(modal.isConnected)update()}};
+ document.body.append(modal);modal.showModal();update();
+}
+
       function renderCollectionSection() {
         const grid = document.getElementById('collection-cards-grid');
         const countEl = document.getElementById('collection-discovered-count');
@@ -3914,11 +3933,13 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
           return `
             <div class="${owned === 0 ? 'opacity-45' : ''}">
               ${renderCardElementHTML(card, { owned })}
+              <button class="btn-iron w-full mt-2 p-2" data-recycle71="${card.id}">♻ Recycler</button>
             </div>
           `;
         }).join('');
         if (!filtered.length) grid.innerHTML = `<p class="col-span-full text-center text-[#cbbba2] py-8">${discovered ? 'Aucune carte obtenue ne correspond aux filtres.' : 'Votre collection est vide. Ouvrez des boosters pour découvrir vos premières cartes.'}</p>`;
         attachCardTiltAndInspectListeners(grid);
+        grid.querySelectorAll("[data-recycle71]").forEach(b=>b.onclick=e=>{e.stopPropagation();openRecycle71(b.dataset.recycle71)});
       }
 
       function renderDeckBuilderSection() {
@@ -6115,9 +6136,9 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.70</h2><ul><li>30 secondes par tour, passage automatique.</li><li>Défaite après 3 minutes d’inactivité.</li><li>Chronomètre facultatif contre les bots.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.71</h2><ul><li>Recyclage individuel et groupé dans la collection.</li><li>Gagnez des Éclats selon la rareté.</li><li>Les decks sont ajustés après recyclage ou échange.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.70';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.71';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
