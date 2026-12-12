@@ -3829,9 +3829,20 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         async autoStart(){if(this.unlocked)return;this.unlocked=true;await this.update();},
         async update(){const mode=this.mode, target=audioPrefs66.mute?0:audioPrefs66.music/100;const token={};this.pending=token;cancelAnimationFrame(this.frame);const next=this.getTrack(mode);if(target>0&&next.paused){try{await next.play();}catch(e){if(this.pending===token)this.unlocked=false;return;}}if(this.pending!==token){if(this.mode!==mode||audioPrefs66.mute||!audioPrefs66.music)next.pause();return;}const entries=Object.entries(this.tracks).map(([k,a])=>[a,a.volume,k===mode?target:0]);const t=performance.now();const tick=now=>{if(this.pending!==token)return;const f=Math.min(1,(now-t)/850);for(const [a,from,to] of entries)a.volume=Math.max(0,Math.min(1,from+(to-from)*f));if(f<1)this.frame=requestAnimationFrame(tick);else for(const [a,,to] of entries)if(!to)a.pause();};this.frame=requestAnimationFrame(tick);},
         toggle(){const d=document.getElementById('audio-dialog66');if(!d.open)d.showModal();},
-        save(){try{localStorage.setItem('arcana-audio-66',JSON.stringify(audioPrefs66));}catch(e){}this.syncToggleButtonUI();if(this.unlocked)this.update();else this.autoStart();}
+        save(){try{localStorage.setItem('arcana-audio-66',JSON.stringify(audioPrefs66));}catch(e){}this.syncToggleButtonUI();syncSounds72();if(this.unlocked)this.update();else this.autoStart();}
       };
       function effectsVolume66(){return audioPrefs66.mute?0:audioPrefs66.effects/100;}
+      const activeSounds72=new Set();let boosterSound72=null;
+      function play72(name,booster=false,fallback=null){
+        if(booster&&boosterSound72){boosterSound72.pause();activeSounds72.delete(boosterSound72);boosterSound72=null;}
+        if(!effectsVolume66())return;
+        const a=new Audio('sons/'+name+'.mp3');a.volume=effectsVolume66();activeSounds72.add(a);if(booster)boosterSound72=a;
+        const clean=()=>{activeSounds72.delete(a);if(boosterSound72===a)boosterSound72=null;};
+        a.addEventListener('ended',clean,{once:true});a.play().catch(()=>{clean();if(fallback&&effectsVolume66())fallback();});
+      }
+      function syncSounds72(){for(const a of activeSounds72)a.volume=effectsVolume66();}
+      function remoteSounds72(next){const prev=duelState;if(!prev||prev.reportId!==next.reportId)return;const side=oppSideId(),a=prev[side]?.report||{},b=next[side]?.report||{};if((b.attacks||0)>(a.attacks||0)){if((b.crits||0)>(a.crits||0))play72('critique');else if((b.hits||0)===(a.hits||0))play72('echec');else play72('attaque_physique');}if(['p1','p2'].some(k=>(next[k]?.report?.healing||0)>(prev[k]?.report?.healing||0)))play72('soin');}
+
 
       let newPull42=new Set();
       async function handleOpenBooster(preferredFamily='Général') {
@@ -3849,7 +3860,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         const overlay = document.getElementById('booster-pull-area');
         if (overlay) { overlay.classList.remove('hidden'); const panel=overlay.firstElementChild; panel.classList.remove('an-opening'); void panel.offsetWidth; panel.classList.add('an-opening'); }
         renderBoosterRevealGrid();
-        playChimeSound(false);
+        play72("booster_ouverture",true,()=>playChimeSound(false));
         void loadQuest68();try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
         }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
       }
@@ -3859,7 +3870,8 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         if(clamped<=boosterRevealedCount)return;
         for(let i=boosterRevealedCount;i<clamped;i++)boosterAnimatedIndices.add(i);
         boosterRevealedCount=clamped;
-        playChimeSound(boosterSessionCards.slice(0,clamped).some(c=>['Légendaire','Mythique'].includes(c.rarity)));
+        const rarity=boosterSessionCards[clamped-1].rarity;
+        play72(({Commune:'carte_commune','Peu commune':'carte_commune',Rare:'carte_rare','Épique':'carte_epique','Légendaire':'carte_legendaire',Mythique:'carte_mythique'})[rarity]||'carte_commune',true,()=>playChimeSound(['Légendaire','Mythique'].includes(rarity)));
         renderBoosterRevealGrid();
       }
 
@@ -3902,7 +3914,7 @@ async function openRecycle71(id=null){
  else{for(const r of Object.keys(rates71)){const l=document.createElement('label');l.style.display='block';const n=document.createElement('input');n.type='checkbox';n.value=r;n.checked=['Commune','Peu commune','Rare'].includes(r);l.append(n,document.createTextNode(' '+r+' · '+rates71[r]+' Éclats'));fields.append(l);checks.push(n);}family=document.createElement('select');family.className='bg-black p-2';for(const f of ['Toutes','Voleur','Ordre','Mage','Sylvestre','Worgen','Commune'])family.add(new Option(f,f));fields.append(family);keep=input('Exemplaires à conserver par carte',0,999999999,3);}
  function picks(){if(c){const n=Number(qty.value);return Number.isInteger(n)&&n>0&&n<=(collectionCounts[id]||0)?{[id]:n}:{};}const n=Number(keep.value);if(!Number.isInteger(n)||n<0||keep.value==='')return {};return Object.fromEntries(CARDS_CATALOG.filter(x=>checks.some(k=>k.checked&&k.value===x.rarity)&&(family.value==='Toutes'||family.value===x.family)&&(collectionCounts[x.id]||0)>n).map(x=>[x.id,collectionCounts[x.id]-n]));}
  function update(){const p=picks(),entries=Object.entries(p);const gain=entries.reduce((a,[k,n])=>a+n*rates71[CARD_BY_ID[k].rarity],0);const affected=decks67.filter(d=>entries.some(([k,n])=>d.cards.filter(x=>x===k).length>(collectionCounts[k]||0)-n));summary.textContent=entries.map(([k,n])=>n+' × '+CARD_BY_ID[k].name).join('\n')+'\n\n'+entries.reduce((a,[k,n])=>a+n,0)+' cartes · +'+gain+' Éclats'+(affected.length?'\nDecks concernés : '+affected.map(d=>d.name).join(', '):'');go.disabled=!entries.length||recycling71;}
- fields.addEventListener('input',update);fields.addEventListener('change',update);modal.querySelector('[data-close]').onclick=()=>{if(!recycling71)modal.close()};modal.addEventListener('cancel',e=>{if(recycling71)e.preventDefault()});modal.addEventListener('close',()=>modal.remove());go.onclick=async()=>{if(recycling71)return;const p=picks();if(!Object.keys(p).length||!confirm('Confirmer définitivement le recyclage ?'))return;recycling71=true;go.disabled=true;try{const gain=await result(sb.rpc('recycle_cards71',{p_cards:p}));modal.close();showToast('Recyclage : +'+gain+' Éclats');try{await refreshOnline(true)}catch(e){showToast('Recyclage effectué. Actualisez la page : '+e.message,true)}}catch(e){showToast(e.message,true)}finally{recycling71=false;if(modal.isConnected)update()}};
+ fields.addEventListener('input',update);fields.addEventListener('change',update);modal.querySelector('[data-close]').onclick=()=>{if(!recycling71)modal.close()};modal.addEventListener('cancel',e=>{if(recycling71)e.preventDefault()});modal.addEventListener('close',()=>modal.remove());go.onclick=async()=>{if(recycling71)return;const p=picks();if(!Object.keys(p).length||!confirm('Confirmer définitivement le recyclage ?'))return;recycling71=true;go.disabled=true;try{const gain=await result(sb.rpc('recycle_cards71',{p_cards:p}));modal.close();play72('recyclage');showToast('Recyclage : +'+gain+' Éclats');try{await refreshOnline(true)}catch(e){showToast('Recyclage effectué. Actualisez la page : '+e.message,true)}}catch(e){showToast(e.message,true)}finally{recycling71=false;if(modal.isConnected)update()}};
  document.body.append(modal);modal.showModal();update();
 }
 
@@ -4142,6 +4154,7 @@ async function openRecycle71(id=null){
                 renderArenaSection();
                 showToast(`${duelState.p2.name} a rejoint la table.`);
               } else if (msg && msg.type === 'STATE_SYNC' && msg.state && duelState?.phase!=='WAITING' && msg.state.phase!=='WAITING') {
+                remoteSounds72(msg.state);
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 renderArenaSection();
               }
@@ -4166,6 +4179,7 @@ async function openRecycle71(id=null){
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
               if(duelState?.phase==='OVER' && msg?.type==='STATE_SYNC')return;
               if (msg && msg.type === 'STATE_SYNC' && msg.state && msg.state.phase!=='WAITING') {
+                remoteSounds72(msg.state);
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
                 renderArenaSection();
@@ -4365,7 +4379,7 @@ async function openRecycle71(id=null){
         const prevDmg = u.damageTaken || 0;
         u.damageTaken = Math.max(0, prevDmg - amount);
         reportAdd(side, "healing", prevDmg - u.damageTaken);
-        if(prevDmg>u.damageTaken){const r=slotElement(side,slotId)?.getBoundingClientRect();if(r){floatText(r,"+"+(prevDmg-u.damageTaken),"#86efac",650);burst43(r,"#86efac",650);}}
+        if(prevDmg>u.damageTaken){play72('soin');const r=slotElement(side,slotId)?.getBoundingClientRect();if(r){floatText(r,"+"+(prevDmg-u.damageTaken),"#86efac",650);burst43(r,"#86efac",650);}}
         return prevDmg - u.damageTaken;
       }
 
@@ -5057,6 +5071,7 @@ async function openRecycle71(id=null){
               const keepTurn = duelState ? duelState.turn : 1;
               const keepActiveSide = duelState ? duelState.activeSide : null;
               const keepPhase = duelState ? duelState.phase : null;
+              remoteSounds72(msg.state);
               duelState = {
                 ...duelState,
                 ...msg.state,
@@ -6034,7 +6049,7 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
         const id=duelState.reportId || duelState.startedAt || duelState;
         if(reportShown===id) return;
         claimCombatReward(duelState);
-        reportShown=id; document.getElementById("report-reopen")?.classList.remove("hidden"); clearTimeout(reportTimer);
+        reportShown=id; if(duelState.winner?duelState.winner===mySideId():(duelState[mySideId()].kos>=5||duelState[mySideId()].jades>=3))play72('victoire'); document.getElementById("report-reopen")?.classList.remove("hidden"); clearTimeout(reportTimer);
         reportTimer=setTimeout(()=>{if(duelState?.phase==='OVER' && (duelState.reportId||duelState.startedAt||duelState)===id) showDuelReport();},850);
       }
       function showDuelReport(){
@@ -6068,14 +6083,14 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
       function fxNode(r,cls){const e=document.createElement('div');e.className='fx43 '+cls;e.setAttribute('aria-hidden','true');Object.assign(e.style,{left:r.left+r.width/2+'px',top:r.top+r.height/2+'px'});document.body.append(e);return e;}
       function fxPlay(e,frames,duration,delay=0){const anim=e.animate(frames,{duration,delay,fill:'both',easing:'ease-out'});anim.onfinish=anim.oncancel=()=>e.remove();setTimeout(()=>e.remove(),duration+delay+300);}
       function burst43(r,color,delay,critical=false){if(reducedFX())return;const ring=fxNode(r,'fx43-ring');ring.style.color=color;fxPlay(ring,[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{opacity:1,offset:.15},{transform:'translate(-50%,-50%) scale(3)',opacity:0}],650,delay);for(let i=0;i<(critical?24:12);i++){const p=fxNode(r,'fx43-spark');p.style.background=color;const angle=i*2*Math.PI/(critical?24:12),d=35+Math.random()*75;fxPlay(p,[{opacity:1,transform:'translate(-50%,-50%) scale(1.4)'},{opacity:0,transform:`translate(${Math.cos(angle)*d}px,${Math.sin(angle)*d}px) scale(.1)`}],550,delay);}}
-      function animateAttack(a,f,b,t,outcome){if(reducedFX())return;const x=ghost(slotElement(a,f)),y=slotElement(b,t)?.getBoundingClientRect();if(!x||!y){x?.g.remove();return;}const dx=y.left+y.width/2-x.r.left-x.r.width/2,dy=y.top+y.height/2-x.r.top-x.r.height/2;const fail=outcome==='FAIL',crit=outcome==='CRIT';x.g.style.zIndex=120;x.g.style.boxShadow='0 0 24px '+(crit?'#ffcb68':'#c3a9ff');const aim=fxNode(y,'fx43-aim');fxPlay(aim,[{transform:'translate(-50%,-50%) scale(1.5)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.85,offset:.35},{opacity:0}],650);fxPlay(x.g,[{transform:'scale(1)'},{transform:`translate(${-dx*.08}px,${-dy*.08}px) scale(1.12)`,offset:.3},{transform:`translate(${dx*(fail?.22:.82)}px,${dy*(fail?.22:.82)}px) scale(.96)`,filter:'brightness(1.5)',offset:.52},{transform:`translate(${dx*.12}px,${dy*.12}px) scale(1.04)`,offset:.78},{transform:'none',opacity:0}],1250);if(fail)floatText(y,'ESQUIVÉ','#e2e8f0',650);else if(crit){burst43(y,'#ffd477',650,true);floatText(y,'CRITIQUE !','#ffd477',650,-35);}}
+      function animateAttack(a,f,b,t,outcome){if(outcome==='FAIL')play72('echec');else if(outcome==='CRIT')play72('critique');else play72('attaque_physique');if(reducedFX())return;const x=ghost(slotElement(a,f)),y=slotElement(b,t)?.getBoundingClientRect();if(!x||!y){x?.g.remove();return;}const dx=y.left+y.width/2-x.r.left-x.r.width/2,dy=y.top+y.height/2-x.r.top-x.r.height/2;const fail=outcome==='FAIL',crit=outcome==='CRIT';x.g.style.zIndex=120;x.g.style.boxShadow='0 0 24px '+(crit?'#ffcb68':'#c3a9ff');const aim=fxNode(y,'fx43-aim');fxPlay(aim,[{transform:'translate(-50%,-50%) scale(1.5)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:.85,offset:.35},{opacity:0}],650);fxPlay(x.g,[{transform:'scale(1)'},{transform:`translate(${-dx*.08}px,${-dy*.08}px) scale(1.12)`,offset:.3},{transform:`translate(${dx*(fail?.22:.82)}px,${dy*(fail?.22:.82)}px) scale(.96)`,filter:'brightness(1.5)',offset:.52},{transform:`translate(${dx*.12}px,${dy*.12}px) scale(1.04)`,offset:.78},{transform:'none',opacity:0}],1250);if(fail)floatText(y,'ESQUIVÉ','#e2e8f0',650);else if(crit){burst43(y,'#ffd477',650,true);floatText(y,'CRITIQUE !','#ffd477',650,-35);}}
       function floatText(r,txt,color,delay=0,offset=0){const e=fxNode(r,'fx43-text');e.textContent=txt;e.style.color=color;e.style.top=(r.top+r.height/2+offset)+'px';fxPlay(e,[{transform:'translate(-50%,0) scale(.7)',opacity:0},{transform:'translate(-50%,-18px) scale(1.15)',opacity:1,offset:.22},{transform:'translate(-50%,-55px)',opacity:1,offset:.65},{transform:'translate(-50%,-85px)',opacity:0}],850,reducedFX()?0:delay);}
       function battleImpact(side,slot,dmg,dead){const x=ghost(slotElement(side,slot));if(!x)return;const delay=reducedFX()?0:650;floatText(x.r,'−'+dmg,'#fca5a5',delay);if(reducedFX()){x.g.remove();return;}burst43(x.r,'#ff9475',delay);x.g.style.zIndex=115;fxPlay(x.g,[{opacity:0},{opacity:1,transform:'translateX(-7px)',filter:'brightness(1.65)',offset:.12},{transform:'translateX(7px)',offset:.28},{transform:'translateX(-4px)',offset:.43},{transform:dead?'translateY(12px) scale(.72)':'none',opacity:0,filter:dead?'blur(7px)':'none'}],600,delay);}
       function mythicShow(c){
         const e=document.createElement('div'); e.className='mythic-reveal';
         e.innerHTML=`<div class="mythic-halo"></div><div class="mythic-reveal-content"><div class="mythic-kicker">✧ 0,1 % · SKIN MYTHIQUE ✧</div><h2>${c.skinName}</h2><div class="mythic-reveal-card">${renderCardElementHTML(c)}</div><p>${c.name} · Apparence alternative</p><button class="btn-brass p-3">Continuer</button></div>`;
         document.body.append(e); e.querySelector('button').onclick=()=>e.remove();
-        try{if(!effectsVolume66())return;const A=window.AudioContext||window.webkitAudioContext,ctx=new A();ctx.resume();[220,329.63,440,659.25,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055*effectsVolume66(),t+.15);g.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.6);});setTimeout(()=>ctx.close(),2600);}catch(e){}
+
       }
       function legendaryShow(c){if(c.rarity==='Mythique')return mythicShow(c);const e=document.createElement('div');e.className='creator-legend';e.innerHTML=`<div class="creator-rays"></div><div class="creator-legend-content"><div class="font-display text-2xl text-amber-200">LÉGENDAIRE</div><div class="w-56 mx-auto my-4">${renderCardElementHTML(c)}</div><button class="btn-brass p-3">Continuer</button></div>`;for(let i=0;i<32;i++){const p=document.createElement('i');p.style.cssText=`--x:${Math.random()*100}%;--d:${Math.random()*2}s;--y:${Math.random()*100}%`;e.append(p);}document.body.append(e);e.querySelector('button').onclick=()=>e.remove();}
       (() => {
@@ -6102,7 +6117,7 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
       function resetChat49(){chat49=[];unread49=0;chatOpen49=false;draw49();}
       function receive49(msg){if(typeof msg.body!=='string'||!msg.body.trim()||msg.body.length>500)return;chat49.push({body:msg.body,mine:false});if(!chatOpen49)unread49++;draw49();}
       function draw49(){const root=document.getElementById('pvp49');if(!root)return;root.hidden=!(peerConnection?.open&&duelState?.mode==='online'&&!document.getElementById('section-arena').classList.contains('hidden')&&!document.getElementById('arena-battle-stage').classList.contains('hidden'));root.querySelector('summary').textContent='Discussion PvP'+(unread49?' ('+unread49+')':'');const log=root.querySelector('.log49');log.replaceChildren();for(const m of chat49.slice(-100)){const e=document.createElement('p');e.className=m.mine?'mine49':'';e.textContent=(m.mine?'Moi : ':'Adversaire : ')+m.body;log.append(e);}log.scrollTop=log.scrollHeight;}
-      function note49(label,body,friend){notes49.unshift({label,body,friend});notes49=notes49.slice(0,100);noteUnread49++;drawNotes49();showToast(label+' — '+body);}
+      function note49(label,body,friend){play72('notification');notes49.unshift({label,body,friend});notes49=notes49.slice(0,100);noteUnread49++;drawNotes49();showToast(label+' — '+body);}
       function drawNotes49(){const b=document.getElementById('bell49'),log=document.getElementById('notes49');if(!b)return;b.textContent='🔔'+(noteUnread49?' '+noteUnread49:'');log.replaceChildren();for(const n of notes49){const e=document.createElement('button');e.type='button';e.textContent=n.label+' — '+n.body;e.onclick=()=>{if(n.friend){selectedFriend=n.friend;setActiveTab('guild');}document.getElementById('notice49').hidden=true;};log.append(e);}if(!notes49.length)log.textContent='Aucune notification.';}
       async function poll49(){if(!onlineUser||socialBusy49)return;socialBusy49=true;try{const me=onlineUser.id;if(account49!==me){account49=me;baseline49=false;seen49.clear();presence49.clear();notes49=[];noteUnread49=0;drawNotes49();}const [messages,friends,names]=await Promise.all([result(sb.from('friend_messages').select('id,sender_id,created_at').eq('receiver_id',me).order('created_at',{ascending:false}).limit(100)),result(sb.from('friendships').select('*').eq('status','accepted')),result(sb.rpc('social_names'))]);const ids=new Set(friends.map(f=>f.sender_id===me?f.receiver_id:f.sender_id));const name=id=>names.find(n=>n.id===id)?.username||'Un ami';for(const m of messages.reverse()){if(baseline49&&!seen49.has(m.id)&&!(selectedFriend===m.sender_id&&!document.getElementById('section-guild').classList.contains('hidden')))note49('Nouveau message',name(m.sender_id),m.sender_id);seen49.add(m.id);}const current=new Map();for(let offset=0;;offset+=50){const rows=await result(sb.rpc('community_players',{p_search:'',p_offset:offset}));for(const r of rows)if(ids.has(r.id))current.set(r.id,r.is_online);if(rows.length<50||current.size===ids.size)break;}for(const [id,on] of current)if(baseline49&&on&&presence49.get(id)===false)note49('Ami connecté',name(id));presence49=current;baseline49=true;}catch(e){console.warn('Notifications',e.message)}finally{socialBusy49=false;}}
       window.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('pvp49');root.addEventListener('toggle',()=>{chatOpen49=root.open;if(root.open)unread49=0;draw49();});root.querySelector('form').onsubmit=e=>{e.preventDefault();const input=root.querySelector('input'),body=input.value.trim();if(!body||!peerConnection?.open)return;try{peerConnection.send({type:'PVP_CHAT',body});chat49.push({body,mine:true});input.value='';draw49();}catch(e){showToast('Message non envoyé',true);}};document.getElementById('bell49').onclick=()=>{const p=document.getElementById('notice49');p.hidden=!p.hidden;if(!p.hidden){noteUnread49=0;drawNotes49();}};document.getElementById('close49').onclick=()=>document.getElementById('notice49').hidden=true;setInterval(()=>{draw49();document.getElementById('bell49').hidden=!onlineUser;},500);setInterval(poll49,8000);});
@@ -6136,9 +6151,9 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.71.1</h2><ul><li>Le chronomètre passe à 60 secondes par tour.</li><li>La défaite après 3 minutes d’inactivité reste inchangée.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.72</h2><ul><li>13 nouveaux effets sonores : boosters, combat, recyclage et notifications.</li><li>Les cartes communes et peu communes partagent le même son.</li><li>Les musiques et le réglage du volume restent inchangés.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.71.1';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.72';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
