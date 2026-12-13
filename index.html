@@ -2907,8 +2907,13 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       for(const [id,att,def,dice,text,cost] of [
         ['an36_70',2,4,'D6','Frénésie abyssale : seconde attaque gratuite sur la même cible si la première réussit.',{Commune:1}],
         ['an36_73',1,4,'D6','Immunité inchangée. Aucun soin lors de la transformation.',{Commune:1}],
-        ['an36_101',3,7,'D20','Après sa première attaque réussie, gagne +2 ATT permanent, non cumulable.',{Sylvestre:2}]
+        ['an36_101',3,7,'D20','Après sa première attaque réussie, gagne +2 ATT permanent, non cumulable.',{Sylvestre:2}],
+        ['an39_w5',2,6,'D6','Instinct corrompu : soigne 2 DEF par ennemi éliminé.',{Worgen:2}],
+        ['an40_s3',2,4,'D6','Alliance corrompue : +1 ATT par autre allié Ordre présent.',{Sylvestre:1,Ordre:1}],
+        ['an36_113',1,6,'D6','Flammes abyssales : après une attaque réussie, soigne un allié choisi de 2 DEF et brûle un ennemi choisi (1 dégât par tour, 3 tours).',{Ordre:2}]
       ]){const c=CARD_BY_ID[id];forms76[id]={...c,id:id+'_chaos',baseId:id,rarity:'Chaos',att,def,dice,abilityText:text,transformCost:cost};CARD_BY_ID[id+'_chaos']=forms76[id];CARDS_CATALOG.push(forms76[id]);}
+      forms76.an40_s3.synergy={allyFamily:'Ordre',att:1};
+      forms76.an36_113.burn=false;
       function chaosError94(side,slot,f){
         const st=duelState?.[side],u=st?.board[slot];
         if(!st||side!==mySideId()||!isLocalTurn()||duelState.phase!=='ACTION')return 'Attendez votre phase d’action.';
@@ -4436,7 +4441,7 @@ function openRecycle71(id=null){
         localClock81=null;
         document.getElementById("spec-enable92").checked=false;
         duelMode = mode;
-        const trainingDeck = [...Object.keys(forms76),...CARDS_CATALOG.filter(c=>c.category==='Personnage'&&!forms76[c.id]).slice(0,17).map(c=>c.id)];
+        const trainingDeck = [...Object.keys(forms76),...CARDS_CATALOG.filter(c=>c.category==='Personnage'&&!forms76[c.id]).slice(0,20-Object.keys(forms76).length).map(c=>c.id)];
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
         const p2Deck = mode === 'ai' ? botDeck69() : mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
 
@@ -4552,7 +4557,7 @@ function openRecycle71(id=null){
         // Synergies propres à chaque carte, recalculées selon le plateau.
         if(baseId(card.id)==='an36_68'&&!u.pantacle54&&Object.values(oppSt.board).filter(Boolean).length<Object.values(st.board).filter(Boolean).length){att++;maxDef++;}
         const synergy = card.synergy;
-        if (synergy) {
+        if (card.id==='an40_s3_chaos') { if(!u.pantacle54) att+=Object.entries(st.board).filter(([k,v])=>k!==slotId&&v?.card.family==='Ordre').length; } else if (synergy) {
           const allies = Object.entries(st.board).filter(([k,v]) => k !== slotId && v);
           if (allies.some(([,v]) => (synergy.allyId && baseId(v.card.id) === synergy.allyId) || (synergy.allyFamily && v.card.family === synergy.allyFamily))) att += synergy.att || 0;
           if (synergy.terrainId && duelState.terrain?.id === synergy.terrainId) att += synergy.terrainAtt || 0;
@@ -5020,6 +5025,14 @@ function openRecycle71(id=null){
         return null;
       }
 
+      function choose99(side,keys,label,heal,actor=side){
+        if(!keys.length)return null;
+        if(actor!==mySideId())return keys.slice().sort((a,b)=>heal?(duelState[side].board[b].damageTaken||0)-(duelState[side].board[a].damageTaken||0):computeUnitStats(side,a).def-computeUnitStats(side,b).def)[0];
+        if(keys.length===1)return keys[0];
+        const options=keys.map((k,i)=>`${i+1}. ${duelState[side].board[k].card.name} (${k})`).join('\n');
+        const answer=window.prompt(label+'\n'+options,'1');
+        const i=Number(answer)-1;return Number.isInteger(i)&&keys[i]?keys[i]:keys[0];
+      }
       function resolveAttack(...args) { resolutionDepth88++; try { return resolveAttackImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
       function resolveAttackImpl88(attSide, fromSlot, defSide, targetSlot) {
         if (!duelState || duelState.phase === 'OVER') {
@@ -5066,7 +5079,7 @@ function openRecycle71(id=null){
         } else {
           const dmg = roll.outcome === 'CRIT' ? stats.att * 2 : stats.att;
           pushDuelLog(`${attUnit.card.name} lance ${attUnit.card.dice} -> ${roll.face} (${dmg} dégâts).`, 'info');
-          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(blocked58(v,attUnit)){pushDuelLog('Sphère protectrice bloque l’attaque.','gold');continue;}if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}damageUnit(defSide,k,dmg*(baseId(v.card.id)==='an58_m5'&&attUnit.card.element==='water'?2:1)*(baseId(attUnit.card.id)==='an58_m8'&&!attUnit.pantacle54&&v.card.family==='Sylvestre'?2:1)*(baseId(v.card.id)==='an58_m8'&&!v.pantacle54&&attUnit.card.alignment==='Divin'?2:1),attUnit.card.name,true);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit))v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'&&!immune58(defUnit,attUnit)){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(!attUnit.pantacle54&&attUnit.card.id==='an36_101_chaos')attUnit.elfPermanent77=true;else if(!attUnit.pantacle54&&attUnit.card.id==='an36_101')attUnit.elfUntil76=duelState.turn+1; if(['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
+          const targets=[targetSlot];if(triple)for(const k of Object.keys(duelState[defSide].board))if(k!==targetSlot&&canTarget(attSide,fromSlot,k)&&targets.length<3)targets.push(k);for(const k of targets){const v=duelState[defSide].board[k];if(!v)continue;if(blocked58(v,attUnit)){pushDuelLog('Sphère protectrice bloque l’attaque.','gold');continue;}if(v.foldShield){v.foldShield=false;const r=rollDiceForCard('D20').face;pushDuelLog(`Bouclier dépliable : D20 = ${r}.`,'gold');if(r>3)continue;}const killed99=damageUnit(defSide,k,dmg*(baseId(v.card.id)==='an58_m5'&&attUnit.card.element==='water'?2:1)*(baseId(attUnit.card.id)==='an58_m8'&&!attUnit.pantacle54&&v.card.family==='Sylvestre'?2:1)*(baseId(v.card.id)==='an58_m8'&&!v.pantacle54&&attUnit.card.alignment==='Divin'?2:1),attUnit.card.name,true);if(killed99&&attUnit.card.id==='an39_w5_chaos'&&!attUnit.pantacle54&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,2);if(baseId(attUnit.card.id)==='an41_o1'&&duelState[attSide].board[fromSlot]===attUnit)healUnit(attSide,fromSlot,Math.floor(dmg/2));if(baseId(attUnit.card.id)==='an40_s2'&&duelState[defSide].board[k]===v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit))v.bleed40=2;} if(duelState[defSide].board[targetSlot]===defUnit&&baseId(defUnit.card.id)!=='an36_111'&&!immune58(defUnit,attUnit)){if(attUnit.card.burn)defUnit.burn=3;if(baseId(attUnit.card.id)==='an36_110')defUnit.flash=2;} if(!attUnit.pantacle54&&attUnit.card.id==='an36_101_chaos')attUnit.elfPermanent77=true;else if(!attUnit.pantacle54&&attUnit.card.id==='an36_101')attUnit.elfUntil76=duelState.turn+1; if(attUnit.card.id==='an36_113_chaos'&&!attUnit.pantacle54&&duelState[attSide].board[fromSlot]===attUnit){const allies=Object.keys(duelState[attSide].board).filter(k=>k!==fromSlot&&duelState[attSide].board[k]);const enemies=Object.keys(duelState[defSide].board).filter(k=>{const v=duelState[defSide].board[k];return v&&baseId(v.card.id)!=='an36_111'&&!immune58(v,attUnit);});const h=choose99(attSide,allies,'Choisir un allié à soigner',true);if(h)healUnit(attSide,h,2);const b=choose99(defSide,enemies,'Choisir un ennemi à brûler',false,attSide);if(b){duelState[defSide].board[b].burn=3;pushDuelLog('Flammes abyssales : '+duelState[defSide].board[b].card.name+' brûle pendant 3 tours.','gold');}} if(attUnit.card.id!=='an36_113_chaos'&&['an36_102','an36_113'].includes(baseId(attUnit.card.id))){const k=Object.keys(duelState[attSide].board).find(k=>k!==fromSlot&&duelState[attSide].board[k]);if(k)healUnit(attSide,k,baseId(attUnit.card.id)==='an36_102'?2:1);} if(attUnit.card.hitHeal)healUnit(attSide,fromSlot,attUnit.card.hitHeal);if(baseId(attUnit.card.id)==='an41_o2')attUnit.balise41=(attUnit.balise41||0)+1;
         }
         if(attUnit.card.id==='an36_70_chaos'&&!attUnit.pantacle54&&!attUnit.frenzy76&&roll.outcome!=='FAIL'&&duelState.phase==='ACTION'&&duelState[attSide].board[fromSlot]===attUnit&&duelState[defSide].board[targetSlot]===defUnit){attUnit.frenzy76=true;attUnit.attackedTurn=false;try{resolveAttack(attSide,fromSlot,defSide,targetSlot);}finally{attUnit.frenzy76=false;attUnit.attackedTurn=true;}}
         return true;
@@ -5652,7 +5665,7 @@ function openRecycle71(id=null){
 
             <div class="text-[10px] sm:text-[10.5px] text-zinc-100 leading-snug bg-black/70 px-2 py-1.5 rounded-lg border border-zinc-800/90 z-10">
               ${unit.card.abilityText}
-              ${side===me&&forms76[unit.card.id]&&duelState[side].hand.includes(forms76[unit.card.id].id)?`<button type="button" class="transform76" onclick="event.stopPropagation();transform76('${side}','${slot.id}')">Chaos · ${unit.card.id==='an36_101'?'2 Sylvestre':'1 mana'}</button>`:''}
+              ${side===me&&forms76[unit.card.id]&&duelState[side].hand.includes(forms76[unit.card.id].id)?`<button type="button" class="transform76" onclick="event.stopPropagation();transform76('${side}','${slot.id}')">Chaos · ${Object.entries(forms76[unit.card.id].transformCost).map(([f,n])=>n+' '+f).join(' + ')}</button>`:''}
             </div>
 
             <div class="flex items-center justify-between pt-1.5 mt-1.5 border-t border-zinc-800 text-xs sm:text-sm font-display font-extrabold z-10">
