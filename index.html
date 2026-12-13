@@ -929,7 +929,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
             <p class="font-body text-sm sm:text-base text-[#bfb29e] leading-snug">
               Ouvrez un paquet pour obtenir <strong class="text-[#e5c882]">5 cartes</strong>. Un booster gratuit se recharge toutes les 12 minutes (maximum 5).
             </p>
-            <details class="ui-probabilities"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Booster général</th><th>Par tirage aléatoire</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td></tr><tr><td>Commune</td><td>57,9 %</td></tr><tr><td>Peu commune</td><td>24 %</td></tr><tr><td>Rare</td><td>12,5 %</td></tr><tr><td>Épique</td><td>5 %</td></tr><tr><td>Légendaire</td><td>0,5 %</td></tr><tr><td>Mythique (skin)</td><td>0,1 %</td></tr></tbody></table><p>Une commune garantie et quatre tirages aléatoires. Chance par booster : légendaire 1,99 %, mythique 0,40 %.</p></div></details><p class="hidden"></p>
+            <details class="ui-probabilities"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Booster général</th><th>Par tirage aléatoire</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td></tr><tr><td>Commune</td><td>56,9 %</td></tr><tr><td>Peu commune</td><td>24 %</td></tr><tr><td>Rare</td><td>12,5 %</td></tr><tr><td>Épique</td><td>5 %</td></tr><tr><td style="color:#ef4444">Chaos</td><td>1 %</td></tr><tr><td>Légendaire</td><td>0,5 %</td></tr><tr><td>Mythique (skin)</td><td>0,1 %</td></tr></tbody></table><p>Une commune garantie et quatre tirages aléatoires. Chance par booster : Chaos 3,94 %, légendaire 1,99 %, mythique 0,40 %.</p></div></details><p class="hidden"></p>
             <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
               <div class="bg-[#14100d] border border-emerald-700/70 px-3 py-1.5 text-xs">
                 <span class="font-display uppercase text-[9.5px] tracking-wider text-emerald-300/80 block">Réserve gratuite</span>
@@ -3226,7 +3226,7 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
       async function result(q){const r=await q;if(r.error)throw Error(r.error.message);return r.data;}
 
 let decks67=[],active67=null,editing67=false,editId67=null,busy67=false;
-const rank67=c=>['Commune','Peu commune','Rare','Épique','Légendaire','Mythique'].indexOf(c?.rarity);
+const rank67=c=>['Commune','Peu commune','Rare','Épique','Chaos','Légendaire','Mythique'].indexOf(c?.rarity);
 function covers67(ids){const cards=[...new Set(ids)].map(id=>CARD_BY_ID[id]).filter(Boolean);const max=Math.max(...cards.map(rank67));return cards.filter(c=>rank67(c)===max);}
 function updateCover67(){const el=document.getElementById('deck67-cover'),old=el.value,cs=covers67(playerDeckIds);el.replaceChildren();for(const c of cs)el.add(new Option(c.name,c.id));if(cs.some(c=>c.id===old))el.value=old;}
 function restore67(){const d=decks67.find(x=>x.id===active67)||decks67[0];active67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));updateDeckCounterBadge();}
@@ -3929,7 +3929,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       }
 
 
-const chaosRules75=Object.freeze({enabled:true,rarity:'Chaos',alignment:'Chaos',maxPerBase:1,maxOnBoard:2,requiresBaseInDeck:true,earliestNextTurn:true,recycleShards:80,generalRate:0.01,specializedRate:0.03,retainDamage:true,retainEffects:true,retainEquipment:true,retainActions:true,triggerSummon:false,discardBoth:true,reviveBaseOnly:true});
+const chaosRules75=Object.freeze({enabled:true,rarity:'Chaos',alignment:'Chaos',maxPerBase:1,maxOnBoard:2,requiresBaseInDeck:true,earliestNextTurn:true,recycleShards:80,generalRate:0.01,specializedRate:0.01,retainDamage:true,retainEffects:true,retainEquipment:true,retainActions:true,triggerSummon:false,discardBoth:true,reviveBaseOnly:true});
 function cinema73(c){return new Promise(resolve=>{
  const chaos=c.rarity==='Chaos', myth=c.rarity==='Mythique', reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const d=document.createElement('dialog');d.id='an73-dialog';d.setAttribute('aria-label','Révélation de carte');if(reduced)d.classList.add('an73-reduced');
@@ -3989,7 +3989,7 @@ later(()=>{riser?.pause();veilAnim?.cancel();veilAnim=veil.animate([{opacity:1},
         const face=(card,i)=>{
           let content;
           try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}
-          const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6'})[card.rarity]||'#e5c882';
+          const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6','Chaos':'#ef4444'})[card.rarity]||'#e5c882';
           return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${boosterAnimatedIndices.has(i)?'an-reveal':''}">${content}${newPull42.has(i)?'<span class="new-ribbon42">✦ NOUVEAU</span>':''}</div>`;
         };
         const remaining=total-count;
@@ -6259,9 +6259,9 @@ function drawQuest68(){const root=document.getElementById('quest-list68');root.r
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.78</h2><ul><li>Trois transformations Chaos en combat et auras de rareté.</li><li>Nouvelle cinématique légendaire : L’Invocation divine.</li><li>Trois cartes Chaos à collectionner ; transformation depuis la main.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">Nouveautés — V0.79</h2><ul><li>Trois transformations Chaos en combat et auras de rareté.</li><li>Nouvelle cinématique légendaire : L’Invocation divine.</li><li>Trois cartes Chaos à collectionner ; transformation depuis la main.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.78';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.79';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
