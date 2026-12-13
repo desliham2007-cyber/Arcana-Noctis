@@ -4260,6 +4260,7 @@ async function openRecycle71(id=null){
                 renderArenaSection();
                 showToast(`${duelState.p2.name} a rejoint la table.`);
               } else if (msg && msg.type === 'STATE_SYNC' && msg.state && duelState?.phase!=='WAITING' && msg.state.phase!=='WAITING') {
+                if(!acceptSync81(msg.state))return;
                 remoteSounds72(msg.state);
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 renderArenaSection();
@@ -4285,6 +4286,7 @@ async function openRecycle71(id=null){
               if(msg?.type==='PVP_CHAT'){receive49(msg);return;}
               if(duelState?.phase==='OVER' && msg?.type==='STATE_SYNC')return;
               if (msg && msg.type === 'STATE_SYNC' && msg.state && msg.state.phase!=='WAITING') {
+                if(!acceptSync81(msg.state))return;
                 remoteSounds72(msg.state);
                 duelState = { ...duelState, ...msg.state, pending: duelState?.pending || null, selectedSlot: duelState?.selectedSlot || null };
                 document.getElementById('online-room-waiting')?.classList.add('hidden');
@@ -4313,6 +4315,7 @@ async function openRecycle71(id=null){
       }
 
       function initDuelState(mode = 'ai', p1Name = activeAccountPseudo || 'Vous', p2Name = 'Automate') {
+        localClock81=null;
         duelMode = mode;
         const trainingDeck = [...Object.keys(forms76),...CARDS_CATALOG.filter(c=>c.category==='Personnage'&&!forms76[c.id]).slice(0,17).map(c=>c.id)];
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
@@ -5174,21 +5177,9 @@ async function openRecycle71(id=null){
               renderArenaSection();
               showToast(`${duelState.p2.name} a rejoint la table.`);
             } else if (msg.type === 'STATE_SYNC' && activeRoomCode === msg.code && msg.senderRole !== onlineRole && msg.state?.phase!=='WAITING' && duelState?.phase!=='OVER' && !(onlineRole==='host'&&duelState?.phase==='WAITING')) {
-              const keepPending = duelState ? duelState.pending : null;
-              const keepSelected = duelState ? duelState.selectedSlot : null;
-              const keepTurn = duelState ? duelState.turn : 1;
-              const keepActiveSide = duelState ? duelState.activeSide : null;
-              const keepPhase = duelState ? duelState.phase : null;
+              if(!acceptSync81(msg.state))return;
               remoteSounds72(msg.state);
-              duelState = {
-                ...duelState,
-                ...msg.state,
-                turn: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepTurn : (msg.state.turn || keepTurn),
-                activeSide: (duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepActiveSide : (msg.state.activeSide || keepActiveSide),
-                phase: msg.state.phase==='OVER'?'OVER':(duelState && isLocalTurn() && duelState.phase === 'ACTION') ? keepPhase : (msg.state.phase || keepPhase),
-                pending: keepPending,
-                selectedSlot: keepSelected
-              };
+              duelState={...duelState,...msg.state,pending:null,selectedSlot:null};
               document.getElementById('online-room-waiting').classList.add('hidden');
               renderArenaSection();
             }
@@ -5233,8 +5224,27 @@ async function openRecycle71(id=null){
         }
       }
       function endEffects40(side){const other=side==='p1'?'p2':'p1';for(const v of Object.values(duelState[other].board))if(v?.sphere58>0)v.sphere58--;for(const [k,u] of Object.entries(duelState[side].board)){if(!u||duelState.phase==='OVER')continue;if(u.pantacle54>0)u.pantacle54--;if(u.shrink40>0)u.shrink40--;if(u.clock40>0&&--u.clock40===0){u.damageTaken=computeUnitStats(side,k).maxDef;damageUnit(side,k,1,'Montre de temps');}}}
+      let localClock81=null;
+      function onlineClock81(s){
+        const key=activeRoomCode+':'+s.turn+':'+s.activeSide;
+        const now=performance.now();
+        if(!localClock81 || localClock81.key!==key){
+          localClock81={key,deadline:now+60000};
+        }
+        return Math.max(0,Math.ceil((localClock81.deadline-now)/1000));
+      }
+      function acceptSync81(next){
+        const old=duelState;
+        if(!old||old.phase==='WAITING')return true;
+        if(old.phase==='OVER')return false;
+        const rank=s=>Number(s.turn)*2+(s.activeSide==='p2'?1:0);
+        if(rank(next)<rank(old))return false;
+        if(rank(next)===rank(old)&&isLocalTurn()&&next.phase!=='OVER')return false;
+        return true;
+      }
       function clock70(){
-        const s=duelState;if(!s?.timed70||['WAITING','OVER'].includes(s.phase))return;
+        const s=duelState;if(!s?.timed70||['WAITING','OVER'].includes(s.phase)){localClock81=null;return;}
+        if(s.mode==='online')onlineClock81(s);
         const now=Date.now(), key=s.turn+':'+s.activeSide;
         if(!s.clock70)s.clock70={key,deadline:now+60000,last:{p1:now,p2:now}};
         if(s.clock70.key!==key){s.clock70.key=key;s.clock70.deadline=now+60000;if(s.mode==='ai'&&s.activeSide==='p2')s.clock70.last.p2=now;}
@@ -5245,9 +5255,9 @@ async function openRecycle71(id=null){
         let el=document.getElementById('clock70-display');if(!el){el=document.createElement('div');el.id='clock70-display';banner.after(el);}
         const visible=!document.getElementById('arena-battle-stage').classList.contains('hidden')&&!document.getElementById('section-arena').classList.contains('hidden');
         el.hidden=!visible||!s?.timed70||['WAITING','OVER'].includes(s.phase);if(el.hidden)return;
-        clock70();const c=s.clock70,now=Date.now(),me=mySideId(),left=Math.max(0,Math.ceil((c.deadline-now)/1000)),idle=Math.max(0,Math.ceil((180000-now+c.last[me])/1000));
-        el.textContent='⏳ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+(idle<=30?' · Inactivité : '+idle+' s':'');el.style.color=left<=5||idle<=30?'#ff8b8b':left<=10?'#fbbf24':'#e5c785';
-        const expired=['p1','p2'].filter(side=>(s.mode==='online'||side==='p1')&&now-c.last[side]>=180000).sort((a,b)=>c.last[a]-c.last[b]);
+        clock70();const c=s.clock70,now=Date.now(),me=mySideId(),left=s.mode==='online'?onlineClock81(s):Math.max(0,Math.ceil((c.deadline-now)/1000)),idle=Math.max(0,Math.ceil((180000-now+c.last[me])/1000));
+        el.textContent='⏳ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+(s.mode!=='online'&&idle<=30?' · Inactivité : '+idle+' s':'');el.style.color=left<=5||(s.mode!=='online'&&idle<=30)?'#ff8b8b':left<=10?'#fbbf24':'#e5c785';
+        const expired=(s.mode==='online'?[]:['p1','p2']).filter(side=>(s.mode==='online'||side==='p1')&&now-c.last[side]>=180000).sort((a,b)=>c.last[a]-c.last[b]);
         if(expired.length){const loser=expired[0];s.winner=loser==='p1'?'p2':'p1';s.phase='OVER';s.endedAt=now;s.pending=null;s.selectedSlot=null;s.afk70=loser;pushDuelLog(s[loser].name+' perd par inactivité (3 minutes).','gold');broadcastDuelSync();renderArenaSection();return;}
         if(left===0&&isLocalTurn()){pushDuelLog('Temps écoulé : passage automatique du tour.','info');finishCurrentTurn(true);}
       }
