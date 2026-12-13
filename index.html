@@ -6176,9 +6176,30 @@ function openRecycle71(id=null){
           startOnlineHostRoom(code);
         });
 
-        document.getElementById('btn-online-quickmatch').addEventListener('click', () => {
-          startOnlineHostRoom('ARENA1');
-        });
+        let mm95Deck=null,mm95Busy=false,mm95Start=0,mm95Room=null,mm95Sound=null;
+const mm95Box=document.createElement('aside');mm95Box.style.cssText='position:fixed;bottom:18px;right:18px;z-index:9900;background:#211910;color:#ffe4ae;border:1px solid #b89450;border-radius:12px;padding:14px;max-width:320px;display:none';document.body.append(mm95Box);
+function mm95InCombat(){return !!(duelState&&duelState.phase!=='OVER'&&duelState.phase!=='WAITING'&&!document.getElementById('arena-battle-stage').classList.contains('hidden'));}
+function mm95Button(label,fn){const b=document.createElement('button');b.textContent=label;b.className='btn-iron mr-2 mt-2';b.onclick=fn;mm95Box.append(b);}
+async function mm95(action='status'){
+ if(!onlineUser||mm95Busy)return;mm95Busy=true;
+ try{
+ const s=await result(sb.rpc('quick_match95',{p_action:action}));
+ if(action==='cancel'||action==='done'){mm95Deck=null;mm95Room=null;}
+ if(s.queued&&!mm95Deck){await result(sb.rpc('quick_match95',{p_action:'cancel'}));return;}
+ if(mm95Deck&&(!hasPlayableDeck(mm95Deck)||mm95InCombat()||activeRoomCode)){await result(sb.rpc('quick_match95',{p_action:'cancel'}));mm95Deck=null;mm95Room=null;return;}
+ if(mm95Deck&&!s.queued){mm95Deck=null;mm95Room=null;showToast('Recherche terminée.');}
+ if(s.ready&&mm95Deck){const deck=mm95Deck.slice();mm95Deck=null;mm95Room=null;mm95Box.style.display='none';playerDeckIds=deck; if(!s.host)await new Promise(r=>setTimeout(r,3000));launchFriendRoom({room_code:s.room},s.host);await result(sb.rpc('quick_match95',{p_action:'done'}));return;}
+ mm95Box.replaceChildren();mm95Box.style.display=(mm95Deck||s.count>0)&&!mm95InCombat()&&!activeRoomCode?'block':'none';
+ const p=document.createElement('div');mm95Box.append(p);
+ if(mm95Deck&&s.room){p.textContent=s.accepted?'En attente de confirmation adverse…':'Adversaire trouvé ! '+s.seconds+' s pour accepter';if(mm95Room!==s.room){mm95Room=s.room;showToast('Adversaire trouvé !');try{const a=mm95Sound;if(a){await a.resume();const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.value=.08;o.frequency.value=660;o.start();o.stop(a.currentTime+.25);}}catch(e){}}if(!s.accepted)mm95Button('Accepter',()=>mm95('accept'));mm95Button('Refuser',()=>mm95('cancel'));}
+ else if(mm95Deck){mm95Room=null;const t=Math.floor((Date.now()-mm95Start)/1000);p.textContent='Recherche PvP · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' · '+s.count+' en recherche';mm95Button('Annuler',()=>mm95('cancel'));}
+ else{p.textContent=s.count+' aventurier(s) en recherche de duel !';mm95Button('Rejoindre la recherche',mm95Join);}
+ }catch(e){if(action!=='status'&&action!=='poll'){showToast('Matchmaking : '+e.message,true);if(action==='join')mm95Deck=null;}}finally{mm95Busy=false;}
+}
+async function mm95Join(){if(mm95Deck||mm95Busy||activeRoomCode||mm95InCombat())return;try{mm95Sound=mm95Sound||new (window.AudioContext||window.webkitAudioContext)();mm95Sound.resume();}catch(e){}if(!await chooseDeck672())return;mm95Deck=playerDeckIds.slice();mm95Start=Date.now();await mm95('join');}
+setInterval(()=>{if(onlineUser)mm95(mm95Deck?'poll':'status');else{mm95Deck=null;mm95Box.style.display='none';}},2000);
+
+document.getElementById('btn-online-quickmatch').addEventListener('click', mm95Join);
 
         document.getElementById('btn-online-join').addEventListener('click', async () => {
           const code = normalizeRoomCode(document.getElementById('online-join-code-input').value);
