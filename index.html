@@ -2906,7 +2906,26 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         ['an36_73',1,4,'D6','Immunité inchangée. Aucun soin lors de la transformation.',{Commune:1}],
         ['an36_101',3,7,'D20','Après sa première attaque réussie, gagne +2 ATT permanent, non cumulable.',{Sylvestre:2}]
       ]){const c=CARD_BY_ID[id];forms76[id]={...c,id:id+'_chaos',baseId:id,rarity:'Chaos',att,def,dice,abilityText:text,transformCost:cost};CARD_BY_ID[id+'_chaos']=forms76[id];CARDS_CATALOG.push(forms76[id]);}
-      window.transform76 = function transform76(side,slot){const st=duelState?.[side],u=st?.board[slot],f=forms76[u?.card.id];if(!f||side!==mySideId()||!isLocalTurn()||duelState.phase!=='ACTION'||u.summonedTurn||Object.values(st.board).filter(v=>v?.card.rarity==='Chaos').length>=2)return showToast('Transformation indisponible.',true);if(!st.hand.includes(f.id))return showToast('Carte Chaos requise dans la main.',true);if(!spendCost(side,f.transformCost))return showToast('Mana insuffisant.',true);st.hand.splice(st.hand.indexOf(f.id),1);u.card=f;pushDuelLog(f.name+' se transforme en Chaos !','gold');renderArenaSection();broadcastDuelSync();}
+      function chaosError94(side,slot,f){
+        const st=duelState?.[side],u=st?.board[slot];
+        if(!st||side!==mySideId()||!isLocalTurn()||duelState.phase!=='ACTION')return 'Attendez votre phase d’action.';
+        if(!f||!u||u.card.id!==f.baseId)return 'Glissez cette carte Chaos sur son personnage de base.';
+        if(u.summonedTurn)return 'Attendez le prochain tour de ce personnage.';
+        if(Object.values(st.board).filter(v=>v?.card.rarity==='Chaos').length>=2)return 'Maximum de deux personnages Chaos.';
+        if(!st.hand.includes(f.id))return 'Carte Chaos requise dans la main.';
+        if(!canAffordCost(side,f.transformCost))return 'Mana insuffisant pour la transformation.';
+        return '';
+      }
+      function transform94(side,slot,handIdx){
+        const st=duelState?.[side],f=CARD_BY_ID[st?.hand[handIdx]],err=chaosError94(side,slot,f);
+        if(err){showToast(err,true);return false;}
+        if(!spendCost(side,f.transformCost))return false;
+        st.hand.splice(handIdx,1);st.board[slot].card=f;
+        duelState.pending=null;duelState.selectedSlot=null;
+        pushDuelLog(f.name+' se transforme en Chaos !','gold');return true;
+      }
+      window.transform76=function(side,slot){const st=duelState?.[side],f=forms76[st?.board[slot]?.card.id];if(transform94(side,slot,st?.hand.indexOf(f?.id))){renderArenaSection();broadcastDuelSync();}};
+
 
 
       /* ======================================================================
@@ -4732,7 +4751,7 @@ function openRecycle71(id=null){
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card || (card.category !== 'Personnage'&&!card.boardObject)) return false;
-        if(card.rarity==='Chaos'){showToast('Utilisez le bouton Chaos du personnage de base.',true);return false;}
+        if(card.rarity==='Chaos')return transform94(side,targetSlot,handIdx);
         if (st.board[targetSlot]) { showToast('Choisissez un emplacement libre.', true); return false; }
         if (!isSlotOpen(side, targetSlot) && !(card.placeRule==='BACK' && targetSlot.startsWith('back'))) {
           showToast('Cet emplacement est verrouillé.', true);
@@ -5065,12 +5084,12 @@ function openRecycle71(id=null){
         const me = mySideId();
         const card = CARD_BY_ID[duelState[me].hand[handIdx]];
         if (!card) return;
-        if (!canAffordCost(me, card.cost)) return showToast('Mana insuffisant pour cette carte.', true);
+        if (!canAffordCost(me, card.rarity==='Chaos'?card.transformCost:card.cost)) return showToast('Mana insuffisant pour cette carte.', true);
 
         if (card.category === 'Personnage'||card.boardObject) {
           duelState.pending = { type: 'SUMMON', handIdx };
           duelState.selectedSlot = null;
-          showToast(`Sélectionnez un emplacement pour invoquer ${card.name}.`);
+          showToast(card.rarity==='Chaos'?'Sélectionnez son personnage de base sur le plateau.':`Sélectionnez un emplacement pour invoquer ${card.name}.`);
           renderArenaSection();
         } else {
           if (playNonCharacterCard(me, handIdx)) {
@@ -5545,9 +5564,10 @@ function openRecycle71(id=null){
         const unit = st.board[slot.id];
         let hlClass = '';
         if (pend && isLocalTurn()) {
-          if (pend.type === 'SUMMON' && side === me && !unit) {
+          if (pend.type === 'SUMMON' && side === me) {
             const card = CARD_BY_ID[st.hand[pend.handIdx]];
-            if (card.placeRule === 'ANY' || card.placeRule === slot.id) hlClass = 'slot-highlight-valid';
+            if(card?.rarity==='Chaos'){if(!chaosError94(side,slot.id,card))hlClass='slot-highlight-valid';}
+            else if (!unit && card && (card.placeRule === 'ANY' || card.placeRule === slot.id)) hlClass = 'slot-highlight-valid';
           } else if (pend.type === 'MOVE' && side === me && !unit) {
             const mover = st.board[pend.fromSlot];
             if (mover && (mover.card.placeRule === 'ANY' || mover.card.placeRule === slot.id)) hlClass = 'slot-highlight-valid';
@@ -5689,7 +5709,7 @@ function openRecycle71(id=null){
           else if (!isLocalTurn()) message = 'Tour adverse : attendez votre prochain tour.';
           else if (duelState.phase === 'MANA_CAP') message = '1/2 — Choisissez un sac pour augmenter sa capacité maximale.';
           else if (duelState.phase === 'MANA_DIST') message = `2/2 — Répartissez les ${duelState.manaLeftToDistribute} mana(s) restants dans vos sacs.`;
-          else if (duelState.pending?.type === 'SUMMON') message = 'Invocation : choisissez un emplacement allié libre en surbrillance.';
+          else if (duelState.pending?.type === 'SUMMON') message = CARD_BY_ID[duelState[me].hand[duelState.pending.handIdx]]?.rarity==='Chaos'?'Transformation : choisissez le personnage de base.':'Invocation : choisissez un emplacement allié libre en surbrillance.';
           else if (duelState.pending?.type === 'MOVE') message = 'Déplacement : choisissez un emplacement allié libre en surbrillance.';
           else if (duelState.pending?.type === 'ATTACK') message = 'Attaque : choisissez une cible adverse en surbrillance.';
           hint.textContent = message;
@@ -5878,7 +5898,7 @@ function openRecycle71(id=null){
         const isMobileViewport = window.innerWidth < 640;
         handRow.innerHTML = mySt.hand.map((cid, hIdx) => {
           const card = CARD_BY_ID[cid];
-          const playable = isLocalTurn() && duelState.phase === 'ACTION' && canAffordCost(me, card.cost);
+          const playable = isLocalTurn() && duelState.phase === 'ACTION' && canAffordCost(me, card.rarity==='Chaos'?card.transformCost:card.cost);
           const mid = (totalCards - 1) / 2;
           const offset = hIdx - mid;
           const rotDeg = !isMobileViewport && totalCards > 1 ? offset * 2.2 : 0;
@@ -5937,7 +5957,7 @@ function openRecycle71(id=null){
               return;
             }
             if (cardObj) openCardModal(cardObj.id, isLocalTurn() && duelState.phase === 'ACTION' ? {
-              label:cardObj.category === 'Personnage' ? 'Invoquer cette carte' : 'Jouer cette carte',
+              label:cardObj.rarity==='Chaos'?'Transformer le personnage':cardObj.category === 'Personnage' ? 'Invoquer cette carte' : 'Jouer cette carte',
               action:()=>handleHandCardClick(hIdx)
             } : null);
           });
