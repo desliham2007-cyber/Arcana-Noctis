@@ -3246,7 +3246,7 @@ function updateCover67(){const el=document.getElementById('deck67-cover'),old=el
 function restore67(){const d=decks67.find(x=>x.id===active67)||decks67[0];active67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));updateDeckCounterBadge();}
 function cancel67(){if(busy67)return;editing67=false;restore67();renderDeckBuilderSection();}
 function open67(d){if(busy67||!onlineUser)return;editing67=true;editId67=d?.id||null;const used={};playerDeckIds=(d?.cards||[]).filter(id=>CARD_BY_ID[id]&&(used[id]=(used[id]||0)+1)<=(collectionCounts[id]||0));document.getElementById('deck67-name').value=d?.name||'Nouveau deck';document.getElementById('deck67-search').value='';renderDeckBuilderSection();if(covers67(playerDeckIds).some(c=>c.id===d?.cover_id))document.getElementById('deck67-cover').value=d.cover_id;window.scrollTo(0,0);}
-async function save67(){if(!editing67||busy67||!onlineUser)return;const name=document.getElementById('deck67-name').value.trim();if(!name)return showToast('Donnez un nom au deck.',true);busy67=true;try{const id=await result(sb.rpc('save_named_deck67',{p_id:editId67,p_name:name,p_cards:playerDeckIds.slice(),p_cover:document.getElementById('deck67-cover').value||null}));active67=id;editing67=false;await refreshOnline();showToast('Deck enregistré.');}catch(e){showToast('Sauvegarde : '+e.message,true);}finally{busy67=false;renderDeckBuilderSection();}}
+async function save67(){if(!editing67||busy67||!onlineUser)return;if(!hasPlayableDeck())return showToast('Deck invalide : 20 cartes, minimum 5 Personnages dont un non Chaos, et limites de copies respectées.',true);const name=document.getElementById('deck67-name').value.trim();if(!name)return showToast('Donnez un nom au deck.',true);busy67=true;try{const id=await result(sb.rpc('save_named_deck67',{p_id:editId67,p_name:name,p_cards:playerDeckIds.slice(),p_cover:document.getElementById('deck67-cover').value||null}));active67=id;editing67=false;await refreshOnline();showToast('Deck enregistré.');}catch(e){showToast('Sauvegarde : '+e.message,true);}finally{busy67=false;renderDeckBuilderSection();}}
 function deckBox672(d){const cs=covers67(d.cards),c=cs.find(x=>x.id===d.cover_id)||cs[0];const colors={Voleur:'#713f52',Worgen:'#4c6542',Ordre:'#6d5936',Mage:'#4e467b',Sylvestre:'#365f50',Commune:'#55505b'};const counts={};for(const id of d.cards){const f=CARD_BY_ID[id]?.family;if(f)counts[f]=(counts[f]||0)+1;}const family=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];return `<div class="deck" style="--c:${colors[family]||'#59452c'}"><div class="card"><div class="card-art67">${c?customArtwork(c,true):''}</div><span>${c?safeText(c.name):'Deck vide'}</span></div><div class="front"><div class="seal"><span>AN</span></div></div></div>`;}
 
 let picking672=false, friendDeck672=null;
@@ -3257,7 +3257,7 @@ function chooseDeck672(){
  return new Promise(resolve=>{
  const root=document.createElement('div');root.id='pick672';root.style.cssText='position:fixed;inset:0;z-index:10020;background:#000c;display:grid;place-items:center;padding:16px';
  const panel=document.createElement('div');panel.className='pick672-panel';panel.style.cssText='background:#171319;border:1px solid #a48a56;border-radius:14px;padding:20px;width:min(100%,1000px);max-height:90vh;overflow:auto';root.append(panel);
- panel.innerHTML='<h2 class="font-display text-2xl text-amber-200">Choisissez votre deck</h2><p>Un deck valide de 20 cartes est nécessaire.</p><div class="pick672-grid"></div><p class="pick672-msg"></p><div class="flex gap-3 mt-4"><button class="btn-iron" data-cancel>Annuler</button><button class="btn-brass" data-confirm disabled>Confirmer</button></div>';
+ panel.innerHTML='<h2 class="font-display text-2xl text-amber-200">Choisissez votre deck</h2><p>Un deck valide de 20 cartes dont au moins 5 Personnages est nécessaire.</p><div class="pick672-grid"></div><p class="pick672-msg"></p><div class="flex gap-3 mt-4"><button class="btn-iron" data-cancel>Annuler</button><button class="btn-brass" data-confirm disabled>Confirmer</button></div>';
  const grid=panel.querySelector('.pick672-grid'), confirm=panel.querySelector('[data-confirm]');let chosen=null;const account=onlineUser.id;
  function finish(ok){root.remove();document.removeEventListener('keydown',key);picking672=false;resolve(ok);}
  function key(e){if(e.key==='Escape')finish(false);}
@@ -3421,6 +3421,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
         ambientMusicEngine.refreshMode();
       }
 
+      function countCharacters88(ids) { return ids.filter(id=>CARD_BY_ID[id]?.category==='Personnage').length; }
       function isStartingCharacter(id) {
         return CARDS_CATALOG.some(c => c.id === id && c.category === 'Personnage' && c.rarity !== 'Chaos');
       }
@@ -3438,15 +3439,15 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       }
       function hasPlayableDeck(ids=playerDeckIds) {
         const counts = {};
-        return ids.length === 20 && ids.some(isStartingCharacter) && ids.every(id => {
+        return ids.length === 20 && countCharacters88(ids)>=5 && ids.some(isStartingCharacter) && ids.every(id => {
           counts[id] = (counts[id] || 0) + 1;
           return ids.filter(x=>baseId(x)===baseId(id)).length <= (baseId(id)==='an36_74'?5:3) && counts[id] <= (collectionCounts[id] || 0) && CARDS_CATALOG.some(c => c.id === id);
         });
       }
       function requirePlayableDeck() {
         if (hasPlayableDeck()) return true;
-        if (!playerDeckIds.some(isStartingCharacter)) {
-          showToast('Votre deck doit contenir au moins un Personnage.', true);
+        if (countCharacters88(playerDeckIds)<5 || !playerDeckIds.some(isStartingCharacter)) {
+          showToast('Votre deck doit contenir au moins 5 Personnages, dont un invocable sans transformation.', true);
           setActiveTab('deck');
           return false;
         }
@@ -3707,7 +3708,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       function buildValid20Deck() {
         const chosen = [];
         const perCard = {};
-        const preferredOrder = CARDS_CATALOG.map(c=>c.id); /* [
+        const preferredOrder = [...CARDS_CATALOG].sort((a,b)=>Number(isStartingCharacter(b.id))-Number(isStartingCharacter(a.id))).map(c=>c.id); /* [
           'vol_lame', 'vol_arba', 'vol_vespera',
           'ord_sentinelle', 'ord_inquisiteur', 'ord_seraphin',
           'mag_acolyte', 'mag_chrono', 'mag_malakor',
@@ -4149,9 +4150,9 @@ function openRecycle71(id=null){
 
         if (totalBadge) totalBadge.textContent = `${playerDeckIds.length} / 20`;
         if (validityMsg) {
-          validityMsg.textContent = playerDeckIds.length === 20
-            ? 'Deck prêt (20/20 cartes)'
-            : `Ajoutez encore ${20 - playerDeckIds.length} carte(s)`;
+          const n=countCharacters88(playerDeckIds);
+          validityMsg.textContent = `${playerDeckIds.length}/20 cartes · ${n}/5 Personnages minimum` + (hasPlayableDeck()?' · Deck prêt':' · Deck non valide');
+          validityMsg.style.color=hasPlayableDeck()?'#86efac':'#fca5a5';
         }
 
         if (breakdownEl) {
@@ -4203,7 +4204,7 @@ function openRecycle71(id=null){
       let duelState = null;
       let drawView57 = {id:null, hand:[], deck:0};
       function validRemoteDeck62(ids){
-        return Array.isArray(ids)&&ids.length===20&&ids.some(isStartingCharacter)&&ids.every(id=>typeof id==='string'&&Object.hasOwn(CARD_BY_ID,id)&&ids.filter(x=>baseId(x)===baseId(id)).length<=(baseId(id)==='an36_74'?5:3));
+        return Array.isArray(ids)&&ids.length===20&&countCharacters88(ids)>=5&&ids.some(isStartingCharacter)&&ids.every(id=>typeof id==='string'&&Object.hasOwn(CARD_BY_ID,id)&&ids.filter(x=>baseId(x)===baseId(id)).length<=(baseId(id)==='an36_74'?5:3));
       }
       function startOnline57(guestName, guestDeck){
         if(!duelState || duelState.phase!=='WAITING' || onlineRole!=='host')return false;
@@ -4517,7 +4518,8 @@ function openRecycle71(id=null){
         return prevDmg - u.damageTaken;
       }
 
-      function damageUnit(side, slotId, rawAmount, sourceName = 'Effet', isAttack = false) {
+      function damageUnit(...args) { resolutionDepth88++; try { return damageUnitImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function damageUnitImpl88(side, slotId, rawAmount, sourceName = 'Effet', isAttack = false) {
         const u = duelState[side].board[slotId];
         if (!u || rawAmount < 0 || duelState.phase === 'OVER') return false; if(rawAmount===0&&u.damageTaken<computeUnitStats(side,slotId).maxDef)return false;
         if(baseId(u.card.id)==='an36_73'&&!u.pantacle54&&!['Créature abyssale','Éveline','Mage Evelin'].includes(sourceName))return false;
@@ -4546,8 +4548,18 @@ function openRecycle71(id=null){
         return false;
       }
 
+      let resolutionDepth88=0;
+      function remainingCharacters88(st){return (st.hand||[]).some(id=>CARD_BY_ID[id]?.category==='Personnage')||(st.deck||[]).some(id=>CARD_BY_ID[id]?.category==='Personnage')||Object.values(st.board||{}).some(u=>u?.card?.category==='Personnage');}
       function checkVictoryCondition() {
-        if (!duelState || duelState.phase === 'OVER') return false;
+        if (!duelState || ['OVER','WAITING'].includes(duelState.phase) || resolutionDepth88>0) return false;
+        const empty=['p1','p2'].filter(side=>!remainingCharacters88(duelState[side]));
+        if(empty.length){
+          const loser=empty.length===2?duelState.activeSide:empty[0];
+          const winner=loser==='p1'?'p2':'p1';
+          duelState.phase='OVER';duelState.endedAt=Date.now();duelState.winner=winner;duelState.pending=null;duelState.selectedSlot=null;
+          pushDuelLog(duelState[loser].name+' ne possède plus de Personnage en main, en pioche ou sur le terrain. '+duelState[winner].name+' remporte le duel !','gold');
+          broadcastDuelSync();queueDuelReport();return true;
+        }
         const me = mySideId();
         const opp = oppSideId();
         if (duelState[me].kos >= 5 || duelState[me].jades >= 3) {
@@ -4579,7 +4591,8 @@ function openRecycle71(id=null){
         return CARD_BY_ID[cid] || null;
       }
 
-      function applyTerrainStartTurn(side) {
+      function applyTerrainStartTurn(...args) { resolutionDepth88++; try { return applyTerrainStartTurnImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function applyTerrainStartTurnImpl88(side) {
         if (!duelState) return; const st=duelState[side];if(st.waterScroll58>0)st.waterScroll58--;for(const m of st.manarique54||[])if(--m.left===0)st.bags[m.f].max=Math.min(10,st.bags[m.f].max+1);st.manarique54=(st.manarique54||[]).filter(m=>m.left>0);st.ordrePending41=true;for(const u of Object.values(st.board))if(u&&baseId(u.card.id)==='an41_o3'){const b=st.bags.Ordre;b.cur=Math.min(b.max,b.cur+1);}st.wardPending39=true; if(side!==mySideId() && duelMode!=='online'){wards39(side);st.wardPending39=false;}st.freeAttacks=false;st.jewel=0;if(st.pantacle>0)st.pantacle--;if(duelState.terrain?.terrainKind==='SAND'&&--duelState.terrain.remaining<=0)duelState.terrain=null; for(const [k,u] of Object.entries(duelState[side].board)){if(!u)continue;if(u.madness58>0){healUnit(side,k,2);u.madness58--;}if(u.bleed40){const n=u.bleed40;u.bleed40=0;damageUnit(side,k,n,'Saignement');}if(st.board[k]!==u)continue;if(u.burn>0){u.burn--;damageUnit(side,k,1,'Brûlure');}if(st.board[k]!==u)continue;if(u.poison>0||Object.values(u.sporePoison||{}).some(n=>n>0)){if(u.poison>0)u.poison--;for(const id of Object.keys(u.sporePoison||{})){if(--u.sporePoison[id]<=0)delete u.sporePoison[id];}damageUnit(side,k,1,'Poison');}if(st.board[k]!==u)continue;if(u.fireImmune>0)u.fireImmune--;if(u.flash>0)u.flash--;if(u.berry){const b=st.bags.Worgen;b.cur=Math.min(b.max,b.cur+2);}if(baseId(u.card.id)==='an36_105')for(const [j,v] of Object.entries(duelState[side].board))if(v&&j!==k)healUnit(side,j,1);} if (!duelState.terrain) return;
         if (duelState.terrain.terrainKind === 'FOREST') {
           Object.entries(duelState[side].board).forEach(([slotId, u]) => {
@@ -4663,7 +4676,8 @@ function openRecycle71(id=null){
         }
       }
 
-      function executeSummon(side, handIdx, targetSlot) {
+      function executeSummon(...args) { resolutionDepth88++; try { return executeSummonImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function executeSummonImpl88(side, handIdx, targetSlot) {
         const st = duelState[side];
         const card = CARD_BY_ID[st.hand[handIdx]];
         if (!card || (card.category !== 'Personnage'&&!card.boardObject)) return false;
@@ -4801,7 +4815,8 @@ function openRecycle71(id=null){
         return false;
       }
 
-      function executeMove(side, fromSlot, toSlot) {
+      function executeMove(...args) { resolutionDepth88++; try { return executeMoveImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function executeMoveImpl88(side, fromSlot, toSlot) {
         const st = duelState[side];
         const unit = st.board[fromSlot];
         if (!unit) return false;
@@ -4912,7 +4927,8 @@ function openRecycle71(id=null){
         return null;
       }
 
-      function resolveAttack(attSide, fromSlot, defSide, targetSlot) {
+      function resolveAttack(...args) { resolutionDepth88++; try { return resolveAttackImpl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function resolveAttackImpl88(attSide, fromSlot, defSide, targetSlot) {
         if (!duelState || duelState.phase === 'OVER') {
           showCenterError('Le duel est terminé.');
           return false;
@@ -5248,7 +5264,8 @@ function openRecycle71(id=null){
           delete u.control41;const [j,v]=src;if(v.card.noAttack)continue;const targets=['p1','p2'].flatMap(x=>Object.entries(duelState[x].board).filter(([l,w])=>w&&w!==v&&w.card.category==='Personnage').map(([l,w])=>[x,l,w]));const cost=attackCostFor(opp,j);if(!targets.length||!canAffordCost(side,cost))continue;const target=choose(targets,'Manipulateur : choisir la victime');if(!target||!spendCost(side,cost))continue;const roll=rollDiceForCard(v.card.dice);const dmg=roll.outcome==='FAIL'?0:computeUnitStats(opp,j).att*(roll.outcome==='CRIT'?2:1);duelState.dice={face:String(roll.face),title:'Manipulation',status:roll.outcome,spinning:true};pushDuelLog('Manipulation : '+v.card.name+' → '+target[2].card.name+' ('+dmg+' dégâts)','gold');animateAttack(opp,j,target[0],target[1],roll.outcome,dmg);if(dmg>0)damageUnit(target[0],target[1],dmg,'Manipulateur');
         }
       }
-      function endEffects40(side){const other=side==='p1'?'p2':'p1';for(const v of Object.values(duelState[other].board))if(v?.sphere58>0)v.sphere58--;for(const [k,u] of Object.entries(duelState[side].board)){if(!u||duelState.phase==='OVER')continue;if(u.pantacle54>0)u.pantacle54--;if(u.shrink40>0)u.shrink40--;if(u.clock40>0&&--u.clock40===0){u.damageTaken=computeUnitStats(side,k).maxDef;damageUnit(side,k,1,'Montre de temps');}}}
+      function endEffects40(...args) { resolutionDepth88++; try { return endEffects40Impl88(...args); } finally { if(--resolutionDepth88===0) checkVictoryCondition(); } }
+      function endEffects40Impl88(side){const other=side==='p1'?'p2':'p1';for(const v of Object.values(duelState[other].board))if(v?.sphere58>0)v.sphere58--;for(const [k,u] of Object.entries(duelState[side].board)){if(!u||duelState.phase==='OVER')continue;if(u.pantacle54>0)u.pantacle54--;if(u.shrink40>0)u.shrink40--;if(u.clock40>0&&--u.clock40===0){u.damageTaken=computeUnitStats(side,k).maxDef;damageUnit(side,k,1,'Montre de temps');}}}
       let localClock81=null;
       function onlineClock81(s){
         const key=activeRoomCode+':'+s.turn+':'+s.activeSide;
@@ -5560,6 +5577,7 @@ function openRecycle71(id=null){
       }
 
       function renderArenaSection() {
+        if(duelState && (duelMode!=='online' || duelState.activeSide===mySideId())) checkVictoryCondition();
         ambientMusicEngine.refreshMode();
         if (!duelState) return;
         clock70();
