@@ -6294,6 +6294,7 @@ async function mm95Join(){if(mm95Deck||mm95Busy||activeRoomCode||mm95InCombat())
 setInterval(()=>{if(onlineUser)mm95(mm95Deck?'poll':'status');else{mm95Deck=null;mm95Box.style.display='none';}},2000);
 
 document.getElementById('btn-online-quickmatch').addEventListener('click', mm95Join);
+document.getElementById('btn-boss105').addEventListener('click',()=>openBoss105(()=>!!(mm95InCombat()||activeRoomCode||mm95Deck)));
 
         document.getElementById('btn-online-join').addEventListener('click', async () => {
           const code = normalizeRoomCode(document.getElementById('online-join-code-input').value);
@@ -6534,16 +6535,17 @@ function boss105Status(text,isError=false){
  const el=document.getElementById('boss105-status');
  if(el){el.textContent=text;el.style.color=isError?'#fca5a5':'#e5c785';el.hidden=!text}
 }
-async function openBoss105(){
+async function openBoss105(isBusy){
  if(boss105Opening||document.getElementById('boss105-shell'))return;
  const button=document.getElementById('btn-boss105');
  boss105Opening=true;if(button)button.disabled=true;
  try{
   boss105Status('');
   if(!onlineUser){boss105Status('Connectez-vous pour affronter le boss.',true);authGate();return}
-  if(mm95InCombat()||activeRoomCode||mm95Deck){boss105Status('Quittez le combat ou le matchmaking avant une expédition.',true);return}
+  if(isBusy()){boss105Status('Quittez le combat ou le matchmaking avant une expédition.',true);return}
   boss105Status('Choisissez votre deck…');
   if(!await chooseDeck672()){boss105Status('Sélection du deck annulée.');return}
+  if(isBusy()){boss105Status('Quittez le combat ou le matchmaking avant une expédition.',true);return}
   const account=onlineUser?.id,ids=playerDeckIds.slice();
   if(!account||!hasPlayableDeck(ids))throw Error('Choisissez un deck valide et possédé.');
   boss105Status('Chargement de votre progression…');
@@ -6591,7 +6593,6 @@ async function openBoss105(){
  }catch(e){const detail=e?.message||String(e);console.error('Boss V0.105',e);boss105Status('Boss : '+detail,true);showToast('Boss : '+detail,true)}
  finally{boss105Opening=false;if(button)button.disabled=false}
 }
-document.getElementById('btn-boss105').addEventListener('click',openBoss105);
 
     })();
   
