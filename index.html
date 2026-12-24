@@ -1532,6 +1532,526 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 }
 
 </style>
+<style id="an-booster-109">
+/* V0.109 • booster art and opening scene. All actual card faces use the existing game renderer. */
+#section-collection .an109-sanctuary{
+  border:1px solid #765831;border-radius:13px;
+  background:linear-gradient(145deg,#241a12,#130e0b 78%);
+  box-shadow:0 12px 30px #0006;overflow:hidden;padding:0;
+}
+#section-collection .an109-sanctuary-head{
+  min-height:144px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:22px 24px;border-bottom:1px solid #725332;
+  background:linear-gradient(105deg,#291b10,#22160e);
+}
+#section-collection .an109-sanctuary-head::after{width:68%;opacity:.94;background-image:linear-gradient(90deg,#271b11,#271b1160 40%,transparent 80%),linear-gradient(0deg,#160f0ad9,transparent),var(--an107-locations);background-size:100% 100%,100% 100%,200% 200%;background-position:0 0,0 0,100% 0}
+#section-collection .an109-sanctuary-head h2{color:#f2d89e;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(23px,3vw,34px);line-height:1.2;margin:0 0 6px}
+#section-collection .an109-sanctuary-head p{color:#d4c3a9;font-size:14px;max-width:560px;line-height:1.45}
+#section-collection .an109-sanctuary-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr);gap:17px;padding:20px;align-items:start}
+#section-collection #five-family-boosters-grid{display:block;width:100%;margin:0;min-width:0}
+#section-collection .an109-sanctuary-product{
+  display:grid;grid-template-columns:minmax(205px,.9fr) minmax(0,1fr);align-items:center;
+  gap:20px;min-height:355px;padding:24px;
+  border:1px solid #84623a;border-radius:10px;
+  background:radial-gradient(ellipse at 18% 45%,#63432238,transparent 58%),linear-gradient(120deg,#241810,#180f0b);
+}
+#section-collection .an109-product-art{display:grid;place-items:center;min-height:305px;position:relative;isolation:isolate}
+#section-collection .an109-product-glow{position:absolute;width:100%;height:100%;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 52%,#a3763750,transparent 68%)}
+#section-collection .an109-product-info{min-width:0}
+#section-collection .an109-product-info h3{font-family:Cinzel,Georgia,serif;font-size:clamp(23px,2.4vw,31px);color:#f2d398;line-height:1.2;margin:0 0 12px;font-weight:700}
+#section-collection .an109-product-info p{color:#d1bea2;line-height:1.55;font-size:15px;margin-bottom:19px}
+#section-collection .an109-purchase{width:100%;min-height:47px;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;border:1px solid #f0d99c;background:linear-gradient(#e9cc88,#b08a45);color:#211509;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:800;box-shadow:0 6px 17px #0008;white-space:normal}
+#section-collection .an109-purchase:hover{background:#efd69d;color:#211509;box-shadow:0 0 22px #cca35b35}
+#section-collection .an109-cost-note{display:block;color:#bba88b;font-size:12px;margin-top:8px;line-height:1.4}
+#section-collection .an109-side{display:grid;gap:12px;min-width:0}
+#section-collection .an109-reserves{display:grid;gap:8px;border:1px solid #745634;border-radius:9px;padding:15px;background:#1a130e}
+#section-collection .an109-reserves h3{font-family:Cinzel,Georgia,serif;color:#e9ca91;font-size:15px;margin:0 0 5px}
+#section-collection .an109-resource{padding:10px 11px;border:1px solid #624b30;background:#130e0b;border-radius:6px;min-width:0;display:grid;gap:4px;}
+#section-collection .an109-resource>span:first-child{color:#c6b59b;font-size:12px}
+#section-collection .an109-resource strong{color:#ebd29c;font-family:Cinzel,Georgia,serif;font-size:18px;line-height:1.3}
+#section-collection #booster-free-display{color:#b4d8ac}
+#section-collection #recharge-clock{color:#c8b38f;font-size:11px}
+#section-collection .an109-odds{border-radius:8px;border:1px solid #745634;background:#1a130e;margin:0;color:#e4c995}
+#section-collection .an109-odds summary{padding:13px 15px;cursor:pointer;font-size:13px;font-weight:700;color:#e4c995}
+#section-collection .an109-odds .ui-odds{margin:0;padding:0 13px 12px;background:transparent;border:0}
+#section-collection .an109-odds table{width:100%;font-size:12px;color:#d4c4ae}
+#section-collection .an109-odds table td,#section-collection .an109-odds table th{padding:6px 3px;border-bottom:1px solid #5d442a70}
+#section-collection .an109-odds table td:last-child,#section-collection .an109-odds table th:last-child{text-align:right}
+#section-collection .an109-odds p{font-size:11px;color:#b9a78a;line-height:1.45;margin:10px 0 0}
+/* The same separable foil packet in both the store and the opening animation. */
+.an109-pack-art{
+  position:relative;isolation:isolate;width:205px;height:310px;flex:none;
+  filter:drop-shadow(0 16px 21px #000a);
+  font-family:Cinzel,Georgia,serif;text-align:center;color:#e9cd94;
+}
+.an109-pack-front{
+  position:absolute;left:0;right:0;top:15px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;border:1px solid #b3945b;border-radius:2px 2px 5px 5px;
+  background:linear-gradient(90deg,#16100e,#3e281b 7%,#171016 15%,#292030 36%,#362735 50%,#1d151f 69%,#100d10 91%,#5f4126 98%,#15110d),#1b1421;
+  box-shadow:inset 4px 0 7px #d6bd8533,inset -4px 0 7px #a37b4544,inset 0 0 17px #000b;
+  padding:20px 11px 22px;
+}
+.an109-pack-foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 12%,#dbd0ff09 22%,transparent 33%,#f0d0a31c 46%,transparent 56%,#c9b2f010 70%,transparent 84%);mix-blend-mode:screen}
+.an109-pack-border{position:absolute;inset:11px 11px 13px;border:1px solid #b3945b85;pointer-events:none;box-shadow:inset 0 0 15px #8e6e3a18}
+.an109-pack-border::before,.an109-pack-border::after{content:'';position:absolute;left:50%;width:30px;height:30px;border:1px solid #b4935c77;transform:translateX(-50%) rotate(45deg)}
+.an109-pack-border::before{top:17px}.an109-pack-border::after{bottom:17px}
+.an109-pack-mark{display:grid;place-items:center;font-size:69px;width:102px;height:102px;line-height:1;color:#ffe0a2;text-shadow:0 0 15px #c39a63;position:relative;z-index:1;margin:7px 0 13px;background:radial-gradient(circle,#79554450,transparent 65%)}
+.an109-pack-mark::before,.an109-pack-mark::after{content:'';position:absolute;inset:12px;border:1px solid #d3b47999;transform:rotate(45deg)}
+.an109-pack-mark::after{inset:24px;border-color:#c09b5f55}
+.an109-pack-front strong{position:relative;z-index:1;font-family:Cinzel,Georgia,serif;color:#f8deb0;font-size:21px;line-height:1.07;font-weight:800;letter-spacing:.13em;text-shadow:0 3px 6px #000;white-space:nowrap}
+.an109-pack-front small{position:relative;color:#c7b497;font-size:9px;margin-top:7px;line-height:1.4}
+.an109-pack-count{position:absolute;bottom:19px;color:#d6ba85;font-size:10px;letter-spacing:.18em;font-weight:700}
+.an109-packed-bottom{position:absolute;bottom:0;left:0;right:0;height:12px;border-top:1px solid #8e704d;background:repeating-linear-gradient(90deg,#5b4a32 0 2px,#221912 2px 5px);opacity:.85}
+.an109-pack-top{position:absolute;left:0;right:0;top:0;height:23px;border:1px solid #aa8b57;border-bottom:1px dashed #7c6747;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#c1a57955,transparent 40%,#0007),repeating-linear-gradient(90deg,#58452e 0 2px,#2f2418 2px 5px);box-shadow:0 1px 5px #0009;z-index:4;clip-path:polygon(0 0,100% 0,100% 92%,96% 100%,92% 93%,88% 100%,84% 93%,80% 100%,76% 93%,72% 100%,68% 93%,64% 100%,60% 93%,56% 100%,52% 93%,48% 100%,44% 93%,40% 100%,36% 93%,32% 100%,28% 93%,24% 100%,20% 93%,16% 100%,12% 93%,8% 100%,4% 93%,0 100%)}
+.an109-pack-top span{position:absolute;left:8px;right:8px;top:6px;height:1px;background:#e8c68b55}
+#section-collection .an109-product-art .an109-pack-art{transform:rotate(-5deg);transition:transform .35s ease}
+#section-collection .an109-sanctuary-product:hover .an109-pack-art{transform:translateY(-4px) rotate(-2deg)}
+/* Full-screen opening and revelation: opaque black, no visible game behind it. */
+#booster-pull-area:not(.hidden){
+  display:block;position:fixed;inset:0;width:100%;height:100%;overflow:auto;z-index:60;
+  background:#000!important;backdrop-filter:none!important;animation:none!important;padding:0!important;
+  color:#eaddc4;overscroll-behavior:contain;
+}
+#booster-pull-area.hidden,#booster-pull-area [hidden]{display:none!important}
+#booster-pull-area .an109-dialog{position:relative;min-height:100vh;min-height:100dvh;width:100%;margin:0;padding:0;background:#000;border:0;display:block}
+#booster-pull-area #an109-intro{min-height:100vh;min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden}
+#booster-pull-area .an109-opening-art{position:relative;width:min(560px,100%);height:clamp(350px,68vh,480px)}
+#booster-pull-area .an109-opening-scene{position:absolute;inset:0;perspective:1100px}
+#booster-pull-area .an109-opening-scene .an109-pack-art{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:3;will-change:transform,opacity}
+#booster-pull-area .an109-opening-scene .an109-pack-front{transform-origin:50% 12%;backface-visibility:hidden}
+#booster-pull-area .an109-extraction{
+  position:absolute;left:50%;top:54%;width:174px;height:251px;
+  transform:translate(-50%,-50%);perspective:900px;z-index:2;
+}
+#booster-pull-area .an109-emerge-card{position:absolute;inset:0;transform-origin:center 85%;opacity:0}
+#booster-pull-area .an109-back-art{
+  position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;border-radius:8px;
+  background:radial-gradient(ellipse at center,#423053,#17111e 70%)!important;
+  border:2px solid #a68a56;color:#e5c882;
+  box-shadow:inset 0 0 0 3px #17111e,inset 0 0 0 5px #8f723b,0 6px 18px #0009;
+  overflow:hidden;pointer-events:none;
+}
+#booster-pull-area .an109-back-art::before{content:'';position:absolute;inset:12px;border:1px solid #9a7b4790;border-radius:4px;pointer-events:none}
+#booster-pull-area .an109-back-art::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,#c5a6660b 0 1px,transparent 1px 30px);pointer-events:none;z-index:-1}
+#booster-pull-area .an109-back-center{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;text-align:center}
+#booster-pull-area .an109-back-seal{position:relative;display:grid;place-items:center;font-size:63px;font-family:Georgia,serif;text-shadow:0 0 18px #dcba77;line-height:1;width:90px;height:90px}
+#booster-pull-area .an109-back-seal::before,#booster-pull-area .an109-back-seal::after{content:'';position:absolute;inset:14px;border:1px solid #b89a6499;transform:rotate(45deg)}
+#booster-pull-area .an109-back-seal::after{inset:25px;border-color:#8f744766}
+#booster-pull-area .an109-back-title{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.13em;color:#e6c88d;font-size:clamp(12px,1.5vw,16px);line-height:1.2;text-shadow:0 2px 5px #000}
+#booster-pull-area .an109-back-corner{position:absolute;color:#c2a676;line-height:1;font-size:19px}
+#booster-pull-area .an109-back-corner.top{top:18px;left:18px}
+#booster-pull-area .an109-back-corner.bottom{bottom:18px;right:18px;transform:rotate(180deg)}
+#booster-pull-area .an109-seam{position:absolute;z-index:5;left:50%;top:calc(54% - 155px + 18px);width:205px;height:2px;background:#fbe2a7;box-shadow:0 0 15px 3px #e4c17e;transform:translateX(-50%) scaleX(0);opacity:0;transform-origin:right}
+#booster-pull-area .an109-particles{position:absolute;inset:0;z-index:5;pointer-events:none}
+#booster-pull-area .an109-particles i{position:absolute;top:calc(54% - 155px + 19px);left:50%;width:3px;height:3px;background:#e6c486;box-shadow:0 0 7px #f4deaa;border-radius:50%;opacity:0}
+#booster-pull-area .running .an109-opening-scene .an109-pack-art{animation:an109PacketFall 3.15s ease-in-out both}
+#booster-pull-area .running .an109-pack-top{animation:an109Rip 3.15s cubic-bezier(.16,.7,.25,1) both}
+#booster-pull-area .running .an109-pack-front{animation:an109FoilOpen 3.15s ease both}
+#booster-pull-area .running .an109-seam{animation:an109Seam 3.15s ease both}
+#booster-pull-area .running .an109-emerge-card{animation:an109Extract 3.15s cubic-bezier(.2,.6,.25,1) both}
+#booster-pull-area .running .an109-particles i{animation:an109TearSpark .65s ease-out calc(1.05s + var(--delay)) both}
+@keyframes an109PacketFall{
+  0%{opacity:0;transform:translate(-50%,-44%) scale(.91) rotateZ(-7deg)}
+  15%{opacity:1;transform:translate(-50%,-50%) scale(1) rotateZ(0)}
+  29%{transform:translate(-50%,-50%) rotateZ(-1.5deg)}
+  40%{transform:translate(-50%,-50%) rotateZ(1deg)}
+  50%,66%{opacity:1;transform:translate(-50%,-50%) rotateZ(0)}
+  84%{opacity:0;transform:translate(-50%,-18%) scale(.9) rotateZ(-11deg)}
+  100%{opacity:0;transform:translate(-50%,0) scale(.8) rotateZ(-15deg)}
+}
+@keyframes an109Rip{
+  0%,24%{transform:none;opacity:1}
+  31%{transform:translate(-4px,-3px) rotateZ(-2deg);opacity:1}
+  40%{transform:translate(20px,-20px) rotateZ(12deg)}
+  55%{transform:translate(113px,-112px) rotateZ(46deg);opacity:1}
+  68%,100%{transform:translate(176px,-180px) rotateZ(70deg);opacity:0}
+}
+@keyframes an109FoilOpen{
+  0%,29%{transform:none;clip-path:none}
+  36%,100%{clip-path:polygon(0 1%,5% 0,10% 1.5%,15% 0,20% 1%,25% 0,30% 1.5%,35% 0,40% 1%,45% 0,50% 1.5%,55% 0,60% 1%,65% 0,70% 1.5%,75% 0,80% 1%,85% 0,90% 1.5%,95% 0,100% 1%,100% 100%,0 100%)}
+  100%{transform:scaleX(.98) rotateX(-4deg)}
+}
+@keyframes an109Seam{
+  0%,20%{opacity:0;transform:translateX(-50%) scaleX(0)}
+  28%{opacity:1;transform:translateX(-50%) scaleX(1)}
+  36%{opacity:1;transform:translateX(-50%) scaleX(.9)}
+  47%,100%{opacity:0;transform:translateX(-50%) scaleX(0)}
+}
+@keyframes an109Extract{
+  0%,31%{opacity:0;transform:translate(0,22px) rotate(0)}
+  38%{opacity:1;transform:translate(0,13px) rotate(0)}
+  64%{opacity:1;transform:translate(calc(var(--f)*13px),-108px) rotate(calc(var(--f)*3deg))}
+  77%{opacity:1;transform:translate(calc(var(--f)*26px),-60px) rotate(calc(var(--f)*5deg))}
+  91%{opacity:1;transform:translate(calc(var(--f)*34px),-6px) rotate(calc(var(--f)*5deg))}
+  100%{opacity:0;transform:translate(calc(var(--f)*45px),-1px) rotate(calc(var(--f)*5deg)) scale(.98)}
+}
+@keyframes an109TearSpark{0%{opacity:0;transform:translate(-50%,0) scale(.5)}18%{opacity:.9}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+#booster-pull-area .an109-intro-skip{position:absolute;bottom:clamp(20px,7vh,65px);left:50%;transform:translateX(-50%);background:#0b0b0b;border:1px solid #6b5436;color:#cdb48a;border-radius:5px;font:12px Georgia,serif;padding:10px 16px;cursor:pointer}
+#booster-pull-area .an109-intro-skip:hover{color:#ffe0a7;border-color:#d6ae6e}
+/* Minimal reveal area, with the original cards front-and-centre. */
+#booster-pull-area #an109-reveal{
+  --an109-card-w:clamp(145px,calc((100vw - 130px)/5),205px);
+  width:min(1250px,100%);min-height:100vh;min-height:100dvh;margin:0 auto;
+  padding:clamp(15px,4vw,36px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+}
+#booster-pull-area .an109-reveal-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#booster-pull-area .an109-reveal-title h2{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,2vw,24px);font-weight:700;color:#f3d9a7;line-height:1.25;margin:0 0 4px}
+#booster-pull-area #booster-reveal-progress{color:#cbb99c;font-size:12px;display:block}
+#booster-pull-area .an109-reveal-actions{display:flex;align-items:center;justify-content:center;gap:8px}
+#booster-pull-area .an109-reveal-actions button,#booster-pull-area .an109-reveal-footer button{font-family:Cinzel,Georgia,serif;font-size:12px;font-weight:700;line-height:1.3;border-radius:5px;padding:10px 14px;min-height:39px;white-space:nowrap}
+#booster-pull-area #btn-close-booster-overlay{appearance:none;display:grid;place-items:center;width:38px;height:38px;background:#100d0b;border:1px solid #6b5436;color:#dfcaa7;font-size:18px;padding:0!important;border-radius:5px}
+#booster-pull-area #btn-close-booster-overlay:hover{background:#332317;border-color:#c6a36a}
+#booster-pull-area #an109-progress{width:100%;height:3px;appearance:none;border:0;display:block;margin:9px 0 0;accent-color:#d9b677;background:#231911;border-radius:2px}
+#booster-pull-area #an109-progress::-webkit-progress-bar{background:#211811;border-radius:2px}
+#booster-pull-area #an109-progress::-webkit-progress-value{background:linear-gradient(90deg,#8b6636,#e2c182);border-radius:2px}
+#booster-pull-area #an109-progress::-moz-progress-bar{background:#d9b677}
+#booster-pull-area #booster-pull-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:clamp(8px,1.35vw,16px);width:100%;max-width:1180px;padding:18px 0 15px;
+  margin:0;perspective:1200px;
+}
+#booster-pull-area .an109-card-slot{
+  position:relative;flex:0 0 var(--an109-card-w);width:var(--an109-card-w);aspect-ratio:5 / 7.2;
+  min-width:0;max-width:100%;margin:0;padding:0;display:block;border:0;border-radius:8px;background:transparent;overflow:visible;
+}
+#booster-pull-area button.an109-facedown{appearance:none;box-shadow:none;background:transparent;opacity:1;cursor:default}
+#booster-pull-area button.an109-facedown:disabled{opacity:1;cursor:default}
+#booster-pull-area .an109-next:not(:disabled){cursor:pointer;transition:transform .2s,filter .2s}
+#booster-pull-area .an109-next:not(:disabled)>.an109-back-art{border-color:#e3c484;box-shadow:0 0 20px #c3a36444,inset 0 0 0 3px #17111e,inset 0 0 0 5px #b6965f,0 6px 18px #0009}
+#booster-pull-area .an109-next:not(:disabled):hover{transform:translateY(-6px);filter:brightness(1.18)}
+#booster-pull-area .an109-next:focus-visible,#booster-pull-area button:focus-visible{outline:2px solid #e8c887;outline-offset:4px}
+#booster-pull-area .an109-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform-origin:center}
+#booster-pull-area .an109-flip-front{position:relative;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+#booster-pull-area .an109-flip-front>.tcg-card{width:100%;margin:0}
+#booster-pull-area .an109-flip-back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+#booster-pull-area .an109-card-slot.an109-fresh .an109-flip-inner{animation:an109Flip .78s cubic-bezier(.25,.68,.22,1) both;animation-delay:calc(min(var(--an-i),4)*40ms)}
+#booster-pull-area .an109-card-slot.an109-fresh::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:8px;box-shadow:0 0 30px var(--an-glow);animation:an109RevealGlow 1.15s ease-out both}
+@keyframes an109Flip{0%{transform:translateY(0) rotateY(180deg)}42%{transform:translateY(-10px) rotateY(93deg)}78%{transform:translateY(-4px) rotateY(-7deg)}100%{transform:translateY(0) rotateY(0)}}
+@keyframes an109RevealGlow{0%,34%{opacity:0}55%{opacity:.66}100%{opacity:0}}
+#booster-pull-area .an109-card-fallback{height:100%;background:#21182b;border:2px solid #c8a45d;color:#f4dfaa;border-radius:7px;padding:12px;overflow-wrap:anywhere}
+#booster-pull-area .an109-reveal-footer{display:flex;width:100%;flex-direction:column;align-items:center;gap:13px;text-align:center}
+#booster-pull-area #an109-reveal-status{font-size:13px;color:#cbb99b;min-height:18px}
+#booster-pull-area #btn-reveal-next-card,#booster-pull-area #btn-clear-booster{background:linear-gradient(#e5c98d,#b38a47);border:1px solid #e8cd90;color:#21170c;min-width:166px}
+#booster-pull-area #btn-reveal-all-cards{background:#140f0b;border:1px solid #84653d;color:#ebd5af}
+#booster-pull-area #btn-reveal-next-card:hover,#booster-pull-area #btn-clear-booster:hover{background:#f0d498}
+#booster-pull-area #legendary-pull-banner{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:min(100%,760px);margin:0;padding:8px 13px;color:#eacb91;border:1px solid #9f794957;border-radius:5px;background:#15100b!important;box-shadow:none!important;font-size:12px;line-height:1.4;text-align:center}
+#booster-pull-area #legendary-pull-banner.hidden{display:none!important}
+#booster-pull-area #legendary-pull-names{color:#f0d3a6;overflow-wrap:anywhere;font-weight:700}
+body:has(#booster-pull-area:not(.hidden)) #card-inspect-modal{z-index:75!important}
+@media(max-width:940px){#section-collection .an109-sanctuary-body{grid-template-columns:1fr}#section-collection .an109-side{grid-template-columns:1fr 1fr;align-items:start}#section-collection .an109-sanctuary-product{grid-template-columns:minmax(205px,0.8fr) minmax(0,1fr)}}
+@media(max-width:760px){#booster-pull-area #an109-reveal{--an109-card-w:clamp(130px,calc((100vw - 75px)/3),190px);justify-content:flex-start;padding:20px 12px 25px;gap:12px}#booster-pull-area #booster-pull-grid{gap:10px;padding:13px 0}#booster-pull-area .an109-back-seal{font-size:49px;width:70px;height:70px}#booster-pull-area .an109-back-title{font-size:12px}#booster-pull-area .an109-back-center{gap:7px}#booster-pull-area .an109-reveal-head{margin-bottom:0}}
+@media(max-width:520px){#section-collection .an109-sanctuary-head{min-height:115px;padding:16px}#section-collection .an109-sanctuary-body{padding:11px}#section-collection .an109-side{grid-template-columns:1fr}#section-collection .an109-sanctuary-product{grid-template-columns:1fr;padding:14px;gap:8px;text-align:center}#section-collection .an109-product-art{min-height:255px}#section-collection .an109-product-art .an109-pack-art{scale:.82}#section-collection .an109-product-info p{margin-bottom:13px}#booster-pull-area #an109-reveal{--an109-card-w:clamp(120px,calc((100vw - 46px)/2),165px)}#booster-pull-area .an109-opening-art{scale:.80}#booster-pull-area .an109-reveal-footer{position:relative}#booster-pull-area .an109-reveal-actions button{padding:8px 11px;min-width:0}#booster-pull-area #btn-reveal-next-card,#booster-pull-area #btn-clear-booster{min-width:130px}#booster-pull-area .new-ribbon42{font-size:9px;right:-5px;top:15px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){#booster-pull-area .an109-card-slot.an109-fresh .an109-flip-inner,#booster-pull-area .an109-card-slot.an109-fresh::after{animation:none!important}#booster-pull-area .an109-flip-back{display:none}#section-collection .an109-product-art .an109-pack-art,#booster-pull-area .an109-next{transition:none!important}}
+
+</style>
+<style id="an-cave-111">
+/* Sanctuaire secret • décor du menu uniquement. */
+#section-collection .an109-sanctuary{
+  position:relative;isolation:isolate;
+  max-width:1100px;min-height:635px;margin:0 auto;
+  padding:clamp(22px,3vw,42px) clamp(18px,4.2vw,58px) 28px;
+  overflow:hidden;border:1px solid #62503e;border-radius:20px;
+  background:#161211;
+  box-shadow:inset 0 0 65px 22px #080708a8,0 12px 40px #000b,0 0 20px #0006;
+  color:#e7d8c0;
+}
+#section-collection .an109-sanctuary::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 38% 48%,transparent 24%,#100c0b22 49%,#080607a0 100%),
+    linear-gradient(180deg,#0b080bd0,transparent 23%,transparent 68%,#0a080bd9 100%);
+}
+#section-collection .an109-sanctuary-head{
+  align-items:center;justify-content:center;text-align:center;
+  min-height:0;padding:0 31% 15px 0;margin:0;
+  background:none;border:0;border-radius:0;overflow:visible;
+}
+#section-collection .an109-sanctuary-head::after{display:none}
+#section-collection .an109-sanctuary-head h2{
+  color:#f3dfb0;font-size:clamp(25px,3.8vw,40px);margin:0;
+  letter-spacing:.075em;text-shadow:0 2px 6px #000,0 0 24px #d5a35b50;
+}
+#section-collection .an109-sanctuary-head h2::after{
+  content:'';display:block;width:min(180px,68%);height:1px;margin:12px auto 0;
+  background:linear-gradient(90deg,transparent,#dfb879a8,transparent);
+}
+#section-collection .an109-sanctuary-body{
+  grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr);
+  gap:clamp(18px,2.5vw,36px);padding:0;align-items:center;
+}
+#section-collection .an109-sanctuary-product{
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+  min-height:0;padding:0;gap:8px;
+  background:none;border:0;border-radius:0;box-shadow:none;
+}
+#section-collection .an109-product-art{
+  width:min(390px,100%);height:335px;min-height:0;perspective:850px;
+}
+#section-collection .an109-product-glow{
+  inset:10% -8% 0;width:116%;height:90%;
+  background:radial-gradient(ellipse at 50% 48%,#eac48b1f 0,#e6a14e07 46%,transparent 67%);
+  animation:cave110Lantern 6s ease-in-out infinite alternate;
+}
+#section-collection .an109-product-glow::before,
+#section-collection .an109-product-glow::after{
+  content:'';position:absolute;pointer-events:none;width:3px;height:3px;border-radius:50%;
+  background:#eac18a99;box-shadow:0 0 6px #fad7a3,32px -47px 2px #ffc9848f,83px 49px 2px #b58b608f,235px -32px 3px #f7bd7a80,208px 138px 2px #ffcf8c7a,63px 192px 2px #ffe0a07a;
+  top:44%;left:10%;animation:cave110Dust 8s ease-in-out infinite alternate;
+}
+#section-collection .an109-product-glow::after{top:25%;left:23%;opacity:.5;animation-delay:-3s;scale:.7}
+#section-collection .an109-product-art .an109-pack-art{
+  transform:translateY(-5px) rotate(-4deg);filter:drop-shadow(0 19px 16px #000d) drop-shadow(0 0 13px #d8a76a30);
+  transition:transform .35s ease,filter .35s ease;
+}
+#section-collection .an109-sanctuary-product:hover .an109-product-art .an109-pack-art{
+  transform:translateY(-13px) rotate(-1deg);filter:drop-shadow(0 21px 16px #000d) drop-shadow(0 0 16px #d8a76a52);
+}
+#section-collection .an109-product-info{
+  width:min(100%,340px);text-align:center;min-width:0;padding:14px 18px 16px;
+  border:1px solid #8a67414d;border-radius:12px;
+  background:linear-gradient(180deg,#140f0de8,#0f0b0ce8);
+  box-shadow:0 7px 22px #0008,inset 0 1px 0 #e4bb7710;
+}
+#section-collection .an109-product-info h3{font-size:clamp(18px,2vw,25px);margin:0 0 7px;color:#f1d8a6;text-shadow:0 2px 5px #000}
+#section-collection .an109-product-info p{margin:0 0 12px;color:#ded0bc;font-size:13px;line-height:1.45}
+#section-collection .an109-purchase{
+  min-height:44px;background:linear-gradient(180deg,#eacb8b,#aa8147);border-color:#f0d7a1;
+  color:#26190d;border-radius:5px;font-size:13px;box-shadow:0 4px 16px #0009,inset 0 1px 0 #fff0c04d;
+}
+#section-collection .an109-purchase:hover{background:#f1d69b;color:#26190d;box-shadow:0 0 20px #ca9d5a65}
+#section-collection .an109-cost-note{color:#d2bda0;margin-top:8px;font-size:11px}
+#section-collection .an109-side{grid-template-columns:1fr;gap:10px;align-self:center;align-content:start;margin-top:16px}
+#section-collection .an109-reserves,
+#section-collection .an109-odds{background:linear-gradient(145deg,#191411ed,#100e0ded);border:1px solid #84623c88;border-radius:10px;box-shadow:0 8px 26px #0009,inset 0 1px 0 #d9b6770f;color:#e0cba6}
+#section-collection .an109-reserves{gap:0;padding:16px 15px 6px}
+#section-collection .an109-reserves h3{font-size:16px;line-height:1.3;margin:0 0 5px;color:#edd09b}
+#section-collection .an109-resource{padding:10px 0 11px;background:none;border:0;border-radius:0;gap:4px}
+#section-collection .an109-resource+.an109-resource{border-top:1px solid #a7834840}
+#section-collection .an109-resource>span:first-child{color:#ded0b9;font-size:12px}
+#section-collection .an109-resource strong{font-size:18px;color:#f0d7a5}
+#section-collection #booster-free-display{color:#c8e4b7}
+#section-collection #recharge-clock{color:#d0ba9c;line-height:1.45}
+#section-collection .an109-odds summary{padding:14px 15px;color:#ecd5a9;font-size:13px}
+#section-collection .an109-odds[open] summary{border-bottom:1px solid #76573966}
+#section-collection .an109-odds table{color:#ecdcc4}
+#section-collection .an109-odds p{color:#c9b99d}
+#section-collection .an109-purchase:focus-visible,#section-collection .an109-odds summary:focus-visible{outline:2px solid #e8c887;outline-offset:3px}
+@keyframes cave110Lantern{0%{opacity:.68}48%{opacity:.91}80%{opacity:.72}100%{opacity:1}}
+@keyframes cave110Dust{0%{opacity:.29;transform:translate(0,8px)}100%{opacity:.8;transform:translate(6px,-16px)}}
+@media(min-width:850px){#section-collection .an109-sanctuary-body{grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr)}}
+@media(max-width:849px){
+  #section-collection .an109-sanctuary{min-height:0;max-width:730px;padding:24px 20px 20px;}
+  #section-collection .an109-sanctuary-head{padding:0 0 14px}
+  #section-collection .an109-sanctuary-body{grid-template-columns:1fr;gap:18px}
+  #section-collection .an109-side{max-width:560px;width:100%;margin:0 auto;grid-template-columns:1fr 1fr;align-items:start}
+  #section-collection .an109-product-art{height:320px}
+}
+@media(max-width:520px){
+  #section-collection .an109-sanctuary{padding:19px 13px 15px;border-radius:12px;box-shadow:inset 0 0 42px #000c,0 10px 28px #0009}
+  #section-collection .an109-sanctuary-head h2{font-size:24px;letter-spacing:.03em}
+  #section-collection .an109-product-art{height:274px}
+  #section-collection .an109-product-info{padding:12px}
+  #section-collection .an109-side{grid-template-columns:1fr}
+  #section-collection .an109-resource{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  #section-collection .an109-product-glow,#section-collection .an109-product-glow::before,#section-collection .an109-product-glow::after{animation:none}
+  #section-collection .an109-product-art .an109-pack-art{transition:none!important}
+}
+/* Desktop: let the altar remain visible under the packet. Controls sit together
+   at the right of the chamber rather than covering the stone pedestal. */
+@media(min-width:850px){
+  #section-collection .an109-sanctuary-head{padding-right:38%}
+  #section-collection .an109-sanctuary-body{
+    grid-template-columns:minmax(0,1.62fr) minmax(230px,1fr);
+    gap:10px clamp(18px,2.5vw,36px);align-items:start;
+  }
+  #section-collection #five-family-boosters-grid,
+  #section-collection .an109-sanctuary-product{display:contents}
+  #section-collection .an109-product-art{
+    grid-column:1;grid-row:1 / 3;align-self:start;justify-self:center;height:294px;
+  }
+  #section-collection .an109-product-art .an109-pack-art{scale:.86}
+  #section-collection .an109-product-info{
+    grid-column:2;grid-row:1;justify-self:end;max-width:320px;width:100%;margin:0;
+  }
+  #section-collection .an109-side{grid-column:2;grid-row:2;justify-self:end;max-width:320px;width:100%;margin:0}
+}
+
+/* Grotte secrète, 100 % HTML/CSS. Aucun asset d'image pour ce décor. */
+#section-collection .an109-sanctuary{
+  background:
+    radial-gradient(ellipse at 32% 42%,#9f65302d 0,transparent 36%),
+    radial-gradient(ellipse at 51% 58%,#5f386824 0,transparent 36%),
+    radial-gradient(ellipse at 31% 55%,#332820 0,#211a17 32%,#100e0e 69%,#080708 100%);
+  border:1px solid #554538;
+  box-shadow:inset 0 0 55px 11px #070506a8,0 16px 42px #000b;
+  min-height:615px;
+}
+#section-collection .an109-sanctuary::before{
+  background:radial-gradient(ellipse at 34% 51%,transparent 35%,#08060828 68%,#070506a8 100%);
+}
+#section-collection .an111-cave{
+  position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;
+}
+/* The far alcove has a recessed and irregular outline, with a warmer interior. */
+#section-collection .an111-cave::before{
+  content:'';position:absolute;left:8%;top:12%;width:67%;height:72%;
+  background:radial-gradient(ellipse at 50% 70%,#92613129 0,#3f2d2229 34%,#100d10b8 72%,#0a0809e8 100%);
+  border-radius:45% 47% 22% 30% / 35% 45% 32% 28%;
+  box-shadow:inset 0 13px 32px #000b,0 -1px 5px #b08a5b18,0 17px 58px #0005;
+  transform:rotate(-2deg);
+}
+/* Translucent shading softens the sculpted stone edges. */
+#section-collection .an111-cave::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 42% 45%,transparent 55%,#050405b5 100%),
+    linear-gradient(180deg,#05040566,transparent 17%,transparent 82%,#0504058c);
+}
+#section-collection .an111-rock{
+  position:absolute;display:block;
+  background:
+    linear-gradient(123deg,#b99a7114 0 18%,transparent 18.3% 57%,#0004 57.4% 78%,transparent 78.4%),
+    linear-gradient(167deg,#4a3e34 0%,#332b27 26%,#191619 65%,#0e0b0d 100%);
+  filter:drop-shadow(2px 6px 6px #0009);
+}
+#section-collection .an111-rock::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(112deg,#9f7d5822,transparent 33%,#0004 62%,#11101666),
+    linear-gradient(22deg,transparent 22%,#c094653a 22.4% 23.1%,#0806083d 23.4% 26%,transparent 26.4% 72%,#08060866 72.3% 73%,transparent 73.4%);
+  clip-path:polygon(0 0,68% 0,62% 19%,82% 40%,47% 56%,51% 73%,37% 100%,0 100%);
+}
+/* A low, broken ceiling, three differently lit rock layers. */
+#section-collection .an111-roof{
+  top:0;left:-3%;width:106%;height:clamp(72px,19%,132px);
+  clip-path:polygon(0 0,100% 0,100% 77%,94% 87%,87% 68%,80% 78%,74% 47%,67% 46%,59% 27%,51% 40%,43% 21%,34% 44%,28% 42%,22% 71%,15% 65%,9% 92%,0 100%);
+  background:linear-gradient(174deg,#100d0f 0%,#302825 39%,#44362a 68%,#21191a 88%,#100d10);
+}
+#section-collection .an111-roof-mid{
+  top:-2%;left:-1%;width:79%;height:clamp(44px,12%,82px);
+  clip-path:polygon(0 0,100% 0,94% 53%,84% 61%,73% 42%,56% 63%,44% 34%,36% 63%,23% 60%,14% 94%,0 75%);
+  background:linear-gradient(172deg,#080608,#231d1d 64%,#30241d 97%);
+}
+#section-collection .an111-left{
+  left:-3%;top:-2%;height:104%;width:19%;
+  clip-path:polygon(0 0,94% 0,87% 8%,94% 17%,66% 25%,72% 34%,53% 39%,62% 49%,40% 58%,55% 66%,45% 72%,67% 81%,63% 90%,93% 100%,0 100%);
+}
+#section-collection .an111-left-inner{
+  left:-3%;top:12%;width:12%;height:78%;
+  clip-path:polygon(0 0,80% 0,90% 15%,65% 30%,86% 45%,48% 56%,68% 73%,47% 86%,82% 100%,0 100%);
+  background:linear-gradient(98deg,#100d10,#261f20 62%,#3e2e25 94%);
+}
+#section-collection .an111-right{
+  right:-4%;top:-3%;height:106%;width:19%;
+  clip-path:polygon(12% 0,100% 0,100% 100%,6% 100%,20% 91%,19% 81%,37% 72%,30% 62%,50% 51%,40% 41%,60% 31%,39% 20%,53% 14%,27% 7%);
+  background:linear-gradient(249deg,#171316,#362a25 45%,#221b19 72%,#100d0f);
+}
+#section-collection .an111-right-inner{
+  right:-3%;top:10%;width:12%;height:85%;
+  clip-path:polygon(30% 0,100% 0,100% 100%,26% 100%,41% 86%,26% 72%,45% 57%,42% 44%,57% 28%,40% 14%);
+  background:linear-gradient(265deg,#0e0c0f,#2b2220 77%,#423229 100%);
+}
+#section-collection .an111-floor{
+  bottom:-3%;height:30%;left:-2%;width:104%;
+  clip-path:polygon(0 13%,9% 19%,18% 29%,29% 42%,38% 38%,48% 48%,63% 39%,73% 26%,81% 33%,91% 11%,100% 3%,100% 100%,0 100%);
+  background:linear-gradient(180deg,#93603c1a,#231a17 24%,#191417 61%,#100d11 100%);
+}
+#section-collection .an111-floor::before{
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  background:
+   linear-gradient(17deg,transparent 49%,#6e57432e 49.5% 50%,transparent 50.5%),
+   linear-gradient(157deg,transparent 54%,#69504020 54.4% 55%,transparent 55.5%),
+   linear-gradient(0deg,#0007,transparent);
+}
+#section-collection .an111-boulder-left{
+  bottom:-4%;left:-1%;width:27%;height:20%;
+  clip-path:polygon(0 17%,22% 7%,41% 16%,61% 9%,76% 34%,91% 42%,100% 79%,98% 100%,0 100%);
+  background:linear-gradient(151deg,#48382d,#2e2623 36%,#211b1e 54%,#100c10);
+}
+#section-collection .an111-boulder-right{
+  bottom:-5%;right:-2%;width:29%;height:24%;
+  clip-path:polygon(0 93%,8% 58%,27% 43%,40% 17%,56% 22%,73% 5%,91% 13%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(211deg,#45372d,#302724 44%,#20191c 63%,#100a10);
+}
+/* Wall fissures and small candles: subtle glows, not an illustrated asset. */
+#section-collection .an111-crystal{
+  position:absolute;left:53%;top:43%;width:22px;height:53px;opacity:.5;
+  background:linear-gradient(96deg,#1d142c,#8668a078 48%,#4e305e 53%,#231a2e);
+  clip-path:polygon(48% 0,95% 26%,78% 92%,45% 100%,11% 72%,22% 30%);
+  transform:rotate(26deg);
+  filter:drop-shadow(0 0 10px #805aab88);
+}
+#section-collection .an111-candle{
+  position:absolute;left:12%;bottom:18%;width:9px;height:24px;
+  background:linear-gradient(90deg,#6e5031,#b49666 35%,#d1b278 50%,#715131 100%);
+  border-radius:3px 4px 1px 1px;box-shadow:0 6px 7px #0008;
+}
+#section-collection .an111-candle.second{left:58%;bottom:41%;width:6px;height:16px;opacity:.75}
+#section-collection .an111-candle::before{
+  content:'';position:absolute;left:50%;bottom:calc(100% + 1px);width:9px;height:18px;
+  transform:translateX(-50%) rotate(5deg);transform-origin:center bottom;
+  border-radius:70% 30% 58% 42% / 76% 68% 32% 24%;
+  background:radial-gradient(ellipse at 49% 70%,#fff5b4 0,#ffe18b 33%,#ffab4a 62%,#cf6c24 100%);
+  box-shadow:0 0 8px 3px #ffc66a77,0 0 36px 15px #e39b4a2d;
+  animation:an111Flame 3.2s ease-in-out infinite alternate;
+}
+#section-collection .an111-candle::after{
+  content:'';position:absolute;left:50%;bottom:100%;width:132px;height:132px;transform:translate(-50%,50%);
+  background:radial-gradient(circle,#d6994730,transparent 66%);
+}
+@keyframes an111Flame{0%,100%{transform:translateX(-50%) rotate(5deg) scale(1)}29%{transform:translateX(-50%) rotate(-6deg) scale(.92,1.08)}64%{transform:translateX(-50%) rotate(2deg) scale(1.05,.93)}}
+#section-collection .an109-sanctuary-head{position:relative;z-index:1}
+#section-collection .an109-sanctuary-body{position:relative;z-index:1}
+#section-collection .an109-product-art{isolation:isolate}
+#section-collection .an109-product-art .an109-pack-art{z-index:2}
+/* A faceted stone altar made from two layered CSS shapes, beneath the pack. */
+#section-collection .an109-product-art::before,
+#section-collection .an109-product-art::after{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;
+}
+#section-collection .an109-product-art::before{
+  width:min(216px,72%);height:63px;top:calc(100% + 1px);z-index:0;
+  clip-path:polygon(0 0,100% 0,94% 17%,96% 28%,90% 55%,86% 94%,76% 100%,53% 94%,38% 100%,15% 92%,7% 56%,8% 35%);
+  background:
+    linear-gradient(95deg,#171315 0 9%,#6d5641 9.5% 10.1%,#29231f 11% 24%,#382d25 24.5% 42%,#211b1a 42.5% 45%,#46372b 46% 65%,#211a19 66% 70%,#392d25 71% 86%,#1b1516 87%),
+    linear-gradient(180deg,#765a37,#1a1415);
+  box-shadow:0 16px 28px #000b;
+}
+#section-collection .an109-product-art::after{
+  width:min(248px,85%);height:37px;top:calc(100% - 18px);z-index:1;
+  border:1px solid #9a795766;border-radius:49% 48% 47% 46% / 42% 49% 45% 54%;
+  clip-path:polygon(5% 10%,27% 2%,55% 0,84% 8%,97% 28%,100% 52%,90% 75%,67% 91%,32% 100%,12% 85%,0 63%,0 34%);
+  background:
+    radial-gradient(ellipse at 50% 38%,#e0ad6849,transparent 68%),
+    linear-gradient(176deg,#6d5847,#4d4036 23%,#302926 48%,#3b2e27 68%,#171316 100%);
+  box-shadow:inset 0 1px 0 #e1bb7e55,0 9px 16px #0008;
+}
+#section-collection .an109-product-info,
+#section-collection .an109-reserves,
+#section-collection .an109-odds{background:linear-gradient(145deg,#211b19f2,#120f13f2);border-color:#9c794a77}
+#section-collection .an109-side{align-self:start}
+@media(min-width:850px){
+  #section-collection .an109-product-art{margin-top:13px}
+}
+@media(max-width:849px){
+  #section-collection .an109-product-art{margin-bottom:70px}
+  #section-collection .an109-sanctuary{min-height:0;background-size:cover;background-position:center}
+  #section-collection .an111-roof{height:80px}
+  #section-collection .an111-roof-mid{height:48px}
+  #section-collection .an111-cave::before{left:6%;top:7%;width:88%;height:46%}
+  #section-collection .an111-crystal{top:29%;left:81%}
+  #section-collection .an111-candle{bottom:auto;top:360px;left:9%}
+  #section-collection .an111-candle.second{display:none}
+}
+@media(max-width:520px){
+  #section-collection .an111-left,#section-collection .an111-right{width:24%}
+  #section-collection .an111-left-inner,#section-collection .an111-right-inner{width:16%}
+  #section-collection .an111-roof{height:60px}
+  #section-collection .an111-roof-mid{height:37px}
+  #section-collection .an111-candle{top:325px;left:7%}
+  #section-collection .an111-floor{height:17%}
+}
+@media(prefers-reduced-motion:reduce){#section-collection .an111-candle::before{animation:none}}
+
+</style>
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
@@ -1626,77 +2146,23 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 </section>
 
     <!-- SANCTUAIRE -->
-    <section id="section-collection" class="app-section hidden space-y-4">
-      <div class="grimoire-panel p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 an107-menu-scene an107-sanctuary">
-          <div class="space-y-2 max-w-xl">
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 border border-[#755b29] bg-[#16110d] text-[#c8a45d] font-display text-[10px] uppercase tracking-[0.18em]">
-              <span>Sanctuaire</span>
-            </div>
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#f0dec0] tracking-wide">
-              Ouvrir des boosters
-            </h2>
-            <p class="font-body text-sm sm:text-base text-[#bfb29e] leading-snug">
-              Ouvrez un paquet pour obtenir <strong class="text-[#e5c882]">5 cartes</strong>. Un booster gratuit se recharge toutes les 12 minutes (maximum 5).
-            </p>
-            <details class="ui-probabilities"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Booster général</th><th>Par tirage aléatoire</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td></tr><tr><td>Commune</td><td>56,9 %</td></tr><tr><td>Peu commune</td><td>24 %</td></tr><tr><td>Rare</td><td>12,5 %</td></tr><tr><td>Épique</td><td>5 %</td></tr><tr><td style="color:#ef4444">Chaos</td><td>1 %</td></tr><tr><td>Légendaire</td><td>0,5 %</td></tr><tr><td>Mythique (skin)</td><td>0,1 %</td></tr></tbody></table><p>Une commune garantie et quatre tirages aléatoires. Chance par booster : Chaos 3,94 %, légendaire 1,99 %, mythique 0,40 %.</p></div></details><p class="hidden"></p>
-            <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <div class="bg-[#14100d] border border-emerald-700/70 px-3 py-1.5 text-xs">
-                <span class="font-display uppercase text-[9.5px] tracking-wider text-emerald-300/80 block">Réserve gratuite</span>
-                <span id="booster-free-display" class="font-display text-base font-black text-emerald-300">5 / 5 gratuits</span><div id="recharge-clock" class="text-xs text-amber-300"></div>
-              </div>
-              <div class="bg-[#14100d] border border-[#6b5327] px-3 py-1.5 text-xs">
-                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Éclats disponibles</span>
-                <span id="booster-shards-display" class="font-display text-base font-black text-[#e5c882]">200 Éclats</span>
-              </div>
-              <div class="bg-[#14100d] border border-[#4a3a1e] px-3 py-1.5 text-xs">
-                <span class="font-display uppercase text-[9.5px] tracking-wider text-[#a89882] block">Prix sans booster gratuit</span>
-                <span class="font-display text-base font-black text-[#f0dec0]">100 Éclats</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hidden">
-            <div id="booster-pack-btn" data-booster-family="Voleur" role="button" tabindex="0" aria-label="Ouvrir un booster de 5 cartes" class="tcg-booster-pouch bg-gradient-to-b from-[#2b1a3d] via-[#15101d] to-[#261614] w-48 sm:w-52 h-64 flex flex-col justify-between items-center text-center relative">
-              <div class="foil-glint"></div>
-              <div class="booster-crimp-top w-full pt-3 pb-1.5 px-3 flex justify-between items-center font-display text-[9px] tracking-[0.18em] uppercase text-[#e5c882] z-10">
-                <span>BOOSTER TCG</span>
-                <span>5 CARTES</span>
-              </div>
-
-              <div class="my-auto space-y-2 px-3 z-10 flex flex-col items-center">
-                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#991b1b] via-[#6b1111] to-[#3b0707] border-2 border-[#e5c882] shadow-[0_6px_18px_rgba(0,0,0,0.85)] flex items-center justify-center">
-                  <svg viewBox="0 0 36 36" class="w-8 h-8 text-[#f3d999]" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <polygon points="18,3 31,18 18,33 5,18" />
-                    <polygon points="18,9 25,18 18,27 11,18" />
-                    <circle cx="18" cy="18" r="2.2" fill="currentColor" />
-                  </svg>
-                </div>
-                <div class="font-display text-sm font-black tracking-[0.14em] text-[#f4dfaa]">ARCANA NOCTIS</div>
-                <div class="font-serif italic text-[11px] text-[#cbbba2]">Extension des Cinq Sceaux</div>
-              </div>
-
-              <div class="booster-crimp-bottom w-full pt-1 pb-2.5 px-3 flex justify-between items-center font-display text-[9px] uppercase tracking-wider text-[#e5c882] z-10">
-                <span>SCEAU VIOLET</span>
-                <span id="booster-pack-cta">Booster Gratuit</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="border-t border-[#4a3a1e]/80 pt-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-display text-[10.5px] uppercase tracking-[0.16em] text-[#c8a45d] font-bold">
-              Choisissez un booster
-            </span>
-            <span class="font-serif italic text-xs text-[#9c8d78] hidden sm:inline">
-              Cliquez sur un paquet pour l’ouvrir
-            </span>
-          </div>
-          <div id="five-family-boosters-grid" class="featured-booster-grid"></div>
-        </div>
-      </div>
-    </section>
+    <section id="section-collection" class="app-section hidden">
+  <div class="an109-sanctuary">
+    <div class="an111-cave" aria-hidden="true"><i class="an111-rock an111-roof"></i><i class="an111-rock an111-roof-mid"></i><i class="an111-rock an111-left"></i><i class="an111-rock an111-left-inner"></i><i class="an111-rock an111-right"></i><i class="an111-rock an111-right-inner"></i><i class="an111-rock an111-floor"></i><i class="an111-rock an111-boulder-left"></i><i class="an111-rock an111-boulder-right"></i><i class="an111-crystal"></i><i class="an111-candle"></i><i class="an111-candle second"></i></div>
+    <header class="an109-sanctuary-head"><div><h2>Sanctuaire secret</h2></div></header>
+    <div class="an109-sanctuary-body">
+      <div id="five-family-boosters-grid"></div>
+      <aside class="an109-side">
+        <section class="an109-reserves"><h3>Ta réserve</h3>
+          <div class="an109-resource"><span>Boosters gratuits</span><strong id="booster-free-display">0 / 5 gratuits</strong><div id="recharge-clock"></div></div>
+          <div class="an109-resource"><span>Éclats disponibles</span><strong id="booster-shards-display">0 Éclats</strong></div>
+          <div class="an109-resource"><span>Recharge d’un booster gratuit</span><strong>12 minutes</strong></div>
+        </section><details class="ui-probabilities an109-odds"><summary>Prix et probabilités de tirage</summary><div class="ui-odds"><table><thead><tr><th>Booster général</th><th>Par tirage aléatoire</th></tr></thead><tbody><tr><td>Prix</td><td>100 éclats</td></tr><tr><td>Commune</td><td>56,9 %</td></tr><tr><td>Peu commune</td><td>24 %</td></tr><tr><td>Rare</td><td>12,5 %</td></tr><tr><td>Épique</td><td>5 %</td></tr><tr><td style="color:#ef4444">Chaos</td><td>1 %</td></tr><tr><td>Légendaire</td><td>0,5 %</td></tr><tr><td>Mythique (skin)</td><td>0,1 %</td></tr></tbody></table><p>Une commune garantie et quatre tirages aléatoires. Chance par booster : Chaos 3,94 %, légendaire 1,99 %, mythique 0,40 %.</p></div></details>
+      </aside>
+    </div>
+    <div class="hidden"><div id="booster-pack-btn" data-booster-family="Général" role="button" tabindex="-1" aria-hidden="true"><span id="booster-pack-cta"></span></div></div>
+  </div>
+</section>
 
     <!-- COLLECTION -->
     <section id="section-grimoire" class="app-section hidden space-y-5">
@@ -2116,52 +2582,35 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 </section></main>
 
   <!-- MODALES -->
-  <div id="booster-pull-area" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
-    <div class="grimoire-panel max-w-6xl w-full p-5 sm:p-6 space-y-5 relative my-auto max-h-[92vh] overflow-y-auto">
-      <button type="button" id="btn-close-booster-overlay" aria-label="Fermer l'ouverture du paquet" class="btn-iron absolute top-3.5 right-3.5 w-8 h-8 flex items-center justify-center font-display text-xs z-20">
-        ✕
-      </button>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pr-10 border-b border-[#4a3a1e] pb-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h3 class="font-display text-base sm:text-lg font-bold text-[#e5c882] uppercase tracking-wider">
-            Vos nouvelles cartes
-          </h3>
-          <span id="booster-reveal-progress" class="font-display text-[11px] px-2.5 py-0.5 bg-[#14100d] border border-[#6b5327] text-[#dfd3be]">
-            Carte 1 / 5
-          </span>
+  <div id="booster-pull-area" class="hidden" role="dialog" aria-modal="true" aria-label="Ouverture du booster">
+  <div class="an109-dialog">
+    <section id="an109-intro" hidden aria-label="Animation d’ouverture">
+      <div class="an109-opening-art" aria-hidden="true"></div>
+      <button type="button" class="an109-intro-skip" id="an109-skip-intro">Passer l’animation →</button>
+    </section>
+    <section id="an109-reveal" hidden>
+      <div class="an109-reveal-head">
+        <div class="an109-reveal-title">
+          <h2>Ouverture du booster</h2>
+          <span id="booster-reveal-progress" aria-live="polite">0 / 5 cartes révélées</span>
+          <progress id="an109-progress" max="5" value="0" aria-label="Cartes révélées"></progress>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btn-reveal-next-card" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
-            Carte Suivante
-          </button>
-          <button type="button" id="btn-reveal-all-cards" class="btn-iron px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
-            Tout Révéler
-          </button>
-          <button type="button" id="btn-clear-booster" class="btn-brass px-3.5 py-1.5 font-display font-bold text-[11px] uppercase tracking-wider">
-            Terminer et fermer
-          </button>
+        <button type="button" id="btn-close-booster-overlay" aria-label="Fermer l’ouverture du paquet" title="Fermer">×</button>
+      </div>
+      <div id="booster-pull-grid" aria-label="Cartes du booster"></div>
+      <div id="legendary-pull-banner" class="hidden"><span>✦ Révélation exceptionnelle :</span> <strong id="legendary-pull-names"></strong></div>
+      <div class="an109-reveal-footer">
+        <p id="an109-reveal-status" role="status">Clique sur la prochaine carte pour la retourner.</p>
+        <div class="an109-reveal-actions">
+          <button type="button" id="btn-reveal-next-card" class="btn-brass">Carte suivante</button>
+          <button type="button" id="btn-reveal-all-cards" class="btn-iron">Tout révéler</button>
+          <button type="button" id="btn-clear-booster" class="btn-brass" hidden>Terminer et fermer</button>
         </div>
       </div>
-
-      <div id="legendary-pull-banner" class="hidden p-3 bg-gradient-to-r from-[#38250b] via-[#5c3d10] to-[#38250b] border-2 border-[#f3d999] shadow-[0_0_28px_rgba(245,158,11,0.35)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="text-[#fef08a] shrink-0">★</span>
-          <div>
-            <div class="font-display text-[10px] uppercase tracking-[0.22em] text-[#fde68a] font-extrabold">
-              Révélation exceptionnelle • Full Art
-            </div>
-            <div id="legendary-pull-names" class="font-display text-sm sm:text-base font-bold text-white"></div>
-          </div>
-        </div>
-        <span class="font-display text-[10px] uppercase tracking-wider px-2.5 py-1 bg-black/50 border border-[#f3d999]/60 text-[#fef08a]">
-          Relique Majeure
-        </span>
-      </div>
-
-      <div id="booster-pull-grid" class="space-y-5"></div>
-    </div>
+    </section>
   </div>
+</div>
+
 
   <div id="card-inspect-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="grimoire-panel max-w-2xl w-full p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 relative">
@@ -4724,22 +5173,7 @@ setInterval(refreshTavern89,3000);
 
         const fiveGrid = document.getElementById('five-family-boosters-grid');
         if (fiveGrid) {
-          fiveGrid.innerHTML = ['Général'].map((fam) => {
-            const meta = FAMILIES[fam] || FAMILIES.Commune;
-            const featured = fam === 'Général';
-            const costLabel = freeRemaining > 0 ? `Gratuit • sinon ${boosterPrice(fam)} Éclats` : `${boosterPrice(fam)} Éclats`;
-            return `
-              <button
-                type="button"
-                data-family-booster="${fam}"
-                class="family-pack tcg-booster-pouch flex flex-col items-center justify-between gap-4 p-4 text-center ${featured ? 'general-featured' : ''}" style="--family-color:${featured ? '#d4af37' : meta.hex}">
-                <span class="font-display text-[10px] tracking-widest text-[#cbbba2]">${featured ? 'BOOSTER PRINCIPAL • 5 CARTES' : 'CINQ SCEAUX • 5 CARTES'}</span>
-                <span class="family-pack-glyph">${getFamilyGlyphSVG(fam === 'Général' ? 'Commune' : fam, 'w-14 h-14')}</span>
-                <div><div class="font-display font-bold text-lg text-[#f4dfaa]">${featured ? 'Booster Général' : fam}</div><div class="text-xs text-[#cbbba2]">${fam === 'Général' ? 'Toutes les familles' : fam + ' + Communes'}</div></div>
-                <span class="family-pack-price">${costLabel} • Ouvrir</span>
-              </button>
-            `;
-          }).map((markup, i) => i === 1 ? '<div class="specialized-heading">Boosters spécialisés · 150 Éclats</div>' + markup : markup).join('');
+          fiveGrid.innerHTML = boosterPanel109(freeRemaining,boosterPrice('Général'));
 
           fiveGrid.querySelectorAll('[data-family-booster]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -4969,9 +5403,69 @@ setInterval(refreshTavern89,3000);
       function remoteSounds72(next){queueVisual100(next.visual100);const prev=duelState;if(!prev||prev.reportId!==next.reportId)return;const side=oppSideId(),a=prev[side]?.report||{},b=next[side]?.report||{};if((b.attacks||0)>(a.attacks||0)){if((b.crits||0)>(a.crits||0))play72('critique');else if((b.hits||0)===(a.hits||0))play72('echec');else play72('attaque_physique');}if(['p1','p2'].some(k=>(next[k]?.report?.healing||0)>(prev[k]?.report?.healing||0)))play72('soin');}
 
 
+      let boosterOpening109=false,boosterOpeningTimer109=0;
+function boosterPack109(){
+  return '<div class="an109-pack-art" aria-hidden="true"><div class="an109-pack-front"><div class="an109-pack-foil"></div><div class="an109-pack-border"></div><span class="an109-pack-mark">✧</span><strong>ARCANA<br>NOCTIS</strong><small>Chroniques des Cinq Sceaux</small><span class="an109-pack-count">5 CARTES</span><div class="an109-packed-bottom"></div></div><div class="an109-pack-top"><span></span></div></div>';
+}
+function boosterBack109(extra=''){
+  return '<div class="an109-back-art '+extra+'" aria-hidden="true"><span class="an109-back-corner top">✧</span><div class="an109-back-center"><span class="an109-back-seal">✧</span><span class="an109-back-title">ARCANA<br>NOCTIS</span></div><span class="an109-back-corner bottom">✧</span></div>';
+}
+function boosterPanel109(freeRemaining,price){
+  const cost=freeRemaining>0?'Ouvrir gratuitement':'Ouvrir · '+price+' Éclats';
+  return '<div class="an109-sanctuary-product"><div class="an109-product-art"><div class="an109-product-glow"></div>'+boosterPack109()+'</div><div class="an109-product-info"><h3>Booster Général</h3><p>5 cartes, toutes les familles. Une carte commune garantie et quatre tirages aléatoires.</p><button type="button" class="btn-brass an109-purchase" data-family-booster="Général">'+cost+' <span aria-hidden="true">→</span></button><span class="an109-cost-note">'+(freeRemaining>0?'Utilise un booster de ta réserve gratuite.':price+' Éclats par ouverture.')+'</span></div></div>';
+}
+function syncBoosterControls109(){
+  const total=boosterSessionCards.length,done=total>0&&boosterRevealedCount>=total,busy=boosterOpening109||revealing73;
+  const next=document.getElementById('btn-reveal-next-card'),all=document.getElementById('btn-reveal-all-cards'),close=document.getElementById('btn-close-booster-overlay'),finish=document.getElementById('btn-clear-booster');
+  if(next){next.disabled=busy||done||!total;next.hidden=done}
+  if(all){all.disabled=busy||done||!total;all.hidden=done}
+  if(close)close.disabled=busy;
+  if(finish){finish.hidden=!done;finish.disabled=busy||!done}
+  document.getElementById('booster-pull-grid')?.querySelectorAll('[data-booster-next]').forEach(b=>b.disabled=busy);
+}
+function startBoosterOpening109(){
+  const overlay=document.getElementById('booster-pull-area'),intro=document.getElementById('an109-intro'),reveal=document.getElementById('an109-reveal');
+  if(!overlay)return;
+  clearTimeout(boosterOpeningTimer109);boosterOpeningTimer109=0;
+  boosterOpening109=true;
+  overlay.classList.remove('hidden');overlay.classList.add('an109-opening');
+  if(intro){
+    intro.hidden=false;intro.classList.remove('running');
+    const art=intro.querySelector('.an109-opening-art');
+    art.innerHTML='<div class="an109-opening-scene"><div class="an109-extraction">'+Array.from({length:boosterSessionCards.length},(_,i)=>'<div class="an109-emerge-card" style="--i:'+i+';--f:'+(i-(boosterSessionCards.length-1)/2)+'">'+boosterBack109()+'</div>').join('')+'</div>'+boosterPack109()+'<div class="an109-seam"></div><div class="an109-particles" aria-hidden="true">'+Array.from({length:18},(_,i)=>'<i style="--tx:'+Math.round(Math.cos(i*2.399)*95)+'px;--ty:'+Math.round(-25-Math.abs(Math.sin(i*2.399))*100)+'px;--delay:'+(i%5*25)+'ms"></i>').join('')+'</div></div>';
+    void intro.offsetWidth;intro.classList.add('running');
+  }
+  if(reveal)reveal.hidden=true;
+  renderBoosterRevealGrid();syncBoosterControls109();
+  if(!intro||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    finishBoosterOpening109();return;
+  }
+  document.getElementById('an109-skip-intro')?.focus?.({preventScroll:true});
+  boosterOpeningTimer109=setTimeout(finishBoosterOpening109,3150);
+}
+function finishBoosterOpening109(){
+  if(!boosterOpening109)return;
+  clearTimeout(boosterOpeningTimer109);boosterOpeningTimer109=0;boosterOpening109=false;
+  const overlay=document.getElementById('booster-pull-area'),intro=document.getElementById('an109-intro'),reveal=document.getElementById('an109-reveal');
+  if(intro){intro.hidden=true;intro.classList.remove('running')}
+  if(reveal)reveal.hidden=false;
+  if(overlay)overlay.classList.remove('an109-opening');
+  syncBoosterControls109();
+  document.getElementById('booster-pull-grid')?.querySelector('[data-booster-next]')?.focus?.({preventScroll:true});
+}
+function closeBoosterOverlay109(){
+  // The actual booster purchase is already registered by the original server response.
+  if(revealing73||boosterOpening109)return;
+  clearTimeout(boosterOpeningTimer109);boosterOpeningTimer109=0;
+  boosterSessionCards=[];boosterRevealedCount=0;boosterAnimatedIndices=new Set();boosterPeelingIndex=-1;
+  document.getElementById('legendary-pull-banner')?.classList.add('hidden');
+  document.getElementById('booster-pull-grid')?.replaceChildren();
+  const overlay=document.getElementById('booster-pull-area');if(overlay){overlay.classList.add('hidden');overlay.classList.remove('an109-opening')}
+}
+
       let newPull42=new Set();
       async function handleOpenBooster(preferredFamily='Général') {
-        if(!onlineUser||onlineBusy)return;preferredFamily='Général';onlineBusy=true;
+        if(!onlineUser||onlineBusy||boosterOpening109||revealing73||document.getElementById('booster-pull-area')?.classList.contains('hidden')===false)return;preferredFamily='Général';onlineBusy=true;
         try{await loadQuest68();const data=await result(sb.rpc('open_booster',{p_family:preferredFamily}));const sortedPulled=sortCardsByRarity(data.cards.map(id=>{if(!CARD_BY_ID[id])throw Error("Catalogue serveur incompatible : migration V36 nécessaire.");return CARD_BY_ID[id]}));
         economyState={shards:data.shards,freeStock:data.free_stock,rechargeAt:data.recharge_at?Date.parse(data.recharge_at):Date.now()+RECHARGE_MS};
         newPull42=new Set(); for(const [i,c] of sortedPulled.entries()){if(!collectionCounts[c.id])newPull42.add(i);collectionCounts[c.id]=(collectionCounts[c.id]||0)+1;}
@@ -4982,9 +5476,7 @@ setInterval(refreshTavern89,3000);
         boosterAnimatedIndices = new Set();
         boosterPeelingIndex = -1;
 
-        const overlay = document.getElementById('booster-pull-area');
-        if (overlay) { overlay.classList.remove('hidden'); const panel=overlay.firstElementChild; panel.classList.remove('an-opening'); void panel.offsetWidth; panel.classList.add('an-opening'); }
-        renderBoosterRevealGrid();
+        startBoosterOpening109();
         play72("booster_ouverture",true,()=>playChimeSound(false));
         void loadQuest68();try{await refreshOnline()}catch(e){showToast('Collection : actualisation nécessaire',true);}
         }catch(e){showToast(e.message,true)}finally{onlineBusy=false;}
@@ -5026,10 +5518,10 @@ later(()=>{riser?.pause();veilAnim?.cancel();veilAnim=veil.animate([{opacity:1},
 
       let revealing73=false;
       async function revealBoosterCardsUpTo(targetCount) {
-        if(revealing73)return;
+        if(revealing73||boosterOpening109)return;
         const clamped=Math.min(boosterSessionCards.length,Math.max(0,targetCount));
         if(clamped<=boosterRevealedCount)return;
-        revealing73=true;
+        revealing73=true;syncBoosterControls109();
         try {
           const first=boosterRevealedCount;
           const cards=boosterSessionCards.slice(first,clamped);
@@ -5039,33 +5531,40 @@ later(()=>{riser?.pause();veilAnim?.cancel();veilAnim=veil.animate([{opacity:1},
           boosterRevealedCount=clamped;
           if(!special.length){const rarity=cards.at(-1).rarity;play72(({Commune:'carte_commune','Peu commune':'carte_commune',Rare:'carte_rare','Épique':'carte_epique'})[rarity]||'carte_commune',true,()=>playChimeSound(false));}
           renderBoosterRevealGrid();
-        }finally{revealing73=false;}
+        }finally{revealing73=false;syncBoosterControls109();}
       }
 
       function renderBoosterRevealGrid() {
-        const grid=document.getElementById('booster-pull-grid');
-        const total=boosterSessionCards.length;
-        if (!grid || !total) return;
+        const grid=document.getElementById('booster-pull-grid'),total=boosterSessionCards.length;
+        if(!grid||!total)return;
         const count=Math.min(total,Math.max(0,boosterRevealedCount));
-        document.getElementById('booster-reveal-progress').textContent=`${count} / ${total} révélées`;
+        document.getElementById('booster-reveal-progress').textContent=count+' / '+total+' cartes révélées';
         const face=(card,i)=>{
           let content;
-          try {content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1});} catch(e){console.error('Booster card render',e);content=`<div style="padding:16px;color:#f4dfaa;background:#21182b;border:2px solid #c8a45d;min-height:320px"><h3>${safeText(card.name)}</h3><p>${safeText(card.rarity)} · ${safeText(card.family)}</p><p>${safeText(card.abilityText||'')}</p></div>`;}
+          try{content=renderCardElementHTML(card,{owned:collectionCounts[card.id]||1})}
+          catch(e){console.error('Booster card render',e);content='<div class="an109-card-fallback"><h3>'+safeText(card.name)+'</h3><p>'+safeText(card.rarity)+' · '+safeText(card.family)+'</p><p>'+safeText(card.abilityText||'')+'</p></div>'}
           const glow=({'Commune':'#c6c1b6','Peu commune':'#6ee7a0','Rare':'#60a5fa','Épique':'#c084fc','Légendaire':'#fbbf24','Mythique':'#f472b6','Chaos':'#ef4444'})[card.rarity]||'#e5c882';
-          return `<div style="width:190px;min-height:320px;flex:0 0 190px;--an-glow:${glow}" class="booster-visible-card ${boosterAnimatedIndices.has(i)?'an-reveal':''}">${content}${newPull42.has(i)?'<span class="new-ribbon42">✦ NOUVEAU</span>':''}</div>`;
+          const fresh=boosterAnimatedIndices.has(i);
+          return '<div class="an109-card-slot revealed booster-visible-card'+(fresh?' an109-fresh':'')+'" style="--an-glow:'+glow+';--an-i:'+i+'"><div class="an109-flip-inner"><div class="an109-flip-front">'+content+(newPull42.has(i)?'<span class="new-ribbon42">✦ NOUVEAU</span>':'')+'</div>'+(fresh?'<div class="an109-flip-back">'+boosterBack109()+'</div>':'')+'</div></div>';
         };
-        const remaining=total-count;
-        const stack=remaining?`<div class="an-stack">${Array.from({length:remaining},(_,j)=>`<button type="button" class="an-back" ${j===remaining-1?'data-booster-next aria-label="Révéler la carte suivante"':'disabled aria-hidden="true"'} style="--dx:${(remaining-1-j)*5}px;--dy:${-(remaining-1-j)*5}px;--rot:${(remaining-1-j)*2}deg"><span class="an-seal">✧</span>ARCANA NOCTIS<br><small>${remaining} carte(s) restante(s)</small></button>`).join('')}</div>`:'';
-        grid.innerHTML=remaining?`<div class="an-ritual-caption">${count?'Le sceau suivant attend':'Cliquez sur le sceau pour révéler votre destin'}</div><div class="an-ritual-stage" style="gap:32px;flex-wrap:wrap">${count?face(boosterSessionCards[count-1],count-1):''}${stack}</div><div class="an-recap">${boosterSessionCards.slice(0,Math.max(0,count-1)).map(face).join('')}</div>`:`<div class="an-ritual-caption">Le rituel est achevé</div><div class="an-recap">${boosterSessionCards.map(face).join('')}</div>`;
+        grid.innerHTML=boosterSessionCards.map((card,i)=>{
+          if(i<count)return face(card,i);
+          const next=i===count;
+          return '<button type="button" class="an109-card-slot an109-facedown'+(next?' an109-next':'')+'" style="--an-i:'+i+'" '+(next?'data-booster-next aria-label="Retourner la carte '+(i+1)+'"':'disabled aria-label="Carte '+(i+1)+' face cachée"')+'>'+boosterBack109()+'</button>';
+        }).join('');
         boosterAnimatedIndices.clear();
-        document.getElementById('btn-reveal-next-card').disabled=count>=total;
-        document.getElementById('btn-reveal-all-cards').disabled=count>=total;
+        const legend=boosterSessionCards.slice(0,count).filter(c=>['Chaos','Légendaire','Mythique'].includes(c.rarity));
+        document.getElementById('legendary-pull-banner').classList.toggle('hidden',!legend.length);
+        document.getElementById('legendary-pull-names').textContent=legend.map(c=>c.name).join(' • ');
+        const status=document.getElementById('an109-reveal-status');
+        if(status)status.textContent=count===total?'Toutes les cartes ont été ajoutées à ta collection.':'Clique sur la prochaine carte pour la retourner.';
+        const progress=document.getElementById('an109-progress');
+        if(progress){progress.max=total;progress.value=count}
         grid.querySelectorAll('[data-booster-next]').forEach(el=>el.addEventListener('click',()=>revealBoosterCardsUpTo(count+1)));
-        const legendary=boosterSessionCards.slice(0,count).filter(c=>['Chaos','Légendaire','Mythique'].includes(c.rarity));
-        document.getElementById('legendary-pull-banner').classList.toggle('hidden',!legendary.length);
-        document.getElementById('legendary-pull-names').textContent=legendary.map(c=>c.name).join(' • ');
-        try {attachCardTiltAndInspectListeners(grid);} catch(e){console.warn(e);}
+        syncBoosterControls109();
+        try{attachCardTiltAndInspectListeners(grid)}catch(e){console.warn(e)}
       }
+
 
 const rates71={'Commune':1,'Peu commune':3,'Rare':8,'Épique':20,'Légendaire':100,'Mythique':500,'Chaos':80};
 let recycling71=false;
@@ -7092,20 +7591,10 @@ async function animateVisual100(e,root){if(e.kind==='fx106'){await playRemoteFx1
           revealBoosterCardsUpTo(boosterSessionCards.length);
         });
 
-        const closeBoosterOverlay = () => {
-          boosterSessionCards = [];
-          boosterRevealedCount = 0;
-          boosterAnimatedIndices = new Set();
-          boosterPeelingIndex = -1;
-          document.getElementById('legendary-pull-banner').classList.add('hidden');
-          document.getElementById('booster-pull-area').classList.add('hidden');
-        };
-
-        document.getElementById('btn-clear-booster').addEventListener('click', closeBoosterOverlay);
-        document.getElementById('btn-close-booster-overlay').addEventListener('click', closeBoosterOverlay);
-        document.getElementById('booster-pull-area').addEventListener('click', (e) => {
-          if (e.target.id === 'booster-pull-area') closeBoosterOverlay();
-        });
+        const closeBoosterOverlay=closeBoosterOverlay109;
+        document.getElementById('an109-skip-intro').addEventListener('click',finishBoosterOpening109);
+        document.getElementById('btn-clear-booster').addEventListener('click',closeBoosterOverlay);
+        document.getElementById('btn-close-booster-overlay').addEventListener('click',closeBoosterOverlay);
 
         ['col-filter-family', 'col-filter-type', 'col-filter-rarity', 'col-filter-alignment'].forEach(id => {
           document.getElementById(id).addEventListener('change', renderCollectionSection);
@@ -7536,9 +8025,9 @@ async function openBoss105(isBusy){
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.108 — La vie à la Taverne</h2><ul><li>La taverne et les combats observables réorganisés.</li><li>Conversations privées et échanges plus lisibles.</li><li>Profils, vitrines et statistiques regroupés.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.109 — Le Sanctuaire secret</h2><ul><li>Nouvelle animation d’ouverture : le sachet se déchire et libère les cartes.</li><li>Révélation progressive sur un fond noir, cartes et cinématiques conservées.</li><li>Sanctuaire secret : une grotte cachée, éclairée aux bougies.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.108';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.109';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
