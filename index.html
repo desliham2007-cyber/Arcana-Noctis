@@ -995,6 +995,543 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
 @media(prefers-reduced-motion:reduce){#section-home .an107-portal{transition:none!important;}#section-home .an107-portal:hover{transform:none;}}
 
 </style>
+<style id="an-social-108">
+/* V0.108 — social menus only; combat/card presentation is inherited unmodified. */
+#section-community,#section-guild{max-width:1230px;margin-inline:auto;--social-bg:#1a1410;--social-panel:#211912;--social-line:#695133;--social-gold:#e5c882;--social-cream:#e9dfcc;--social-muted:#b8a88f;color:var(--social-cream)}
+#section-community .an108-banner,#section-guild .an108-banner{min-height:145px;border:1px solid #84623c;border-radius:12px;padding:24px 28px;background:linear-gradient(100deg,#262018,#211611 70%,#1a120f);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 10px 24px #0005}
+#section-community .an108-banner::after,#section-guild .an108-banner::after{width:63%;opacity:.94;background-image:linear-gradient(90deg,#251b14 0%,#251b1440 55%,#20150c30),linear-gradient(0deg,#17110de0,transparent 90%),var(--an107-locations);background-size:100% 100%,100% 100%,200% 200%;background-position:0 0,0 0,var(--an107-position)}
+#section-community .an108-banner h1,#section-guild .an108-banner h1{font-family:Cinzel,Georgia,serif;color:#f2d89e;font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:700;margin:0 0 8px;text-shadow:0 2px 6px #0009}
+#section-community .an108-banner p,#section-guild .an108-banner p{color:#d0bea1;font-size:14px;max-width:560px}
+.an108-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.an108-shortcuts a{border:1px solid #8e7147;background:#18120ee6;color:#e4c792;font-size:12px;padding:8px 11px;border-radius:5px;text-decoration:none}
+.an108-shortcuts a:hover{background:#40301d;border-color:#e5c882}
+#section-community #tavern89,#section-community .comm-panel,#guild-content .guild-sidebar,#guild-content .guild-chat,#guild-content .social-composer{border:1px solid #705638;border-radius:11px;background:linear-gradient(150deg,#292018,#191411 70%);box-shadow:0 8px 26px #0006;min-width:0}
+#section-community .an108-social-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:14px;align-items:stretch}
+#section-community #tavern89{padding:18px;display:flex;flex-direction:column;min-width:0}
+.an108-panel-heading{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #6f56394d;margin-bottom:12px;min-width:0}
+.an108-panel-icon{width:39px;height:39px;border:1px solid #8e7148;border-radius:7px;background:radial-gradient(circle at 30% 10%,#594126,#261a12);display:grid;place-items:center;flex:none;color:#f3cf92;font-size:22px;box-shadow:inset 0 0 10px #0f0b09}
+#section-community .an108-panel-heading h2{color:#f0d7a0;font-family:Cinzel,Georgia,serif;font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.22}
+#section-community .an108-panel-heading p{color:#bcae97;font-size:12px;line-height:1.4;margin:0}
+#section-community #tavern-log89{height:clamp(245px,34vh,410px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:14px;background:radial-gradient(ellipse at 75% 0%,#492d1b50,transparent 62%),#15100e;border:1px solid #5f49304d;border-radius:8px;margin:0 0 12px;scrollbar-color:#775731 #17100c}
+#section-community .tavern-msg89{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:start;padding:0;margin:0;background:transparent;border-radius:0;color:#eadfce;white-space:normal}
+#section-community .an108-chat-avatar{width:34px;height:34px;border:1px solid #977144;border-radius:50%;display:grid;place-items:center;color:#eac995;background:linear-gradient(135deg,#65442a,#322117);font-family:Georgia,serif;font-weight:bold;font-size:12px}
+#section-community .an108-chat-body{background:#2b211b;border:1px solid #5f4834;border-radius:0 8px 8px 8px;padding:9px 11px;min-width:0;justify-self:start;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4;font-size:14px}
+#section-community .an108-chat-meta{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin-bottom:3px}
+#section-community .tavern-msg89 strong{color:#e9c78e;font-size:13px}
+#section-community .tavern-msg89 small{margin:0;color:#ae9a80;white-space:nowrap;font-size:11px}
+#section-community .tavern-msg89.an108-own{grid-template-columns:minmax(0,1fr) 34px}
+#section-community .tavern-msg89.an108-own .an108-chat-avatar{grid-column:2;grid-row:1}
+#section-community .tavern-msg89.an108-own .an108-chat-body{grid-column:1;grid-row:1;justify-self:end;background:linear-gradient(125deg,#4b3521,#35271b);border-color:#957346;border-radius:8px 0 8px 8px}
+#section-community #tavern-form89{display:flex;align-items:stretch;gap:8px;flex-wrap:nowrap}
+#section-community #tavern-input89{flex:1;min-width:0;border-radius:5px;background:#120d0b;border-color:#755637;padding:11px 12px;font-size:14px}
+#section-community #tavern-form89 button{border:1px solid #e6ca8d;background:linear-gradient(#ddbf7c,#987039);color:#21170c;font-weight:700;border-radius:5px;padding:9px 17px}
+#section-community #tavern-status89{min-height:18px;font-size:11px;color:#b29c7b}
+#section-community .an108-spectate{padding:18px;display:flex;flex-direction:column}
+#section-community .an108-spectate-art{height:130px;border-radius:7px;border:1px solid #785a3780;background-image:linear-gradient(0deg,#180e0ac9,transparent),var(--an107-locations);background-size:100% 100%,200% 200%;background-position:0 0,0 0;margin-bottom:13px}
+#section-community #spec-list92{display:grid;gap:8px;max-height:230px;overflow:auto}
+#section-community #spec-list92 p{color:#bda98b;text-align:center;padding:18px 8px;background:#170f0b;border:1px dashed #6d5034;border-radius:7px}
+#section-community #spec-list92 button{display:block;width:100%;text-align:left;color:#ead4a7;background:linear-gradient(110deg,#3b2b1d,#211710);border:1px solid #886540;border-radius:6px;line-height:1.45;overflow-wrap:anywhere}
+#section-community .an108-spectate-note{color:#ae9a80;font-size:12px;line-height:1.5;margin-top:auto;padding-top:13px}
+#section-community .an108-directory-layout{grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:14px}
+#section-community #community-directory108,#section-community #tavern89,#section-community #spectate108{scroll-margin-top:135px}
+#section-community .comm-directory,#section-community #community-profile{padding:17px}
+#section-community .comm-directory .an108-panel-heading{margin-bottom:13px}
+#section-community #community-list{max-height:440px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#765b36 #17110e}
+#section-community .comm-toolbar{margin:12px 0;align-items:start}
+#section-community .comm-toolbar button{flex:none;padding:6px 8px}
+#section-community .comm-player{background:#19120e;border-color:#58412b60;border-radius:7px;padding:9px 8px;gap:10px}
+#section-community .comm-player.selected,#section-community .comm-player:hover{border-color:#aa8751;background:linear-gradient(90deg,#48341e,#2c2118)}
+#section-community .comm-avatar,#guild-content .guild-avatar{border:1px solid #bd975d;box-shadow:0 0 0 2px #1a120d,0 0 0 3px #8e714640}
+#section-community .comm-player-info strong,#guild-content .guild-person strong{font-size:14px;color:#f1ddba}
+#section-community #community-profile{min-height:290px;scroll-margin-top:130px}
+#section-community .comm-profile-head{position:relative;isolation:isolate;overflow:hidden;padding:18px;background:linear-gradient(100deg,#36281b,#201811);border:1px solid #80613d;border-radius:9px;align-items:center;gap:17px}
+#section-community .comm-profile-head::after{content:'';position:absolute;inset:0 0 0 auto;z-index:-1;width:54%;background-image:linear-gradient(90deg,#332519,transparent),var(--an107-locations);background-size:100% 100%,200% 200%;background-position:0 0,0 100%;opacity:.6;pointer-events:none}
+#section-community .comm-avatar.large{width:76px;height:76px;border-width:2px}
+#section-community .comm-profile-head h2{font-size:25px;line-height:1.25;color:#f2d99e;font-family:Cinzel,Georgia,serif;overflow-wrap:anywhere;word-break:normal}
+#section-community .comm-stats{margin:12px 0}
+#section-community .comm-stats>div{background:#211814;border:1px solid #705333;border-radius:7px;padding:12px}
+#section-community .comm-stats strong{font-family:Cinzel,Georgia,serif;color:#edcc91;font-size:24px}
+.an108-fold{border:1px solid #694e37;border-radius:8px;background:#19130f;margin:10px 0;min-width:0;overflow:hidden}
+.an108-fold>summary{list-style:none;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#eed29b;background:linear-gradient(90deg,#332418,#241a14);font-weight:700;font-family:Cinzel,Georgia,serif;font-size:14px}
+.an108-fold>summary::-webkit-details-marker{display:none}
+.an108-fold>summary::after{content:'+';color:#e0bb7a;font-size:19px;font-family:Georgia,serif}
+.an108-fold[open]>summary::after{content:'−'}
+.an108-fold>div{padding:13px}
+#section-community .an108-fold .showcase91,.profile90 .an108-fold .showcase91{border:0;background:transparent;padding:0;margin:0}
+#section-community .an108-fold .showcase91 h3,.profile90 .an108-fold .showcase91 h3{display:none}
+#section-community .showcase91-grid,.profile90 .showcase91-grid{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));gap:9px}
+#section-community .showcase91-slot,.profile90 .showcase91-slot{padding:5px;border:1px solid #7d613d;background:linear-gradient(145deg,#2c2016,#120e0c);border-radius:6px}
+#section-community .comm-filters input,#section-community .comm-filters select,#section-community .comm-directory input,.profile90 select,.profile90 input{background:#130e0c;border:1px solid #745637;border-radius:5px;color:#e9dfcf}
+#section-community .an108-collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:11px}
+#section-community .stats97,.profile90 .stats97{max-width:100%;overflow-wrap:anywhere}
+#section-community .stats97-tile,.profile90 .stats97-tile{background:#211912;border-color:#6e5338;border-radius:6px}
+#section-community .stats97 h3,.profile90 .stats97 h3{font-family:Cinzel,Georgia,serif;color:#e6c58e;font-size:14px}
+#section-community .comm-empty{min-height:255px;padding:52px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#60432229,transparent 72%)}
+#guild-content .guild-layout{grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:15px}
+#guild-content .guild-sidebar,#guild-content .guild-chat{padding:17px}
+#guild-content .guild-sidebar h2,#guild-content .guild-chat-head h2{font-family:Cinzel,Georgia,serif;color:#f0d7a0}
+#guild-content .guild-roster{max-height:360px;scrollbar-color:#795c37 #170f0b}
+#guild-content .guild-friend{background:#1b140f;border:1px solid #62472d60;border-radius:7px;padding:4px}
+#guild-content .guild-friend:hover,#guild-content .guild-friend.selected{background:linear-gradient(90deg,#43301f,#2b2118);border-color:#a78350}
+#guild-content .guild-request{background:#211811;border-radius:7px}
+#guild-content .guild-actions{flex-wrap:wrap}
+#guild-content .guild-search input,#guild-content .guild-input{background:#130e0b;border:1px solid #75583b;border-radius:5px;color:#eee0cb}
+#guild-content .guild-chat-head{border-bottom:1px solid #76563870;padding-bottom:13px}
+#guild-content .guild-chat-head .guild-avatar{width:47px;height:47px}
+#guild-content .guild-chat-head button,#guild-content .guild-compose button{background:linear-gradient(#d7b677,#95703b);border:1px solid #ddbd7b;border-radius:5px;color:#1f170c;font-weight:700;padding:10px 13px}
+#guild-content .social-log{height:clamp(300px,47vh,600px);background:radial-gradient(ellipse at 70% 0%,#412a1b40,transparent 70%),#15100d;border:1px solid #5f452e;border-radius:7px;padding:15px;scrollbar-color:#785833 #160f0c}
+#guild-content .social-message{max-width:85%;color:#eaddc7;border-radius:0 9px 9px 9px;padding:10px 13px}
+#guild-content .social-message.mine{border-radius:9px 0 9px 9px;background:linear-gradient(130deg,#523c26,#3e2e1e)}
+#guild-content .social-day{color:#baab92;font-size:11px}
+#guild-content .social-trade{border:1px solid #917040;border-radius:9px;background:linear-gradient(145deg,#34271b,#211710);padding:13px}
+#guild-content .social-trade[data-status=accepted]{border-color:#668d65}
+#guild-content .social-trade[data-status=declined],#guild-content .social-trade[data-status=cancelled]{border-color:#7a6355}
+#guild-content .social-trade-cols{gap:9px}
+#guild-content .social-trade-cols>div{border:1px solid #684e32;background:#1a130f;border-radius:6px;padding:10px;font-size:13px}
+#guild-content .social-trade-cols strong{display:block;color:#e8c48a;padding-bottom:6px;border-bottom:1px solid #5c432e;margin-bottom:7px}
+#guild-content .social-trade .btn-iron{padding:7px 10px;margin-bottom:5px}
+#guild-content .social-composer{padding:12px 16px}
+#guild-content .social-composer summary{color:#ead09d;font-family:Cinzel,Georgia,serif;font-size:14px}
+#guild-content .an108-trade-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#guild-content .an108-trade-side{border-color:#715535;background:#1a130e;padding:12px;border-radius:7px;min-width:0}
+#guild-content .an108-trade-side h3{font-weight:700;color:#e9ca92}
+#guild-content .an108-trade-side input{background:#100d0b;border:1px solid #6d5134;border-radius:5px;padding:8px;color:#f0e2c7;max-width:100%}
+#guild-content .an108-trade-selection{min-height:35px;padding:8px 10px;background:#332619;border:1px solid #6b5032;border-radius:5px;overflow-wrap:anywhere}
+#guild-content .an108-trade-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:390px;overflow:auto;padding-right:3px}
+#guild-content .an108-trade-cards>div{min-width:0}
+#guild-content .an108-trade-cards>div[hidden]{display:none}
+#guild-content .an108-trade-cards input[type=number]{margin-top:5px;width:100%;text-align:center}
+#guild-content .an108-propose{display:block;width:100%;margin:12px 0 0;background:linear-gradient(#dfc27e,#96713a);color:#21160c;font-weight:700}
+#info-dialog-modal:has(.profile90)>div{max-width:min(920px,95vw);padding:18px}
+.profile90{background:linear-gradient(145deg,#302217,#1a1410 60%);border:1px solid #805e36;border-radius:10px;padding:16px;gap:10px}
+.profile90-head{position:relative;isolation:isolate;overflow:hidden;padding:16px;background:linear-gradient(90deg,#3b2a1c,#261b13);border:1px solid #80613d;border-radius:8px;align-items:center;min-height:112px}
+.profile90-head::after{content:'';position:absolute;inset:0 0 0 auto;z-index:-1;width:62%;background-image:linear-gradient(90deg,#3b2a1c,transparent),var(--an107-locations);background-size:100% 100%,200% 200%;background-position:0 0,0 100%;opacity:.62;pointer-events:none}
+.profile90-head>div:nth-child(2){min-width:0;flex:1}
+.profile90-avatar{width:76px;height:76px;border-color:#c3a36a;box-shadow:0 0 0 3px #291b12,0 0 0 4px #a887564d}
+.profile90 h2{font-family:Cinzel,Georgia,serif;font-size:25px;color:#f0d79f}
+.profile90-stats div{background:#241a13;border-color:#6d5134;border-radius:7px}
+.profile90-stats strong{font-family:Cinzel,Georgia,serif}
+.profile90 .an108-fold{margin:0}
+.profile90 .an108-account-settings{display:grid;gap:10px}
+.profile90 .an108-account-settings button{justify-self:start}
+.profile90 .edit104,#community-profile .edit104{display:grid;gap:7px;max-width:320px;margin:10px 0}
+.profile90 .profile90-rarity{margin:9px 0}
+#notice49{background:linear-gradient(140deg,#2c2119,#1c1510);border-color:#947043;color:#f2dbab;top:76px;border-radius:9px;padding:14px}
+#notes49 button{background:#35261a;border:1px solid #705133;color:#e8d1ad;border-radius:5px;padding:10px}
+#notes49 button:hover{border-color:#d6b77c}
+@media(max-width:850px){#section-community .an108-social-top,#section-community .an108-directory-layout,#guild-content .guild-layout{grid-template-columns:minmax(0,1fr)}#section-community .an108-spectate-art{height:110px}#section-community #community-list,#guild-content .guild-roster{max-height:260px}#section-community .an108-banner,#section-guild .an108-banner{padding:18px;min-height:135px}#section-community .an108-banner::after,#section-guild .an108-banner::after{width:86%;opacity:.62}}
+@media(max-width:520px){#section-community .an108-banner,#section-guild .an108-banner{padding:14px}#section-community #tavern89,#section-community .comm-panel,#guild-content .guild-sidebar,#guild-content .guild-chat{padding:12px}#section-community .an108-chat-meta{gap:5px;flex-wrap:wrap}#section-community #tavern-form89 button{padding:9px}#guild-content .an108-trade-columns{grid-template-columns:minmax(0,1fr)}#guild-content .guild-chat-head button{width:100%;margin:0}.profile90{padding:9px}.profile90-head{padding:10px;gap:10px}.profile90-avatar{width:56px;height:56px}.profile90 h2{font-size:20px}.profile90-stats strong{font-size:18px}.an108-fold>div{padding:10px}}
+
+</style>
+<style id="friends-contrast-108">
+/* V0.108 — correction visuelle de la liste d'amis, sans modification des cartes ni du jeu. */
+#section-guild #guild-content{
+  color:#f2e4cf;
+  color-scheme:dark;
+  --friend-bg:#1a1410;
+  --friend-surface:#241a14;
+  --friend-text:#f2e4cf;
+  --friend-secondary:#c8b9a2;
+  --friend-gold:#e7c787;
+  --friend-line:#785d3d;
+}
+#section-guild #guild-content .guild-layout{grid-template-columns:minmax(268px,326px) minmax(0,1fr);gap:17px}
+#section-guild #guild-content .guild-sidebar,
+#section-guild #guild-content .guild-chat,
+#section-guild #guild-content .social-composer,
+#section-guild #guild-content .guild-main>div:not(.guild-chat){
+  background:linear-gradient(160deg,#282019,#1b1511 75%);
+  border:1px solid #795d3b;
+  color:var(--friend-text);
+  border-radius:11px;
+}
+#section-guild #guild-content .guild-sidebar>h2{
+  padding:0 0 12px;
+  margin-bottom:13px;
+  border-bottom:1px solid #6f5434;
+  color:#f1d4a0;
+  font-size:19px;
+  letter-spacing:.015em;
+}
+#section-guild #guild-content .guild-search{gap:7px;align-items:stretch}
+#section-guild #guild-content .guild-search .btn-iron{flex:none;padding:9px 11px;margin:0}
+#section-guild #guild-content .guild-input,
+#section-guild #guild-content .an108-trade-side input{
+  appearance:none;
+  background:#120e0c;
+  border:1px solid #8a6e4a;
+  color:#f5e8d2;
+  border-radius:6px;
+  min-height:40px;
+  padding:9px 11px;
+  box-shadow:inset 0 1px 5px #0005;
+  font-size:14px;
+}
+#section-guild #guild-content .guild-input::placeholder,
+#section-guild #guild-content .an108-trade-side input::placeholder{color:#ac9a83;opacity:1}
+#section-guild #guild-content .guild-label{
+  color:#dfbd82;
+  font-size:11px;
+  letter-spacing:.12em;
+  font-weight:700;
+  margin-top:20px;
+  padding-bottom:8px;
+  border-bottom:1px solid #6e5031;
+}
+#section-guild #guild-content .guild-roster{
+  display:grid;
+  gap:7px;
+  padding:2px 2px 5px;
+  scrollbar-color:#86663e #1b1410;
+}
+#section-guild #guild-content .guild-friend{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+  padding:4px;
+  border:1px solid #66503a;
+  border-radius:8px;
+  background:#1b1511;
+  transition:background .16s,border-color .16s;
+}
+#section-guild #guild-content .guild-friend[hidden]{display:none}
+#section-guild #guild-content .guild-friend:hover{background:#302219;border-color:#a27e4e}
+#section-guild #guild-content .guild-friend.selected{
+  background:linear-gradient(100deg,#49331e,#302317);
+  border:1px solid #d5ac6d;
+  box-shadow:inset 3px 0 #d9b677,0 3px 9px #0004;
+}
+#section-guild #guild-content .guild-pick{
+  appearance:none;
+  -webkit-appearance:none;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex:1;
+  min-width:0;
+  min-height:61px;
+  width:100%;
+  margin:0;
+  padding:7px 6px 7px 8px;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:5px;
+  color:var(--friend-text);
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+#section-guild #guild-content .guild-avatar{
+  display:grid;place-items:center;
+  width:44px;height:44px;
+  flex:0 0 44px;
+  border:1px solid #b79663;
+  border-radius:50%;
+  background:linear-gradient(145deg,#694a2c,#2e2117);
+  color:#f5dfb6;
+  font-size:15px;
+}
+#section-guild #guild-content .guild-person{display:grid;min-width:0;gap:3px;text-align:left;overflow-wrap:anywhere;line-height:1.26}
+#section-guild #guild-content .guild-person strong{color:#fff1d8;font-size:15px;font-weight:700}
+#section-guild #guild-content .guild-person small{
+  color:var(--friend-secondary);
+  font-size:12px;
+  line-height:1.3;
+}
+#section-guild #guild-content .guild-friend.selected .guild-person>small:last-child{color:#f3d9a7}
+#section-guild #guild-content .guild-remove{
+  appearance:none;
+  -webkit-appearance:none;
+  display:grid;place-items:center;
+  flex:0 0 30px;
+  width:30px;height:30px;
+  margin:0 2px 0 0;
+  padding:0;
+  border:1px solid #725139;
+  border-radius:6px;
+  background:#231912!important;
+  color:#e7c1a8;
+  box-shadow:none;
+  font-family:Arial,sans-serif;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+}
+#section-guild #guild-content .guild-remove:hover{background:#4b251e!important;border-color:#ba8070;color:#ffdfd2}
+#section-guild #guild-content .guild-muted,
+#section-guild #guild-content .social-day,
+#section-guild #guild-content .social-message small,
+#section-guild #guild-content .social-trade small{color:#c8b9a2}
+#section-guild #guild-content .guild-request{
+  color:#f2e4cf;
+  background:#211811;
+  border:1px solid #745638;
+  border-radius:8px;
+  padding:12px;
+}
+#section-guild #guild-content .guild-request strong{color:#f5e2bd;font-size:14px}
+#section-guild #guild-content .guild-actions{gap:7px;flex-wrap:wrap}
+#section-guild #guild-content .btn-iron{
+  appearance:none;
+  -webkit-appearance:none;
+  background:linear-gradient(#3a2c20,#261c15);
+  color:#f2dfbd;
+  border:1px solid #927048;
+  border-radius:6px;
+  box-shadow:0 2px 7px #0004;
+  padding:8px 11px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+}
+#section-guild #guild-content .btn-iron:hover:not(:disabled){background:linear-gradient(#503a26,#332319);border-color:#e0bb7e;color:#fff0d2}
+#section-guild #guild-content .guild-refresh{width:100%;margin:1px 0 0;background:#211811;box-shadow:none;color:#dfcba9}
+#section-guild #guild-content .guild-search .btn-iron,
+#section-guild #guild-content .guild-chat-head .btn-iron,
+#section-guild #guild-content .guild-compose .btn-iron,
+#section-guild #guild-content .an108-propose{
+  color:#21160b;
+  background:linear-gradient(#eed69c,#c5a15e);
+  border-color:#f0d39b;
+  font-weight:800;
+}
+#section-guild #guild-content .guild-search .btn-iron:hover:not(:disabled),
+#section-guild #guild-content .guild-chat-head .btn-iron:hover:not(:disabled),
+#section-guild #guild-content .guild-compose .btn-iron:hover:not(:disabled),
+#section-guild #guild-content .an108-propose:hover:not(:disabled){background:#f0d8a3;color:#21160b}
+#section-guild #guild-content .guild-chat-head{
+  color:#f5deb3;
+  background:#251b14;
+  border:1px solid #775a3c;
+  border-radius:8px;
+  padding:12px;
+}
+#section-guild #guild-content .guild-chat-head h2{color:#f4d9a2;font-size:20px;margin:0}
+#section-guild #guild-content .guild-chat-head .guild-avatar{width:47px;height:47px;flex-basis:47px}
+#section-guild #guild-content .guild-compose .btn-iron{margin:0;align-self:stretch}
+#section-guild #guild-content .social-log{background:#15100d;border-color:#644b33}
+#section-guild #guild-content .social-message.theirs{background:#29211c;color:#f5e8d5;border-color:#735943}
+#section-guild #guild-content .social-message.mine{background:#493521;color:#f9ecd4;border-color:#aa834e}
+#section-guild #guild-content .social-trade,
+#section-guild #guild-content .social-trade-cols>div{color:#f2e4cf}
+#section-guild #guild-content .social-trade-cols>div{background:#1b1410}
+#section-guild #guild-content .social-composer summary{color:#f3d7a1}
+#section-guild #guild-content .an108-trade-side{background:#1b1410;color:#f2e4cf}
+#section-guild #guild-content .an108-trade-selection{color:#f4dfb8;background:#362719}
+#section-guild #guild-content :is(button,input,summary):focus-visible{outline:2px solid #f1ce89;outline-offset:2px}
+#section-guild #guild-content .guild-pick:disabled,
+#section-guild #guild-content .guild-remove:disabled,
+#section-guild #guild-content .btn-iron:disabled{opacity:.68;cursor:not-allowed}
+@media(max-width:850px){#section-guild #guild-content .guild-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#section-guild #guild-content .guild-chat-head{padding:10px}#section-guild #guild-content .guild-pick{min-height:56px}#section-guild #guild-content .guild-chat-head .btn-iron{width:100%}}
+@media(prefers-reduced-motion:reduce){#section-guild #guild-content .guild-friend{transition:none}}
+
+</style>
+<style id="guild-interface-v2">
+/* Amis & échanges — espace social V2. Aucun style du plateau ou des cartes n'est remplacé. */
+#section-guild{
+  --gu-bg:#15100e;--gu-side:#211914;--gu-main:#1a1411;--gu-raised:#2a2019;--gu-border:#6d5336;
+  --gu-gold:#e5c28a;--gu-text:#f2e7d6;--gu-muted:#c1b19b;
+}
+#section-guild .an108-banner{min-height:112px;padding:20px 24px;border-radius:12px;margin-bottom:16px}
+#section-guild .an108-banner h1{font-size:clamp(23px,3vw,30px);margin-bottom:5px}
+#section-guild .an108-banner p{color:#d9cbb4;font-size:14px}
+#section-guild #guild-content .gu108-layout{
+  display:grid;grid-template-columns:clamp(268px,25%,310px) minmax(0,1fr);gap:0;align-items:stretch;
+  border:1px solid #8a6943;border-radius:13px;background:var(--gu-main);overflow:hidden;
+  box-shadow:0 12px 40px #0006;
+}
+#section-guild #guild-content .gu108-sidebar{
+  min-width:0;padding:19px 15px 16px;
+  background:linear-gradient(180deg,#292019 0%,#201914 28%,#19130f 100%);
+  border:0;border-right:1px solid #715638;border-radius:0;box-shadow:none;
+  color:var(--gu-text);
+}
+#section-guild #guild-content .gu108-sidebar-top{
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid #69503a;padding:0 1px 14px;margin-bottom:16px;
+}
+#section-guild #guild-content .gu108-sidebar-top h2{color:#f4d8a2;font-size:20px;font-family:Cinzel,Georgia,serif;line-height:1.2;font-weight:700}
+#section-guild #guild-content .gu108-count{display:inline-grid;place-items:center;min-width:24px;padding:2px 6px;min-height:24px;color:#edcf98;border:1px solid #94724980;border-radius:5px;background:#1a140f;font-size:12px;font-weight:700}
+#section-guild #guild-content .gu108-refresh{
+  appearance:none;display:grid;place-items:center;margin-left:auto;width:33px;height:33px;
+  border:1px solid #8b6943;border-radius:6px;color:#e6c18a;background:#201812;font-size:19px;font-family:Arial,sans-serif;line-height:1;cursor:pointer;
+}
+#section-guild #guild-content .gu108-refresh:hover{background:#45301e;border-color:#d6ae72}
+#section-guild #guild-content .gu108-addbox{padding:10px 11px 12px;border:1px solid #76583a;border-radius:8px;background:#1a140f;margin-bottom:19px}
+#section-guild #guild-content .gu108-label{display:block;color:#ecce99;font-size:12px;font-weight:700;margin-bottom:8px}
+#section-guild #guild-content .gu108-addbox .guild-search{gap:6px}
+#section-guild #guild-content .gu108-addbox .guild-search input{font-size:13px;min-height:36px;padding:8px 9px;width:100%}
+#section-guild #guild-content .gu108-addbox .guild-search button{min-height:36px;padding:7px 8px;white-space:nowrap}
+#section-guild #guild-content .gu108-list-head{display:flex;align-items:center;justify-content:space-between;margin:0 1px 8px}
+#section-guild #guild-content .gu108-list-head h3{font-size:12px;color:#d9ba84;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#section-guild #guild-content .gu108-filter{margin-bottom:10px;width:100%;min-height:37px;font-size:13px}
+#section-guild #guild-content .gu108-roster{display:flex;flex-direction:column;max-height:350px;gap:5px;padding:0 2px 4px;overflow:auto;overscroll-behavior:contain}
+#section-guild #guild-content .gu108-roster .guild-friend{
+  border:1px solid transparent;background:transparent;border-radius:7px;padding:3px;box-shadow:none;
+}
+#section-guild #guild-content .gu108-roster .guild-friend:hover{background:#39281c;border-color:#876341}
+#section-guild #guild-content .gu108-roster .guild-friend.selected{background:linear-gradient(90deg,#4f371e,#2d2218);border-color:#b89159;box-shadow:inset 3px 0 #e2ba7c}
+#section-guild #guild-content .gu108-roster .guild-friend[hidden]{display:none!important}
+#section-guild #guild-content .gu108-roster .guild-pick{background:transparent!important;min-height:56px;padding:6px 5px 6px 7px;gap:11px}
+#section-guild #guild-content .gu108-roster .guild-avatar{width:42px;height:42px;flex-basis:42px;box-shadow:0 2px 5px #0006;border-color:#91704a}
+#section-guild #guild-content .gu108-roster .guild-person{flex:1}
+#section-guild #guild-content .gu108-roster .guild-person strong{font-family:Georgia,serif;color:#f8e9d2;font-size:15px}
+#section-guild #guild-content .gu108-roster .guild-person small{color:#d4bd96!important;font-size:11px;overflow-wrap:anywhere;line-height:1.35}
+#section-guild #guild-content .gu108-selected-arrow{color:#efcc95;font-size:22px;flex:0 0 auto;font-weight:400}
+#section-guild #guild-content .gu108-roster .guild-remove{width:25px;height:27px;flex-basis:25px;border:1px solid #71513c66;background:#1c140f!important;color:#cdb59a;border-radius:5px;font-size:20px}
+#section-guild #guild-content .gu108-roster .guild-remove:hover{background:#4b251e!important;border-color:#c28a79;color:#ffe1d4}
+#section-guild #guild-content .gu108-empty-list{padding:12px 9px;line-height:1.5;color:var(--gu-muted);font-size:13px}
+#section-guild #guild-content .gu108-requests{margin-top:20px;border-top:1px solid #6e5031;padding-top:12px}
+#section-guild #guild-content .gu108-requests>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:7px;cursor:pointer;font-size:13px;font-weight:700;color:#e7c792;padding:4px 1px}
+#section-guild #guild-content .gu108-requests>summary::-webkit-details-marker{display:none}
+#section-guild #guild-content .gu108-requests>summary::after{content:'▾';color:#bda07a;font-size:13px}
+#section-guild #guild-content .gu108-requests[open]>summary::after{content:'▴'}
+#section-guild #guild-content .gu108-requests>summary .gu108-count{margin-left:auto}
+#section-guild #guild-content .gu108-request-list{display:grid;gap:8px;margin-top:8px}
+#section-guild #guild-content .gu108-request-list .guild-request{padding:10px 11px;background:#211811;border:1px solid #685037;border-radius:7px}
+#section-guild #guild-content .gu108-request-list .guild-request strong{color:#f0dfc0}
+#section-guild #guild-content .gu108-request-list .guild-actions{gap:5px}
+#section-guild #guild-content .gu108-request-list .guild-actions button{margin:0;padding:6px 8px}
+#section-guild #guild-content .gu108-accept{background:#29412d;border-color:#769678;color:#e3f2d8}
+#section-guild #guild-content .gu108-accept:hover:not(:disabled){background:#3b5740;border-color:#acc8a9;color:#f1ffe8}
+#section-guild #guild-content .gu108-main{display:flex;flex-direction:column;min-width:0;background:#191410;gap:0;padding:0;color:var(--gu-text)}
+#section-guild #guild-content .gu108-main>div.gu108-head{
+  border:0;border-bottom:1px solid #6b5134;border-radius:0;
+  background:radial-gradient(ellipse at 86% 0%,#6b4b302e,transparent 58%),linear-gradient(105deg,#302319,#241b14);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:19px 21px;min-height:91px;
+}
+#section-guild #guild-content .gu108-head-person{display:flex;align-items:center;gap:13px;flex:1;min-width:0}
+#section-guild #guild-content .gu108-head-person .guild-avatar{
+  width:56px;height:56px;flex:0 0 56px;
+  border:1px solid #c9a264;box-shadow:0 0 0 3px #241810,0 0 0 4px #a3814f55;
+  font-size:21px;
+}
+#section-guild #guild-content .gu108-head-info{flex:1;min-width:0;gap:4px}
+#section-guild #guild-content .gu108-head-info h2{font-family:Cinzel,Georgia,serif;font-size:23px;margin:0;color:#fae3b4;line-height:1.2;overflow-wrap:anywhere}
+#section-guild #guild-content .gu108-head-info small{color:#e2c18a!important;font-size:13px}
+#section-guild #guild-content .gu108-head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#section-guild #guild-content .gu108-head-actions .gu108-profile{background:#211811;color:#eddbb6;border:1px solid #99774c;font-size:12px}
+#section-guild #guild-content .gu108-head-actions .gu108-profile:hover{background:#48331f;color:#fff0d2}
+#section-guild #guild-content .gu108-head-actions .gu108-duel{color:#21150c;background:linear-gradient(#eed59b,#c6a066);border-color:#e5c58b}
+#section-guild #guild-content .gu108-tabs{
+  display:flex;align-items:stretch;gap:0;background:#1f1813;
+  padding:0 17px;border-bottom:1px solid #694d31;overflow-x:auto;scrollbar-width:thin;
+}
+#section-guild #guild-content .gu108-tab{
+  appearance:none;position:relative;background:transparent!important;color:#cdbda7;border:0;border-radius:0;
+  box-shadow:none;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;
+  padding:15px 17px;white-space:nowrap;cursor:pointer;flex:none;
+}
+#section-guild #guild-content .gu108-tab:hover{background:#3b2a1c!important;color:#f4dcae}
+#section-guild #guild-content .gu108-tab.active{background:linear-gradient(180deg,#4d362130,#37271a)!important;color:#f4d6a1}
+#section-guild #guild-content .gu108-tab.active::after{content:'';position:absolute;inset:auto 11px 0;height:3px;border-radius:2px 2px 0 0;background:#dbb578}
+#section-guild #guild-content .gu108-main>div.gu108-panes{flex:1;min-width:0;padding:17px 21px 14px;background:#1a1410;border:0;border-radius:0;box-shadow:none}
+#section-guild #guild-content .gu108-pane{min-width:0}
+#section-guild #guild-content .gu108-pane[hidden]{display:none!important}
+#section-guild #guild-content .gu108-pane.guild-chat,
+#section-guild #guild-content .gu108-pane.social-composer{
+  border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;margin:0;
+}
+#section-guild #guild-content .gu108-pane.guild-chat{display:flex;flex-direction:column;gap:10px}
+#section-guild #guild-content .gu108-pane .social-log{
+  height:clamp(330px,49vh,594px);border:1px solid #674b32;border-radius:8px;
+  background:radial-gradient(ellipse at 50% 0%,#3e2a1c30,transparent 62%),#130f0d;
+  padding:18px 17px;display:flex;flex-direction:column;gap:11px;
+  overflow:auto;scrollbar-color:#83623e #19110d;overscroll-behavior:contain;
+}
+#section-guild #guild-content .gu108-date{
+  display:flex;align-items:center;justify-content:center;gap:9px;color:#b9a891;padding:4px 10px;font-size:11px;font-weight:500;
+}
+#section-guild #guild-content .gu108-date::before,#section-guild #guild-content .gu108-date::after{content:'';height:1px;background:#644a324f;max-width:90px;flex:1}
+#section-guild #guild-content .gu108-pane .social-message{max-width:min(86%,550px);padding:10px 12px;line-height:1.5}
+#section-guild #guild-content .gu108-pane .social-message small{display:block;margin-bottom:2px;font-size:11px;color:#cbb9a0}
+#section-guild #guild-content .gu108-pane .social-message p{color:inherit;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+#section-guild #guild-content .gu108-pane .social-message.theirs{background:#2b231e;border:1px solid #685341;border-radius:2px 10px 10px 10px}
+#section-guild #guild-content .gu108-pane .social-message.mine{background:#483522;border:1px solid #9a7649;border-radius:10px 2px 10px 10px;color:#f7e8d0}
+#section-guild #guild-content .gu108-pane .guild-compose{gap:8px}
+#section-guild #guild-content .gu108-pane .guild-compose .guild-input{min-width:0;flex:1;min-height:43px;background:#130f0c;font-size:14px}
+#section-guild #guild-content .gu108-pane .guild-compose .btn-iron{min-height:43px;margin:0;padding:9px 18px;font-size:13px}
+#section-guild #guild-content .gu108-retention{display:block;text-align:left;color:#bba88f;font-size:11px;line-height:1.45}
+#section-guild #guild-content .gu108-pane .social-trade{
+  width:min(100%,560px);margin:2px auto;border:1px solid #8f6c43;border-radius:9px;
+  background:linear-gradient(130deg,#34271c,#231a14);color:var(--gu-text);padding:12px 13px;
+}
+#section-guild #guild-content .gu108-offer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+#section-guild #guild-content .gu108-offer-head h3{font-family:Cinzel,Georgia,serif;color:#f1d6a1;font-size:13px;font-weight:700;line-height:1.28;margin:0}
+#section-guild #guild-content .gu108-status{color:#e8c890;font-size:11px;font-weight:bold;padding:3px 7px;border:1px solid #9b7748;border-radius:4px;background:#3d2c19}
+#section-guild #guild-content .social-trade[data-status=accepted]{border-color:#86a078}
+#section-guild #guild-content .social-trade[data-status=accepted] .gu108-status{color:#dbf0d4;background:#263d2b;border-color:#7c9a75}
+#section-guild #guild-content .social-trade[data-status=declined] .gu108-status,
+#section-guild #guild-content .social-trade[data-status=cancelled] .gu108-status{color:#e8c9bc;background:#442a23;border-color:#ab7b64}
+#section-guild #guild-content .gu108-pane .social-trade-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+#section-guild #guild-content .gu108-pane .social-trade-cols>div{background:#1b1410;border:1px solid #6d4d31;padding:9px;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+#section-guild #guild-content .gu108-pane .social-trade-cols strong{font-size:12px;color:#e3ba80}
+#section-guild #guild-content .gu108-offer-actions{display:flex;gap:6px}
+#section-guild #guild-content .gu108-offer-actions button{margin:0;padding:7px 11px}
+#section-guild #guild-content .gu108-history-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));align-items:start;max-height:620px;overflow:auto;padding:1px 3px}
+#section-guild #guild-content .gu108-history-list .social-trade{width:100%;margin:0;height:100%}
+#section-guild #guild-content .gu108-trade-title{margin:1px 0 14px}
+#section-guild #guild-content .gu108-trade-title h3{font-family:Cinzel,Georgia,serif;font-size:19px;font-weight:700;color:#f0d6a0;margin:0 0 4px}
+#section-guild #guild-content .gu108-trade-title p{color:var(--gu-muted);font-size:13px;line-height:1.4}
+#section-guild #guild-content .gu108-pane .an108-trade-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#section-guild #guild-content .gu108-pane .an108-trade-side{padding:11px;background:#231a14;border:1px solid #715337;border-radius:9px}
+#section-guild #guild-content .gu108-side-heading{border-bottom:1px solid #76533365;padding-bottom:9px;margin-bottom:9px}
+#section-guild #guild-content .gu108-side-heading h3{color:#f0d098;font-family:Cinzel,Georgia,serif;font-size:16px;line-height:1.35;margin:0}
+#section-guild #guild-content .gu108-side-heading small{display:block;color:#c9b8a0;font-size:12px;margin-top:3px}
+#section-guild #guild-content .gu108-card-search{width:100%;min-width:0;display:block;font-size:13px}
+#section-guild #guild-content .gu108-shards{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#e4c78e;font-size:13px;margin:8px 0}
+#section-guild #guild-content .gu108-shards input{width:95px;min-height:35px;padding:5px 8px;text-align:right}
+#section-guild #guild-content .gu108-pane .an108-trade-selection{min-height:36px;font-size:12px;background:#312419;border:1px solid #7f5e3b;margin:8px 0;overflow-wrap:anywhere;padding:8px 9px}
+#section-guild #guild-content .gu108-pane .an108-trade-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:365px;overflow:auto;overscroll-behavior:contain;padding:2px}
+#section-guild #guild-content .gu108-trade-card{background:#17110d;border:1px solid #5b432f;border-radius:7px;padding:4px;min-width:0}
+#section-guild #guild-content .gu108-trade-card.picked{border-color:#d9b274;box-shadow:inset 0 0 0 1px #b58b51}
+#section-guild #guild-content .gu108-trade-card[hidden]{display:none!important}
+#section-guild #guild-content .gu108-quantity{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:5px;font-size:11px;color:#dcc7a5}
+#section-guild #guild-content .gu108-quantity input[type=number]{width:49px;min-width:0;min-height:30px;margin:0;padding:3px 5px;text-align:center;border-radius:4px;font-size:12px}
+#section-guild #guild-content .gu108-pane .an108-propose{min-height:43px;margin:12px 0 0;font-size:13px}
+#section-guild #guild-content .gu108-loading,#section-guild #guild-content .gu108-empty-state{color:var(--gu-muted);padding:16px;text-align:center;line-height:1.55;font-size:13px}
+#section-guild #guild-content .gu108-empty-chat{display:grid;place-items:center;align-content:center;min-height:350px;border:1px dashed #76593b;border-radius:8px;background:#17110e;gap:9px}
+#section-guild #guild-content .gu108-empty-icon{font-size:35px;color:#d0ad76}
+#section-guild #guild-content .gu108-empty-chat h3{color:#eed8b0;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:17px}
+#section-guild #guild-content .gu108-pane button:focus-visible,#section-guild #guild-content .gu108-tab:focus-visible,#section-guild #guild-content .gu108-refresh:focus-visible{outline:2px solid #f3cb8b;outline-offset:2px}
+@media(max-width:890px){
+  #section-guild #guild-content .gu108-layout{grid-template-columns:245px minmax(0,1fr)}
+  #section-guild #guild-content .gu108-sidebar{padding:15px 11px}
+  #section-guild #guild-content .gu108-main>div.gu108-head{padding:15px}
+  #section-guild #guild-content .gu108-main>div.gu108-panes{padding:13px}
+  #section-guild #guild-content .gu108-tab{padding:13px 10px;font-size:12px}
+  #section-guild #guild-content .gu108-quantity{flex-direction:column;align-items:stretch;text-align:center}
+  #section-guild #guild-content .gu108-quantity input[type=number]{width:100%}
+}
+@media(max-width:700px){
+  #section-guild #guild-content .gu108-layout{grid-template-columns:1fr}
+  #section-guild #guild-content .gu108-sidebar{border-right:0;border-bottom:1px solid #715638;padding:14px}
+  #section-guild #guild-content .gu108-roster{max-height:210px}
+  #section-guild #guild-content .gu108-main>div.gu108-head{padding:13px;gap:9px;min-height:0}
+  #section-guild #guild-content .gu108-tabs{padding:0 5px}
+  #section-guild #guild-content .gu108-tab{flex:1;text-align:center;font-size:11px;padding:13px 8px}
+  #section-guild #guild-content .gu108-main>div.gu108-panes{padding:11px}
+  #section-guild #guild-content .gu108-pane .social-log{height:400px;padding:12px 10px}
+  #section-guild #guild-content .gu108-head-actions .btn-iron{width:auto;margin:0}
+  #section-guild #guild-content .gu108-pane .an108-trade-columns{gap:8px}
+  #section-guild #guild-content .gu108-quantity{flex-direction:row;align-items:center}
+  #section-guild #guild-content .gu108-quantity input[type=number]{width:49px}
+}
+@media(max-width:480px){
+  #section-guild .an108-banner{min-height:98px;padding:14px}
+  #section-guild #guild-content .gu108-head-info h2{font-size:19px}
+  #section-guild #guild-content .gu108-head-person .guild-avatar{width:44px;height:44px;flex-basis:44px}
+  #section-guild #guild-content .gu108-head-actions{width:100%;justify-content:stretch}
+  #section-guild #guild-content .gu108-head-actions button{flex:1}
+  #section-guild #guild-content .gu108-pane .guild-compose .btn-iron{padding:9px 10px}
+  #section-guild #guild-content .gu108-pane .an108-trade-columns{grid-template-columns:1fr}
+}
+
+</style>
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black">
 
@@ -1547,11 +2084,36 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage:not(.hidden)) main {pad
         </div>
       </div>
     </section>
-  <section id="section-guild" class="app-section hidden max-w-5xl mx-auto space-y-4">
-<h1 class="font-display text-2xl text-amber-200">La Guilde</h1><p class="text-sm text-amber-200/70">Discute et échange avec tes amis en ligne.</p>
-<div id="guild-content" class="space-y-4"></div></section><section id="section-community" class="app-section hidden max-w-6xl mx-auto space-y-4">
-<header class="comm-hero an107-menu-scene an107-tavern"><div class="comm-kicker">ARCANA NOCTIS / LA COMMUNAUTÉ</div><h1>La Taverne des aventuriers</h1><p>Installe-toi près du feu, discute avec les aventuriers et retrouve tes compagnons.</p></header>
-<section class="comm-panel"><h2>Combats observables</h2><p>Diffusion publique avec 10 secondes de différé.</p><div id="spec-list92"></div></section><section id="tavern89"><div class="comm-kicker">✦ LE FOYER COMMUN</div><h2>🔥 Discussions au coin du feu</h2><p>Un nouveau salon chaque jour à minuit (heure de Paris).</p><div id="tavern-log89" role="log" aria-label="Discussion commune"></div><form id="tavern-form89"><input id="tavern-input89" maxlength="500" required autocomplete="off" placeholder="Un mot aux aventuriers…" aria-label="Message"><button type="submit">Envoyer</button></form><p id="tavern-status89" role="status"></p></section><div class="comm-layout"><aside class="comm-panel comm-directory"><div class="comm-kicker">ANNUAIRE</div><h2>Les aventuriers</h2><label for="community-search">Rechercher un joueur</label><input id="community-search" maxlength="24" placeholder="Pseudo du joueur…"><div class="comm-toolbar"><p id="community-count" aria-live="polite"></p><button id="community-refresh" class="btn-iron">Actualiser</button></div><div id="community-list"></div></aside><div id="community-profile" class="comm-panel"><div class="comm-empty"><span>✧</span><h2>À la rencontre des aventuriers</h2><p>Sélectionne un joueur pour découvrir son profil et sa collection.</p></div></div></div></section></main>
+  <section id="section-guild" class="app-section hidden an108-guild space-y-4">
+<header class="comm-hero an107-menu-scene an107-tavern an108-banner"><div><h1>Amis &amp; échanges</h1><p>Retrouve tes compagnons, discute en privé, propose un échange ou invite-les en duel.</p></div></header>
+<div id="guild-content" class="space-y-4"></div></section><section id="section-community" class="app-section hidden an108-community space-y-4">
+  <header class="comm-hero an107-menu-scene an107-tavern an108-banner">
+    <div><h1>La Taverne des aventuriers</h1><p>Retrouve les joueurs, discute près du feu et observe les duels.</p></div>
+    <div class="an108-shortcuts"><a href="#tavern89">Discussions</a><a href="#community-directory108">Aventuriers</a><a href="#spectate108">Duels à observer</a></div>
+  </header>
+  <div class="an108-social-top">
+    <section id="tavern89" class="an108-panel">
+      <div class="an108-panel-heading"><div class="an108-panel-icon" aria-hidden="true">♨</div><div><h2>Au coin du feu</h2><p>Salon commun · nouveau salon à minuit (Paris)</p></div></div>
+      <div id="tavern-log89" role="log" aria-label="Discussion commune"></div>
+      <form id="tavern-form89"><input id="tavern-input89" maxlength="500" required autocomplete="off" placeholder="Écris un message…" aria-label="Message"><button type="submit">Envoyer</button></form>
+      <p id="tavern-status89" role="status"></p>
+    </section>
+    <aside id="spectate108" class="comm-panel an108-spectate">
+      <div class="an108-panel-heading"><div class="an108-panel-icon" aria-hidden="true">⚔</div><div><h2>Combats observables</h2><p>Diffusion publique · différé de 10 s</p></div></div>
+      <div class="an108-spectate-art" aria-hidden="true"></div>
+      <div id="spec-list92"></div>
+      <p class="an108-spectate-note">Les combats dont la diffusion est autorisée apparaissent ici automatiquement.</p>
+    </aside>
+  </div>
+  <div class="comm-layout an108-directory-layout" id="community-directory108">
+    <aside class="comm-panel comm-directory">
+      <div class="an108-panel-heading"><div class="an108-panel-icon" aria-hidden="true">♜</div><div><h2>Les aventuriers</h2><p>Annuaire des joueurs</p></div></div>
+      <label for="community-search">Rechercher un joueur</label><input id="community-search" maxlength="24" placeholder="Pseudo du joueur…">
+      <div class="comm-toolbar"><p id="community-count" aria-live="polite"></p><button id="community-refresh" class="btn-iron" type="button">↻ Actualiser</button></div><div id="community-list"></div>
+    </aside>
+    <div id="community-profile" class="comm-panel"><div class="comm-empty"><span aria-hidden="true">✧</span><h2>À la rencontre des aventuriers</h2><p>Sélectionne un joueur pour découvrir son profil, sa vitrine et sa collection.</p></div></div>
+  </div>
+</section></main>
 
   <!-- MODALES -->
   <div id="booster-pull-area" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
@@ -3525,32 +4087,202 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       function launchFriendRoom(d,host){if(!requirePlayableDeck())return;activeRoomCode=d.room_code;onlineRole=host?'host':'guest';initDuelState('online',host?activeAccountPseudo:'Hôte',host?'Adversaire':activeAccountPseudo);setActiveTab('arena');enterCombatStage('online',false);document.getElementById('online-room-code-text').textContent=d.room_code;document.getElementById('online-room-waiting').classList.remove('hidden');if(host)hostPeerRoom(d.room_code,activeAccountPseudo);else joinPeerRoom(d.room_code,activeAccountPseudo);}
       async function pollSocial(){if(!onlineUser||socialTimerBusy||document.getElementById('boss105-shell'))return;socialTimerBusy=true;try{const me=onlineUser.id;const rows=await result(sb.from('friend_duels').select('*').gt('created_at',new Date(Date.now()-60000).toISOString()).order('created_at',{ascending:false}));const now=Date.now();let box=document.getElementById('friend-duel-popup');const incoming=rows.find(d=>d.receiver_id===me&&d.status==='pending'&&Date.parse(d.expires_at)>now&&!socialSeen.has(d.id));if(incoming&&!box){box=document.createElement('div');box.id='friend-duel-popup';box.style.cssText='position:fixed;right:20px;top:80px;z-index:9990;background:#211910;border:1px solid #b89450;padding:20px;border-radius:12px;color:#ffe4ae';document.body.append(box);box.dataset.id=incoming.id;const title=document.createElement('p');title.textContent='Invitation en duel';box.append(title);const timer=document.createElement('p');timer.dataset.count='1';box.append(timer);for(const [label,accept] of [['Accepter',true],['Refuser',false]]){const b=document.createElement('button');b.className='btn-iron mr-2';b.textContent=label;box.append(b);b.onclick=async()=>{b.disabled=true;try{if(accept&&!await chooseDeck672()){b.disabled=false;return;}if(!box.isConnected||Date.parse(incoming.expires_at)<=Date.now()){showToast('Invitation expirée.',true);return;}const d=await result(sb.rpc('answer_friend_duel',{p_id:incoming.id,p_accept:accept}));socialSeen.add(incoming.id);box.remove();if(accept){await new Promise(r=>setTimeout(r,2200));launchFriendRoom(d,false);}}catch(e){showToast(e.message,true);box.remove();}};}}if(box){const d=rows.find(x=>x.id===box.dataset.id);if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now)box.remove();else box.querySelector('[data-count]').textContent=Math.ceil((Date.parse(d.expires_at)-now)/1000)+' secondes restantes';}if(socialInvite){const d=rows.find(x=>x.id===socialInvite.id);if(d?.status==='accepted'){socialInvite=null;if(now-Date.parse(d.resolved_at)<10000&&friendDeck672&&hasPlayableDeck(friendDeck672)){playerDeckIds=friendDeck672.slice();launchFriendRoom(d,true);}friendDeck672=null;}else if(!d||d.status!=='pending'||Date.parse(d.expires_at)<=now){socialInvite=null;showToast('Invitation terminée ou expirée.');}}if(chatRefresh&&!document.getElementById('section-guild').classList.contains('hidden'))await chatRefresh();}catch(e){console.warn('Social',e.message)}finally{socialTimerBusy=false;}}
       setInterval(pollSocial,1500);
-      async function renderGuild(){
-        const root=document.getElementById('guild-content');if(!root||!onlineUser)return;chatRefresh=null;root.replaceChildren();
-        const el=(tag,txt,p,cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;p.append(n);return n};
-        const panel=(t,p=root)=>{const n=el('div','',p,'rounded-xl border border-[#806638] bg-[#211910] p-4 space-y-3');el('h2',t,n,'font-display text-lg text-amber-200');return n};
-        const btn=(p,t,fn,refresh=false)=>{const b=el('button',t,p,'btn-iron mr-2');b.onclick=async()=>{b.disabled=true;try{await fn();if(refresh)await renderGuild()}catch(e){showToast(e.message,true)}finally{b.disabled=false}};return b};
-        try{await refreshOnline();const me=onlineUser.id;const [friends,trades,names]=await Promise.all([result(sb.from('friendships').select('*')),result(sb.from('trades').select('*').order('created_at',{ascending:false})),result(sb.rpc('social_names'))]);const name=id=>names.find(n=>n.id===id)?.username||id;const other=r=>r.sender_id===me?r.receiver_id:r.sender_id;
-        const layout=el('div','',root,'guild-layout');const a=panel('Mes compagnons',layout);a.classList.add('guild-sidebar');const main=el('div','',layout,'guild-main');const search=el('div','',a,'guild-search');const input=el('input','',search,'guild-input');input.placeholder='Pseudo exact';input.setAttribute('aria-label','Pseudo du joueur');btn(search,'Ajouter',async()=>{const found=await result(sb.rpc('find_player',{p_username:input.value}));if(found.length!==1)throw Error('Pseudo introuvable ou ambigu');await result(sb.from('friendships').insert({sender_id:me,receiver_id:found[0].id}));},true);btn(a,'↻ Actualiser',async()=>{},true).classList.add('guild-refresh');
-        const accepted=friends.filter(r=>r.status==='accepted');if(!accepted.some(r=>other(r)===selectedFriend))selectedFriend=accepted[0]?other(accepted[0]):'';
-        const pending=friends.filter(r=>r.status==='pending');
-        el('h3','COMPAGNONS · '+accepted.length,a,'guild-label');
-        const filter=el('input','',a,'guild-input');filter.placeholder='Filtrer mes amis…';filter.setAttribute('aria-label','Filtrer mes amis');
-        const roster=el('div','',a,'guild-roster');
-        for(const r of accepted){const id=other(r),label=name(id);const line=el('div','',roster,'guild-friend'+(id===selectedFriend?' selected':''));line.dataset.name=label.toLowerCase();const pick=btn(line,'',async()=>{selectedFriend=id},true);pick.className='guild-pick';el('span',label.slice(0,2).toUpperCase(),pick,'guild-avatar');const info=el('span','',pick,'guild-person');el('strong',label,info);identity104(id,pick.querySelector('.guild-avatar'),info);el('small',id===selectedFriend?'Conversation ouverte':'Ouvrir la conversation',info);const remove=btn(line,'×',async()=>{if(confirm('Retirer '+label+' de tes amis ?'))await result(sb.from('friendships').delete().eq('id',r.id));},true);remove.className='guild-remove';remove.setAttribute('aria-label','Retirer '+label);}
-        if(!accepted.length)el('p','Aucun compagnon pour le moment.',roster,'guild-muted');
-        filter.oninput=()=>{for(const row of roster.querySelectorAll('.guild-friend'))row.hidden=!row.dataset.name.includes(filter.value.trim().toLowerCase());};
-        el('h3','DEMANDES · '+pending.length,a,'guild-label');
-        if(!pending.length)el('p','Aucune demande en attente.',a,'guild-muted');
-        for(const r of pending){const line=el('div','',a,'guild-request');el('strong',name(other(r)),line);el('small',r.receiver_id===me?'Demande reçue':'Demande envoyée',line,'guild-muted');const actions=el('div','',line,'guild-actions');if(r.receiver_id===me)btn(actions,'Accepter',()=>result(sb.from('friendships').update({status:'accepted'}).eq('id',r.id)),true);btn(actions,r.receiver_id===me?'Refuser':'Annuler',()=>result(sb.from('friendships').delete().eq('id',r.id)),true);}
-
-        function drawTrade(t,parent){const p=el('article','',parent,'social-trade');const status={pending:'En attente',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé'}[t.status];el('h3','⇄ '+(t.sender_id===me?'Échange proposé':'Échange reçu')+' · '+status,p,'text-amber-200 font-bold');el('small',new Date(t.created_at).toLocaleString('fr-FR'),p);const cols=el('div','',p,'social-trade-cols');for(const [label,cards,shards] of [[t.sender_id===me?'Tu donnes':'Tu reçois',t.offered_cards,t.offered_shards],[t.sender_id===me?'Tu reçois':'Tu donnes',t.requested_cards,t.requested_shards]]){const col=el('div','',cols);el('strong',label,col);for(const [id,n] of Object.entries(cards||{}))el('p',n+' × '+(CARD_BY_ID[id]?.name||id),col);if(shards)el('p','◆ '+shards+' éclats',col);if(!shards&&!Object.keys(cards||{}).length)el('p','Rien',col);}if(t.status==='pending')for(const [label,action] of (t.receiver_id===me?[['Accepter','accepted'],['Refuser','declined']]:[['Annuler','cancelled']]))btn(p,label,async()=>{await result(sb.rpc('resolve_trade',{p_trade:t.id,p_action:action}));await refreshOnline();if(chatRefresh)await chatRefresh();},false);}
-        if(selectedFriend){const friend=selectedFriend;const chat=panel(name(friend),main);chat.classList.add('guild-chat');const heading=chat.querySelector('h2');const head=el('div','',chat,'guild-chat-head');chat.prepend(head);el('span',name(friend).slice(0,2).toUpperCase(),head,'guild-avatar');head.append(heading);btn(head,'⚔ Inviter en duel (15 s)',async()=>{if(socialInvite)throw Error('Invitation déjà en cours');if(!await chooseDeck672())return;friendDeck672=playerDeckIds.slice();socialInvite=await result(sb.rpc('invite_friend_duel',{p_friend:friend}));showToast('Invitation envoyée : 15 secondes.');});const log=el('div','',chat,'social-log');let last='';const pair=`and(sender_id.eq.${me},receiver_id.eq.${friend}),and(sender_id.eq.${friend},receiver_id.eq.${me})`;chatRefresh=async()=>{const [rows,offers]=await Promise.all([result(sb.from('friend_messages').select('*').or(pair).order('created_at',{ascending:false}).limit(100)),result(sb.from('trades').select('*').or(pair).order('created_at',{ascending:false}).limit(100))]);if(selectedFriend!==friend||!log.isConnected)return;const sig=JSON.stringify([rows,offers]);if(sig===last)return;const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<70;last=sig;const pos=log.scrollTop;log.replaceChildren();let day='';const events=[...rows.map(m=>({...m,kind:'message'})),...offers.map(t=>({...t,kind:'trade'}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));for(const m of events){const date=new Date(m.created_at),d=date.toLocaleDateString('fr-FR');if(d!==day){el('div',d,log,'social-day');day=d;}if(m.kind==='trade'){drawTrade(m,log);continue;}const line=el('div','',log,'social-message '+(m.sender_id===me?'mine':'theirs'));el('small',(m.sender_id===me?'Moi':name(friend))+' · '+date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),line);el('p',m.body,line);}if(!events.length)el('p','Commencez votre conversation !',log,'social-day');log.scrollTop=bottom?log.scrollHeight:pos;};await chatRefresh();const compose=el('div','',chat,'guild-compose');const msg=el('input','',compose,'guild-input');el('small','Les messages privés sont effacés chaque jour à minuit (heure de Paris). Les échanges restent disponibles.',chat,'social-day');msg.placeholder='Écrire un message…';msg.maxLength=1000;const send=btn(compose,'Envoyer',async()=>{if(!msg.value.trim())return;await result(sb.rpc('send_friend_message',{p_friend:friend,p_body:msg.value}));msg.value='';await chatRefresh();});msg.onkeydown=e=>{if(e.key==='Enter')send.click()};
-        const b=el('details','',main,'social-composer');el('summary','Proposer un échange avec '+name(friend),b,'text-amber-200 font-bold cursor-pointer');const remote=await result(sb.rpc('friend_collection',{p_friend:friend}));const columns=el('div','',b,'grid grid-cols-1 md:grid-cols-2 gap-3');function side(title,counts){const p=el('div','',columns,'border border-amber-900 rounded p-2 space-y-2');el('h3',title,p,'text-amber-200');const search=el('input','',p,'bg-black p-2 w-full');search.placeholder='Rechercher une carte';const sh=el('input','',p,'bg-black p-2 w-24');sh.type='number';sh.min=0;sh.value=0;el('span',' Éclats',p);const summary=el('p','Aucune carte sélectionnée',p,'text-sm text-amber-200');const list=el('div','',p,'grid grid-cols-2 gap-2 max-h-96 overflow-auto');const picks={};const entries=[];for(const c of CARDS_CATALOG){const max=counts[c.id]||0;if(!max)continue;const row=el('div','',list,'min-w-0');const art=el('div','',row);art.innerHTML=renderCardElementHTML(c,{owned:max});art.style.cursor='pointer';const q=el('input','',row,'bg-black w-full p-1');q.type='number';q.min=0;q.max=max;q.value=0;const update=()=>{q.value=Math.max(0,Math.min(max,Math.floor(Number(q.value)||0)));picks[c.id]=Number(q.value);summary.textContent=Object.entries(picks).filter(x=>x[1]).map(([id,n])=>n+' × '+CARD_BY_ID[id].name).join(' · ')||'Aucune carte sélectionnée';};q.oninput=update;art.onclick=()=>{q.value=Number(q.value)+1;update()};entries.push([c.name,row]);}search.oninput=()=>entries.forEach(([n,r])=>r.hidden=!n.toLowerCase().includes(search.value.toLowerCase()));return ()=>({shards:Number(sh.value),cards:Object.fromEntries(Object.entries(picks).filter(x=>x[1]))});}const give=side('Ta collection',collectionCounts),take=side('Collection de '+name(friend),Object.fromEntries(remote.map(x=>[x.card_id,x.quantity])));btn(b,'Proposer l’échange',async()=>{const g=give(),t=take();await result(sb.rpc('propose_trade',{p_receiver:friend,p_offered_cards:g.cards,p_requested_cards:t.cards,p_offered_shards:g.shards,p_requested_shards:t.shards}));},true);
-        }else panel('Ajoute un ami pour discuter, échanger ou combattre.',main);
-        const h=el('details','',main,'social-composer');el('summary','Historique général des échanges',h,'text-amber-200 font-bold cursor-pointer');for(const t of trades)drawTrade(t,h);
-        }catch(e){el('p',e.message,root);btn(root,'Réessayer',async()=>{},true);}
+      let guildUi108v2={view:'chat',friend:null,seq:0};
+async function renderGuild(){
+  const root=document.getElementById('guild-content');if(!root||!onlineUser)return;
+  const seq=++guildUi108v2.seq;
+  chatRefresh=null;root.replaceChildren();
+  const el=(tag,txt,p,cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;p.append(n);return n};
+  const btn=(p,t,fn,refresh=false)=>{
+    const b=el('button',t,p,'btn-iron gu108-action');b.type='button';
+    b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn();if(refresh)await renderGuild()}catch(e){showToast(e.message,true)}finally{b.disabled=false}};
+    return b;
+  };
+  const still=()=>seq===guildUi108v2.seq;
+  el('p','Chargement des compagnons…',root,'gu108-loading');
+  try{
+    await refreshOnline();if(!still())return;
+    const me=onlineUser.id;
+    const [friends,trades,names]=await Promise.all([result(sb.from('friendships').select('*')),result(sb.from('trades').select('*').order('created_at',{ascending:false})),result(sb.rpc('social_names'))]);
+    if(!still())return;
+    const name=id=>names.find(n=>n.id===id)?.username||id;
+    const other=r=>r.sender_id===me?r.receiver_id:r.sender_id;
+    const accepted=friends.filter(r=>r.status==='accepted'),pending=friends.filter(r=>r.status==='pending');
+    if(!accepted.some(r=>other(r)===selectedFriend))selectedFriend=accepted[0]?other(accepted[0]):'';
+    if(guildUi108v2.friend!==selectedFriend){guildUi108v2.friend=selectedFriend;guildUi108v2.view='chat'}
+    if(!selectedFriend&&guildUi108v2.view==='trade')guildUi108v2.view='chat';
+    root.replaceChildren();
+    const layout=el('div','',root,'guild-layout gu108-layout');
+    const a=el('aside','',layout,'guild-sidebar gu108-sidebar');
+    const top=el('div','',a,'gu108-sidebar-top');
+    el('h2','Mes amis',top);el('span',String(accepted.length),top,'gu108-count');
+    const refresh=btn(top,'↻',async()=>{},true);refresh.className='gu108-refresh';refresh.setAttribute('aria-label','Actualiser les amis');refresh.title='Actualiser';
+    const addBox=el('div','',a,'gu108-addbox');el('label','Ajouter un ami',addBox,'gu108-label').setAttribute('for','gu108-add-input');
+    const search=el('div','',addBox,'guild-search');const input=el('input','',search,'guild-input');input.id='gu108-add-input';input.placeholder='Pseudo exact';input.setAttribute('aria-label','Pseudo du joueur');
+    const add=btn(search,'Ajouter',async()=>{const found=await result(sb.rpc('find_player',{p_username:input.value}));if(found.length!==1)throw Error('Pseudo introuvable ou ambigu');await result(sb.from('friendships').insert({sender_id:me,receiver_id:found[0].id}));},true);
+    input.onkeydown=e=>{if(e.key==='Enter')add.click()};
+    const rosterHead=el('div','',a,'gu108-list-head');el('h3','Compagnons',rosterHead);
+    const filter=el('input','',a,'guild-input gu108-filter');filter.placeholder='Rechercher un ami…';filter.setAttribute('aria-label','Filtrer mes amis');
+    const roster=el('div','',a,'guild-roster gu108-roster');
+    for(const r of accepted){
+      const id=other(r),label=name(id),selected=id===selectedFriend;
+      const line=el('div','',roster,'guild-friend'+(selected?' selected':''));line.dataset.name=label.toLowerCase();
+      const pick=btn(line,'',async()=>{selectedFriend=id;guildUi108v2.view='chat'},true);pick.className='guild-pick';pick.setAttribute('aria-pressed',String(selected));pick.setAttribute('aria-label','Conversation avec '+label);
+      const avatar=el('span',label.slice(0,2).toUpperCase(),pick,'guild-avatar');
+      const info=el('span','',pick,'guild-person');el('strong',label,info);identity104(id,avatar,info);
+      if(selected)el('span','›',pick,'gu108-selected-arrow').setAttribute('aria-hidden','true');
+      const remove=btn(line,'×',async()=>{if(confirm('Retirer '+label+' de tes amis ?'))await result(sb.from('friendships').delete().eq('id',r.id));},true);remove.className='guild-remove';remove.setAttribute('aria-label','Retirer '+label);remove.title='Retirer cet ami';
+    }
+    const empty=el('p',accepted.length?'Aucun ami trouvé.':'Aucun compagnon pour le moment.',roster,'guild-muted gu108-empty-list');empty.hidden=accepted.length>0;
+    filter.oninput=()=>{let visible=0;for(const row of roster.querySelectorAll('.guild-friend')){row.hidden=!row.dataset.name.includes(filter.value.trim().toLowerCase());if(!row.hidden)visible++}empty.hidden=visible!==0};
+    const requestBox=el('details','',a,'gu108-requests');requestBox.open=pending.length>0;
+    const requestHead=el('summary','',requestBox);el('span','Demandes d’amis',requestHead);el('span',String(pending.length),requestHead,'gu108-count');
+    const requestList=el('div','',requestBox,'gu108-request-list');
+    if(!pending.length)el('p','Aucune demande en attente.',requestList,'guild-muted');
+    for(const r of pending){
+      const line=el('div','',requestList,'guild-request');
+      el('strong',name(other(r)),line);el('small',r.receiver_id===me?'Demande reçue':'Demande envoyée',line,'guild-muted');
+      const actions=el('div','',line,'guild-actions');
+      if(r.receiver_id===me)btn(actions,'Accepter',()=>result(sb.from('friendships').update({status:'accepted'}).eq('id',r.id)),true).classList.add('gu108-accept');
+      btn(actions,r.receiver_id===me?'Refuser':'Annuler',()=>result(sb.from('friendships').delete().eq('id',r.id)),true);
+    }
+    const main=el('div','',layout,'guild-main gu108-main');
+    const head=el('div','',main,'guild-chat-head gu108-head');
+    const person=el('div','',head,'gu108-head-person');
+    const friend=selectedFriend;
+    if(friend){
+      const avatar=el('span',name(friend).slice(0,2).toUpperCase(),person,'guild-avatar');
+      const info=el('div','',person,'guild-person gu108-head-info');el('h2',name(friend),info);identity104(friend,avatar,info);
+      const actions=el('div','',head,'gu108-head-actions');
+      btn(actions,'Voir le profil',async()=>{setActiveTab('community');await openCommunityProfile(friend);document.getElementById('community-profile')?.scrollIntoView?.({block:'start',behavior:'smooth'})}).classList.add('gu108-profile');
+      btn(actions,'⚔ Inviter en duel (15 s)',async()=>{if(socialInvite)throw Error('Invitation déjà en cours');if(!await chooseDeck672())return;friendDeck672=playerDeckIds.slice();socialInvite=await result(sb.rpc('invite_friend_duel',{p_friend:friend}));showToast('Invitation envoyée : 15 secondes.')}).classList.add('gu108-duel');
+    }else{
+      el('span','✧',person,'guild-avatar');const info=el('div','',person,'guild-person gu108-head-info');el('h2','Tes compagnons',info);
+    }
+    const nav=el('nav','',main,'gu108-tabs');nav.setAttribute('aria-label','Espace amis');
+    const panes=el('div','',main,'gu108-panes'),views={},tabs={};
+    const tab=(key,label,cls='')=>{
+      const b=el('button',label,nav,'gu108-tab '+cls);b.type='button';b.setAttribute('aria-controls','gu108-pane-'+key);b.onclick=()=>selectView(key);tabs[key]=b;
+      const pane=el('section','',panes,'gu108-pane');pane.id='gu108-pane-'+key;pane.hidden=true;views[key]=pane;return pane;
+    };
+    const chat=tab('chat','Conversation','gu108-tab-chat');chat.classList.add('guild-chat');
+    const trade=friend?tab('trade','Nouvel échange','gu108-tab-trade'):null;if(trade)trade.classList.add('social-composer');
+    const history=tab('history','Historique','gu108-tab-history');history.classList.add('social-composer');
+    if(!friend)tabs.chat.textContent='Conversation';
+    let log=null;
+    function selectView(key){
+      if(!views[key])key='chat';
+      guildUi108v2.view=key;
+      for(const [k,pane] of Object.entries(views)){pane.hidden=k!==key;tabs[k].classList.toggle('active',k===key);tabs[k].setAttribute('aria-pressed',String(k===key))}
+      if(key==='chat'&&log)log.scrollTop=log.scrollHeight;
+    }
+    const historyList=el('div','',history,'gu108-history-list');
+    function renderHistory(){
+      historyList.replaceChildren();
+      if(!trades.length)el('p','Aucun échange enregistré.',historyList,'gu108-empty-state');
+      for(const t of trades)drawTrade(t,historyList,true);
+    }
+    function drawTrade(t,parent,inHistory=false){
+      const p=el('article','',parent,'social-trade');p.dataset.status=t.status;
+      const status={pending:'En attente',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé'}[t.status]||t.status;
+      const bar=el('div','',p,'gu108-offer-head');
+      el('h3',t.sender_id===me?'Échange proposé':'Échange reçu',bar);el('span',status,bar,'gu108-status');
+      el('small',(inHistory?'Avec '+name(other(t))+' · ':'')+new Date(t.created_at).toLocaleString('fr-FR'),p);
+      const cols=el('div','',p,'social-trade-cols');
+      for(const [label,cards,shards] of [[t.sender_id===me?'Tu donnes':'Tu reçois',t.offered_cards,t.offered_shards],[t.sender_id===me?'Tu reçois':'Tu donnes',t.requested_cards,t.requested_shards]]){
+        const col=el('div','',cols);el('strong',label,col);
+        for(const [id,n] of Object.entries(cards||{}))el('p',n+' × '+(CARD_BY_ID[id]?.name||id),col);
+        if(shards)el('p','◆ '+shards+' éclats',col);if(!shards&&!Object.keys(cards||{}).length)el('p','Rien',col);
       }
+      if(t.status==='pending'){
+        const actions=el('div','',p,'guild-actions gu108-offer-actions');
+        for(const [label,action] of (t.receiver_id===me?[['Accepter','accepted'],['Refuser','declined']]:[['Annuler','cancelled']])){
+          const actionBtn=btn(actions,label,async()=>{
+            await result(sb.rpc('resolve_trade',{p_trade:t.id,p_action:action}));
+            await refreshOnline();
+            const cached=trades.find(x=>x.id===t.id);if(cached)cached.status=action;
+            if(still())renderHistory();
+            if(chatRefresh)await chatRefresh();
+          },false);
+          if(action==='accepted')actionBtn.classList.add('gu108-accept');
+        }
+      }
+    }
+    renderHistory();
+    selectView(guildUi108v2.view);
+    if(friend){
+      log=el('div','',chat,'social-log');log.setAttribute('role','log');log.setAttribute('aria-label','Conversation avec '+name(friend));
+      let last='';
+      const pair=`and(sender_id.eq.${me},receiver_id.eq.${friend}),and(sender_id.eq.${friend},receiver_id.eq.${me})`;
+      chatRefresh=async()=>{
+        const [rows,offers]=await Promise.all([result(sb.from('friend_messages').select('*').or(pair).order('created_at',{ascending:false}).limit(100)),result(sb.from('trades').select('*').or(pair).order('created_at',{ascending:false}).limit(100))]);
+        if(!still()||selectedFriend!==friend||!log.isConnected)return;
+        const sig=JSON.stringify([rows,offers]);if(sig===last)return;
+        const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<70;last=sig;const pos=log.scrollTop;
+        log.replaceChildren();let day='';
+        const events=[...rows.map(m=>({...m,kind:'message'})),...offers.map(t=>({...t,kind:'trade'}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
+        for(const m of events){
+          const date=new Date(m.created_at),d=date.toLocaleDateString('fr-FR');
+          if(d!==day){el('div',d,log,'social-day gu108-date');day=d}
+          if(m.kind==='trade'){drawTrade(m,log);continue}
+          const line=el('div','',log,'social-message '+(m.sender_id===me?'mine':'theirs'));
+          el('small',(m.sender_id===me?'Moi':name(friend))+' · '+date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),line);
+          el('p',m.body,line);
+        }
+        if(!events.length)el('p','Commencez votre conversation !',log,'gu108-empty-state');
+        log.scrollTop=bottom?log.scrollHeight:pos;
+        let changed=false;
+        for(const offer of offers){const i=trades.findIndex(t=>t.id===offer.id);if(i<0){trades.push(offer);changed=true}else if(JSON.stringify(trades[i])!==JSON.stringify(offer)){trades[i]=offer;changed=true}}
+        if(changed){trades.sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));renderHistory()}
+      };
+      const compose=el('div','',chat,'guild-compose');
+      const msg=el('input','',compose,'guild-input');msg.setAttribute('aria-label','Message privé');msg.placeholder='Écrire un message…';msg.maxLength=1000;
+      const send=btn(compose,'Envoyer',async()=>{if(!msg.value.trim())return;await result(sb.rpc('send_friend_message',{p_friend:friend,p_body:msg.value}));msg.value='';if(chatRefresh)await chatRefresh()});
+      msg.onkeydown=e=>{if(e.key==='Enter')send.click()};
+      el('small','Messages effacés à minuit (Paris). Les échanges restent disponibles.',chat,'social-day gu108-retention');
+      const title=el('div','',trade,'gu108-trade-title');el('h3','Proposer un échange',title);el('p','Choisis les cartes et les éclats de chaque côté.',title);
+      const loading=el('p','Chargement des collections…',trade,'gu108-empty-state');
+      // Keep the chat and the history usable independently of the trade panel.
+      try{await chatRefresh()}catch(e){if(still())el('p','Conversation : '+e.message,log,'gu108-empty-state')}
+      if(!still())return;
+      try{
+        const remote=await result(sb.rpc('friend_collection',{p_friend:friend}));
+        if(!still())return;
+        loading.remove();
+        const columns=el('div','',trade,'an108-trade-columns');
+        function side(title,subtitle,counts){
+          const p=el('div','',columns,'an108-trade-side space-y-2');
+          const heading=el('div','',p,'gu108-side-heading');el('h3',title,heading);el('small',subtitle,heading);
+          const search=el('input','',p,'bg-black p-2 w-full gu108-card-search');search.placeholder='Rechercher une carte';search.setAttribute('aria-label','Rechercher une carte : '+title);
+          const shardsBox=el('label','',p,'gu108-shards');el('span','◆ Éclats',shardsBox);
+          const sh=el('input','',shardsBox,'bg-black p-2 w-24');sh.setAttribute('aria-label','Éclats : '+title);sh.type='number';sh.min=0;sh.value=0;
+          const summary=el('p','Aucune carte sélectionnée',p,'an108-trade-selection text-sm text-amber-200');
+          const list=el('div','',p,'an108-trade-cards');const picks={},entries=[];
+          for(const c of CARDS_CATALOG){
+            const max=counts[c.id]||0;if(!max)continue;
+            const row=el('div','',list,'min-w-0 gu108-trade-card');
+            const art=el('div','',row);art.innerHTML=renderCardElementHTML(c,{owned:max});art.style.cursor='pointer';
+            const qty=el('label','',row,'gu108-quantity');el('span','Quantité',qty);
+            const q=el('input','',qty,'bg-black w-full p-1');q.type='number';q.min=0;q.max=max;q.value=0;q.setAttribute('aria-label','Quantité de '+c.name+' : '+title);
+            const update=()=>{q.value=Math.max(0,Math.min(max,Math.floor(Number(q.value)||0)));picks[c.id]=Number(q.value);row.classList.toggle('picked',picks[c.id]>0);summary.textContent=Object.entries(picks).filter(x=>x[1]).map(([id,n])=>n+' × '+CARD_BY_ID[id].name).join(' · ')||'Aucune carte sélectionnée'};
+            q.oninput=update;art.onclick=()=>{q.value=Number(q.value)+1;update()};entries.push([c.name,row]);
+          }
+          if(!entries.length)el('p','Aucune carte dans cette collection.',list,'gu108-empty-state');
+          search.oninput=()=>entries.forEach(([n,r])=>r.hidden=!n.toLowerCase().includes(search.value.toLowerCase()));
+          return ()=>({shards:Number(sh.value),cards:Object.fromEntries(Object.entries(picks).filter(x=>x[1]))});
+        }
+        const give=side('Tu donnes','Ta collection',collectionCounts),take=side('Tu reçois','Collection de '+name(friend),Object.fromEntries(remote.map(x=>[x.card_id,x.quantity])));
+        btn(trade,'Proposer l’échange',async()=>{
+          const g=give(),t=take();
+          await result(sb.rpc('propose_trade',{p_receiver:friend,p_offered_cards:g.cards,p_requested_cards:t.cards,p_offered_shards:g.shards,p_requested_shards:t.shards}));
+          guildUi108v2.view='chat';
+        },true).classList.add('an108-propose');
+      }catch(e){if(still()){loading.textContent='Collections indisponibles : '+e.message;if(!loading.isConnected)trade.append(loading);btn(trade,'Réessayer',async()=>{},true)}}
+    }else{
+      const no=el('div','',chat,'gu108-empty-state gu108-empty-chat');el('span','✧',no,'gu108-empty-icon');el('h3','Aucune conversation',no);el('p','Ajoute un ami pour discuter, échanger ou combattre.',no);
+    }
+  }catch(e){if(still()){root.replaceChildren();el('p',e.message,root,'gu108-loading');btn(root,'Réessayer',async()=>{},true)}}
+}
       let communityBusy=false, communityOffset=0, communitySelected=null, communitySeq=0, profileSeq=0;
       async function presencePing(){if(!onlineUser||communityBusy)return;communityBusy=true;try{await result(sb.rpc('presence_ping'));}catch(e){console.warn('Presence',e.message)}finally{communityBusy=false;}}
       setInterval(presencePing,30000);
@@ -3611,10 +4343,11 @@ async function showcase91(id,root,edit=false){
 
 async function identity104(id,avatar,identity,edit=false){try{const d=await result(sb.rpc('avatar_read104',{p_player:id}));if(!avatar.isConnected)return;const paint=card=>{const c=CARD_BY_ID[card];if(c){avatar.innerHTML=customArtwork(c,true);avatar.style.overflow='hidden';avatar.style.borderRadius='50%';const im=avatar.querySelector('img');if(im)im.style.objectFit='cover';}else avatar.textContent='♜';};paint(d.avatar);const title=document.createElement('small');title.style.cssText='display:block;color:#d7b76c';title.textContent=d.title||'';identity.append(title);if(!edit)return;const b=document.createElement('button');b.className='btn-iron';b.textContent='Modifier le profil';identity.append(b);b.onclick=async()=>{if(identity.querySelector('.edit104'))return;try{const [fresh,progress]=await Promise.all([result(sb.rpc('avatar_read104',{p_player:id})),result(sb.rpc('progress98',{p_player:id}))]);const panel=document.createElement('div');panel.className='edit104';identity.append(panel);const a=document.createElement('select'),t=document.createElement('select');for(const [select,label,items] of [[a,'Avatar par défaut',fresh.unlocked.filter(k=>CARD_BY_ID[k]).map(k=>[k,CARD_BY_ID[k].name])],[t,'Sans titre',progress.titles.map(k=>[k,k])]]){select.className='bg-black p-2 w-full';select.add(new Option(label,''));for(const [v,n] of items)select.add(new Option(n,v));panel.append(select);}a.value=fresh.avatar||'';t.value=progress.equipped||'';const save=document.createElement('button');save.className='btn-brass';save.textContent='Enregistrer';panel.append(save);save.onclick=async()=>{save.disabled=true;try{await result(sb.rpc('avatar_set104',{p_card:a.value||null,p_title:t.value||null}));paint(a.value);title.textContent=t.value;panel.remove();showToast('Profil enregistré');}catch(e){showToast(e.message,true);}finally{save.disabled=false;}};}catch(e){showToast(e.message,true);}};}catch(e){console.warn('Profil 104',e.message);}}
 
+      function socialFold108(parent,label,opened){const fold=communityEl('details','',parent,'an108-fold');fold.open=opened;communityEl('summary',label,fold);return communityEl('div','',fold);}
       async function openCommunityProfile(id){
         communitySelected=id;document.querySelectorAll('.comm-player').forEach(b=>b.classList.toggle('selected',b.dataset.player===id));const seq=++profileSeq,root=document.getElementById('community-profile');root.textContent='Chargement…';
         try{const [p,friends]=await Promise.all([result(sb.rpc('community_profile',{p_player:id})),result(sb.from('friendships').select('*'))]);if(seq!==profileSeq)return;if(!p)throw Error('Profil introuvable');root.replaceChildren();const hero=communityEl('div','',root,'comm-profile-head');communityEl('span',(p.username||'?').slice(0,2).toUpperCase(),hero,'comm-avatar large');const identity=communityEl('div','',hero,'comm-player-info');communityEl('h2',p.username,identity,'font-display text-2xl text-amber-200 break-all');communityEl('p',p.is_online?'● En ligne':'● Hors ligne',identity,p.is_online?'comm-online':'comm-offline');identity104(id,hero.querySelector('.comm-avatar'),identity,id===onlineUser.id);const rel=friends.find(r=>r.sender_id===id||r.receiver_id===id);if(id!==onlineUser.id){const b=communityEl('button',rel?(rel.status==='accepted'?'Ouvrir la conversation':'Demande en attente'):'Ajouter en ami',root,'btn-iron');b.disabled=rel?.status==='pending';b.onclick=async()=>{if(rel?.status==='accepted'){selectedFriend=id;setActiveTab('guild');return;}b.disabled=true;try{await result(sb.from('friendships').insert({sender_id:onlineUser.id,receiver_id:id}));await openCommunityProfile(id);}catch(e){showToast(e.message,true);b.disabled=false;}};}
-        const cards=p.cards.filter(x=>CARD_BY_ID[x.card_id]);const stats=communityEl('div','',root,'comm-stats');for(const [n,label] of [[cards.length,'Cartes différentes'],[cards.reduce((s,x)=>s+x.quantity,0),'Exemplaires']]){const tile=communityEl('div','',stats);communityEl('strong',String(n),tile);communityEl('span',label,tile);}showcase91(id,root,id===onlineUser.id);const career=communityEl('section','',root,'career612'); renderCareer612(id,career);renderStats97(id,communityEl('section','',root));communityEl('h2','Collection',root,'comm-collection-title');const filters=communityEl('div','',root,'comm-filters');const search=communityEl('input','',filters);search.placeholder='Rechercher dans la collection';const rarity=communityEl('select','',filters);for(const r of ['Toutes les raretés','Commune','Peu commune','Rare','Épique','Légendaire','Mythique'])communityEl('option',r,rarity);const grid=communityEl('div','',root,'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3');function draw(){grid.replaceChildren();for(const x of cards){const c=CARD_BY_ID[x.card_id];if(!c.name.toLowerCase().includes(search.value.toLowerCase())||(rarity.selectedIndex&&c.rarity!==rarity.value))continue;const wrap=communityEl('div','',grid,'min-w-0 cursor-pointer');wrap.innerHTML=renderCardElementHTML(c,{owned:x.quantity});wrap.onclick=()=>openCardModal(c.id,null,id,x.quantity);}if(!grid.children.length)communityEl('p','Aucune carte à afficher.',grid,'text-stone-400 col-span-full');}search.oninput=draw;rarity.onchange=draw;draw();
+        const cards=p.cards.filter(x=>CARD_BY_ID[x.card_id]);const stats=communityEl('div','',root,'comm-stats');for(const [n,label] of [[cards.length,'Cartes différentes'],[cards.reduce((s,x)=>s+x.quantity,0),'Exemplaires']]){const tile=communityEl('div','',stats);communityEl('strong',String(n),tile);communityEl('span',label,tile);}showcase91(id,socialFold108(root,'Vitrine personnelle',true),id===onlineUser.id);const chronicle=socialFold108(root,'Carrière, niveaux et succès',false);const career=communityEl('section','',chronicle,'career612');renderCareer612(id,career);renderStats97(id,communityEl('section','',chronicle));const collection=socialFold108(root,'Collection',true);const filters=communityEl('div','',collection,'comm-filters');const search=communityEl('input','',filters);search.placeholder='Rechercher dans la collection';const rarity=communityEl('select','',filters);for(const r of ['Toutes les raretés','Commune','Peu commune','Rare','Épique','Légendaire','Mythique'])communityEl('option',r,rarity);const grid=communityEl('div','',collection,'an108-collection-grid');function draw(){grid.replaceChildren();for(const x of cards){const c=CARD_BY_ID[x.card_id];if(!c.name.toLowerCase().includes(search.value.toLowerCase())||(rarity.selectedIndex&&c.rarity!==rarity.value))continue;const wrap=communityEl('div','',grid,'min-w-0 cursor-pointer');wrap.innerHTML=renderCardElementHTML(c,{owned:x.quantity});wrap.onclick=()=>openCardModal(c.id,null,id,x.quantity);}if(!grid.children.length)communityEl('p','Aucune carte à afficher.',grid,'text-stone-400 col-span-full');}search.oninput=draw;rarity.onchange=draw;draw();
         }catch(e){if(seq===profileSeq)root.textContent=e.message;}
       }
 async function renderProgress98(id,root){
@@ -3650,7 +4383,7 @@ async function saveStats97(state,side,win){const r=state[side].report||{};const 
         }catch(e){body.textContent='Carrière indisponible : '+e.message;}
       }
 let tavernBusy89=false,tavernSend89=false,tavernSignature89='';
-async function refreshTavern89(){if(!onlineUser||tavernBusy89||document.hidden||document.getElementById('section-community').classList.contains('hidden'))return;tavernBusy89=true;const log=document.getElementById('tavern-log89'),status=document.getElementById('tavern-status89');try{const rows=await result(sb.rpc('tavern_read89'));const signature=JSON.stringify(rows);if(signature!==tavernSignature89||!log.hasChildNodes()){const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<70||!log.hasChildNodes();log.replaceChildren();for(const m of rows){const item=communityEl('article','',log,'tavern-msg89');communityEl('strong',m.username,item);communityEl('small',new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}),item);communityEl('div',m.body,item);}if(!rows.length)communityEl('p','Le feu crépite… sois le premier à discuter !',log);if(bottom)log.scrollTop=log.scrollHeight;tavernSignature89=signature;}if(!tavernSend89)status.textContent='Salon du jour · actualisation automatique';}catch(e){status.textContent='Salon indisponible : '+e.message;}finally{tavernBusy89=false;}}
+async function refreshTavern89(){if(!onlineUser||tavernBusy89||document.hidden||document.getElementById('section-community').classList.contains('hidden'))return;tavernBusy89=true;const log=document.getElementById('tavern-log89'),status=document.getElementById('tavern-status89');try{const rows=await result(sb.rpc('tavern_read89'));const signature=JSON.stringify(rows);if(signature!==tavernSignature89||!log.hasChildNodes()){const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<70||!log.hasChildNodes();log.replaceChildren();for(const m of rows){const item=communityEl('article','',log,'tavern-msg89'+(m.username===activeAccountPseudo?' an108-own':''));const badge=communityEl('span',(m.username||'?').slice(0,2).toUpperCase(),item,'an108-chat-avatar');badge.setAttribute('aria-hidden','true');const bubble=communityEl('div','',item,'an108-chat-body');const meta=communityEl('div','',bubble,'an108-chat-meta');communityEl('strong',m.username,meta);communityEl('small',new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}),meta);communityEl('div',m.body,bubble);}if(!rows.length)communityEl('p','Le feu crépite… sois le premier à discuter !',log);if(bottom)log.scrollTop=log.scrollHeight;tavernSignature89=signature;}if(!tavernSend89)status.textContent='Salon du jour · actualisation automatique';}catch(e){status.textContent='Salon indisponible : '+e.message;}finally{tavernBusy89=false;}}
 document.getElementById('tavern-form89').onsubmit=async e=>{e.preventDefault();if(!onlineUser||tavernSend89)return;const input=document.getElementById('tavern-input89'),status=document.getElementById('tavern-status89'),body=input.value.trim();if(!body)return;tavernSend89=true;const button=e.currentTarget.querySelector('button');button.disabled=true;try{await result(sb.rpc('tavern_send89',{p_body:body}));if(input.value.trim()===body)input.value='';await refreshTavern89();status.textContent='Message envoyé.';}catch(err){status.textContent=err.message;}finally{tavernSend89=false;button.disabled=false;}};
 setInterval(refreshTavern89,3000);
       function bindCommunity(){refreshTavern89();const s=document.getElementById('community-search');s.oninput=()=>{communityOffset=0;renderCommunity()};document.getElementById('community-refresh').onclick=()=>{renderCommunity();if(communitySelected)openCommunityProfile(communitySelected)};}
@@ -3714,7 +4447,7 @@ setInterval(refreshTavern89,3000);
           btn.classList.toggle('client-tab-active', isMatch);
           if(isMatch)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
         });
-        if (tabName === 'guild') renderGuild();
+        if (tabName === 'guild') {guildUi108v2.view='chat';renderGuild();}
         if (tabName === 'community') {bindCommunity();renderCommunity();}
         if (tabName === 'grimoire') renderCollectionSection();
         if(tabName!=='deck'&&editing67) cancel67(); if (tabName === 'deck') renderDeckBuilderSection();
@@ -3929,7 +4662,7 @@ setInterval(refreshTavern89,3000);
         return newCode;
       }
 
-      function openAccountModal() { if(!onlineUser)return authGate();const owned=CARDS_CATALOG.filter(c=>Number(collectionCounts[c.id]||0)>0);const total=owned.reduce((n,c)=>n+Number(collectionCounts[c.id]||0),0);const rarities=['Mythique','Légendaire','Chaos','Épique','Rare','Peu commune','Commune'];const colors=['#e6a8ff','#e9ac48','#e64c4c','#b282e8','#609deb','#6fbd86','#b6b6b6'];openDialogModal(`<div class="profile90"><div class="profile90-head"><div class="profile90-avatar">♜</div><div><small>MON PROFIL · ARCANA NOCTIS</small><h2>${safeText(activeAccountPseudo)}</h2><span>● Compte connecté</span></div></div><div class="profile90-stats"><div><small>Éclats</small><strong>${Number(economyState.shards||0)}</strong></div><div><small>Cartes</small><strong>${total}</strong></div><div><small>Decks</small><strong>${decks67.length}</strong></div></div><div id="my-showcase91"></div><div id="my-stats97"></div><h3>Ma collection</h3><p>${owned.length} cartes différentes sur ${CARDS_CATALOG.length}</p><div class="profile90-track"><i style="width:${100*owned.length/Math.max(1,CARDS_CATALOG.length)}%"></i></div>${rarities.map((r,i)=>{const cards=owned.filter(c=>c.rarity===r);const count=cards.reduce((n,c)=>n+Number(collectionCounts[c.id]||0),0);return `<div class="profile90-rarity"><span style="color:${colors[i]}">${r}</span><div class="profile90-track"><i style="background:${colors[i]};width:${100*count/Math.max(1,total)}%"></i></div><b>${count}</b></div>`}).join('')}<h3>Paramètres du compte</h3><input id="new-pseudo" maxlength="24" class="bg-black p-3 w-full" placeholder="Nouveau pseudo"><button id="rename-player" class="btn-brass">Changer de pseudo</button><p id="rename-status" role="status"></p><button id="online-logout" class="btn-iron">Déconnexion</button></div>`);identity104(onlineUser.id,document.querySelector('.profile90-avatar'),document.querySelector('.profile90-head > div:nth-child(2)'),true);showcase91(onlineUser.id,document.getElementById('my-showcase91'),true);renderStats97(onlineUser.id,document.getElementById('my-stats97'));document.getElementById('rename-player').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{activeAccountPseudo=await result(sb.rpc('rename_player',{p_username:document.getElementById('new-pseudo').value}));updateAccountBadgeUI();closeDialogModal();showToast('Pseudo modifié');if(!document.getElementById('section-guild').classList.contains('hidden'))renderGuild();if(!document.getElementById('section-community').classList.contains('hidden'))renderCommunity();}catch(e){document.getElementById('rename-status').textContent=e.message;}finally{b.disabled=false;}};document.getElementById('online-logout').onclick=async()=>{try{try{await result(sb.rpc('presence_leave'))}catch(e){}await result(sb.auth.signOut());location.reload()}catch(e){showToast(e.message,true)}}; }
+      function openAccountModal() { if(!onlineUser)return authGate();const owned=CARDS_CATALOG.filter(c=>Number(collectionCounts[c.id]||0)>0);const total=owned.reduce((n,c)=>n+Number(collectionCounts[c.id]||0),0);const rarities=['Mythique','Légendaire','Chaos','Épique','Rare','Peu commune','Commune'];const colors=['#e6a8ff','#e9ac48','#e64c4c','#b282e8','#609deb','#6fbd86','#b6b6b6'];openDialogModal(`<div class="profile90"><div class="profile90-head"><div class="profile90-avatar">♜</div><div><small>Mon profil</small><h2>${safeText(activeAccountPseudo)}</h2><span>● Compte connecté</span></div></div><div class="profile90-stats"><div><small>Éclats</small><strong>${Number(economyState.shards||0)}</strong></div><div><small>Cartes</small><strong>${total}</strong></div><div><small>Decks</small><strong>${decks67.length}</strong></div></div><details class="an108-fold" open><summary>Ma vitrine</summary><div id="my-showcase91"></div></details><details class="an108-fold"><summary>Progression, titres et statistiques</summary><div id="my-stats97"></div></details><details class="an108-fold" open><summary>Ma collection</summary><div><p>${owned.length} cartes différentes sur ${CARDS_CATALOG.length}</p><div class="profile90-track"><i style="width:${100*owned.length/Math.max(1,CARDS_CATALOG.length)}%"></i></div>${rarities.map((r,i)=>{const cards=owned.filter(c=>c.rarity===r);const count=cards.reduce((n,c)=>n+Number(collectionCounts[c.id]||0),0);return `<div class="profile90-rarity"><span style="color:${colors[i]}">${r}</span><div class="profile90-track"><i style="background:${colors[i]};width:${100*count/Math.max(1,total)}%"></i></div><b>${count}</b></div>`}).join('')}</div></details><details class="an108-fold"><summary>Paramètres du compte</summary><div class="an108-account-settings"><input id="new-pseudo" maxlength="24" class="bg-black p-3 w-full" placeholder="Nouveau pseudo"><button id="rename-player" class="btn-brass">Changer de pseudo</button><p id="rename-status" role="status"></p><button id="online-logout" class="btn-iron">Déconnexion</button></div></details></div>`);identity104(onlineUser.id,document.querySelector('.profile90-avatar'),document.querySelector('.profile90-head > div:nth-child(2)'),true);showcase91(onlineUser.id,document.getElementById('my-showcase91'),true);renderStats97(onlineUser.id,document.getElementById('my-stats97'));document.getElementById('rename-player').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{activeAccountPseudo=await result(sb.rpc('rename_player',{p_username:document.getElementById('new-pseudo').value}));updateAccountBadgeUI();closeDialogModal();showToast('Pseudo modifié');if(!document.getElementById('section-guild').classList.contains('hidden'))renderGuild();if(!document.getElementById('section-community').classList.contains('hidden'))renderCommunity();}catch(e){document.getElementById('rename-status').textContent=e.message;}finally{b.disabled=false;}};document.getElementById('online-logout').onclick=async()=>{try{try{await result(sb.rpc('presence_leave'))}catch(e){}await result(sb.auth.signOut());location.reload()}catch(e){showToast(e.message,true)}}; }
 
       function persistEconomy() { updateEconomyUI(); }
 
@@ -6803,9 +7536,9 @@ async function openBoss105(isBusy){
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.107 — Hall des Cinq Sceaux</h2><ul><li>Un nouvel accueil avec des accès rapides aux menus.</li><li>Une navigation classique et des décors retravaillés.</li><li>Les quêtes du jour et le deck actif sur l’accueil.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.108 — La vie à la Taverne</h2><ul><li>La taverne et les combats observables réorganisés.</li><li>Conversations privées et échanges plus lisibles.</li><li>Profils, vitrines et statistiques regroupés.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.107';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.108';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
