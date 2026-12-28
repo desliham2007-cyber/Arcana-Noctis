@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arcana Noctis — V0.117 · La révolte de l’Ordre</title>
+  <title>Arcana Noctis — V0.117 · La révolte de l’Ordre (correctif)</title>
   <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -9800,6 +9800,9 @@ async function animateVisual100(e,root){if(e.kind==='fx106'){await playRemoteFx1
         bindArenaDragListeners();
       }
 
+      let mm95Deck=null;
+function mm95InCombat(){return !!document.getElementById('story117-shell')||!!document.getElementById('boss105-shell')||!!(duelState&&duelState.phase!=='OVER'&&duelState.phase!=='WAITING'&&!document.getElementById('arena-battle-stage').classList.contains('hidden'));}
+
       function bindAllUIEvents() {
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -9993,9 +9996,8 @@ async function animateVisual100(e,root){if(e.kind==='fx106'){await playRemoteFx1
           startOnlineHostRoom(code);
         });
 
-        let mm95Deck=null,mm95Busy=false,mm95Start=0,mm95Room=null,mm95Sound=null;
+        let mm95Busy=false,mm95Start=0,mm95Room=null,mm95Sound=null;
 const mm95Box=document.createElement('aside');mm95Box.style.cssText='position:fixed;bottom:18px;right:18px;z-index:9900;background:#211910;color:#ffe4ae;border:1px solid #b89450;border-radius:12px;padding:14px;max-width:320px;display:none';document.body.append(mm95Box);
-function mm95InCombat(){return !!document.getElementById('story117-shell')||!!document.getElementById('boss105-shell')||!!(duelState&&duelState.phase!=='OVER'&&duelState.phase!=='WAITING'&&!document.getElementById('arena-battle-stage').classList.contains('hidden'));}
 function mm95Button(label,fn){const b=document.createElement('button');b.textContent=label;b.className='btn-iron mr-2 mt-2';b.onclick=fn;mm95Box.append(b);}
 async function mm95(action='status'){
  if(!onlineUser||mm95Busy)return;mm95Busy=true;
@@ -10411,12 +10413,14 @@ function story117AtlasActions(){
 }
 async function openStory117(mode='play'){
  if(story117Opening||document.getElementById('story117-shell'))return;
- if(!onlineUser){authGate();return;}
- if(story117Busy()){showToast('Quittez le combat ou le matchmaking avant le récit.',true);return;}
- const account=onlineUser.id;
  const button=document.getElementById('btn-story117');
- story117Opening=true;if(button)button.disabled=true;story117Status('Chargement de la campagne…');
+ story117Opening=true;
  try{
+  if(!onlineUser){authGate();return;}
+  if(story117Busy())throw Error('Quittez le combat ou le matchmaking avant le récit.');
+  const account=onlineUser.id;
+  if(button)button.disabled=true;
+  story117Status('Chargement de la campagne…');
   await story117Session(account);const progress=await result(sb.rpc('story117_progress'));
   if(onlineUser?.id!==account||!story117SetProgress(account,progress))return;
   if(story117Busy())throw Error('Quittez le combat ou le matchmaking avant le récit.');
@@ -10474,7 +10478,12 @@ async function openStory117(mode='play'){
   window.addEventListener('message',receive);root.append(frame,loading);document.body.append(root);
   timeout=setTimeout(()=>{if(!loaded)label.textContent='Le récit ne répond pas. Revenez au menu et réessayez.'},15000);
   frame.srcdoc=STORY117_FRAME_HTML;story117Status('');
- }catch(e){story117Status('Campagne : '+e.message,true);showToast('Campagne : '+e.message,true);}
+ }catch(e){
+  const detail=e?.message||String(e);
+  const missing=/story117_progress.*(?:schema cache|does not exist|not find)|could not find.*story117_progress/i.test(detail);
+  const message=missing?'Migration 0.117 manquante : exécutez le SQL de campagne dans Supabase. ('+detail+')':'Campagne : '+detail;
+  story117Status(message,true);showToast(message,true);console.error('Campagne 0.117',e);
+ }
  finally{story117Opening=false;if(button)button.disabled=false;}
 }
 
