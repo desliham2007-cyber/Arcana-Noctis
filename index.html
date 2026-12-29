@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arcana Noctis — V0.122 · Arène immersive</title>
+  <title>Arcana Noctis — V0.123 · Les initiations</title>
   <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -3859,7 +3859,7 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-[#14100d]/95 border border-amber-500/60 rounded-2xl p-5 flex flex-col justify-between gap-4">
-            <div><span class="text-amber-300 text-xs uppercase">Débutant · Deck prêté</span><h3 class="font-display text-lg text-[#f4dfaa] mt-2">Combat tutoriel</h3><p class="font-body text-sm text-[#cbbba2] mt-2">Apprenez en jouant contre un bot. 20 cartes fournies, aucune collection nécessaire. Sans récompense.</p></div>
+            <div><span class="text-amber-300 text-xs uppercase">Débutant · Deck prêté</span><h3 class="font-display text-lg text-[#f4dfaa] mt-2">Combat tutoriel</h3><p class="font-body text-sm text-[#cbbba2] mt-2">Apprenez les six gestes essentiels contre le Maître du Sanctuaire. Deck de 20 cartes fourni, sans chrono ni récompense.</p></div>
             <button type="button" id="btn-menu-tutorial" class="btn-brass w-full py-3 rounded-xl font-display text-xs font-bold">Commencer le tutoriel</button>
           </div>
           <div class="bg-[#14100d]/95 border border-[#6b5327] hover:border-[#e5c882] rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
@@ -3928,7 +3928,7 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
              <button type="button" id="btn-toggle-chronicle" aria-controls="chronicle-drawer" aria-haspopup="dialog" aria-expanded="false" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-200 border border-amber-500/30 text-[11px] font-display font-semibold cursor-pointer">
               Chronique (<span id="chronicle-count-badge">2</span>)
             </button>
-            <button type="button" id="btn-restart-duel" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-950/70 text-rose-200 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
+            <button type="button" id="tut123-combat-toggle" class="hidden" aria-expanded="true" aria-controls="tutorial-combat-guide">Masquer le guide</button><button type="button" id="btn-restart-duel" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-950/70 text-rose-200 border border-zinc-700 text-[11px] font-semibold cursor-pointer">
               Abandonner / Relancer
             </button>
           </div>
@@ -4096,7 +4096,7 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
             </div>
           </div>
 
-          <aside id="tutorial-combat-guide" class="hidden mentor-dialog" role="status" aria-live="polite"><div class="mentor-portrait" aria-hidden="true">✦</div><div class="mentor-copy"><div class="mentor-name">Maître du Sanctuaire <span>• Initiation</span></div><div id="mentor-message"></div></div></aside><div id="ui-action-hint" role="status" class="ui-action-hint"></div>
+          <aside id="tutorial-combat-guide" class="hidden mentor-dialog"><div class="mentor-portrait" aria-hidden="true">✦</div><div class="mentor-copy"><div class="tut123-lesson-head"><strong id="tut123-combat-title">Initiation</strong><small id="tut123-combat-count">0/6</small></div><div id="mentor-message" role="status" aria-live="polite"></div><div class="tut123-goals"><span data-tut123-goal="mana">Mana</span><span data-tut123-goal="summon">Invocation</span><span data-tut123-goal="move">Déplacement</span><span data-tut123-goal="object">Objet</span><span data-tut123-goal="terrain">Terrain</span><span data-tut123-goal="attack">Attaque</span></div></div></aside><div id="ui-action-hint" role="status" class="ui-action-hint"></div>
           <div id="selected-unit-toolbar" class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-300"></div>
         </div>
 
@@ -4283,40 +4283,12 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
   </div>
 
   <!-- GUIDE TUTORIEL INTERACTIF -->
-  <div id="interactive-tutorial-card" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-[60] sm:max-w-md w-auto rounded-2xl border-2 border-[#e5c882] bg-[#16110d]/96 backdrop-blur-md p-4 sm:p-5 shadow-[0_18px_50px_rgba(0,0,0,0.95)] space-y-3">
-    <div class="flex items-center justify-between gap-2 border-b border-[#4a3a1e] pb-2">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-[#e5c882] font-display text-[10px] font-bold uppercase tracking-widest">
-          Tutoriel
-        </span>
-        <span id="tutorial-step-badge" class="font-mono text-xs text-[#cbbba2] font-bold">Étape 1 / 5</span>
-      </div>
-      <button type="button" id="btn-tutorial-close" class="text-xs text-zinc-400 hover:text-white px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 cursor-pointer">
-        Quitter
-      </button>
-    </div>
-
-    <div class="space-y-1.5">
-      <h3 id="tutorial-step-title" class="font-display text-base sm:text-lg font-extrabold text-[#f4dfaa]">
-        Bienvenue dans le Sanctuaire
-      </h3>
-      <p id="tutorial-step-desc" class="font-body text-sm text-[#dfd3be] leading-snug">
-        Ouvrez vos boosters gratuits pour enrichir la collection propre à votre compte.
-      </p>
-    </div>
-
-    <div class="flex items-center justify-between gap-2 pt-1">
-      <button type="button" id="btn-tutorial-prev" class="btn-iron px-3 py-2 rounded-xl font-display font-bold text-[11px] uppercase">
-        ← Précédent
-      </button>
-      <button type="button" id="btn-tutorial-action" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-display font-bold text-[11px] uppercase cursor-pointer">
-        Essayer ici
-      </button>
-      <button type="button" id="btn-tutorial-next" class="btn-brass px-3.5 py-2 rounded-xl font-display font-extrabold text-[11px] uppercase">
-        Suivant →
-      </button>
-    </div>
-  </div>
+  <aside id="interactive-tutorial-card" class="hidden" aria-label="Visite guidée" role="region">
+    <div class="tut123-header"><div><div class="tut123-seal" aria-hidden="true"><span>✦</span></div><span>Visite du Sanctuaire</span><strong id="tutorial-step-badge">1 / 7</strong></div><button type="button" id="btn-tutorial-close">Passer ✕</button></div>
+    <div class="tut123-track"><span id="tutorial-step-progress"></span></div>
+    <h3 id="tutorial-step-title"></h3><p id="tutorial-step-desc" aria-live="polite"></p>
+    <div class="tut123-actions"><button type="button" id="btn-tutorial-prev">← Retour</button><button type="button" id="btn-tutorial-action">Repérer la zone</button><button type="button" id="btn-tutorial-next">Suivant →</button></div>
+  </aside>
 
   <div id="toast-stack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
@@ -6282,7 +6254,7 @@ function drawDecks67(){const grid=document.getElementById('deck67-grid');grid.re
       async function enterOnline(user,pseudo){
         await result(sb.rpc('initialize_player',{p_username:pseudo||user.user_metadata?.username||('Joueur-'+user.id.slice(0,8))}));
         const profile=await result(sb.from('profiles').select('username').single());onlineUser=user;activeAccountCode=user.id;activeAccountPseudo=profile.username;
-        await refreshOnline(true);void loadQuest68();void loadStory117();updateAccountBadgeUI();document.getElementById('online-gate')?.remove();presencePing();
+        await refreshOnline(true);void loadQuest68();void loadStory117();updateAccountBadgeUI();document.getElementById('online-gate')?.remove();presencePing();maybeStartTutorial123(user);
       }
       function authGate(message=''){
         document.getElementById('online-gate')?.remove();const gate=document.createElement('div');gate.id='online-gate';gate.style.cssText='position:fixed;inset:0;z-index:99999;background:#100d0b;display:grid;place-items:center;overflow:auto';
@@ -6646,6 +6618,7 @@ setInterval(refreshTavern89,3000);
       }
 
       function setActiveTab(tabName) {
+        if(!document.getElementById('interactive-tutorial-card')?.classList.contains('hidden')&&TUTORIAL_STEPS[currentTutorialStep]?.tab!==tabName)closeTutorialGuide();
         const allTabs = ['home', 'collection', 'grimoire', 'deck', 'arena', 'guild', 'community','codex'];
         allTabs.forEach((name) => {
           const sec = document.getElementById(`section-${name}`);
@@ -6710,6 +6683,7 @@ setInterval(refreshTavern89,3000);
         return false;
       }
       function enterCombatStage(mode = 'ai', openLobby = false) {
+        closeTutorialGuide();
         if (mode === 'ai' && !requirePlayableDeck()) return false;
         if (mode !== 'online' && duelMode === 'online') closePeerConnection();
         const menu = document.getElementById('arena-combat-menu');
@@ -7076,68 +7050,199 @@ setInterval(refreshTavern89,3000);
       }
 
       const TUTORIAL_STEPS = [
-        {
-          title: '1. Le Sanctuaire & vos Boosters',
-          desc: 'Ouvrez vos boosters gratuits rechargés toutes les 12 minutes ou utilisez vos Éclats d’Astrée pour enrichir la collection propre à votre compte.',
-          runAction: () => {
-            setActiveTab('collection');
-            handleOpenBooster('Général');
-          }
-        },
-        {
-          title: '2. Votre Collection Personnelle',
-          desc: 'Toutes vos cartes découvertes sont enregistrées sur votre compte. Cliquez sur une carte pour ouvrir son parchemin détaillé.',
-          runAction: () => {
-            setActiveTab('grimoire');
-          }
-        },
-        {
-          title: '3. La Créer votre deck (20 Cartes)',
-          desc: 'Composez un deck de 20 cartes exactes (3 exemplaires max par carte) ou utilisez le bouton Compléter (20).',
-          runAction: () => {
-            setActiveTab('deck');
-          }
-        },
-        {
-          title: '4. Rituel des Bourses de Mana',
-          desc: 'En début de tour dans l’Arène, choisissez +1 Capacité Max sur une bourse puis répartissez vos 3 manas.',
-          runAction: () => {
-            setActiveTab('arena');
-            startBot672();
-          }
-        },
-        {
-          title: '5. Combat & Récompenses',
-          desc: 'Invoquez vos combattants, déplacez-les (1 mana) et attaquez pour atteindre 5 K.O. ; 30 Éclats par K.O. et 50 de bonus de victoire en PvP ; 15 par K.O. et 25 de bonus de victoire contre le bot !',
-          runAction: () => {
-            setActiveTab('arena');
-            startBot672();
-          }
-        }
+        {title:'Bienvenue à Arcana Noctis',tab:'home',target:'.home107-hero',desc:'Découvrez vos cartes, composez votre deck et affrontez d’autres duellistes. Depuis l’accueil, retrouvez votre progression, vos quêtes et votre deck actif.'},
+        {title:'Le Sanctuaire secret',tab:'collection',target:'#booster-pack-btn',desc:'Ouvrez des boosters pour découvrir des cartes. Le paquet général et Le Paradis déchu ont des cartes différentes. Les Éclats d’Astrée permettent aussi d’obtenir des boosters. Cette visite ne dépense aucune ressource.'},
+        {title:'Votre grimoire',tab:'grimoire',target:'#c119-extensions',desc:'Filtrez vos cartes par extension, famille et rareté. Cliquez sur une carte pour lire ses statistiques et sa capacité. L’onglet Recyclage permet de convertir les exemplaires inutiles en éclats.'},
+        {title:'Composer un deck',tab:'deck',target:'#deck67-grid',desc:'Un deck valide contient exactement 20 cartes, au moins 5 personnages et généralement 3 exemplaires maximum d’une même carte. Associez des familles qui fonctionnent ensemble et prévoyez du mana pour vos attaques.'},
+        {title:'Découvrir le monde',tab:'codex',target:'.codex114-nav',desc:'Le Codex rassemble les chroniques, le bestiaire et la carte du monde. Collectionnez les cartes liées aux régions pour révéler les lieux et découvrir leur histoire.'},
+        {title:'Retrouver les autres duellistes',tab:'community',target:'#section-community .comm-hero',desc:'La communauté permet de retrouver des joueurs, de consulter leurs profils et collections, et de discuter avec vos amis.'},
+        {title:'À votre premier combat',tab:'arena',target:'#btn-menu-tutorial',desc:'Le combat tutoriel fournit un deck de 20 cartes et vous explique le mana, l’invocation, les déplacements, les objets, les terrains et les attaques. Vous pouvez le rejouer gratuitement, sans gain ni perte.'}
       ];
       let currentTutorialStep = 0;
-
-      function renderTutorialStep() {
-        const card = document.getElementById('interactive-tutorial-card');
-        if (!card) return;
-        const step = TUTORIAL_STEPS[currentTutorialStep] || TUTORIAL_STEPS[0];
-        document.getElementById('tutorial-step-badge').textContent = `Étape ${currentTutorialStep + 1} / ${TUTORIAL_STEPS.length}`;
-        document.getElementById('tutorial-step-title').textContent = step.title;
-        document.getElementById('tutorial-step-desc').textContent = step.desc;
-        document.getElementById('btn-tutorial-prev').disabled = currentTutorialStep === 0;
-        document.getElementById('btn-tutorial-next').textContent =
-          currentTutorialStep === TUTORIAL_STEPS.length - 1 ? 'Terminer ✓' : 'Suivant →';
-        card.classList.remove('hidden');
+      function clearTutorialHighlights123(scope='menu'){
+        document.querySelectorAll('.tut123-'+scope+'-focus').forEach(el=>el.classList.remove('tut123-'+scope+'-focus'));
       }
-
-      function startTutorialGuide(stepIdx = 0) {
-        currentTutorialStep = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, stepIdx));
+      function focusTutorialMenu123(scroll=false){
+        clearTutorialHighlights123();
+        const step=TUTORIAL_STEPS[currentTutorialStep];
+        const nav=document.querySelector('.nav-tab-btn[data-tab="'+step.tab+'"]');
+        nav?.classList.add('tut123-menu-focus');
+        const target=document.querySelector(step.target);
+        if(target&&target.getBoundingClientRect().width>0){
+          target.classList.add('tut123-menu-focus');
+          if(scroll)target.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+      }
+      function renderTutorialStep() {
+        const card=document.getElementById('interactive-tutorial-card');
+        if(!card)return;
+        const step=TUTORIAL_STEPS[currentTutorialStep],last=currentTutorialStep===TUTORIAL_STEPS.length-1;
+        setActiveTab(step.tab);
+        if(step.tab==='arena')showCombatMenu();
+        window.scrollTo({top:0,behavior:'auto'});
+        document.getElementById('tutorial-step-badge').textContent=(currentTutorialStep+1)+' / '+TUTORIAL_STEPS.length;
+        document.getElementById('tutorial-step-title').textContent=step.title;
+        document.getElementById('tutorial-step-desc').textContent=step.desc;
+        document.getElementById('tutorial-step-progress').style.width=((currentTutorialStep+1)/TUTORIAL_STEPS.length*100)+'%';
+        document.getElementById('btn-tutorial-prev').disabled=currentTutorialStep===0;
+        document.getElementById('btn-tutorial-next').textContent=last?'Terminer':'Suivant →';
+        document.getElementById('btn-tutorial-action').textContent=last?'Combattre →':'Repérer la zone';
+        card.classList.remove('hidden');
+        focusTutorialMenu123();
+      }
+      function startTutorialGuide(stepIdx=0){
+        if(mm95InCombat()){showToast('Terminez ou quittez le combat avant de lancer la visite.',true);return;}
+        currentTutorialStep=Math.max(0,Math.min(TUTORIAL_STEPS.length-1,stepIdx));
         renderTutorialStep();
       }
+      function closeTutorialGuide(){
+        document.getElementById('interactive-tutorial-card')?.classList.add('hidden');
+        clearTutorialHighlights123();
+      }
+      function tutorialMenuAction123(){
+        if(currentTutorialStep===TUTORIAL_STEPS.length-1){
+          closeTutorialGuide();setActiveTab('arena');enterCombatStage('tutorial',false);
+        }else focusTutorialMenu123(true);
+      }
 
-      function closeTutorialGuide() {
-        const card = document.getElementById('interactive-tutorial-card');
-        if (card) card.classList.add('hidden');
+      // The guide is offered once per empty account on this browser.
+      function maybeStartTutorial123(user){
+        if(!user?.id||Object.values(collectionCounts).some(n=>Number(n)>0)||decks67.length)return;
+        const key='arcana-tutorial123-intro-'+user.id;
+        try{if(localStorage.getItem(key)==='1')return;}catch(e){}
+        if(mm95InCombat())return;
+        try{
+          startTutorialGuide(0);
+          if(!document.getElementById('interactive-tutorial-card')?.classList.contains('hidden')){
+            try{localStorage.setItem(key,'1');}catch(e){}
+          }
+        }catch(e){console.warn('Visite guidée indisponible',e);}
+      }
+
+      // The practice match uses the same catalogue, payment, positioning and attack engine as a real duel.
+      const TUT123_PLAYER=['an39_w5','an36_81','an36_67','an39_w4','an36_91','an36_89','an36_94','an36_82','an36_87','an36_98','an36_108','an36_99','an36_104','an36_103','an36_84','an36_91','an39_w5','an36_67','an36_89','an36_79'];
+      const TUT123_BOT=['an36_87','an36_82','an36_104','an36_84','an36_98','an36_87','an36_82','an36_104','an36_108','an36_103','an36_84','an36_98','an36_87','an36_82','an36_104','an36_108','an36_103','an36_84','an36_98','an36_103'];
+      const TUT123_GOALS=[['mana','Mana'],['summon','Invocation'],['move','Déplacement'],['object','Objet'],['terrain','Terrain'],['attack','Attaque']];
+      function tutorialProgress123(){
+        const d=duelState;if(d?.mode!=='tutorial')return null;
+        const t=d.tutorial123||(d.tutorial123={flags:{},hidden:false});
+        const f=t.flags,p=d.p1;
+        if(d.activeSide==='p1'&&d.phase==='ACTION')f.mana=true;
+        if(Object.values(p.board).some(u=>u?.card.category==='Personnage')||p.discard.some(c=>c?.category==='Personnage'))f.summon=true;
+        if(Object.values(p.board).some(u=>u?.movedTurn))f.move=true;
+        if(p.report?.objects>0)f.object=true;
+        if(d.visual100?.some(v=>v.side==='p1'&&CARD_BY_ID[v.card]?.category==='Terrain'&&CARD_BY_ID[v.card]?.terrainKind!=='DESTROY'))f.terrain=true;
+        if(p.report?.attacks>0)f.attack=true;
+        return t;
+      }
+      function tutorialPlan123(){
+        const d=duelState,t=tutorialProgress123(),f=t.flags,p=d.p1;
+        const done=TUT123_GOALS.filter(([k])=>f[k]).length;
+        const result=(title,message,targets=[])=>({done,title,message,targets});
+        const slot=k=>'[data-board-side="p1"][data-board-slot="'+k+'"]';
+        const enemy=k=>'[data-board-side="p2"][data-board-slot="'+k+'"]';
+        const hand=i=>'#player-hand-row [data-play-hand="'+i+'"]';
+        const bags=p.bags;
+        const bag=k=>'#player-mana-bags [data-pick-bag="'+k+'"]:not(:disabled)';
+        const units=Object.entries(p.board).filter(([,u])=>u);
+        const foes=Object.entries(d.p2.board).filter(([,u])=>u);
+        const free=BOARD_SLOTS.filter(s=>isSlotOpen('p1',s.id)&&!p.board[s.id]).map(s=>s.id);
+        const choices=p.hand.map((id,i)=>({c:CARD_BY_ID[id],i})).filter(x=>x.c&&canAffordCost('p1',eldCost115('p1',x.c)));
+        const summon=choices.find(x=>x.c.category==='Personnage'&&free.some(k=>x.c.placeRule==='ANY'||x.c.placeRule===k));
+        const attack=units.find(([k])=>canUnitAttackNow('p1',k)&&foes.some(([e])=>canTarget('p1',k,e)));
+        const move=units.find(([k,u])=>!u.movedTurn&&canAffordCost('p1',eldMoveCost116('p1',k))&&free.some(s=>u.card.placeRule==='ANY'||u.card.placeRule===s));
+        const object=choices.find(x=>x.c.id==='an36_67'&&p.unlockedBack<2)||choices.find(x=>x.c.id==='an36_89'&&units.length);
+        const terrain=!d.terrain&&choices.find(x=>x.c.category==='Terrain'&&x.c.terrainKind!=='DESTROY');
+        if(d.phase==='OVER')return result(done===6?'Initiation terminée':'Fin de l’entraînement',(d.winner==='p1'?'Victoire ! ':'Duel terminé. ')+done+'/6 gestes appris. Rejouez le tutoriel depuis le menu Combat.');
+        if(d.activeSide!=='p1')return result('Tour adverse','Observez l’adversaire : il pioche, répartit son mana, invoque et attaque. Les dégâts persistent entre les tours.');
+        if(d.phase==='MANA_CAP'){
+          let k=bags.Worgen.max<10?'Worgen':FIVE_MANA_TYPES.find(x=>bags[x].max<10);
+          return result('Agrandir une bourse','Cliquez sur une bourse pour augmenter sa capacité de 1. Worgen est conseillé avec ce deck.',k?[bag(k)]:[]);
+        }
+        if(d.phase==='MANA_DIST'){
+          let k=bags.Worgen.cur<bags.Worgen.max?'Worgen':FIVE_MANA_TYPES.find(x=>bags[x].cur<bags[x].max);
+          return result('Répartir le mana','Encore '+d.manaLeftToDistribute+' mana à répartir. Cliquez sur les bourses non pleines. Le nombre de gauche est le mana disponible.',k?[bag(k)]:[]);
+        }
+        if(d.pending?.type==='SUMMON'){
+          const c=CARD_BY_ID[p.hand[d.pending.handIdx]];
+          return result('Choisir un emplacement','Placez '+(c?.name||'la carte')+' sur un emplacement libre autorisé.',free.filter(k=>c?.placeRule==='ANY'||c?.placeRule===k).map(slot));
+        }
+        if(d.pending?.type==='MOVE'){
+          const u=p.board[d.pending.fromSlot];
+          return result('Déplacer votre personnage','Choisissez un emplacement libre compatible. Un déplacement coûte normalement 1 mana.',free.filter(k=>u?.card.placeRule==='ANY'||u?.card.placeRule===k).map(slot));
+        }
+        if(d.pending?.type==='ATTACK'){
+          return result('Choisir la cible','Cliquez sur un adversaire autorisé pour lancer le dé.',foes.filter(([k])=>canTarget('p1',d.pending.fromSlot,k)).map(([k])=>enemy(k)));
+        }
+        if(done===6)return result('Les six gestes sont maîtrisés','Terminez le duel librement : 5 K.O., 3 Jades ou aucun personnage restant chez l’adversaire permettent de gagner.');
+        if((!f.summon||!units.length)&&summon)return result('Invoquer un personnage','Glissez '+summon.c.name+' sur une case libre, ou cliquez sur sa carte puis « Invoquer cette carte ».', [hand(summon.i),...free.filter(k=>summon.c.placeRule==='ANY'||summon.c.placeRule===k).slice(0,1).map(slot)]);
+        if(!f.attack&&attack){
+          const [k,u]=attack;const targets=foes.filter(([e])=>canTarget('p1',k,e));
+          return result('Lancer votre première attaque','Glissez '+u.card.name+' sur une cible adverse, ou sélectionnez-le puis Attaquer. En D6 normal : 1 échec, 2–5 réussite, 6 critique.',[slot(k),enemy(targets[0][0])]);
+        }
+        if(!f.move&&move)return result('Changer de position','Glissez '+move[1].card.name+' vers une case libre alliée, ou utilisez « Déplacer ». Coût normal : 1 mana.',[slot(move[0]),slot(free.find(k=>move[1].card.placeRule==='ANY'||move[1].card.placeRule===k))]);
+        if(!f.object&&object)return result('Utiliser un objet','Cliquez sur '+object.c.name+' puis « Jouer cette carte ». '+(object.c.id==='an36_67'?'Une réserve supplémentaire sera débloquée.':'Cet objet augmente la DEF de votre personnage.'),[hand(object.i)]);
+        if(!f.terrain&&terrain)return result('Modifier le terrain','Jouez '+terrain.c.name+' depuis votre main : le terrain affecte les deux camps. Un seul terrain peut être actif.',[hand(terrain.i)]);
+        if(!f.move&&summon&&units.length<2&&summon.c.placeRule==='ANY')return result('Préparer un déplacement','Invoquez '+summon.c.name+' : ce personnage pourra changer de position.',[hand(summon.i)]);
+        if(!f.attack&&units.some(([,u])=>u.summonedTurn))return result('Préparer le prochain tour','Un personnage ne peut pas attaquer le tour de son invocation. Terminez votre tour pour le rendre prêt.', ['#btn-end-turn']);
+        if(!f.attack&&!foes.length)return result('Attendre une cible','L’adversaire doit d’abord poser un personnage. Terminez votre tour.', ['#btn-end-turn']);
+        return result('Préparer la suite','Vous pouvez jouer d’autres cartes ou terminer votre tour pour piocher et récupérer du mana. Les étapes restent validées.', ['#btn-end-turn']);
+      }
+      function renderTutorialCombat123(){
+        const stage=document.getElementById('arena-battle-stage'),guide=document.getElementById('tutorial-combat-guide');
+        if(!stage||!guide)return;
+        clearTutorialHighlights123('combat');
+        const t=tutorialProgress123();
+        stage.classList.toggle('tut123-active',!!t);
+        stage.classList.toggle('tut123-visible',!!t&&!t.hidden);
+        guide.classList.toggle('hidden',!t||t.hidden);
+        const toggle=document.getElementById('tut123-combat-toggle');
+        toggle.classList.toggle('hidden',!t);
+        if(!t)return;
+        toggle.textContent=t.hidden?'Afficher le guide':'Masquer le guide';
+        toggle.setAttribute('aria-expanded',String(!t.hidden));
+        const plan=tutorialPlan123();
+        document.getElementById('tut123-combat-title').textContent=plan.title;
+        const msg=document.getElementById('mentor-message');
+        if(msg.textContent!==plan.message)msg.textContent=plan.message;
+        document.getElementById('tut123-combat-count').textContent=plan.done+'/6';
+        for(const [k] of TUT123_GOALS)document.querySelector('[data-tut123-goal="'+k+'"]')?.classList.toggle('learned',!!t.flags[k]);
+        if(!t.hidden)for(const selector of plan.targets)document.querySelector(selector)?.classList.add('tut123-combat-focus');
+      }
+      async function executeTutorialTurn123(){
+        const d=duelState;if(d?.mode!=='tutorial'||d.activeSide!=='p2'||d.botRunning80)return;
+        d.botRunning80=true;d.phase='ACTION';
+        const ai=d.p2;
+        const pause=async(ms)=>{renderArenaSection();await new Promise(r=>setTimeout(r,ms));return duelState===d&&d.phase!=='OVER'&&d.activeSide==='p2';};
+        for(const u of Object.values(ai.board))if(u){u.summonedTurn=false;u.movedTurn=false;u.attackedTurn=false;}
+        drawCardForSide('p2');pushDuelLog('Le Maître du Sanctuaire pioche.','ai');
+        applyTerrainStartTurn('p2');if(d.phase==='OVER'||!await pause(450))return;
+        const next=ai.hand.map(id=>CARD_BY_ID[id]).find(c=>c?.category==='Personnage');
+        const preferred=next?.family||'Voleur';
+        const order=[preferred,...FIVE_MANA_TYPES.filter(k=>k!==preferred)].filter(k=>ai.bags[k]);
+        const cap=order.find(k=>ai.bags[k].max<10);if(cap)ai.bags[cap].max++;
+        for(let i=0;i<3;i++){const k=order.find(k=>ai.bags[k].cur<ai.bags[k].max);if(!k)break;ai.bags[k].cur++;}
+        if(!await pause(350))return;
+        // Allow one invocation per turn. New characters cannot attack yet.
+        for(let i=0;i<ai.hand.length;i++){
+          const c=CARD_BY_ID[ai.hand[i]];
+          if(c?.category!=='Personnage'||!canAffordCost('p2',eldCost115('p2',c)))continue;
+          const s=BOARD_SLOTS.find(s=>isSlotOpen('p2',s.id)&&!ai.board[s.id]&&(c.placeRule==='ANY'||c.placeRule===s.id));
+          if(s&&executeSummon('p2',i,s.id)){if(!await pause(650))return;break;}
+        }
+        for(const [k,u] of Object.entries(ai.board)){
+          if(!u||!canUnitAttackNow('p2',k))continue;
+          const target=Object.keys(d.p1.board).find(s=>canTarget('p2',k,s));
+          if(target&&resolveAttack('p2',k,'p1',target)){if(!await pause(950))return;break;}
+        }
+        if(d.phase==='OVER')return;
+        endEffects40('p2');if(d.phase==='OVER')return;
+        d.turn++;d.botRunning80=false;d.activeSide='p1';
+        for(const u of Object.values(d.p1.board))if(u){u.summonedTurn=false;u.movedTurn=false;u.attackedTurn=false;}
+        const drawn=drawCardForSide('p1');
+        applyTerrainStartTurn('p1');if(d.phase==='OVER')return;
+        d.phase='MANA_CAP';
+        pushDuelLog('=== Votre Tour '+d.turn+(drawn?' (Pioche : '+drawn.name+')':'')+' ===','gold');renderArenaSection();
       }
 
       const audioPrefs66 = (()=>{let v={music:40,effects:70,mute:false};try{const x=JSON.parse(localStorage.getItem('arcana-audio-66')||'{}');for(const k of ['music','effects'])if(Number.isFinite(x[k]))v[k]=Math.max(0,Math.min(100,x[k]));v.mute=x.mute===true;}catch(e){}return v;})();
@@ -8671,9 +8776,9 @@ function initCollection119(){
         localClock81=null;
         document.getElementById("spec-enable92").checked=false;
         duelMode = mode;
-        const trainingDeck = [...Object.keys(forms76),...CARDS_CATALOG.filter(c=>c.category==='Personnage'&&!forms76[c.id]).slice(0,20-Object.keys(forms76).length).map(c=>c.id)];
+        const trainingDeck = TUT123_PLAYER;
         const p1Deck = mode === 'tutorial' ? trainingDeck.slice() : shuffleArray(playerDeckIds.length === 20 ? playerDeckIds : buildValid20Deck());
-        const p2Deck = mode === 'ai' ? botDeck69() : mode === 'tutorial' ? trainingDeck.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
+        const p2Deck = mode === 'ai' ? botDeck69() : mode === 'tutorial' ? TUT123_BOT.slice() : guaranteeStartingCharacter(shuffleArray(CARDS_CATALOG.filter(card=>!card.baseId).map(card => card.id))).slice(0, 20);
 
         if(mode==='ai') p2Name += ' · '+botConfig69.personality;
         const createSide = (name, originalDeck) => {
@@ -8694,7 +8799,7 @@ function initCollection119(){
         duelState = {
           mode,
           timed70: mode==='online'||(mode==='ai'&&botConfig69.timed!==false),
-          botDifficulty69: mode==='ai'?botConfig69.difficulty:null,
+          botDifficulty69: mode==='ai'?botConfig69.difficulty:mode==='tutorial'?'easy':null,
           botPersonality692: mode==='ai'?botConfig69.personality:null,
           reportId: Date.now().toString(36)+Math.random().toString(36).slice(2),
           startedAt: Date.now(),
@@ -9708,6 +9813,7 @@ function initCollection119(){
       }
 
       async function executeAITurn() {
+        if(duelState?.mode==='tutorial')return executeTutorialTurn123();
         if (!duelState || duelState.phase === 'OVER' || duelState.activeSide!=='p2' || duelState.botRunning80) return;
         duelState.botRunning80=true;
         const current=duelState; const pause=async(ms)=>{renderArenaSection();await new Promise(r=>setTimeout(r,ms));return duelState===current&&current.phase!=='OVER'&&current.activeSide==='p2';}; const ai = duelState.p2; duelState.phase='ACTION';
@@ -10009,22 +10115,6 @@ async function animateVisual100(e,root){if(e.kind==='fx106'){await playRemoteFx1
         document.getElementById('opp-graveyard-count').textContent = String(oppSt.discard.length);
         document.getElementById('chronicle-count-badge').textContent = String(duelState.logs.length);
 
-        const guide = document.getElementById('tutorial-combat-guide');
-        guide.classList.toggle('hidden', duelState.mode !== 'tutorial');
-        if (duelState.mode === 'tutorial') {
-          const units = Object.values(mySt.board).filter(Boolean);
-          let lesson = 'Objectif : éliminez 5 personnages adverses. Les capacités se déclenchent automatiquement selon leur texte.';
-          if (duelState.phase === 'OVER') lesson = 'Tutoriel terminé ! Vous pouvez le rejouer depuis le menu Arène.';
-          else if (!isLocalTurn()) lesson = 'Observez le bot. Les dégâts restent sur les personnages entre les tours.';
-          else if (duelState.phase === 'MANA_CAP') lesson = 'Augmentez un sac de mana. Ordre est conseillé pour jouer la Cathédrale plus tard.';
-          else if (duelState.phase === 'MANA_DIST') lesson = 'Remplissez les sacs disponibles. Le Mercenaire accepte tout type de mana.';
-          else if (!units.length) lesson = 'Invoquez le Mercenaire d’Acier : glissez-le au corps à corps. Coût : 1 mana quelconque.';
-          else if (duelState.turn === 1) lesson = 'Un personnage invoqué ne peut pas attaquer ce tour. Essayez un déplacement vers un emplacement libre (1 mana), ou jouez Tactique de Flanc pour ouvrir une place arrière. Puis terminez le tour.';
-          else if (units.some(u=>!u.summonedTurn&&!u.attackedTurn) && Object.values(oppSt.board).some(Boolean)) lesson = 'Glissez un personnage prêt sur un ennemi. D6 : 1 = échec, 2–5 = touché, 6 = critique. Une attaque par personnage et par tour.';
-          else lesson = 'Essayez un objet (Élixir pour soigner), un déplacement ou la Cathédrale (2 mana Ordre). Les capacités passives sont automatiques. Terminez votre tour quand vous êtes prêt.';
-          const message = document.getElementById('mentor-message');
-          if (message.textContent !== lesson) message.textContent = lesson;
-        }
         const hint = document.getElementById('ui-action-hint');
         if (hint) {
           let message = 'Glissez une carte de votre main sur un emplacement libre. Sélectionnez un combattant pour attaquer ou le déplacer.';
@@ -10297,6 +10387,7 @@ async function animateVisual100(e,root){if(e.kind==='fx106'){await playRemoteFx1
         });
 
         bindArenaDragListeners();
+        renderTutorialCombat123();
       }
 
       let mm95Deck=null;
@@ -10388,12 +10479,10 @@ function mm95InCombat(){return !!document.getElementById('story117-shell')||!!do
           }
         });
         document.getElementById('btn-tutorial-action').addEventListener('click', () => {
-          const step = TUTORIAL_STEPS[currentTutorialStep];
-          if (step && typeof step.runAction === 'function') {
-            step.runAction();
-          }
+          tutorialMenuAction123();
         });
         document.getElementById('btn-tutorial-close').addEventListener('click', closeTutorialGuide);
+        document.getElementById('tut123-combat-toggle').addEventListener('click',()=>{if(duelState?.mode==='tutorial'){const t=tutorialProgress123();t.hidden=!t.hidden;renderTutorialCombat123();}});
         document.getElementById('btn-close-card-modal').addEventListener('click', closeCardModal);
         document.getElementById('btn-close-info-modal').addEventListener('click', closeDialogModal);
 
@@ -11494,9 +11583,9 @@ bindCodexLibrary114();
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.122 — Arène immersive</h2><ul><li>Une arène en pierre et des décors animés pour chaque terrain.</li><li>Réserves de mana améliorées et emplacements arrière recentrés.</li><li>Combat sur un seul écran sur ordinateur, chronique plus accessible.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.123 — Les initiations</h2><ul><li>Une visite guidée des menus en sept étapes.</li><li>Un véritable combat d’initiation avec un deck prêté et un adversaire adapté.</li><li>Six gestes à apprendre, des indications en temps réel et aucun chronomètre.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.122';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.123';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
@@ -11793,5 +11882,49 @@ body:has(#section-arena:not(.hidden) #arena-battle-stage.arena122:not(.hidden):n
 }
 </style>
 
+<style id="tut123-style">/* Guided tour: no overlay intercepts a click on the real menu. */
+#interactive-tutorial-card:not(.hidden){display:block!important;position:fixed!important;z-index:75!important;left:auto!important;right:clamp(12px,2vw,30px)!important;bottom:clamp(12px,2vw,25px)!important;width:min(410px,calc(100vw - 24px))!important;max-width:none!important;padding:17px!important;color:#ecddc2!important;border:1px solid #bca26a!important;border-radius:12px!important;background:linear-gradient(145deg,#27251e,#151515 62%,#211912)!important;box-shadow:0 12px 42px #000b,0 0 0 3px #ab854b22!important;}
+#interactive-tutorial-card .tut123-header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dfc58e;font:700 11px/1.3 Cinzel,Georgia,serif;letter-spacing:.08em}
+#interactive-tutorial-card .tut123-header>div{display:flex;align-items:center;gap:9px}
+#interactive-tutorial-card .tut123-seal{width:26px;height:26px;display:grid;place-items:center;border:1px solid #b99b62;transform:rotate(45deg);border-radius:4px;background:#3d3221}
+#interactive-tutorial-card .tut123-seal span{transform:rotate(-45deg)}
+#interactive-tutorial-card .tut123-track{height:3px;background:#7a69513b;border-radius:5px;margin:12px 0 15px;overflow:hidden}
+#tutorial-step-progress{display:block;height:100%;background:linear-gradient(90deg,#96723d,#f9dc97);transition:width .25s ease}
+#interactive-tutorial-card #tutorial-step-title{margin:0 0 8px!important;color:#f5e1b5!important;font:700 21px/1.15 Cinzel,Georgia,serif!important}
+#interactive-tutorial-card #tutorial-step-desc{margin:0 0 17px!important;font:400 14px/1.55 Inter,Arial,sans-serif!important;color:#e3d8c6!important;}
+#interactive-tutorial-card .tut123-actions{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+#interactive-tutorial-card button{cursor:pointer;border:1px solid #89745580;border-radius:5px;background:#24221e;color:#eddfc7;font:700 11px/1.2 Inter,Arial,sans-serif;padding:9px 10px}
+#interactive-tutorial-card button:disabled{opacity:.35;cursor:not-allowed}
+#interactive-tutorial-card #btn-tutorial-close{padding:5px 8px;font-size:10px;color:#d4c6ad}
+#interactive-tutorial-card #btn-tutorial-next{background:linear-gradient(#e9cc8f,#ae8544);color:#241b0f;border-color:#e4c88c}
+#interactive-tutorial-card #btn-tutorial-action{color:#dacaab;text-decoration:underline;text-underline-offset:3px;}
+.tut123-menu-focus,.tut123-combat-focus{outline:2px solid #f5d28a!important;outline-offset:3px!important;box-shadow:0 0 0 4px #e4b45830,0 0 18px #f4c36860!important;animation:tut123Pulse 1.8s ease-in-out infinite!important}
+@keyframes tut123Pulse{50%{outline-color:#a9e2c2;box-shadow:0 0 0 4px #a4d6ba44,0 0 22px #ecd09188}}
+#arena-battle-stage.arena122.tut123-visible{--controlH:103px!important}
+#arena-battle-stage.arena122.tut123-visible>.arena122-controls{grid-template-rows:minmax(0,1fr) 24px!important}
+#arena-battle-stage.arena122.tut123-visible #tutorial-combat-guide:not(.hidden){grid-column:1;grid-row:1;position:static!important;inset:auto!important;margin:0!important;width:100%!important;max-width:none!important;max-height:76px!important;min-height:0!important;padding:4px 8px!important;background:linear-gradient(100deg,#26251b,#161c1a)!important;border:1px solid #94835865!important;box-shadow:none!important;border-radius:6px!important;display:flex!important;gap:7px!important;align-items:center!important;overflow:auto!important}
+#tutorial-combat-guide .mentor-portrait{height:29px!important;width:29px!important;font-size:16px!important;background:#493b25!important;flex:none}
+#tutorial-combat-guide .mentor-copy{width:100%;min-width:0;}
+#tutorial-combat-guide .tut123-lesson-head{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#f1d59e;font:700 12px/1.25 Cinzel,Georgia,serif}
+#tutorial-combat-guide .tut123-lesson-head small{color:#e0c58e;font:700 10px Inter,Arial,sans-serif;white-space:nowrap}
+#arena-battle-stage.arena122 #tutorial-combat-guide #mentor-message{color:#eee2ca!important;font:400 12px/1.25 Inter,Arial,sans-serif!important;margin:2px 0}
+#tutorial-combat-guide .tut123-goals{display:flex;flex-wrap:wrap;gap:3px 8px;font:600 9px/1.1 Inter,Arial,sans-serif;color:#ada79b;margin-top:3px}
+#tutorial-combat-guide .tut123-goals span:before{content:'○ ';color:#ac9874}
+#tutorial-combat-guide .tut123-goals .learned{color:#9edcba}
+#tutorial-combat-guide .tut123-goals .learned:before{content:'✓ ';color:#9edcba}
+#arena-battle-stage.arena122 #tut123-combat-toggle:not(.hidden){display:inline-block!important;background:#2c2921;color:#e9d8b7;border:1px solid #8e765554;border-radius:5px;padding:4px 7px;font:700 10px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#arena-battle-stage.arena122.tut123-visible #ui-action-hint{display:none!important}
+#arena-battle-stage.arena122.tut123-active #arena122-spectate{display:none!important}
+#arena-battle-stage.arena122.tut123-active #player-hand-row .tut123-combat-focus{outline-offset:1px!important}
+@media(max-width:620px){
+#arena-battle-stage.arena122.tut123-visible{--controlH:111px!important}
+#arena-battle-stage.arena122 #tutorial-combat-guide #mentor-message{font-size:10px!important}
+#arena-battle-stage.arena122 #tutorial-combat-guide .mentor-portrait{display:none!important}
+#tutorial-combat-guide .tut123-goals{gap:2px 4px;font-size:8px}
+#arena-battle-stage.arena122 #tut123-combat-toggle:not(.hidden){font-size:9px;padding:3px}
+#arena-battle-stage.arena122.tut123-visible #btn-end-turn{padding:6px!important;font-size:9px!important}
+}
+@media(max-height:590px) and (min-width:621px){#arena-battle-stage.arena122.tut123-visible{--controlH:84px!important}#tutorial-combat-guide .mentor-portrait{display:none!important}#arena-battle-stage.arena122 #tutorial-combat-guide #mentor-message{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.tut123-menu-focus,.tut123-combat-focus{animation:none!important}}</style>
 </body>
 </html>
