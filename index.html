@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arcana Noctis — V0.118 · Emblèmes d’extension</title>
+  <title>Arcana Noctis — V0.119 · Le grimoire</title>
   <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -3465,6 +3465,113 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
 .arcana-type .ext118-mark{font-size:7cqw;min-width:10px}.premium47 .ext118-mark{font-size:12px}
 .ext118-tooltip{display:none!important}
 </style>
+<style id="collection119-style">
+/* Collection prototype: visual identity specific to Arcana Noctis. */
+.collection119 [hidden]{display:none!important}
+#section-grimoire.collection119{color:#e7d9be;font-family:Georgia,'Times New Roman',serif;font-size:14px}
+.collection119 *{box-sizing:border-box}
+.collection119 button,.collection119 input,.collection119 select{font:inherit}
+.collection119 button{cursor:pointer}
+.collection119 button:disabled{opacity:.43;cursor:not-allowed}
+.collection119 button:focus-visible,.collection119 select:focus-visible,.collection119 input:focus-visible,.collection119 [tabindex]:focus-visible{outline:2px solid #dcbf7b;outline-offset:3px}
+.c119-shell{max-width:1450px;margin:auto;padding:0 28px 30px}
+.c119-top{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #63503165;background:none!important}
+.c119-brand{display:flex;gap:10px;align-items:center;color:#e3c88c;letter-spacing:.13em;font-size:14px}
+.c119-sigil{color:#dfc184;font-size:26px;line-height:1}
+.c119-local{font:11px system-ui,sans-serif;color:#9d8d75;letter-spacing:.04em}
+.c119-wallet{display:flex;align-items:center;gap:8px;font-size:13px;color:#c7b496}
+.c119-wallet strong{font-size:19px;color:#f1d798;font-variant-numeric:tabular-nums}
+.c119-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:27px 0 23px}
+.c119-hero h1{font-size:clamp(28px,4vw,40px);font-weight:normal;line-height:1;margin:0 0 9px;color:#f1dfb8}
+.c119-hero p{margin:0;color:#ab9a80}
+.c119-stats{display:flex;gap:0;align-items:stretch}
+.c119-stats>div{min-width:132px;padding:3px 22px;display:flex;flex-direction:column;gap:5px;border-left:1px solid #78613c75}
+.c119-stats strong{font-size:25px;font-weight:600;color:#e7c787;font-variant-numeric:tabular-nums}
+.c119-stats span{font-size:12px;color:#b8a88e;white-space:nowrap}
+.c119-meter{height:3px;width:100%;background:#433925;border-radius:4px;overflow:hidden}.c119-meter b{display:block;height:100%;width:0;background:#cda863}
+.c119-nav{display:flex;gap:7px;border-bottom:1px solid #78613b70}
+.c119-navbtn{padding:11px 20px;background:none;border:0;border-bottom:2px solid transparent;color:#b6a48b;letter-spacing:.025em}
+.c119-navbtn[aria-pressed=true]{color:#efd69f;background:#c8a05b12;border-bottom-color:#cfaa63}
+.c119-toolbar{padding:14px 0 13px;border-bottom:1px solid #67543166}
+.c119-exttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.c119-exttab{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #64503580;border-radius:6px;color:#caba9e;background:#171410;min-height:42px}
+.c119-exttab .c119-ext-num{font:11px system-ui,sans-serif;color:#a89c83;padding-left:4px}
+.c119-exttab[aria-pressed=true]{border-color:#c49c50;background:linear-gradient(130deg,#4c3820,#272015);color:#f4dca6;box-shadow:inset 0 0 14px #c39b3510}
+.c119-fields{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+.c119-fields label{display:flex;flex-direction:column;gap:4px;min-width:114px;flex:1}
+.c119-fields label span,.c119-sortrow>label{font:11px system-ui,sans-serif;color:#b8a78d}
+.c119-fields label.c119-search{flex:1.75;min-width:190px}
+.collection119 input:not([type=checkbox]),.collection119 select{color:#e4d7bf;background:#15120e;border:1px solid #655134;border-radius:5px;padding:8px 9px;min-height:34px;width:100%}
+.collection119 input::placeholder{color:#8e806a}
+.collection119 select{appearance:auto}
+.c119-sortrow{display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:flex-end;margin-top:12px;color:#bbaa8d}
+.c119-sortrow>span{margin-right:auto;font-size:13px}
+.c119-sortrow label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.c119-sortrow select{font-size:12px;min-height:30px;padding:5px 8px;width:auto;max-width:205px}
+.c119-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding-top:18px}
+.c119-workspace.recycling{grid-template-columns:minmax(0,1fr) 315px}
+.c119-group{margin-bottom:25px}
+.c119-grouphead{display:flex;gap:9px;align-items:center;margin:0 0 12px;color:#dec58f;border-bottom:1px solid #6f593946;padding-bottom:8px}
+.c119-grouphead h2{font-size:19px;font-weight:500;margin:0}.c119-grouphead span{font-size:12px;color:#a9987c}
+.c119-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;align-items:start}
+.c119-gallery[data-density=compact] .c119-cards{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.c119-gallery[data-density=large] .c119-cards{grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:20px}
+.c119-item{min-width:0;position:relative;isolation:isolate;}
+.c119-item .tcg-card{width:100%;height:auto;max-width:100%;cursor:pointer}
+.c119-item .tcg-card:hover{filter:brightness(1.09)}
+.c119-item .tcg-card:focus-visible{outline:2px solid #f3d280}
+.c119-item[data-pick=true] .tcg-card{outline:2px solid #d6b66e;outline-offset:3px}
+.c119-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:29px;font:11px system-ui,sans-serif;color:#bdac92;padding:4px 2px}
+.c119-meta strong{font-size:13px;color:#e8d3ab;font-weight:700}
+.c119-meta .c119-meta-protected{color:#bbab93;font-size:10px}
+.c119-quantity{display:flex;gap:4px;align-items:center;padding:5px;border:1px solid #70583470;background:#16120f;border-radius:5px}
+.c119-quantity button{display:grid;place-items:center;min-width:27px;height:26px;border:1px solid #715b3b;border-radius:3px;background:#282016;color:#dec38b;font-family:system-ui,sans-serif}
+.c119-quantity .c119-max{font-size:9px;padding:0 4px}
+.c119-quantity strong{flex:1;text-align:center;min-width:23px;font:600 12px system-ui,sans-serif;color:#e9d39f}
+.c119-button{border:1px solid #806638;border-radius:5px;padding:9px 13px;white-space:normal;background:#221a12;color:#e2c99a;font-weight:600;min-height:34px}
+.c119-button:hover:not(:disabled){filter:brightness(1.17)}
+.c119-gold{background:linear-gradient(#e1bf76,#9a7939);color:#1a1108;border-color:#d6b36e;text-shadow:0 1px #f4dca44d}
+.c119-subtle{background:#1b1712;border-color:#645034;color:#cbb998}
+.c119-recycle{position:sticky;top:14px;display:flex;flex-direction:column;gap:11px;border:1px solid #8e6e3a8a;background:linear-gradient(145deg,#2c2115,#17130f 52%,#1d1710);border-radius:8px;padding:18px;box-shadow:0 12px 30px #0005}
+.c119-recycle h2,.c119-dialog h2{font-size:21px;font-weight:500;color:#ecd19a;margin:0}
+.c119-muted{color:#b4a489;margin:0;line-height:1.45}
+.c119-small{font:11px/1.5 system-ui,sans-serif}
+.c119-option{display:flex;align-items:center;gap:8px;font-size:13px;color:#dac6a0}.c119-option select{width:auto;flex:1;min-width:100px;font-size:12px}
+.c119-check{display:flex;align-items:flex-start;gap:7px;font:12px/1.4 system-ui,sans-serif;color:#cdbb9e}
+.c119-check input{accent-color:#c8a361;margin:2px 0 0;flex:none}
+.c119-totals{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:13px 0;border-top:1px solid #765f3d80;border-bottom:1px solid #765f3d80;color:#b9a98c;font-size:12px}
+.c119-totals strong{font-size:22px;color:#ebd19a;font-variant-numeric:tabular-nums}
+.c119-selection{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;scrollbar-color:#82683c #1a1510;font:11px system-ui,sans-serif}
+.c119-selection>div{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:7px;background:#0e0c0999;border-radius:4px;color:#dac6a0}
+.c119-selection button{font:12px system-ui,sans-serif;background:none;border:none;color:#bca16c}
+.c119-selection .c119-empty-selection{display:block;color:#a6957b}
+.c119-warning{color:#e6b17c;font:12px/1.35 system-ui,sans-serif;background:#93462820;padding:9px;border:1px solid #b875404f;border-radius:4px;margin:0}
+.c119-empty{padding:65px 10px;text-align:center;color:#b8a78b;border:1px dashed #6a533451;border-radius:9px}
+.c119-footer{position:static;background:none!important;display:flex;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #67523166;color:#938268;font-size:12px}
+.c119-textbtn{background:none;border:0;color:#cfb27a;text-decoration:underline}
+.c119-dialog{background:#211a13;color:#e5d6b9;border:1px solid #a68a50;border-radius:9px;padding:24px;width:min(600px,93vw);max-height:95vh;overflow:auto;margin:auto}
+.c119-dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.c119-dialog p{line-height:1.5}
+.c119-dialog-actions{display:flex;justify-content:end;gap:8px;flex-wrap:wrap;margin-top:20px}
+.c119-detail-layout{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:18px;margin-bottom:20px}
+.c119-detail-layout .tcg-card{width:100%;height:auto}
+.c119-detail-layout h3{margin:8px 0 4px;color:#e6ca8c}
+.c119-toast{position:fixed;bottom:22px;right:22px;z-index:10000;max-width:min(400px,90vw);border:1px solid #ac8d52;border-radius:8px;background:#211b13;box-shadow:0 10px 40px #0009;padding:14px 18px;color:#f3dba9}
+@media(max-width:980px){.c119-shell{padding:0 17px 24px}.c119-stats>div{min-width:100px;padding:3px 12px}.c119-workspace.recycling{grid-template-columns:minmax(0,1fr) 265px}.c119-recycle{padding:13px}.c119-cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}}
+@media(max-width:700px){.c119-top{flex-wrap:wrap}.c119-local{order:3;flex:100%}.c119-hero{align-items:flex-start;flex-direction:column;gap:16px}.c119-stats{width:100%;justify-content:space-between}.c119-stats>div{min-width:0;flex:1;padding:2px 8px}.c119-stats strong{font-size:20px}.c119-stats span{font-size:10px;white-space:normal}.c119-workspace.recycling{display:flex;flex-direction:column-reverse}.c119-workspace.recycling>*{width:100%}.c119-recycle{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}.c119-recycle h2,.c119-recycle p,.c119-totals,.c119-selection,.c119-option,.c119-recycle #c119-recycle-confirm{grid-column:1/-1}.c119-sortrow{justify-content:start;gap:9px}.c119-sortrow>span{width:100%}.c119-exttab{font-size:12px;padding:8px}.c119-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.c119-gallery[data-density=compact] .c119-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.c119-gallery[data-density=large] .c119-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.c119-detail-layout{grid-template-columns:1fr}.c119-detail-layout>.tcg-card{max-width:180px;margin:auto}.c119-navbtn{padding:10px 12px}}
+
+#section-grimoire .c119-shell{padding-top:0;padding-bottom:24px}
+#section-grimoire .c119-hero{padding-top:12px}
+#section-grimoire .c119-sortrow select{min-height:30px;font-size:12px}
+#section-grimoire .c119-item .tcg-card{transform-origin:center}
+#section-grimoire .c119-dialog{position:fixed;inset:0}
+#section-grimoire .c119-workspace.recycling .c119-item .tcg-card:hover,#section-grimoire .c119-workspace.recycling .tcg-card.pointer-tilt{transform:none!important}
+#section-grimoire .c119-card-hit{border-radius:8px;outline-offset:3px}
+#section-grimoire .c119-toolbar{background:#15110c88;padding:14px;border:1px solid #6e563774;border-radius:0 0 7px 7px}
+#section-grimoire .c119-meta button{background:none;color:#cdb589;border:0;padding:3px 4px;font-size:11px}
+#section-grimoire .c119-option select{min-height:32px;font-size:12px}
+@media(max-width:800px){#section-grimoire .c119-stats{flex-wrap:wrap;row-gap:12px}#section-grimoire .c119-stats>div{flex:1 1 36%}}
+</style>
 </head>
 <body class="font-sans text-[#e8dfd1] antialiased selection:bg-[#9a7b3e] selection:text-black"><div id="codex114-room" aria-hidden="true"><canvas id="codex114-room-back"></canvas><canvas id="codex114-room-fx"></canvas></div>
 <div id="an111-world" aria-hidden="true"><div class="an112-room an112-cave"><div class="an112-cave-recess"></div><i class="an112-world-rock an112-ceiling-back"></i><i class="an112-world-rock an112-left-back"></i><i class="an112-world-rock an112-right-back"></i><i class="an112-world-rock an112-ceiling-front"></i><i class="an112-world-rock an112-stalactite"></i><i class="an112-world-rock an112-stalactite st2"></i><i class="an112-world-rock an112-left-front"></i><i class="an112-world-rock an112-right-front"></i><div class="an112-ground"></div><div class="an112-floor-light"></div><i class="an112-world-rock an112-boulder-l"></i><i class="an112-world-rock an112-boulder-r"></i><span class="an112-crystal-group" style="--x:18%;--y:53%;--s:0.65"><b></b><b></b><b></b></span><span class="an112-crystal-group" style="--x:77%;--y:31%;--s:0.54"><b></b><b></b><b></b></span><span class="an112-crystal-group" style="--x:83%;--y:71%;--s:0.8"><b></b><b></b><b></b></span><span class="an112-crystal-group" style="--x:6%;--y:84%;--s:0.8"><b></b><b></b><b></b></span><span class="an112-crystal-group" style="--x:94%;--y:92%;--s:0.85"><b></b><b></b><b></b></span><i class="an112-stone-shelf" style="--x:10.5%;--y:35%"></i><i class="an112-candle" style="--x:10.5%;--y:35%;--s:0.84;--d:-1.2s"></i><i class="an112-stone-shelf" style="--x:9.8%;--y:73%"></i><i class="an112-candle" style="--x:9.8%;--y:73%;--s:1.08;--d:-0.2s"></i><i class="an112-stone-shelf" style="--x:12.3%;--y:73%"></i><i class="an112-candle" style="--x:12.3%;--y:73%;--s:0.74;--d:-1.5s"></i><i class="an112-stone-shelf" style="--x:85%;--y:40%"></i><i class="an112-candle" style="--x:85%;--y:40%;--s:0.76;--d:-1.4s"></i><i class="an112-stone-shelf" style="--x:89%;--y:76%"></i><i class="an112-candle" style="--x:89%;--y:76%;--s:1;--d:-0.8s"></i><i class="an112-stone-shelf" style="--x:91.2%;--y:76%"></i><i class="an112-candle" style="--x:91.2%;--y:76%;--s:0.65;--d:-2.1s"></i><i class="an112-stone-shelf" style="--x:63%;--y:25%"></i><i class="an112-candle" style="--x:63%;--y:25%;--s:0.52;--d:-1.9s"></i><div class="an112-haze"></div><div class="an112-dust"><i style="--x:75.9%;--y:30.1%;--size:3px;--d:-4.0s"></i><i style="--x:43.2%;--y:58.8%;--size:2px;--d:-5.0s"></i><i style="--x:66.0%;--y:54.7%;--size:2px;--d:-5.4s"></i><i style="--x:44.6%;--y:42.2%;--size:3px;--d:-3.0s"></i><i style="--x:74.3%;--y:66.5%;--size:3px;--d:-4.0s"></i><i style="--x:15.5%;--y:63.1%;--size:2px;--d:-7.1s"></i><i style="--x:47.3%;--y:19.5%;--size:3px;--d:-6.1s"></i><i style="--x:21.2%;--y:22.1%;--size:3px;--d:-7.1s"></i><i style="--x:38.9%;--y:77.4%;--size:4px;--d:-7.5s"></i><i style="--x:14.3%;--y:16.6%;--size:4px;--d:-7.6s"></i><i style="--x:80.5%;--y:64.2%;--size:3px;--d:-3.9s"></i><i style="--x:50.2%;--y:75.8%;--size:2px;--d:-5.6s"></i><i style="--x:71.4%;--y:58.9%;--size:2px;--d:-1.3s"></i><i style="--x:86.6%;--y:69.2%;--size:3px;--d:-4.3s"></i><i style="--x:84.4%;--y:16.2%;--size:2px;--d:-3.5s"></i><i style="--x:24.2%;--y:81.9%;--size:4px;--d:-6.1s"></i><i style="--x:42.5%;--y:63.8%;--size:3px;--d:-0.0s"></i><i style="--x:77.0%;--y:57.6%;--size:2px;--d:-1.0s"></i><i style="--x:84.3%;--y:68.8%;--size:2px;--d:-4.3s"></i><i style="--x:65.6%;--y:41.1%;--size:3px;--d:-0.5s"></i><i style="--x:40.6%;--y:77.1%;--size:2px;--d:-6.9s"></i><i style="--x:22.1%;--y:44.5%;--size:2px;--d:-5.7s"></i><i style="--x:58.1%;--y:69.1%;--size:3px;--d:-0.8s"></i><i style="--x:52.6%;--y:43.2%;--size:2px;--d:-2.4s"></i><i style="--x:88.6%;--y:45.4%;--size:2px;--d:-1.5s"></i><i style="--x:19.8%;--y:49.0%;--size:3px;--d:-0.4s"></i><i style="--x:28.4%;--y:81.4%;--size:3px;--d:-6.0s"></i><i style="--x:59.1%;--y:19.1%;--size:4px;--d:-2.9s"></i><i style="--x:39.6%;--y:29.6%;--size:4px;--d:-6.2s"></i><i style="--x:33.5%;--y:27.6%;--size:3px;--d:-2.1s"></i><i style="--x:55.0%;--y:42.6%;--size:4px;--d:-7.7s"></i><i style="--x:37.6%;--y:57.1%;--size:2px;--d:-3.2s"></i></div><div class="an112-cave-vignette"></div></div><div class="an112-room an112-place an112-hall"><div class="an112-room-horizon"></div></div><div class="an112-room an112-place an112-arena"><div class="an112-room-horizon"></div></div><div class="an112-room an112-place an112-library"><div class="an112-room-horizon"></div></div><div class="an112-room an112-place an112-tavern"><div class="an112-room-horizon"></div></div></div>
@@ -3582,53 +3689,51 @@ body:has(#section-codex:not(.hidden) #codex114-content[data-rendered-tab="carte"
 </section>
 
     <!-- COLLECTION -->
-    <section id="section-grimoire" class="app-section hidden space-y-5">
-      <div class="grimoire-panel p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4 an107-menu-scene an107-library">
-        <div>
-          <h2 class="font-display text-2xl font-bold text-[#f0dec0] tracking-wide">Collection des Cartes</h2>
-          <p class="font-body text-base text-[#a89882] mt-0.5">
-            Cartes découvertes : <span id="collection-discovered-count" class="text-[#e5c882] font-bold">0/0</span> cartes • Cliquez sur une carte pour voir ses détails.
-          </p>
-        </div>
+    <section id="section-grimoire" class="app-section hidden collection119">
+<div class="c119-shell">
+  <section class="c119-hero">
+    <div><h1>Mon grimoire</h1><p>Vos cartes, vos extensions, votre collection.</p></div>
+    <div class="c119-stats"><div><strong id="collection-discovered-count">—</strong><span>Cartes découvertes</span><i class="c119-meter"><b id="c119-completion"></b></i></div><div><strong id="c119-copies">—</strong><span>Exemplaires</span></div><div><strong id="c119-surplus">—</strong><span>Surplus (au-delà de 3)</span></div><div><strong id="c119-wallet">—</strong><span>Éclats disponibles</span></div></div>
+  </section>
+  <nav class="c119-nav" aria-label="Mode de collection"><button id="c119-mode-collection" class="c119-navbtn" aria-pressed="true">▤ Collection</button><button id="c119-mode-recycle" class="c119-navbtn" aria-pressed="false">♻ Forge de recyclage</button></nav>
+  <section class="c119-toolbar" aria-label="Recherche et filtres">
+    <div class="c119-exttabs" id="c119-extensions"></div>
+    <div class="c119-fields">
+      <label class="c119-search"><span>Rechercher</span><input id="c119-search" type="search" placeholder="Nom d’une carte…" autocomplete="off"></label>
+      <label><span>Famille</span><select id="c119-family"></select></label>
+      <label><span>Rareté</span><select id="c119-rarity"></select></label>
+      <label><span>Catégorie</span><select id="c119-type"></select></label>
+      <label><span>Alignement</span><select id="c119-alignment"></select></label>
+      <button id="c119-reset-filters" class="c119-button c119-subtle" title="Réinitialiser les filtres">Effacer</button>
+    </div>
+    <div class="c119-sortrow">
+      <span id="c119-results" role="status"></span>
+      <label>Regrouper <select id="c119-group"><option value="none">Aucun</option><option value="extension">Extension</option><option value="rarity">Rareté</option><option value="family">Famille</option><option value="category">Catégorie</option></select></label>
+      <label>Trier <select id="c119-sort"><option value="rarity">Rareté (décroissante)</option><option value="rarityAsc">Rareté (croissante)</option><option value="qty">Quantité (décroissante)</option><option value="qtyAsc">Quantité (croissante)</option><option value="family">Famille</option><option value="extension">Extension</option><option value="name">Nom (A–Z)</option></select></label>
+      <label>Taille <select id="c119-density"><option value="normal">Normale</option><option value="compact">Compacte</option><option value="large">Grande</option></select></label>
+    </div>
+  </section>
+  <section class="c119-workspace" id="c119-workspace">
+    <div id="collection-cards-grid" class="c119-gallery"></div>
+    <aside id="c119-recycle-panel" class="c119-recycle" hidden>
+      <h2>♻ Forge de recyclage</h2>
+      <p class="c119-muted">Sélectionnez les exemplaires à recycler.</p>
+      <label class="c119-option">Conserver au moins <select id="c119-keep"><option value="3">3 exemplaires</option><option value="2">2 exemplaires</option><option value="1">1 exemplaire</option><option value="0">0 exemplaire</option></select></label>
+      <label class="c119-check"><input id="c119-protect-decks" type="checkbox" checked> Protéger les cartes de mes decks</label>
+      <label class="c119-check"><input id="c119-protect-rare" type="checkbox" checked> Protéger Épiques, Chaos, Légendaires et Mythiques</label>
+      <button id="c119-auto-select" class="c119-button c119-gold">Sélectionner les surplus visibles</button>
+      <button id="c119-clear-selection" class="c119-button c119-subtle">Vider la sélection</button>
+      <div class="c119-totals"><span>Exemplaires à recycler</span><strong id="c119-selected-count">0</strong><span>Éclats récupérés</span><strong id="c119-selected-gain">+0</strong></div>
+      <div id="c119-selection" class="c119-selection" aria-live="polite"></div>
+      <p id="c119-recycle-warning" class="c119-warning" hidden></p>
+      <button id="c119-recycle-confirm" class="c119-button c119-gold" disabled>Recycler</button>
+      <p id="c119-recycle-status" class="c119-muted c119-small" role="status" aria-live="polite"></p><button id="c119-refresh-recycle" class="c119-button c119-subtle" hidden>Actualiser ma collection</button>
+    </aside>
+  </section>
+</div>
+<dialog id="c119-confirm-dialog" class="c119-dialog"><h2>Confirmer le recyclage</h2><p id="c119-confirm-text"></p><p id="c119-confirm-warning" class="c119-warning" hidden></p><div class="c119-dialog-actions"><button id="c119-cancel-confirm" class="c119-button c119-subtle">Annuler</button><button id="c119-apply-confirm" class="c119-button c119-gold">Recycler définitivement</button></div></dialog>
 
-        <div class="flex flex-wrap gap-2">
-          <select id="col-filter-family" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
-            <option value="ALL">Toutes les familles</option>
-            <option value="Voleur">Voleur</option>
-            <option value="Ordre">Ordre</option>
-            <option value="Mage">Mage</option>
-            <option value="Sylvestre">Sylvestre</option>
-            <option value="Worgen">Worgen</option>
-            <option value="Commune">Commune</option>
-          </select>
-
-          <select id="col-filter-type" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
-            <option value="ALL">Toutes catégories</option>
-            <option value="Personnage">Personnages</option>
-            <option value="Objet">Objets</option>
-            <option value="Terrain">Terrains</option>
-          </select>
-
-          <select id="col-filter-rarity" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
-            <option value="ALL">Tous rangs</option>
-            <option value="Commune">Commune</option>
-            <option value="Peu commune">Peu commune</option><option value="Rare">Rare</option>
-            <option value="Épique">Épique</option>
-            <option value="Chaos">Chaos</option><option value="Mythique">Mythique (skin)</option><option value="Légendaire">Légendaire (Full Art)</option>
-          </select>
-
-          <select id="col-filter-alignment" class="bg-[#14100d] border border-[#5e4921] px-3 py-2 text-xs text-[#e8dfd1] font-sans cursor-pointer focus:outline-none focus:border-[#c8a45d]">
-            <option value="ALL">Tous alignements</option>
-            <option value="Chaos">Chaos</option>
-            <option value="Divin">Divin</option>
-            <option value="Aucun">Neutre (personnages)</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="btn-iron p-2" onclick="openRecycle71()">♻ Recyclage groupé</button>
-      <div id="collection-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"></div>
-    </section>
+</section>
 
     <!-- FORGE DE DECK -->
     <section id="section-deck" class="app-section hidden space-y-6">
@@ -5983,6 +6088,9 @@ function eldSummon115(s,k,c){
           };
           info.append(replay);
         }
+        if(!combat && !owner103 && onlineUser && owned>0 && !document.getElementById('section-grimoire').classList.contains('hidden')){
+          const recycle=document.createElement('button');recycle.type='button';recycle.className='btn-iron w-full px-4 py-2';recycle.textContent='♻ Ouvrir dans la forge';recycle.onclick=()=>{closeCardModal();openRecycle71(card.id);};info.append(recycle);
+        }
         if(!combat && onlineUser && card.category==='Personnage' && (owner103 || !document.getElementById('section-grimoire').classList.contains('hidden'))) masteryRead103(owner103||onlineUser.id,card.id,info);
         modal.classList.remove('hidden');
       }
@@ -7969,68 +8077,289 @@ later(()=>{riser?.pause();veilAnim?.cancel();veilAnim=veil.animate([{opacity:1},
 
 const rates71={'Commune':1,'Peu commune':3,'Rare':8,'Épique':20,'Légendaire':100,'Mythique':500,'Chaos':80};
 let recycling71=false;
+const rates119=rates71;
+const rarity119=['Mythique','Légendaire','Chaos','Épique','Rare','Peu commune','Commune'];
+const families119=['Commune','Voleur','Ordre','Worgen','Mage','Sylvestre'];
+const ext119=['general','eldorado','boss'];
+const extNames119={general:'Chroniques originelles',eldorado:'Le Paradis déchu',boss:'Butins de boss'};
+const extOf119=c=>c.boss105Exclusive?'boss':c.eldorado||String(c.id).startsWith('eld115_')?'eldorado':'general';
+const norm119=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cmp119=(a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'});
+const ordered119=(a,b,list)=>list.indexOf(a)-list.indexOf(b);
+const n119=(x)=>Number.isSafeInteger(Number(x))?Math.max(0,Number(x)):0;
+const category119=['Personnage','Objet','Terrain'];
+const defaultFilters119=()=>({extension:'ALL',family:'ALL',rarity:'ALL',type:'ALL',alignment:'ALL',search:'',group:'none',sort:'rarity',density:'normal'});
+function reserved119(id,decks){return Math.max(0,...decks.map(d=>(d.cards||[]).filter(k=>k===id).length))}
+function protected119(c,settings){return settings.protectRare&&rarity119.indexOf(c.rarity)<=3}
+function available119(c,counts,decks,settings){return protected119(c,settings)?0:Math.max(0,n119(counts[c.id])-Math.max(settings.keep,settings.protectDecks?reserved119(c.id,decks):0))}
+function filter119(cards,counts,f){
+ let query=norm119(f.search).trim();
+ return cards.filter(c=>n119(counts[c.id])>0&&(f.extension==='ALL'||extOf119(c)===f.extension)&&(f.family==='ALL'||c.family===f.family)&&(f.rarity==='ALL'||c.rarity===f.rarity)&&(f.type==='ALL'||c.category===f.type)&&(f.alignment==='ALL'||c.category==='Personnage'&&c.alignment===f.alignment)&&(!query||norm119(c.name+' '+(c.skinName||'')).includes(query)));
+}
+function sort119(cards,counts,sort){
+ const rank=(a,b)=>ordered119(a.rarity,b.rarity,rarity119);
+ const comparators={rarity:rank,rarityAsc:(a,b)=>-rank(a,b),qty:(a,b)=>n119(counts[b.id])-n119(counts[a.id]),qtyAsc:(a,b)=>n119(counts[a.id])-n119(counts[b.id]),family:(a,b)=>cmp119(a.family,b.family),extension:(a,b)=>ordered119(extOf119(a),extOf119(b),ext119),name:(a,b)=>cmp119(a.name,b.name)};
+ return cards.slice().sort((a,b)=>(comparators[sort]||rank)(a,b)||cmp119(a.name,b.name)||cmp119(a.id,b.id));
+}
+function groups119(cards,group){
+ if(group==='none')return [{key:'all',label:'',cards}];
+ const key=c=>group==='extension'?extOf119(c):c[group];
+ const order=group==='extension'?ext119:group==='family'?families119:group==='rarity'?rarity119:category119;
+ const grouped=new Map();
+ for(const c of cards){const k=key(c);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(c)}
+ return [...grouped].sort(([a],[b])=>ordered119(a,b,order)).map(([k,cs])=>({key:k,label:group==='extension'?extNames119[k]:k,cards:cs}))
+}
+function totals119(selection){return Object.entries(selection).reduce((a,[id,n])=>({count:a.count+n,gain:a.gain+n*rates119[CARD_BY_ID[id].rarity]}),{count:0,gain:0})}
+function affected119(selection,counts,decks){return decks.filter(d=>Object.entries(selection).some(([id,n])=>(d.cards||[]).filter(x=>x===id).length>n119(counts[id])-n)).map(d=>d.name)}
+function clamp119(selection,counts,decks,settings){
+ const next={};
+ for(const [id,n] of Object.entries(selection)){let c=CARD_BY_ID[id];if(!c)continue;let v=Math.min(n119(n),available119(c,counts,decks,settings));if(v>0)next[id]=v}
+ return next;
+}
+let collection119Controller=null;
+function renderCollectionSection(){
+ if(!document.getElementById('collection-cards-grid'))return;
+ if(!collection119Controller)collection119Controller=initCollection119();
+ collection119Controller.render();
+}
 function openRecycle71(id=null){
  if(!onlineUser){showToast('Connectez-vous pour recycler.',true);return;}
- if(recycling71||document.getElementById('recycle84'))return;
- const c=id?CARD_BY_ID[id]:null;
- const modal=document.createElement('dialog');modal.id='recycle84';
- modal.innerHTML=`<style>#recycle84{background:#211910;color:#f0dec0;border:1px solid #b99a58;border-radius:16px;width:min(850px,95vw);max-height:90vh;padding:20px;overflow:auto}#recycle84::backdrop{background:#000b}#recycle84 .rpanel{background:#130f0d;border:1px solid #59462d;border-radius:9px;padding:12px;margin:10px 0}#recycle84 .rfilters{display:flex;flex-wrap:wrap;gap:8px}#recycle84 .rchip{border:1px solid #806638;padding:8px;border-radius:7px;cursor:pointer}#recycle84 input,#recycle84 select{background:#100d0b;color:#f0dec0;padding:6px;border:1px solid #806638;border-radius:5px}#recycle84 input[type=checkbox]{accent-color:#c5a15d}#recycle84 .rline{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:8px;border-bottom:1px solid #59462d}#recycle84 button:disabled{opacity:.45}#recycle84 .rfooter{position:sticky;bottom:0;background:#211910;padding:12px 0}</style><h2 class="font-display text-xl text-amber-200">${c?'Recycler une carte':'Forge de recyclage'}</h2><p>Transformez vos cartes en éclats.</p><div data-fields class="rpanel"></div><div class="rpanel"><strong data-total></strong><div data-list style="max-height:32vh;overflow:auto"></div><p data-warning class="text-amber-300"></p></div><div class="rfooter"><p data-status role="status" aria-live="polite"></p><button class="btn-brass p-3" data-go>Recycler</button> <button class="btn-iron p-3" data-close>Annuler</button></div>`;
- const q=x=>modal.querySelector(x), fields=q('[data-fields]'), go=q('[data-go]'), status=q('[data-status]');
- const make=(tag,txt,parent)=>{const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e;};
- const number=(label,value,max)=>{const l=make('label',label+' ',fields);const n=make('input','',l);n.type='number';n.min=0;n.max=max;n.step=1;n.value=value;n.style.width='75px';return n;};
- const order=['Commune','Peu commune','Rare','Épique','Chaos','Légendaire','Mythique'];
- const colors=['#bbb','#79c78a','#80b9ff','#c38aff','#ff6969','#ffc36a','#f7a9ef'];
- let qty,keep,family;const checks=[];
- const protect=make('label','',fields);protect.style.display='block';const safe=make('input','',protect);safe.type='checkbox';safe.checked=true;protect.append(' Protéger les exemplaires utilisés dans mes decks');
- if(c){make('p',c.name+' · '+c.rarity+' · '+rates71[c.rarity]+' éclats / carte',fields);qty=number('Quantité',1,Number(collectionCounts[id]||0));const max=make('button','MAX',fields);max.className='btn-iron p-2';max.onclick=()=>{qty.value=available(c,0);update()};}
- else{const filters=make('div','',fields);filters.className='rfilters';order.forEach((r,i)=>{const l=make('label','',filters);l.className='rchip';l.style.color=colors[i];const n=make('input','',l);n.type='checkbox';n.value=r;n.checked=i<3;l.append(' '+r+' · '+rates71[r]);checks.push(n)});const line=make('p','Famille : ',fields);family=make('select','',line);for(const f of ['Toutes','Voleur','Ordre','Mage','Sylvestre','Worgen','Commune'])family.add(new Option(f,f));keep=number('Exemplaires à conserver par carte',3,999999999);}
- function reserved(k){return Math.max(0,...decks67.map(d=>(d.cards||[]).filter(x=>x===k).length));}
- function available(card,n){return Math.max(0,Number(collectionCounts[card.id]||0)-Math.max(n,safe.checked?reserved(card.id):0));}
- function picks(){if(c){const n=Number(qty.value);return Number.isInteger(n)&&n>0&&n<=available(c,0)?{[id]:n}:{};}const n=Number(keep.value);if(keep.value===''||!Number.isInteger(n)||n<0)return {};return Object.fromEntries(CARDS_CATALOG.filter(x=>checks.some(k=>k.checked&&k.value===x.rarity)&&(family.value==='Toutes'||family.value===x.family)&&available(x,n)>0).map(x=>[x.id,available(x,n)]));}
- function update(){const entries=Object.entries(picks());const gain=entries.reduce((a,[k,n])=>a+n*rates71[CARD_BY_ID[k].rarity],0);const count=entries.reduce((a,[k,n])=>a+n,0);q('[data-total]').textContent=count+' cartes à recycler · +'+gain+' éclats';const list=q('[data-list]');list.replaceChildren();if(!count)make('p','Aucune carte sélectionnée. Vérifiez les filtres et le nombre à conserver.',list);for(const [k,n] of entries){const card=CARD_BY_ID[k],row=make('div','',list);row.className='rline';const name=make('span',card.name,row);name.style.color=colors[order.indexOf(card.rarity)];make('span',n+' / '+collectionCounts[k]+' → '+(collectionCounts[k]-n)+' gardées',row);make('span','+'+n*rates71[card.rarity]+' éclats',row);}const affected=decks67.filter(d=>entries.some(([k,n])=>(d.cards||[]).filter(x=>x===k).length>Number(collectionCounts[k]||0)-n));q('[data-warning]').textContent=affected.length?'Attention : decks concernés : '+affected.map(d=>d.name).join(', '):'Action irréversible.';go.disabled=!count||recycling71;go.textContent='Recycler · +'+gain+' éclats';}
- fields.addEventListener('input',update);fields.addEventListener('change',update);q('[data-close]').onclick=()=>{if(!recycling71)modal.close()};modal.addEventListener('cancel',e=>{if(recycling71)e.preventDefault()});modal.addEventListener('close',()=>modal.remove());
- go.onclick=async()=>{if(recycling71)return;const p=picks();if(!Object.keys(p).length||!confirm('Confirmer définitivement le recyclage de '+Object.values(p).reduce((a,n)=>a+n,0)+' cartes ?'))return;recycling71=true;go.disabled=true;fields.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);q('[data-close]').disabled=true;status.textContent='Recyclage en cours…';try{const gain=await result(sb.rpc('recycle_cards71',{p_cards:p}));status.textContent='Recyclage effectué.';modal.close();showToast('Recyclage effectué'+(typeof gain==='number'?' : +'+gain+' éclats':''));try{await refreshOnline(true)}catch(e){showToast('Recyclage effectué. Actualisez la page : '+e.message,true)}}catch(e){status.textContent='Échec du recyclage (Supabase) : '+e.message;showToast(e.message,true)}finally{recycling71=false;if(modal.isConnected){fields.querySelectorAll('input,select,button').forEach(e=>e.disabled=false);q('[data-close]').disabled=false;update()}}};
- document.body.append(modal);modal.showModal();update();
+ if(recycling71)return;
+ if(!collection119Controller)renderCollectionSection();
+ collection119Controller?.open(id);
+}
+async function collectionSession119(account){
+ const data=await result(sb.auth.getSession());
+ if(!account||onlineUser?.id!==account||data?.session?.user?.id!==account)throw Error('Compte modifié, reconnectez-vous.');
+}
+function initCollection119(){
+ const $=id=>document.getElementById(({gallery:'collection-cards-grid',discovered:'collection-discovered-count'})[id]||'c119-'+id);
+ let filters=defaultFilters119(),settings={keep:3,protectDecks:true,protectRare:true},selection={},mode='collection',account=null,pending=null,stale=false,status='';
+ const format=n=>Number(n).toLocaleString('fr-FR');
+ const owned=()=>collectionCounts||{};
+ const decks=()=>Array.isArray(decks67)?decks67:[];
+ const available=c=>available119(c,owned(),decks(),settings);
+ const authorized=()=>!!onlineUser?.id&&account===onlineUser.id;
+ const locked=()=>recycling71||stale||!authorized();
+ function writeStatus(text){status=text;$('recycle-status').textContent=text}
+ function options(id,values,all){
+  const node=$(id);node.replaceChildren();
+  if(all)node.append(new Option(all,'ALL'));
+  for(const v of values)node.append(new Option(v,v));
+ }
+ options('family',families119,'Toutes');
+ options('rarity',rarity119,'Toutes');
+ options('type',category119,'Toutes');
+ options('alignment',['Chaos','Divin','Aucun'],'Tous');
+ function visibleCards(){return sort119(filter119(CARDS_CATALOG,owned(),filters),owned(),filters.sort)}
+ function updateStats(){
+  const counts=owned();
+  const discovered=CARDS_CATALOG.filter(c=>n119(counts[c.id])>0).length;
+  $('discovered').textContent=format(discovered)+' / '+CARDS_CATALOG.length;
+  $('copies').textContent=format(CARDS_CATALOG.reduce((a,c)=>a+n119(counts[c.id]),0));
+  $('surplus').textContent=format(CARDS_CATALOG.reduce((a,c)=>a+Math.max(0,n119(counts[c.id])-3),0));
+  $('completion').style.width=(discovered/CARDS_CATALOG.length*100)+'%';
+  $('wallet').textContent=format(n119(economyState.shards));
+  $('extensions').innerHTML=[['ALL','Toutes les extensions'],...ext119.map(e=>[e,extNames119[e]])].map(([key,label])=>{
+   const all=CARDS_CATALOG.filter(c=>key==='ALL'||extOf119(c)===key),n=all.filter(c=>n119(counts[c.id])>0).length;
+   const symbol=key==='ALL'?'▤':all.length?extensionBadge118(all[0]):'';
+   return '<button type="button" class="c119-exttab" data-extension="'+key+'" aria-pressed="'+(filters.extension===key)+'">'+symbol+' '+safeText(label)+' <span class="c119-ext-num">'+n+'/'+all.length+'</span></button>';
+  }).join('');
+ }
+ function statusText(c){
+  if(protected119(c,settings))return 'Rareté protégée';
+  const r=settings.protectDecks?reserved119(c.id,decks()):0;
+  if(r>settings.keep)return r+' réservés au deck';
+  return available(c)+' recyclables';
+ }
+ function cardHTML119(c){
+  const quantity=n119(owned()[c.id]),avail=available(c),n=selection[c.id]||0,rate=rates119[c.rarity];
+  const info=mode==='recycle'?'<div class="c119-meta"><span data-card-avail>'+safeText(statusText(c))+'</span><span>+'+rate+' ✦/carte</span></div><div class="c119-quantity"><button type="button" data-action="minus" aria-label="Retirer un exemplaire de '+safeText(c.name)+'" '+(n<=0||locked()?'disabled':'')+'>−</button><strong data-card-qty>'+n+' / '+avail+'</strong><button type="button" data-action="plus" aria-label="Ajouter un exemplaire de '+safeText(c.name)+'" '+(n>=avail||locked()?'disabled':'')+'>+</button><button type="button" data-action="max" class="c119-max" aria-label="Sélectionner tous les surplus de '+safeText(c.name)+'" '+(avail===0||n===avail||locked()?'disabled':'')+'>MAX</button></div>':'<div class="c119-meta"><span>'+safeText(c.rarity)+'</span><strong>×'+quantity+'</strong><button type="button" data-forge-card title="Recycler cette carte" aria-label="Recycler '+safeText(c.name)+'">♻</button></div>';
+  return '<article class="c119-item" data-id="'+safeText(c.id)+'" data-pick="'+(n>0)+'"><div class="c119-card-hit" data-open-card role="button" tabindex="0" aria-label="'+safeText(c.name)+(mode==='recycle'?' : sélectionner ou retirer un exemplaire':' : inspecter')+'">'+renderCardElementHTML(c,{owned:quantity})+'</div>'+info+'</article>';
+ }
+ function renderGallery(){
+  const cards=visibleCards();
+  $('gallery').dataset.density=filters.density;
+  $('results').textContent=format(cards.length)+' cartes • '+format(cards.reduce((a,c)=>a+n119(owned()[c.id]),0))+' exemplaires';
+  $('gallery').innerHTML=cards.length?groups119(cards,filters.group).map(g=>'<section class="c119-group">'+(g.label?'<div class="c119-grouphead"><h2>'+safeText(g.label)+'</h2><span>'+g.cards.length+' cartes</span></div>':'')+'<div class="c119-cards">'+g.cards.map(cardHTML119).join('')+'</div></section>').join(''):'<div class="c119-empty"><h2>'+(!authorized()?'Connectez-vous pour accéder au grimoire.':CARDS_CATALOG.some(c=>n119(owned()[c.id])>0)?'Aucune carte trouvée':'Votre collection est vide.')+'</h2><p>'+(!authorized()?'':CARDS_CATALOG.some(c=>n119(owned()[c.id])>0)?'Modifiez les filtres ou effacez votre recherche.':'Ouvrez un booster pour découvrir vos premières cartes.')+'</p><button class="c119-button c119-subtle" data-empty-reset>Réinitialiser les filtres</button></div>';
+ }
+ function updateSelection(){
+  selection=authorized()?clamp119(selection,owned(),decks(),settings):{};
+  const t=totals119(selection),unavailable=locked();
+  $('selected-count').textContent=format(t.count);
+  $('selected-gain').textContent='+'+format(t.gain);
+  $('recycle-confirm').disabled=!t.count||unavailable;
+  $('recycle-confirm').textContent=t.count?'Recycler · +'+format(t.gain)+' éclats':'Recycler';
+  $('clear-selection').disabled=!t.count||recycling71;
+  $('auto-select').disabled=unavailable;
+  $('refresh-recycle').hidden=!stale;
+  $('refresh-recycle').disabled=recycling71||!authorized();
+  for(const id of ['keep','protect-decks','protect-rare'])$(id).disabled=recycling71;
+  $('mode-recycle').disabled=recycling71;
+  $('mode-collection').disabled=recycling71;
+  $('apply-confirm').disabled=unavailable||!t.count;
+  $('cancel-confirm').disabled=recycling71;
+  $('recycle-status').textContent=status;
+  const visible=new Set(visibleCards().map(c=>c.id)),hidden=Object.keys(selection).filter(k=>!visible.has(k)).length;
+  $('selection').innerHTML=t.count?(hidden?'<p class="c119-muted c119-small">'+hidden+' type(s) de carte sélectionné(s) hors des filtres.</p>':'')+Object.entries(selection).map(([id,n])=>'<div><span>'+safeText(CARD_BY_ID[id].name)+' ×'+n+'</span><span>+'+n*rates119[CARD_BY_ID[id].rarity]+' ✦</span><button type="button" data-remove="'+safeText(id)+'" aria-label="Retirer '+safeText(CARD_BY_ID[id].name)+' de la sélection" '+(recycling71?'disabled':'')+'>✕</button></div>').join(''):'<span class="c119-empty-selection">Aucun exemplaire sélectionné.</span>';
+  const affected=affected119(selection,owned(),decks());
+  $('recycle-warning').hidden=!affected.length;
+  $('recycle-warning').textContent=affected.length?'Cette sélection rendra incomplets : '+affected.join(', '):'';
+  if(mode==='recycle')for(const el of $('gallery').querySelectorAll('[data-id]')){
+   const id=el.dataset.id,n=selection[id]||0,a=available(CARD_BY_ID[id]);
+   el.dataset.pick=String(n>0);el.querySelector('[data-card-qty]').textContent=n+' / '+a;
+   el.querySelector('[data-card-avail]').textContent=statusText(CARD_BY_ID[id]);
+   el.querySelector('[data-action=minus]').disabled=n<=0||unavailable;
+   el.querySelector('[data-action=plus]').disabled=n>=a||unavailable;
+   el.querySelector('[data-action=max]').disabled=a===0||n===a||unavailable;
+  }
+ }
+ function syncFilters(){for(const k of ['family','rarity','type','alignment','search','group','sort','density'])$(k).value=filters[k]}
+ function syncMode(){
+  $('mode-collection').setAttribute('aria-pressed',String(mode==='collection'));
+  $('mode-recycle').setAttribute('aria-pressed',String(mode==='recycle'));
+  $('recycle-panel').hidden=mode!=='recycle';
+  $('workspace').classList.toggle('recycling',mode==='recycle');
+ }
+ function syncAccount(){
+  const current=onlineUser?.id||null;
+  if(account===current)return;
+  account=current;selection={};pending=null;stale=false;status='';mode='collection';filters=defaultFilters119();settings={keep:3,protectDecks:true,protectRare:true};
+  $('keep').value='3';$('protect-decks').checked=true;$('protect-rare').checked=true;syncFilters();syncMode();
+  if($('confirm-dialog').open)$('confirm-dialog').close();
+ }
+ function render(){syncAccount();updateStats();renderGallery();updateSelection()}
+ function resetFilters(){
+  if(recycling71)return;
+  Object.assign(filters,{extension:'ALL',family:'ALL',rarity:'ALL',type:'ALL',alignment:'ALL',search:''});syncFilters();render();
+ }
+ function setMode(next){
+  if(recycling71)return;
+  if(next==='recycle'&&!authorized()){showToast('Connectez-vous pour recycler.',true);return;}
+  mode=next;syncMode();render();
+ }
+ function open(id){
+  if(recycling71||!authorized())return;
+  if(id&&CARD_BY_ID[id]){
+   const c=CARD_BY_ID[id];
+   if(n119(owned()[id])<=0){showToast('Vous ne possédez plus cette carte.',true);return;}
+   filters={...filters,extension:extOf119(c),family:c.family,rarity:c.rarity,type:'ALL',alignment:'ALL',search:c.name};syncFilters();
+  }
+  setMode('recycle');
+ }
+ function pick(id,value){
+  if(locked()||!CARD_BY_ID[id])return;
+  const a=available(CARD_BY_ID[id]),n=Math.max(0,Math.min(a,n119(value)));
+  if(n)selection[id]=n;else delete selection[id];updateSelection();
+ }
+ $('extensions').onclick=e=>{if(recycling71)return;const b=e.target.closest('[data-extension]');if(!b)return;filters.extension=b.dataset.extension;render()};
+ for(const k of ['family','rarity','type','alignment','group','sort','density'])$(k).onchange=e=>{if(recycling71)return;filters[k]=e.target.value;render()};
+ $('search').oninput=e=>{if(recycling71)return;filters.search=e.target.value;render()};
+ $('reset-filters').onclick=resetFilters;
+ $('mode-collection').onclick=()=>setMode('collection');
+ $('mode-recycle').onclick=()=>setMode('recycle');
+ $('gallery').onclick=e=>{
+  if(recycling71)return;
+  if(e.target.closest('[data-empty-reset]'))return resetFilters();
+  const item=e.target.closest('[data-id]');if(!item)return;
+  const id=item.dataset.id,c=CARD_BY_ID[id];if(!c)return;
+  if(e.target.closest('[data-forge-card]'))return open(id);
+  const action=e.target.closest('[data-action]')?.dataset.action,n=selection[id]||0;
+  if(action==='minus')pick(id,n-1);
+  else if(action==='plus')pick(id,n+1);
+  else if(action==='max')pick(id,available(c));
+  else if(e.target.closest('[data-open-card]')){
+   if(mode==='collection')openCardModal(id);
+   else if(!locked()){if(available(c)===0)showToast('Aucun exemplaire disponible avec les protections actuelles.',true);else pick(id,n?0:1)}
+  }
+ };
+ $('gallery').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open-card]')){e.preventDefault();e.target.click()}};
+ for(const id of ['keep','protect-decks','protect-rare'])$(id).onchange=()=>{
+  if(recycling71)return;
+  settings={keep:Number($('keep').value),protectDecks:$('protect-decks').checked,protectRare:$('protect-rare').checked};updateSelection();
+ };
+ $('auto-select').onclick=()=>{
+  if(locked())return;
+  let found=0;
+  for(const c of visibleCards()){const q=available(c);if(q>0){selection[c.id]=q;found+=q}}
+  updateSelection();showToast(found?format(found)+' exemplaires visibles sélectionnés.':'Aucun surplus visible avec ces protections.');
+ };
+ $('clear-selection').onclick=()=>{if(!recycling71){selection={};updateSelection()}};
+ $('selection').onclick=e=>{if(recycling71)return;const b=e.target.closest('[data-remove]');if(b)pick(b.dataset.remove,0)};
+ $('recycle-confirm').onclick=()=>{
+  if(locked())return;
+  selection=clamp119(selection,owned(),decks(),settings);const t=totals119(selection);if(!t.count)return;
+  pending={account,selection:{...selection},settings:{...settings}};
+  const affected=affected119(selection,owned(),decks());pending.affected=affected;
+  const high=Object.entries(selection).filter(([id])=>rarity119.indexOf(CARD_BY_ID[id].rarity)<=3).reduce((a,[,n])=>a+n,0);
+  $('confirm-text').textContent='Recycler définitivement '+format(t.count)+' exemplaires contre '+format(t.gain)+' éclats estimés ? Cette action est irréversible.';
+  $('confirm-warning').hidden=!affected.length&&!high;
+  $('confirm-warning').textContent=[high?'Dont '+format(high)+' exemplaires de rareté Épique ou supérieure.':'',affected.length?'Decks concernés : '+affected.join(', '):''].filter(Boolean).join(' ');
+  $('confirm-dialog').showModal();
+ };
+ $('cancel-confirm').onclick=()=>{if(!recycling71){pending=null;$('confirm-dialog').close()}};
+ $('confirm-dialog').addEventListener('cancel',e=>{if(recycling71)e.preventDefault();else pending=null});
+ $('confirm-dialog').addEventListener('close',()=>{if(!recycling71)pending=null});
+ $('apply-confirm').onclick=async()=>{
+  if(locked()||!pending)return;
+  const request=pending;pending=null;
+  if(request.account!==account)return;
+  recycling71=true;writeStatus('Vérification de la collection…');updateSelection();
+  let called=false,finished=false;
+  try{
+   await collectionSession119(request.account);
+   // Re-read the authoritative collection and decks immediately before committing.
+   await refreshOnline(false);
+   await collectionSession119(request.account);
+   const p=clamp119(request.selection,owned(),decks(),request.settings);
+   if(Object.keys(p).length!==Object.keys(request.selection).length||Object.keys(p).some(id=>p[id]!==request.selection[id])){
+    selection=clamp119(selection,owned(),decks(),settings);
+    writeStatus('La collection ou un deck a changé. Vérifiez la sélection avant de confirmer à nouveau.');
+    showToast(status,true);return;
+   }
+   const actualAffected=affected119(p,owned(),decks());
+   // When deck protection is disabled, ensure the warned-about decks have not changed.
+   if(!request.settings.protectDecks&&JSON.stringify(actualAffected)!==JSON.stringify(request.affected||[])){
+    writeStatus('Les decks concernés ont changé. Vérifiez la sélection et confirmez à nouveau.');
+    showToast(status,true);return;
+   }
+   writeStatus('Recyclage en cours…');
+   called=true;
+   const gain=await result(sb.rpc('recycle_cards71',{p_cards:p}));
+   finished=true;
+   // Clear the selection before refreshing, so an uncertain refresh never repeats the sale.
+   if(account===request.account){selection={};stale=true;}
+   if(onlineUser?.id!==request.account)return;
+   writeStatus('Recyclage effectué. Actualisation…');
+   await refreshOnline(false);
+   await collectionSession119(request.account);
+   stale=false;
+   writeStatus('Recyclage effectué'+(typeof gain==='number'?' : +'+format(gain)+' éclats.':'.'));
+   showToast(status);
+  }catch(e){
+   if(account===request.account){
+    if(called)selection={};
+    stale=true;
+    writeStatus(finished?'Recyclage effectué. Actualisez votre collection avant de recycler à nouveau.':called?'Résultat du recyclage non confirmé. Actualisez votre collection avant toute nouvelle tentative.':'Impossible de vérifier la collection. Actualisez-la avant de recycler.');
+    showToast(status+' '+(e?.message||''),true);
+   }
+  }finally{
+   recycling71=false;
+   if($('confirm-dialog').open)$('confirm-dialog').close();
+   render();
+  }
+ };
+ $('refresh-recycle').onclick=async()=>{
+  if(recycling71||!authorized())return;
+  const user=account;recycling71=true;updateSelection();writeStatus('Actualisation…');
+  try{await collectionSession119(user);await refreshOnline(false);await collectionSession119(user);stale=false;writeStatus('Collection actualisée. Vérifiez votre sélection.');}
+  catch(e){stale=true;writeStatus('Actualisation impossible : '+(e?.message||'connexion indisponible'));showToast(status,true)}
+  finally{recycling71=false;render()}
+ };
+ syncFilters();syncMode();
+ return {render,open};
 }
 
-      function renderCollectionSection() {
-        const grid = document.getElementById('collection-cards-grid');
-        const countEl = document.getElementById('collection-discovered-count');
-        if (!grid) return;
-
-        const famFilter = document.getElementById('col-filter-family')?.value || 'ALL';
-        const typeFilter = document.getElementById('col-filter-type')?.value || 'ALL';
-        const rarFilter = document.getElementById('col-filter-rarity')?.value || 'ALL';
-        const alignFilter = document.getElementById('col-filter-alignment')?.value || 'ALL';
-
-        const discovered = CARDS_CATALOG.filter(c => (collectionCounts[c.id] || 0) > 0).length;
-        if (countEl) countEl.textContent = `${discovered}/${CARDS_CATALOG.length}`;
-
-        const filtered = CARDS_CATALOG.filter((card) => {
-          if ((collectionCounts[card.id] || 0) <= 0) return false;
-          if (famFilter !== 'ALL' && card.family !== famFilter) return false;
-          if (typeFilter !== 'ALL' && card.category !== typeFilter) return false;
-          if (rarFilter !== 'ALL' && card.rarity !== rarFilter) return false;
-          if (alignFilter !== 'ALL' && (card.category !== 'Personnage' || card.alignment !== alignFilter)) return false;
-          return true;
-        });
-
-        const collectionRank83 = { Commune: 1, 'Peu commune': 2, Rare: 3, Épique: 4, Chaos: 5, Légendaire: 6, Mythique: 7 };
-        filtered.sort((a, b) => (collectionRank83[b.rarity] || 0) - (collectionRank83[a.rarity] || 0) || a.name.localeCompare(b.name, 'fr'));
-
-        grid.innerHTML = filtered.map((card) => {
-          const owned = collectionCounts[card.id] || 0;
-          return `
-            <div class="${owned === 0 ? 'opacity-45' : ''}">
-              ${renderCardElementHTML(card, { owned })}
-              <button class="btn-iron w-full mt-2 p-2" data-recycle71="${card.id}">♻ Recycler</button>
-            </div>
-          `;
-        }).join('');
-        if (!filtered.length) grid.innerHTML = `<p class="col-span-full text-center text-[#cbbba2] py-8">${discovered ? 'Aucune carte obtenue ne correspond aux filtres.' : 'Votre collection est vide. Ouvrez des boosters pour découvrir vos premières cartes.'}</p>`;
-        attachCardTiltAndInspectListeners(grid);
-        grid.querySelectorAll("[data-recycle71]").forEach(b=>b.onclick=e=>{e.stopPropagation();openRecycle71(b.dataset.recycle71)});
-      }
 
       function renderDeckBuilderSection() {
         document.getElementById('deck67-list').hidden=editing67;document.getElementById('deck67-editor').hidden=!editing67;
@@ -10012,9 +10341,7 @@ function mm95InCombat(){return !!document.getElementById('story117-shell')||!!do
         document.getElementById('btn-clear-booster').addEventListener('click',closeBoosterOverlay);
         document.getElementById('btn-close-booster-overlay').addEventListener('click',closeBoosterOverlay);
 
-        ['col-filter-family', 'col-filter-type', 'col-filter-rarity', 'col-filter-alignment'].forEach(id => {
-          document.getElementById(id).addEventListener('change', renderCollectionSection);
-        });
+        /* Les filtres de la collection sont liés par le contrôleur 0.119. */
 
         document.getElementById('deck67-search').oninput=renderDeckBuilderSection;document.getElementById('deck67-back').onclick=cancel67;document.getElementById('deck67-save').onclick=save67;
         document.getElementById('deck-filter-family').addEventListener('change', renderDeckBuilderSection);
@@ -11042,9 +11369,9 @@ bindCodexLibrary114();
 <style>
 #an-update-041{position:fixed;inset:0;z-index:2147483647;background:rgba(3,3,9,.83);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;animation:anUpdateIn .35s ease;color:#eee3cf}#an-update-041[hidden]{display:none}#an-update-041 article{width:min(440px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#242033,#100e17);border:1px solid #b99a58;border-radius:12px;padding:26px;box-shadow:0 0 45px #b99a5830;text-align:center}#an-update-041 ul{text-align:left;line-height:1.7;margin:20px 0;padding-left:22px;list-style:disc}#an-update-041 button{background:#b99a58;color:#17121a;border:0;border-radius:6px;padding:12px 25px;font-weight:bold;cursor:pointer} @keyframes anUpdateIn{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:reduce){#an-update-041{animation:none}}
 </style>
-<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.118 — Emblèmes d’extension</h2><ul><li>Les cartes portent désormais un emblème blanc indiquant leur extension, à gauche de leur famille.</li><li>Campagne solo de Vark : cinématiques et boss du Sanctuaire.</li><li>Une chronique à débloquer en remportant le combat.</li><li>Progression du récit enregistrée sur votre compte.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
+<div id="an-update-041" hidden role="dialog" aria-modal="true" aria-labelledby="an-update-title"><article><p style="color:#b99a58;letter-spacing:3px;font-size:12px">ARCANA NOCTIS</p><h2 id="an-update-title" style="font-size:26px;color:#e5c785;margin:10px 0">V0.119 — Le grimoire</h2><ul><li>Nouvelle collection : tris, filtres et regroupements par extension, famille et rareté.</li><li>Forge de recyclage : sélection manuelle ou groupée, protections et aperçu des éclats.</li></ul><button id="an-update-close" type="button">Découvrir la mise à jour</button></article></div>
 <script>
-(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.118';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
+(()=>{const modal=document.getElementById('an-update-041'), btn=document.getElementById('an-update-close'), key='arcana-update-seen-0.119';let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)return;modal.hidden=false;btn.focus();function close(){modal.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}btn.addEventListener('click',close);modal.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();btn.focus()}})})();
 </script>
 <script id="an-menu-motion-script-044">
 (()=>{
